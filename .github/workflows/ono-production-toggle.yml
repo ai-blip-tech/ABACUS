@@ -57,8 +57,24 @@ jobs:
             order_state="$(curl -sS --max-time 10 -I -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/cabinet-order)"
             case "$order_state" in 204|503) ;; *) exit 1 ;; esac
             printf 'Order endpoint status before configuration: %s\n' "$order_state"
-            printf 'QUIT\r\n' | timeout 12 openssl s_client -connect smtp.timeweb.ru:465 -servername smtp.timeweb.ru -verify_hostname smtp.timeweb.ru -verify_return_error -brief
-            echo "TIMEWEB_SMTP_TLS=passed"
+            timeout 5 getent ahostsv4 smtp.timeweb.ru | awk '$2=="STREAM"{print "TIMEWEB_SMTP_IP="$1}'
+            node <<'JS'
+            const nodemailer = require('nodemailer');
+            Promise.all([465, 587].map(async port => {
+              const transport = nodemailer.createTransport({host: 'smtp.timeweb.ru', port, secure: port === 465, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 6000, socketTimeout: 8000, dnsTimeout: 4000});
+              try {
+                await transport.verify();
+                console.log('TIMEWEB_SMTP_TLS=passed port=' + port);
+                return true;
+              } catch (error) {
+                const code = String(error.code || '').replace(/[^A-Z0-9_]/g, '');
+                console.log('TIMEWEB_SMTP_TLS=failed port=' + port + ' code=' + code);
+                return false;
+              } finally {
+                transport.close();
+              }
+            })).then(results => {if (!results.includes(true)) process.exitCode = 1;});
+            JS
 
       - name: Verify credentials and enable order mail
         if: ${{ inputs.action == 'enable' }}
@@ -122,17 +138,27 @@ jobs:
               console.error('Expected a sender mailbox on roomdesign.com.ru');
               process.exit(1);
             }
-            const url = new URL('smtps://smtp.timeweb.ru:465');
-            url.username = encodeURIComponent(sender);
-            url.password = encodeURIComponent(process.env.ORDER_SMTP_PASSWORD);
-            const transport = nodemailer.createTransport({url: url.href, requireTLS: true, connectionTimeout: 8000, socketTimeout: 12000});
-            transport.verify().then(() => {
-              writeFileSync(process.argv[2], 'ROOM_DESIGN_ORDER_SMTP_URL=' + url.href + '\nROOM_DESIGN_ORDER_FROM=' + sender + '\n', {mode: 0o600});
-              console.log('TIMEWEB_SMTP_AUTH=passed');
-            }).catch(error => {
-              console.error('TIMEWEB_SMTP_AUTH=failed response=' + (Number.isInteger(error.responseCode) ? error.responseCode : 'unavailable'));
+            async function configure() {
+              for (const endpoint of ['smtps://smtp.timeweb.ru:465', 'smtp://smtp.timeweb.ru:587']) {
+                const url = new URL(endpoint);
+                url.username = encodeURIComponent(sender);
+                url.password = encodeURIComponent(process.env.ORDER_SMTP_PASSWORD);
+                const transport = nodemailer.createTransport({url: url.href, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 6000, socketTimeout: 8000, dnsTimeout: 4000});
+                try {
+                  await transport.verify();
+                  writeFileSync(process.argv[2], 'ROOM_DESIGN_ORDER_SMTP_URL=' + url.href + '\nROOM_DESIGN_ORDER_FROM=' + sender + '\n', {mode: 0o600});
+                  console.log('TIMEWEB_SMTP_AUTH=passed port=' + url.port);
+                  return;
+                } catch (error) {
+                  console.error('TIMEWEB_SMTP_AUTH=failed port=' + url.port + ' response=' + (Number.isInteger(error.responseCode) ? error.responseCode : 'unavailable'));
+                  if (error.code === 'EAUTH') break;
+                } finally {
+                  transport.close();
+                }
+              }
               process.exitCode = 1;
-            }).finally(() => transport.close());
+            }
+            void configure();
             JS
 
             unset ORDER_SMTP_PASSWORD
