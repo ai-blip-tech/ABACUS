@@ -5,8 +5,7 @@ import {editorKeyCommand} from '@/lib/planning-plan/key-command';
 import type {FurnitureItem} from '@/lib/planning-plan/furniture';
 import type {MeasureDoc} from '@/lib/measured-plan/measure-model';
 import type {WallWalkPose,wallWorkContext} from '@/lib/wall-decoration/surfaces';
-import type {PlannerScene} from '@/lib/planning-plan/planner-sync';
-export type PlannerSnapshot={scene:PlannerScene;baseline:PlannerScene};
+import {plannerDraftKey,readPlannerDraft,writePlannerDraft,type PlannerSnapshot} from '@/lib/planning-plan/planner-draft';
 export type PlannerViewControl={rememberFurnitureView:()=>Promise<void>;addFurniture:(item:FurnitureItem)=>Promise<{warning?:string}>;clearSelection:()=>void;configureCabinet:(kind:"dresser"|"tv_stand")=>void;wallTile:(product:any)=>void;wallZoom:(action:'in'|'out'|'fit')=>void;floor:(plan:MeasureDoc)=>void;floorEditing:(active:boolean)=>void;focus:()=>void;snapshot:()=>Promise<PlannerSnapshot>;capture:()=>Promise<any>};
 export const plannerEntry = '/room-design-planner/view';
 export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;projectId:string;projectName:string;disabled?:boolean;mode:'3d'|'eye';floorEditing?:boolean;wallWork?:ReturnType<typeof wallWorkContext>|null;onWallNavigate?:(direction:number)=>void;onWalkPose?:(pose:WallWalkPose)=>void;onWallTileCatalog?:(target?:{tileId:string;widthMm:number;heightMm:number})=>void;onFloorSelect?:(id:string)=>void;onFloorSync?:(regions:NonNullable<MeasureDoc["floorRegions"]>)=>void;onDirty:()=>void}>(({plan,projectId,projectName,onDirty,disabled,mode,onFloorSelect,floorEditing,onFloorSync,onWallTileCatalog,wallWork,onWallNavigate,onWalkPose},control)=>{
@@ -19,6 +18,18 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;projectI
  const automaticRetryUsed=useRef(false);
  const failedSession=useRef('');
  const wallWorkspace=wallWork!==undefined;
+ const [draftError,setDraftError]=useState('');
+ const latestDraftWrite=useRef<Promise<void>|null>(null);
+ const cacheKey=plannerDraftKey(projectId,plan.id);
+
+ const saveDraft=useCallback((draft:PlannerSnapshot)=>{
+  const write=writePlannerDraft(cacheKey,draft);
+  latestDraftWrite.current=write;
+  void write.then(
+   ()=>{if(latestDraftWrite.current===write)setDraftError('');},
+   ()=>{if(latestDraftWrite.current===write)setDraftError('Не удалось записать черновик 3D в браузер. Сохраните проект перед закрытием вкладки.');},
+  );
+ },[cacheKey]);
 
  const restart=useCallback(()=>{
   setReady(false);
@@ -47,9 +58,17 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;projectI
 
  // Rebinding a callback is not an editor close: keep in-flight save snapshots alive.
  useEffect(()=>()=>{for(const job of pending.current.values()){clearTimeout(job.timer);job.reject(Error('3D-редактор закрыт'));}pending.current.clear();},[session,origin]);
- const cacheKey='roomdesign-pascal-linked:'+projectId+':'+plan.id;
  useEffect(()=>{const receive=(event:MessageEvent)=>{if(event.origin!==origin||event.source!==frame.current?.contentWindow||event.data?.session!==session)return;const data=event.data;
-  if(data.type==='pascal:ready'){setPhase('scene');let previousScene;try{previousScene=JSON.parse(localStorage.getItem(cacheKey)||'null')?.scene;}catch{}frame.current?.contentWindow?.postMessage({type:'roomdesign:open',session,document:plan,projectId,projectName,previousScene,mode,wallWork,wallWorkspace:wallWork!==undefined},origin);}
+  if(data.type==='pascal:ready'){
+   setPhase('scene');
+   const target=frame.current;
+   const open=(previousScene?:PlannerSnapshot['scene'])=>{
+    if(target!==frame.current)return;
+    target?.contentWindow?.postMessage({type:'roomdesign:open',session,document:plan,projectId,projectName,previousScene,mode,wallWork,wallWorkspace},origin);
+   };
+   if(plan.furniture?.length)void readPlannerDraft(cacheKey).then(draft=>open(draft?.scene),()=>open());
+   else open();
+  }
   if(data.type==='pascal:model-prepare'){void (async()=>{try{const r=await fetch('/api/catalog/model-asset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:data.productId,textureId:data.textureId,inspect:data.surfaceEditing===true,surfaceEditing:data.surfaceEditing===true})}),result=await r.json();if(!r.ok)throw Error(result.error||'Не удалось подготовить модель');frame.current?.contentWindow?.postMessage({type:'roomdesign:model-prepared',session,requestId:data.requestId,result:{...result,...(result.url?{url:location.origin+result.url}:{})}},origin);}catch(e){frame.current?.contentWindow?.postMessage({type:'roomdesign:model-prepared',session,requestId:data.requestId,error:(e as Error).message},origin);}})();}
   if(data.type==='pascal:furniture-textures-open')setEditingTextures(data.active===true);
   if(data.type==='roomdesign:wall-work-navigate')onWallNavigate?.(data.direction);
@@ -72,15 +91,29 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;projectI
    if(data.error)job.reject(Error(data.error));
    else job.resolve(data);
   }
-  if(data.type==='pascal:changed'){onDirty();const regions=data.scene?.nodes?.slab_roomdesign?.metadata?.roomDesignFloorRegions;if(Array.isArray(regions))onFloorSync?.(regions);try{localStorage.setItem(cacheKey,JSON.stringify({scene:data.scene,baseline:data.baseline}));}catch{setError('Не удалось сохранить локальные 3D-модели. Не закрывайте вкладку.');}}
+  if(data.type==='pascal:changed'){
+   onDirty();
+   const regions=data.scene?.nodes?.slab_roomdesign?.metadata?.roomDesignFloorRegions;
+   if(Array.isArray(regions))onFloorSync?.(regions);
+   saveDraft({scene:data.scene,baseline:data.baseline});
+  }
   if(data.type==='pascal:camera'){const p=pending.current.get(data.requestId);if(!p)return;clearTimeout(p.timer);pending.current.delete(data.requestId);if(data.error)p.reject(Error(data.error));else p.resolve(data);}
-  if(data.type==='pascal:snapshot'){const p=pending.current.get(data.requestId);if(!p)return;clearTimeout(p.timer);pending.current.delete(data.requestId);if(data.error)p.reject(Error(data.error));else{try{localStorage.setItem(cacheKey,JSON.stringify({scene:data.scene,baseline:data.baseline}));}catch{}p.resolve({scene:data.scene,baseline:data.baseline});}}
+  if(data.type==='pascal:snapshot'){
+   const p=pending.current.get(data.requestId);if(!p)return;
+   clearTimeout(p.timer);pending.current.delete(data.requestId);
+   if(data.error)p.reject(Error(data.error));
+   else{
+    const draft={scene:data.scene,baseline:data.baseline};
+    saveDraft(draft);
+    p.resolve(draft);
+   }
+  }
   if(data.type==='pascal:error'){
    const message=data.error||'Не удалось открыть 3D.';
    if(ready)setError(message);
    else failStartup(message);
   }
- };window.addEventListener('message',receive);return()=>{window.removeEventListener('message',receive);};},[session,plan,projectId,projectName,cacheKey,onDirty,mode,onFloorSelect,onFloorSync,onWallTileCatalog,onWallNavigate,onWalkPose,wallWork,origin,ready,failStartup]);
+ };window.addEventListener('message',receive);return()=>{window.removeEventListener('message',receive);};},[session,plan,projectId,projectName,cacheKey,onDirty,mode,onFloorSelect,onFloorSync,onWallTileCatalog,onWallNavigate,onWalkPose,wallWork,wallWorkspace,origin,ready,failStartup,saveDraft]);
  // Mount after registering the listener so a cached module cannot send ready too early.
  useEffect(()=>{setFrameSession(session);},[session]);
  useEffect(()=>{
@@ -122,7 +155,7 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;projectI
   {!ready&&<div className="planning-room-planner-loading">
    {startupError?<div className="planning-3d-retry"><p role="alert">{startupError}</p><button type="button" onClick={retry}>Повторить загрузку 3D</button></div>:<span role="status">{loadingText}</span>}
   </div>}
-  {error&&<p className="planning-bridge-error" role="alert">{error}</p>}
+  {(error||draftError)&&<p className="planning-bridge-error planning-room-planner-alert" role="alert">{error||draftError}</p>}
   {frameSession===session&&<iframe key={session} inert={disabled||!ready} ref={frame} title="Room Design Planner · 3D планировочного решения" src={`${plannerEntry}?session=${encodeURIComponent(session)}&parentOrigin=${encodeURIComponent(parentOrigin)}`} allow="fullscreen"/>}
  </section>;
 });

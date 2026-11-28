@@ -90,3 +90,15 @@
 
 .planning-3d-retry{max-width:min(420px,90%);padding:18px;text-align:center}
 .planning-3d-retry button{padding:9px 16px;border:1px solid #dcd2c7;border-radius:999px;background:#fffdf9;color:#842b39;cursor:pointer}
+
+.planning-room-planner-stage > iframe {
+  position: absolute;
+  inset: 0;
+}
+
+.planning-room-planner-alert {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  overflow-wrap: anywhere;
+}
