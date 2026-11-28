@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Check SMTP access or enable mail"
+        description: "Check production access, verify SMTP separately, or enable mail"
         type: choice
         options:
           - check
+          - verify
           - enable
         default: check
       confirmation:
@@ -18,22 +19,78 @@ on:
         description: "Full SHA running in production"
         required: true
         type: string
-      smtp_sender:
-        description: "Timeweb mailbox used as the sender"
-        default: notifications@roomdesign.com.ru
-        type: string
-
 permissions:
   contents: read
+
+env:
+  ORDER_SMTP_SENDER: info@roomdesign.com.ru
 
 concurrency:
   group: roomdesign-production
   cancel-in-progress: false
 
 jobs:
+  verify:
+    name: Verify SMTP without changing production
+    if: ${{ inputs.confirmation == 'CONFIGURE_ROOMDESIGN_MAIL' && inputs.action == 'verify' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify authentication, envelope sender and recipient without sending mail
+        env:
+          ORDER_SMTP_PASSWORD: ${{ secrets.ROOM_DESIGN_SMTP_PASSWORD }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import smtplib
+          import ssl
+          import sys
+
+          sender = os.environ["ORDER_SMTP_SENDER"]
+          password = os.environ.get("ORDER_SMTP_PASSWORD")
+          if not password:
+              raise SystemExit("GitHub Actions secret ROOM_DESIGN_SMTP_PASSWORD is unavailable")
+
+          host = "smtp.timeweb.ru"
+          context = ssl.create_default_context()
+          for port in (465, 587):
+              smtp = None
+              try:
+                  if port == 465:
+                      smtp = smtplib.SMTP_SSL(host, port, timeout=8, context=context)
+                  else:
+                      smtp = smtplib.SMTP(host, port, timeout=8)
+                      smtp.ehlo()
+                      smtp.starttls(context=context)
+                  smtp.ehlo()
+                  auth, _ = smtp.login(sender, password)
+                  print(f"TIMEWEB_SMTP_AUTH=passed port={port} code={auth}")
+                  mail, _ = smtp.mail(sender)
+                  print(f"TIMEWEB_SMTP_ENVELOPE_FROM={mail}")
+                  if mail != 250:
+                      raise SystemExit(1)
+                  rcpt, _ = smtp.rcpt("info@roomdesign.com.ru")
+                  print(f"TIMEWEB_SMTP_ENVELOPE_TO={rcpt}")
+                  smtp.rset()
+                  if rcpt not in (250, 251):
+                      raise SystemExit(1)
+                  print("TIMEWEB_SMTP_ENVELOPE=passed")
+                  break
+              except smtplib.SMTPAuthenticationError as error:
+                  print(f"TIMEWEB_SMTP_AUTH=failed port={port} response={error.smtp_code}", file=sys.stderr)
+                  raise SystemExit(1)
+              except (OSError, smtplib.SMTPException) as error:
+                  print(f"TIMEWEB_SMTP_CONNECTION=failed port={port} error={type(error).__name__}", file=sys.stderr)
+              finally:
+                  if smtp:
+                      smtp.close()
+          else:
+              raise SystemExit(1)
+          PYTHON
+
   mail:
     name: Check or configure Timeweb SMTP
-    if: ${{ inputs.confirmation == 'CONFIGURE_ROOMDESIGN_MAIL' }}
+    if: ${{ inputs.confirmation == 'CONFIGURE_ROOMDESIGN_MAIL' && inputs.action != 'verify' }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
     environment: production-backup
@@ -92,7 +149,7 @@ jobs:
         uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
         env:
           EXPECTED_PRODUCTION_SHA: ${{ inputs.expected_production_sha }}
-          ORDER_SMTP_SENDER: ${{ inputs.smtp_sender }}
+          ORDER_SMTP_SENDER: ${{ env.ORDER_SMTP_SENDER }}
           ORDER_SMTP_PASSWORD: ${{ secrets.ROOM_DESIGN_SMTP_PASSWORD }}
           SMTP_SETUP_RUN_ID: ${{ github.run_id }}
         with:
@@ -143,7 +200,6 @@ jobs:
 
             python3 - "$work_dir/mail.env" <<'PYTHON'
             import os
-            import re
             import smtplib
             import ssl
             import sys
@@ -152,8 +208,8 @@ jobs:
 
             sender = os.environ["ORDER_SMTP_SENDER"]
             password = os.environ["ORDER_SMTP_PASSWORD"]
-            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*@roomdesign\.com\.ru", sender, re.I):
-                raise SystemExit("Expected a sender mailbox on roomdesign.com.ru")
+            if sender != "info@roomdesign.com.ru":
+                raise SystemExit("Unexpected Room Design sender mailbox")
 
             host = "smtp.timeweb.ru"
             context = ssl.create_default_context()
