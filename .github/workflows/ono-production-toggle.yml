@@ -58,23 +58,34 @@ jobs:
             case "$order_state" in 204|503) ;; *) exit 1 ;; esac
             printf 'Order endpoint status before configuration: %s\n' "$order_state"
             timeout 5 getent ahostsv4 smtp.timeweb.ru | awk '$2=="STREAM"{print "TIMEWEB_SMTP_IP="$1}'
-            node <<'JS'
-            const nodemailer = require('nodemailer');
-            Promise.all([465, 587].map(async port => {
-              const transport = nodemailer.createTransport({host: 'smtp.timeweb.ru', port, secure: port === 465, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 6000, socketTimeout: 8000, dnsTimeout: 4000});
-              try {
-                await transport.verify();
-                console.log('TIMEWEB_SMTP_TLS=passed port=' + port);
-                return true;
-              } catch (error) {
-                const code = String(error.code || '').replace(/[^A-Z0-9_]/g, '');
-                console.log('TIMEWEB_SMTP_TLS=failed port=' + port + ' code=' + code);
-                return false;
-              } finally {
-                transport.close();
-              }
-            })).then(results => {if (!results.includes(true)) process.exitCode = 1;});
-            JS
+            python3 - <<'PYTHON'
+            import smtplib
+            import ssl
+
+            host = "smtp.timeweb.ru"
+            context = ssl.create_default_context()
+            success = False
+            for port in (465, 587):
+                client = None
+                try:
+                    if port == 465:
+                        client = smtplib.SMTP_SSL(host, port, timeout=7, context=context)
+                        client.ehlo()
+                    else:
+                        client = smtplib.SMTP(host, port, timeout=7)
+                        client.ehlo()
+                        client.starttls(context=context)
+                        client.ehlo()
+                    success = True
+                    print(f"TIMEWEB_SMTP_TLS=passed port={port}")
+                except (OSError, smtplib.SMTPException) as error:
+                    print(f"TIMEWEB_SMTP_TLS=failed port={port} error={type(error).__name__}")
+                finally:
+                    if client:
+                        client.close()
+            if not success:
+                raise SystemExit(1)
+            PYTHON
 
       - name: Verify credentials and enable order mail
         if: ${{ inputs.action == 'enable' }}
@@ -130,36 +141,49 @@ jobs:
             trap finish EXIT
             trap 'exit 1' INT TERM
 
-            node - "$work_dir/mail.env" <<'JS'
-            const {writeFileSync} = require('node:fs');
-            const nodemailer = require('nodemailer');
-            const sender = process.env.ORDER_SMTP_SENDER;
-            if (!/^[A-Z0-9][A-Z0-9._+-]*@roomdesign\.com\.ru$/i.test(sender)) {
-              console.error('Expected a sender mailbox on roomdesign.com.ru');
-              process.exit(1);
-            }
-            async function configure() {
-              for (const endpoint of ['smtps://smtp.timeweb.ru:465', 'smtp://smtp.timeweb.ru:587']) {
-                const url = new URL(endpoint);
-                url.username = encodeURIComponent(sender);
-                url.password = encodeURIComponent(process.env.ORDER_SMTP_PASSWORD);
-                const transport = nodemailer.createTransport({url: url.href, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 6000, socketTimeout: 8000, dnsTimeout: 4000});
-                try {
-                  await transport.verify();
-                  writeFileSync(process.argv[2], 'ROOM_DESIGN_ORDER_SMTP_URL=' + url.href + '\nROOM_DESIGN_ORDER_FROM=' + sender + '\n', {mode: 0o600});
-                  console.log('TIMEWEB_SMTP_AUTH=passed port=' + url.port);
-                  return;
-                } catch (error) {
-                  console.error('TIMEWEB_SMTP_AUTH=failed port=' + url.port + ' response=' + (Number.isInteger(error.responseCode) ? error.responseCode : 'unavailable'));
-                  if (error.code === 'EAUTH') break;
-                } finally {
-                  transport.close();
-                }
-              }
-              process.exitCode = 1;
-            }
-            void configure();
-            JS
+            python3 - "$work_dir/mail.env" <<'PYTHON'
+            import os
+            import re
+            import smtplib
+            import ssl
+            import sys
+            from pathlib import Path
+            from urllib.parse import quote
+
+            sender = os.environ["ORDER_SMTP_SENDER"]
+            password = os.environ["ORDER_SMTP_PASSWORD"]
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*@roomdesign\.com\.ru", sender, re.I):
+                raise SystemExit("Expected a sender mailbox on roomdesign.com.ru")
+
+            host = "smtp.timeweb.ru"
+            context = ssl.create_default_context()
+            for port in (465, 587):
+                client = None
+                try:
+                    if port == 465:
+                        client = smtplib.SMTP_SSL(host, port, timeout=8, context=context)
+                    else:
+                        client = smtplib.SMTP(host, port, timeout=8)
+                        client.ehlo()
+                        client.starttls(context=context)
+                    client.ehlo()
+                    client.login(sender, password)
+                    scheme = "smtps" if port == 465 else "smtp"
+                    url = f"{scheme}://{quote(sender, safe='')}:{quote(password, safe='')}@{host}:{port}"
+                    Path(sys.argv[1]).write_text(f"ROOM_DESIGN_ORDER_SMTP_URL={url}\nROOM_DESIGN_ORDER_FROM={sender}\n", encoding="utf-8")
+                    print(f"TIMEWEB_SMTP_AUTH=passed port={port}")
+                    break
+                except smtplib.SMTPAuthenticationError as error:
+                    print(f"TIMEWEB_SMTP_AUTH=failed port={port} response={error.smtp_code}", file=sys.stderr)
+                    raise SystemExit(1)
+                except (OSError, smtplib.SMTPException) as error:
+                    print(f"TIMEWEB_SMTP_AUTH=failed port={port} error={type(error).__name__}", file=sys.stderr)
+                finally:
+                    if client:
+                        client.close()
+            else:
+                raise SystemExit(1)
+            PYTHON
 
             unset ORDER_SMTP_PASSWORD
             install -m 600 .env "$backup_env"
