@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
+import {connection} from "next/server";
 import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {publicBrandHref,publicBrandSlug} from "@/lib/public-catalog";
 
@@ -8,6 +9,7 @@ export const metadata:Metadata={title:"Все производители меб�
 const logos:Record<string,string>={"fuga":"/catalog-brands/fuga.png","leve-home":"/catalog-brands/leve-home.png","norr-mobler":"/catalog-brands/norr-mobler.png","norr-carpets":"/catalog-brands/norr-carpets.png","seyvaa-paris":"/catalog-brands/seyvaa.svg","mobliberica":"/catalog-brands/mobliberica.webp"};
 
 export default async function BrandsPage(){
+ await connection();
  const{products}=await loadFurnitureCatalog();
  const brands=[...products.reduce((map,product)=>{const slug=publicBrandSlug(product.brand),entry=map.get(slug)||{slug,name:product.brand,count:0};entry.count++;map.set(slug,entry);return map;},new Map<string,{slug:string;name:string;count:number}>()).values()].sort((a,b)=>a.name.localeCompare(b.name,"ru"));
  return <main className="public-catalog-shell">

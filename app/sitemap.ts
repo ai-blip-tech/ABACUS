@@ -1,9 +1,11 @@
 import type {MetadataRoute} from "next";
+import {connection} from "next/server";
 import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {publicBrandSlug,publicProductHref} from "@/lib/public-catalog";
 
 const origin="https://roomdesign.com.ru";
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
+ await connection();
  const staticPages:MetadataRoute.Sitemap=["","/catalog","/catalog/brands","/templates"].map(path=>({url:origin+path,changeFrequency:"daily",priority:path===""?1:.8}));
  try{
   const{products}=await loadFurnitureCatalog(),brands=[...new Set(products.map(product=>publicBrandSlug(product.brand)))];
