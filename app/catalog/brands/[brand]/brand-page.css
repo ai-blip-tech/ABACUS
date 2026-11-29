@@ -36,9 +36,36 @@
 .brand-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .brand-identity img { width: 62px; height: 62px; object-fit: contain; }
 .brand-identity strong { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
-.brand-identity span,
 .brand-kicker { color: var(--brand-muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .brand-hero h1 { max-width: 390px; font: 400 clamp(35px, 4.8vw, 52px)/.98 var(--brand-serif); letter-spacing: -.025em; }
+.brand-hero--profile { padding-top: clamp(25px, 3.2vw, 40px); }
+.brand-hero--profile .brand-identity { gap: clamp(14px, 1.9vw, 24px); margin-bottom: clamp(20px, 2.5vw, 32px); }
+.brand-hero--profile .brand-identity-logo {
+  width: clamp(102px, 18.2vw, 225px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+.brand-hero--profile .brand-identity-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.112);
+}
+.brand-identity-copy h1 {
+  max-width: 7.5em;
+  font: 400 clamp(17px, 2.65vw, 34px)/1.2 var(--font-manrope), Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.brand-identity-copy p {
+  margin-top: clamp(10px, 1.6vw, 22px);
+  color: var(--brand-muted);
+  font-size: clamp(12px, 1.7vw, 22px);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.brand-identity-copy p span { display: block; }
 .brand-hero-text > p { max-width: 320px; margin-top: 18px; color: var(--brand-muted); font-size: 12px; line-height: 1.7; }
 .brand-hero-cta,
 .brand-view {
@@ -54,6 +81,7 @@
 .brand-hero-cta { min-height: 43px; margin-top: 24px; padding: 10px 19px; background: var(--brand-accent); color: white; font-size: 12px; }
 .brand-hero-cta:hover { background: #751024; }
 .brand-hero-image { min-width: 0; padding-left: 12px; }
+.brand-hero--profile .brand-hero-image { padding-bottom: 32px; }
 .brand-hero-image img { display: block; width: 100%; height: 290px; object-fit: contain; }
 .brand-hero-image p { margin-top: 10px; font-size: 10px; text-align: right; letter-spacing: .08em; text-transform: uppercase; }
 .brand-hero-image p span { margin-right: 12px; color: var(--brand-muted); }
@@ -167,7 +195,11 @@
   .brand-hero-text { padding-right: 0; }
   .brand-identity img { width: 53px; height: 53px; }
   .brand-hero h1 { max-width: 290px; }
+  .brand-hero--profile .brand-identity-logo { width: clamp(94px, 29vw, 135px); }
+  .brand-identity-copy h1 { max-width: 7.5em; font-size: clamp(16px, 5.1vw, 26px); }
+  .brand-identity-copy p { font-size: clamp(12px, 3.25vw, 17px); }
   .brand-hero-image { padding: 10px 0 0; }
+  .brand-hero--profile .brand-hero-image { padding-bottom: 0; }
   .brand-hero-image img { height: 225px; }
   .brand-tabs { gap: 16px; }
   .brand-tabs a { font-size: 12px; }

@@ -191,13 +191,18 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         <nav className="brand-breadcrumb" aria-label="Навигация">
           <Link href="/catalog/brands">Производители</Link><span aria-hidden="true">›</span><span aria-current="page">{name}</span>
         </nav>
-        <section className="brand-hero" aria-labelledby="brand-title">
+        <section className={profile ? "brand-hero brand-hero--profile" : "brand-hero"} aria-labelledby="brand-title">
           <div className="brand-hero-text">
             <div className="brand-identity">
-              {logo ? <img src={logo} alt={name} /> : <strong>{name}</strong>}
-              {profile && <div><strong>{profile.manufacturer}</strong><span>{profile.origin}</span></div>}
+              {logo ? <div className="brand-identity-logo"><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
+              {profile && (
+                <div className="brand-identity-copy">
+                  <h1 id="brand-title">{profile.manufacturer}<span className="sr-only"> {name}</span></h1>
+                  <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>
+                </div>
+              )}
             </div>
-            <h1 id="brand-title">{profile?.headline ?? name}</h1>
+            {!profile && <h1 id="brand-title">{name}</h1>}
             {profile && <p>{profile.intro}</p>}
             <Link className="brand-hero-cta" href={`${productsTabUrl}#brand-catalog`}>Смотреть товары <span aria-hidden="true">↓</span></Link>
           </div>

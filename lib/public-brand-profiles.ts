@@ -5,8 +5,7 @@ type BrandResource = { title: string; description: string; href: string; image?:
 export type PublicBrandProfile = {
   officialUrl: string;
   manufacturer: string;
-  origin: string;
-  headline: string;
+  origin: [country: string, established: string];
   intro: string;
   hero: BrandImage & { caption: string };
   featuredSourceIds: string[];
@@ -32,8 +31,7 @@ const profiles: Record<string, PublicBrandProfile> = {
   fuga: {
     officialUrl: "https://fugamobilya.com/ru/",
     manufacturer: "Мебельная фабрика",
-    origin: "Турция · с 1991 года",
-    headline: "Современная мебель с характером",
+    origin: ["Турция", "С 1991 года"],
     intro: "Выразительные формы, природные фактуры и продуманные пропорции. Мебель FUGA для вашего интерьера.",
     hero: {
       src: `${fugaAssets}/moria-brand-hero.webp`,

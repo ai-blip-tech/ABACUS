@@ -18,7 +18,8 @@ async function page(path, ...expected) {
 await page("/", 'href="/catalog/brands"', "Все производители");
 await page("/catalog/brands", 'href="/catalog/brands/fuga"');
 const fugaPath = "/catalog/brands/fuga";
-const fuga = await page(fugaPath, "Современная мебель с характером", "О фабрике", "Только в наличии");
+const fuga = await page(fugaPath, "Мебельная фабрика", "С 1991 года", "О фабрике", "Только в наличии");
+assert.ok(!fuga.includes("Современная мебель с характером"));
 const typeOptions = fuga.match(/<select\b[^>]*name="type"[^>]*>(.*?)<\/select>/s)?.[1] ?? "";
 const [allTypes, ...categories] = [...typeOptions.matchAll(/<option\b[^>]*>(.*?)<\/option>/gs)]
   .map(([, label]) => label);
