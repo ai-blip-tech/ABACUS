@@ -116,6 +116,7 @@ export default function TemplatesHome({ accountControl, onStartProject }: { acco
         <i aria-hidden="true" />
         <nav aria-label="Главная навигация">
           <Link href="/catalog" className="home-nav-catalog">Каталог</Link>
+          <Link href="/catalog/brands">Все производители</Link>
           <Link href="/templates">Шаблоны</Link>
           <button type="button" className="home-nav-start" onClick={onStartProject}>Начать проект</button>
           <a href="#как-это-работает">Как это работает</a>

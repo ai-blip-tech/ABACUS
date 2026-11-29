@@ -337,6 +337,7 @@ jobs:
             ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs "http://127.0.0.1:${candidate_port}"
             FLOOR_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/floor-covering-release-smoke.mjs
             WALL_RELEASE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/wall-decoration-preview-smoke.mjs
+            node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
 
             cd "$live_dir"
@@ -376,6 +377,7 @@ jobs:
             ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs http://127.0.0.1:3000
 
             ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs https://roomdesign.com.ru
+            node scripts/public-catalog-release-smoke.mjs https://roomdesign.com.ru
 
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"
             production_css="$(printf '%s' "$production_html" | grep -oE '/_next/static/[^\" ]+\.css' | sort -u | while IFS= read -r asset; do curl --fail --silent --show-error "http://127.0.0.1:3000${asset}"; done)"

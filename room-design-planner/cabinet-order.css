@@ -1,4 +1,4 @@
-.rd-cabinet-editor .rd-order-page {
+.rd-order-page {
   --order-background: #f4f2ee;
   --order-paper: #fff;
   --order-rule: #ded3cc;
@@ -25,7 +25,8 @@
 .rd-order-page :is(h1, h2, p, dl, dd) { margin: 0; }
 .rd-order-page :is(h1, h2) { font: 400 34px/1.12 Georgia, serif; letter-spacing: -.025em; }
 
-.rd-cabinet-editor .rd-order-masthead { display: block; padding: 0; background: var(--order-paper); border-bottom: 1px solid var(--order-rule); }
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-masthead { display: block; padding: 0; background: var(--order-paper); border-bottom: 1px solid var(--order-rule); }
+.public-catalog-shell .rd-cabinet-wordmark { font: 400 26px/1 Georgia, serif; }
 .rd-order-masthead > div {
   max-width: 1230px;
   min-height: 62px;
@@ -46,7 +47,7 @@
 .rd-order-panel { padding: clamp(15px, 2.65vw, 30px); }
 .rd-order-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 1px solid var(--order-rule); }
 
-.rd-cabinet-editor .rd-order-page button.rd-order-button {
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-page button.rd-order-button {
   min-height: 44px;
   padding: 8px 15px;
   border: 1px solid var(--order-rule);
@@ -56,10 +57,10 @@
   font-size: 14px;
   cursor: pointer;
 }
-.rd-cabinet-editor .rd-order-page button.rd-order-button[aria-pressed='true'] { border-color: var(--order-wine); color: var(--order-wine); box-shadow: inset 0 0 0 1px var(--order-wine); }
-.rd-cabinet-editor .rd-order-page button.rd-order-primary { border-color: var(--order-wine); background: var(--order-wine); color: white; }
-.rd-cabinet-editor .rd-order-page .rd-order-form button.rd-order-primary:enabled:hover { border-color: #711024; background: #711024; color: white; }
-.rd-cabinet-editor .rd-order-page button:disabled { opacity: .6; cursor: default; }
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-page button.rd-order-button[aria-pressed='true'] { border-color: var(--order-wine); color: var(--order-wine); box-shadow: inset 0 0 0 1px var(--order-wine); }
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-page button.rd-order-primary { border-color: var(--order-wine); background: var(--order-wine); color: white; }
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-page .rd-order-form button.rd-order-primary:enabled:hover { border-color: #711024; background: #711024; color: white; }
+:is(.rd-cabinet-editor,.public-catalog-shell) .rd-order-page button:disabled { opacity: .6; cursor: default; }
 .rd-order-page :is(button, input, textarea, summary):focus-visible { outline: 2px solid var(--order-wine); outline-offset: 3px; }
 
 .rd-order-form { display: grid; gap: 18px; }

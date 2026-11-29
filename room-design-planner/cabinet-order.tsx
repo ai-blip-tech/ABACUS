@@ -9,7 +9,12 @@ function OrderSection({title,hint,children}:{title:string;hint:string;children:R
  </details>;
 }
 
-export function CabinetOrder({product,photo,onClose}:{product:CabinetOrderProduct;photo:Blob;onClose:()=>void}){
+type OrderProps = {product: CabinetOrderProduct; onClose: () => void} & (
+ {photo: Blob; catalog?: never} |
+ {photo?: never; catalog: {source: string; id: string; image: string}}
+);
+
+export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
  const dialog=useRef<HTMLDialogElement>(null);
  const [photoUrl,setPhotoUrl]=useState('');
  const [mode,setMode]=useState<'manual'|'ai'>('manual');
@@ -24,6 +29,7 @@ export function CabinetOrder({product,photo,onClose}:{product:CabinetOrderProduc
   return()=>element?.close();
  },[]);
  useEffect(()=>{
+  if(!photo)return;
   const url=URL.createObjectURL(photo);
   setPhotoUrl(url);
   return()=>URL.revokeObjectURL(url);
@@ -49,9 +55,14 @@ export function CabinetOrder({product,photo,onClose}:{product:CabinetOrderProduc
   }
   fields.set('name',name);
   fields.set('phone',phone);
-  fields.set('productName',product.name);
-  for(const key of ['dimensions','finish','construction','price'] as const)fields.set(key,product[key]);
-  fields.set('photo',photo,'room-design-cabinet.jpg');
+  if(catalog){
+   fields.set('catalogSource',catalog.source);
+   fields.set('catalogId',catalog.id);
+  }else{
+   fields.set('productName',product.name);
+   for(const key of ['dimensions','finish','construction','price'] as const)fields.set(key,product[key]);
+   fields.set('photo',photo,'room-design-cabinet.jpg');
+  }
   setSending(true);
   setError('');
   try{
@@ -73,7 +84,7 @@ export function CabinetOrder({product,photo,onClose}:{product:CabinetOrderProduc
  }}>
   <header className="rd-order-masthead"><div>
    <span className="rd-cabinet-wordmark">ROOM DESIGN</span>
-   <button type="button" className="rd-order-back" disabled={sending} onClick={onClose}>Назад к конфигуратору</button>
+   <button type="button" className="rd-order-back" disabled={sending} onClick={onClose}>{catalog?'Назад к товару':'Назад к конфигуратору'}</button>
   </div></header>
   <main className="rd-order-main">
    <h1 id="rd-order-title">Заказ товара</h1>
@@ -114,11 +125,13 @@ export function CabinetOrder({product,photo,onClose}:{product:CabinetOrderProduc
      </section>}
     </section>
     <aside className="rd-order-product" aria-label="Выбранный товар">
-     {photoUrl&&<img src={photoUrl} alt={product.name}/>}
+     {(catalog?.image||photoUrl)&&<img src={catalog?.image||photoUrl} alt={product.name}/>}
      <div className="rd-order-product-body">
       <p>Товар</p><h2>{product.name}</h2>
-      <dl><dt>Ш × Г × В</dt><dd>{product.dimensions}</dd><dt>Отделка</dt><dd>{product.finish}</dd>
-       <dt>Конструкция</dt><dd>{product.construction}</dd><dt>Стоимость</dt><dd>{product.price}</dd></dl>
+      <dl>{[
+       ['Бренд',product.brand],['Артикул',product.article],['Ш × Г × В',product.dimensions],
+       ['Отделка',product.finish],['Конструкция',product.construction],['Стоимость',product.price],
+      ].map(([label,value])=>value?<React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>:null)}</dl>
      </div>
     </aside>
    </div>

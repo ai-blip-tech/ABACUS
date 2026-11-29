@@ -1,0 +1,49 @@
+import {matchesCatalogType} from "./catalog-filter";
+import {furnitureCatalogCategories} from "./furniture-catalog-options";
+import type {FurnitureCatalogProduct,FurnitureCatalogSource} from "./furniture-catalog";
+
+const latinBrandSlugs:Record<string,string>={
+  "fuga":"fuga",
+  "leve home":"leve-home",
+  "norr møbler":"norr-mobler",
+  "norr carpets":"norr-carpets",
+  "seyvaa paris":"seyvaa-paris",
+  "mobliberica":"mobliberica",
+};
+
+export const normalizeCatalogText=(value:string)=>value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/[^a-zа-я0-9ø]+/g," ").trim();
+export function publicBrandSlug(name:string){
+ const normalized=normalizeCatalogText(name);
+ return latinBrandSlugs[normalized]||normalized.replaceAll(" ","-");
+}
+export const publicBrandHref=(brand:string)=>`/catalog/brands/${encodeURIComponent(publicBrandSlug(brand))}`;
+export const publicProductHref=(product:Pick<FurnitureCatalogProduct,"source"|"sourceId">)=>`/catalog/products/${product.source}/${encodeURIComponent(product.sourceId)}`;
+
+export const publicFurnitureCategories=furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type));
+
+export function publicProductType(product:FurnitureCatalogProduct){
+ return publicFurnitureCategories.find(({type})=>matchesCatalogType(product,type,product._trail||""))||null;
+}
+
+export function publicBrandProducts(products:FurnitureCatalogProduct[],slug:string){
+ return products.filter(product=>publicBrandSlug(product.brand)===slug);
+}
+
+export function publicProductByRoute(products:FurnitureCatalogProduct[],source:string,id:string){
+ return products.find(product=>product.source===source as FurnitureCatalogSource&&product.sourceId===id)||null;
+}
+
+export function publicBrandTypes(products:FurnitureCatalogProduct[]){
+ return publicFurnitureCategories.map(category=>({
+  ...category,
+  count:products.filter(product=>matchesCatalogType(product,category.type,product._trail||"")).length,
+ })).filter(category=>category.count>0);
+}
+
+export function safeCatalogReturn(value:string|undefined,brand:string){
+ if(!value)return publicBrandHref(brand);
+ try{
+  const decoded=decodeURIComponent(value);
+  return decoded.startsWith("/catalog/brands/")?decoded:publicBrandHref(brand);
+ }catch{return publicBrandHref(brand);}
+}

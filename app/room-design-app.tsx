@@ -26,7 +26,7 @@ import { normalizePlanReferenceImages } from "@/lib/plan-render";
 import { clonePlanogramItem, isEditablePlanogramShortcutTarget } from "@/lib/planogram-clipboard";
 import { downloadImageAsJpeg } from "@/lib/client-image-download";
 import { clampPlanogramItemToRoom, planogramItemCenterPercent, planogramItemPositionBounds, planogramItemSizePercent, planogramRasterSize, planogramRoomDimensionMm } from "@/lib/planogram-geometry";
-import { NORR_PRODUCT_QUERY_PARAMETER, NORR_PRODUCT_STORAGE_KEY, norrProductIdFromSearch, norrProductIdFromStorage, serializeNorrProductHandoff } from "@/lib/norr-product-handoff";
+import { CATALOG_TRY_ON_QUERY_PARAMETER, NORR_PRODUCT_QUERY_PARAMETER, NORR_PRODUCT_STORAGE_KEY, norrProductIdFromSearch, norrProductIdFromStorage, serializeNorrProductHandoff, validNorrProductId } from "@/lib/norr-product-handoff";
 
 type Product = { name: string; type: string; price: string; image: string };
 type DetectedObject = { id: string; name: string; x: number; y: number; width: number; height: number; polygon?: number[][] };
@@ -134,6 +134,7 @@ export default function RoomDesignApp({initialView="home",initialProjectId=""}:{
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"register" | "login">("register");
   const [norrEntryAuth, setNorrEntryAuth] = useState(false);
+  const [catalogTryOn, setCatalogTryOn] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const [projectName, setProjectName] = useState("");
   const [projectId, setProjectId] = useState(initialProjectId);
@@ -740,13 +741,38 @@ export default function RoomDesignApp({initialView="home",initialProjectId=""}:{
   }, []);
   useEffect(() => {
     if (!authChecked || user || norrEntryAuth) return;
+    const tryOnId = validNorrProductId(new URLSearchParams(window.location.search).get(CATALOG_TRY_ON_QUERY_PARAMETER));
     const productId = norrProductIdFromSearch(window.location.search) || norrProductIdFromStorage(sessionStorage.getItem(NORR_PRODUCT_STORAGE_KEY));
-    if (!productId) return;
+    if (!tryOnId && !productId) return;
+    setCatalogTryOn(Boolean(tryOnId));
     setNorrEntryAuth(true);
     setAuthMode("register");
     setAuthOpen(true);
   }, [authChecked, user, norrEntryAuth]);
   useEffect(() => {
+    const tryOnId = validNorrProductId(new URLSearchParams(window.location.search).get(CATALOG_TRY_ON_QUERY_PARAMETER));
+    if (tryOnId) {
+      const controller = new AbortController();
+      setView("studio");
+      setFurnitureAction("add");
+      setActiveTool("Добавить мебель");
+      void fetch(`/api/catalog?scope=furniture&ids=${encodeURIComponent(tryOnId)}`, { signal: controller.signal })
+        .then(async response => {
+          const result = await response.json();
+          if (controller.signal.aborted) return;
+          if (!response.ok) throw new Error(result.error || "Не удалось загрузить товар.");
+          const product = (result.products as CatalogProduct[] | undefined)?.find(item => item.id === tryOnId);
+          if (!product) throw new Error("Товар не найден в актуальном каталоге.");
+          setStudioMaterials(items => items.some(item => item.product.id === product.id)
+            ? items
+            : [...items, { id: `catalog-${product.id}`, kind: "catalog", product, addedAt: Date.now() }]);
+          setLinkedCatalogProduct(product);
+        })
+        .catch(error => {
+          if (!controller.signal.aborted) setGenerationError(error instanceof Error ? error.message : "Не удалось загрузить товар.");
+        });
+      return () => controller.abort();
+    }
     const fromUrl=norrProductIdFromSearch(window.location.search);
     const fromStorage=norrProductIdFromStorage(sessionStorage.getItem(NORR_PRODUCT_STORAGE_KEY));
     const productId=fromUrl||fromStorage;
@@ -1056,7 +1082,7 @@ export default function RoomDesignApp({initialView="home",initialProjectId=""}:{
       <aside className="inspector"><div className="inspector-title"><div><span>СТУДИЯ КОМНАТЫ</span><h1>{productMode ? "Редактор изображений" : activeTool === "Планограмма" ? "Создание интерьера" : activeTool}</h1></div><button>•••</button></div>{activeTool === "Планограмма" ? <>{generationError&&<p className="panel-error" role="alert">{generationError}</p>}<PlanogramPanel items={planItems} room={planRoom} selectedId={planSelectedId} onSelect={setPlanSelectedId} onChange={setPlanItems}/></> : activeTool === "Слои" ? <LayersPanel isBuilding={isBuildingLayers} error={detectionError} onBuild={buildLayers} onUpload={loadInterior} imageName={interiorName} points={layerStrokes.map((stroke)=>({id:stroke.id,x:0,y:0,width:0,height:0,name:stroke.name}))} onRemovePoint={(id)=>setLayerStrokes((strokes)=>strokes.filter((stroke)=>stroke.id!==id))}/> : activeTool === "Заменить" ? <ObjectPanel objects={detectedObjects} selected={selectedObject} isDetecting={isDetecting} isGenerating={isGenerating || isSegmenting} error={detectionError || generationError} onDetect={detectObjects} onSelect={previewObject} onUpload={loadInterior} imageName={interiorName} onReplace={replaceSelectedObject} onRemove={removeSelectedObject}/> : productMode ? <FurnitureChoice persistentCatalog={unifiedStudioPreview} action={furnitureAction} onUpload={loadInterior} imageName={interiorName} interiorImage={interiorImage} referenceName={referenceName} setReferenceName={setReferenceName} referenceImage={referenceImage} setReferenceImage={(value)=>{setReferenceImage(value);setLinkedCatalogProduct(null);}} referenceDetails={referenceDetails} setReferenceDetails={setReferenceDetails} referenceSelected={referenceSelected} setReferenceSelected={(selected)=>{setReferenceSelected(selected);if(selected)setLinkedCatalogProduct(null);}} onGenerate={generate} queuedEdits={furnitureEdits} onQueueCatalogProduct={(product)=>{setLinkedCatalogProduct(product);return queueCatalogProduct(product);}} onRemoveQueued={(id)=>setFurnitureEdits((items)=>items.filter((item)=>item.id!==id))} onGenerateQueued={generateFurnitureEdits} placementPrompt={placementPrompt} setPlacementPrompt={setPlacementPrompt} onAdjust={editCurrentImage} canAdjust={Boolean(interiorImage)} isGenerating={isGenerating || isSegmenting} generationError={generationError} orbitAction={orbitAction} materialReference={materialReference} onLoadMaterialReference={loadMaterialReference} onGenerateMaterial={()=>void applyMaterial(materialReference.image,materialReference.name)} onRemoveAtPoint={()=>placementPoint&&void removeAtPlacement(placementPoint)} canRemoveAtPoint={Boolean(placementPoint)} studioMaterials={studioMaterials} activeStudioMaterialId={linkedCatalogProduct?.id||""} onOpenStudioCatalog={openStudioCatalog} onActivateStudioMaterial={(product)=>{const active=linkedCatalogProduct?.id===product.id;if(active){setFurnitureEdits([]);setLinkedCatalogProduct(null);return;}setReferenceSelected(false);setFurnitureEdits([]);setLinkedCatalogProduct(product);}} onRemoveStudioMaterial={(id)=>{const removed=studioMaterials.find((item)=>item.id===id);setStudioMaterials((items)=>items.filter((item)=>item.id!==id));if(removed&&(furnitureEdits[0]?.product.id===removed.product.id||linkedCatalogProduct?.id===removed.product.id)){setFurnitureEdits([]);setLinkedCatalogProduct(null);}setProjectSaved(false);}}/> : <DesignPanel prompt={prompt} setPrompt={setPrompt} generate={generate} isGenerating={isGenerating || isSegmenting} generationError={generationError} selected={selected} onProducts={() => { setActiveTool("Добавить мебель"); setFurnitureMode("choice"); }} preserved={preserved} setPreserved={setPreserved} creativity={creativity} setCreativity={setCreativity}/>}</aside></section>
     {studioCatalogOpen&&<FurnitureCatalogPage projectName={projectName||"Новый проект"} roomName="Гостиная" selectedIds={studioMaterials.map((item)=>item.product.id)} onClose={closeStudioCatalog} onSelect={chooseStudioCatalogProduct}/>}
     {saveProjectDialogOpen&&<div className="auth-overlay save-project-overlay" role="dialog" aria-modal="true" aria-labelledby="save-project-title"><form className="auth-card save-project-card" onSubmit={saveGenerationAsProject}><button className="auth-close" type="button" aria-label="Закрыть" onClick={()=>setSaveProjectDialogOpen(false)}>×</button><span>НОВЫЙ ПРОЕКТ</span><h2 id="save-project-title">Сохранить как проект</h2><p>Назовите проект, чтобы продолжить работу с этой визуализацией позже.</p><label htmlFor="save-project-name">Название проекта<input id="save-project-name" value={saveProjectName} onChange={(event)=>{setSaveProjectName(event.target.value);if(saveProjectError)setSaveProjectError("");}} required maxLength={120} placeholder="Например, гостиная на Патриарших"/></label>{saveProjectError&&<p className="auth-error" role="alert">{saveProjectError}</p>}<button className="auth-submit" disabled={isSavingProject}>{isSavingProject?"Сохраняем…":"Сохранить"}</button></form></div>}
-    {authOpen && <AuthModal mode={authMode} onMode={setAuthMode} onClose={()=>setAuthOpen(false)} onSignedIn={(nextUser)=>{setUser(nextUser);setAuthOpen(false);setNorrEntryAuth(false);}} context={norrEntryAuth ? "norr-product" : "default"} required={norrEntryAuth}/>}
+    {authOpen && <AuthModal mode={authMode} onMode={setAuthMode} onClose={()=>setAuthOpen(false)} onSignedIn={(nextUser)=>{setUser(nextUser);setAuthOpen(false);setNorrEntryAuth(false);}} context={norrEntryAuth && !catalogTryOn ? "norr-product" : "default"} required={norrEntryAuth}/>}
     {adminOpen && <AdminDashboard onClose={()=>setAdminOpen(false)}/>}
   </main>;
 }

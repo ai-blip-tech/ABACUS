@@ -1,4 +1,5 @@
 export const CABINET_ORDER_RECIPIENT = "info@roomdesign.com.ru";
+export const CATALOG_MODEL_REQUEST_INTENT = "model-request";
 
 export const cabinetOrderTopics = [
   "Итоговая стоимость",
@@ -16,6 +17,8 @@ export type CabinetOrderProduct = {
   finish: string;
   construction: string;
   price: string;
+  article?: string;
+  brand?: string;
 };
 
 export function isCabinetOrderPhone(value: string) {

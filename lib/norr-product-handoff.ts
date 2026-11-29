@@ -1,4 +1,5 @@
 export const NORR_PRODUCT_QUERY_PARAMETER = "norrProduct";
+export const CATALOG_TRY_ON_QUERY_PARAMETER = "tryProduct";
 export const NORR_PRODUCT_STORAGE_KEY = "roomdesign:norr-product-handoff:v1";
 export const NORR_PRODUCT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000;
 
