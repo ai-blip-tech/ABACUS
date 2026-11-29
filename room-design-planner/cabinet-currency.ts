@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { rublesWithCurrencyMarkup } from '../lib/catalog-currency.ts';
 
 export type CabinetEuroRate = {
   quote: { effectiveDate: string; rublesPerEuro: number } | null;
@@ -22,10 +23,7 @@ export function cabinetEuroCents(price: string, storedCents?: number) {
 
 export function cabinetRubles(cents: number | undefined, rate: CabinetEuroRate | null) {
   if (cents === undefined || !rate?.quote) return undefined;
-  const rateToFourDecimals = BigInt(Math.round(rate.quote.rublesPerEuro * 10_000));
-  const rubleDivisor = 100n * 10_000n * 100n;
-  const rubles = (BigInt(cents) * rateToFourDecimals * 105n + rubleDivisor / 2n) / rubleDivisor;
-  return cabinetRuble.format(rubles);
+  return cabinetRuble.format(rublesWithCurrencyMarkup(cents, rate.quote.rublesPerEuro));
 }
 
 export function cabinetRateLabel(rate: CabinetEuroRate | null) {

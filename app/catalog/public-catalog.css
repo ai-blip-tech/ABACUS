@@ -133,6 +133,46 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   bottom: max(12px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
 }
+.public-product-options {
+  width: 100%;
+  margin: 0 0 24px;
+  border-block-start: 1px solid #d8d0c5;
+}
+.public-product-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-block: 4px;
+  border-block-end: 1px solid #d8d0c5;
+  color: #625d53;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.public-product-option-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #282622;
+}
+.public-product-option select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 27px 4px 9px;
+  border: 1px solid #d8d0c5;
+  border-radius: 8px;
+  background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%238b7b72' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 7px no-repeat;
+  color: #282622;
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.public-product-option select:focus-visible { outline: 2px solid #97142d; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .public-product-option select { appearance: auto; background-image: none; padding-right: 9px; }
+}
+.public-product-variant-note { margin: -14px 0 18px; color: #625d53; font-size: 13px; }
 .public-product-actions {
   display: flex;
   flex-wrap: wrap;

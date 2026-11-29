@@ -4,8 +4,10 @@ import { resolve } from "node:path";
 import nodemailer from "nodemailer";
 import { CABINET_ORDER_RECIPIENT, CATALOG_MODEL_REQUEST_INTENT, cabinetOrderTopics, isCabinetOrderPhone } from "@/lib/cabinet-order";
 import { catalogHasModel3D } from "@/lib/catalog-model3d";
+import { catalogFactoryPriceEur, fugaRetailQuote } from "@/lib/fuga-catalog-price";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "@/lib/furniture-catalog";
 import { publicProductByRoute, publicProductHref } from "@/lib/public-catalog";
+import { catalogFactoryBaseSelection, catalogFactoryVariant } from "@/lib/public-product-variants";
 
 export const runtime = "nodejs";
 
@@ -73,6 +75,7 @@ export async function POST(request: Request) {
   const product = field("productName", 150);
   const catalogSource = field("catalogSource", 24);
   const catalogId = field("catalogId", 128);
+  const catalogVariant = field("catalogVariant", 96);
   const isModelRequest = field("intent", 24) === CATALOG_MODEL_REQUEST_INTENT;
   if (!name || !isCabinetOrderPhone(phone)) {
     return Response.json({ error: "Укажите имя и корректный номер телефона." }, { status: 400 });
@@ -99,6 +102,11 @@ export async function POST(request: Request) {
   } else if (!product || !field("construction", 400)) {
     return Response.json({ error: "Вернитесь в конфигуратор и выберите товар." }, { status: 400 });
   }
+  const variant = catalogVariant && catalogProduct && !isModelRequest
+    ? catalogFactoryVariant(catalogProduct, catalogVariant) : undefined;
+  if (catalogVariant && !variant) {
+    return Response.json({ error: "Эта комплектация недоступна. Обновите карточку и выберите вариант снова." }, { status: 400 });
+  }
 
   const photo = form.get("photo");
   let attachment: Buffer | undefined;
@@ -114,12 +122,19 @@ export async function POST(request: Request) {
 
   const questions = cabinetOrderTopics.filter(topic => form.getAll("topics").includes(topic));
   const dimensions = catalogProduct && [catalogProduct.widthMm, catalogProduct.depthMm, catalogProduct.heightMm];
+  const priceEur = isModelRequest || !catalogProduct ? undefined
+    : catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(catalogProduct));
+  const quote = priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+  const catalogPrice = variant || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
   const productRows = catalogProduct ? [
     ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], ["Артикул", catalogProduct.article],
-    ["Ш × Г × В", dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : ""],
-    ["Материал", catalogProduct.material], ["Цвет", catalogProduct.color],
-    ["Стоимость", catalogProduct.price > 0 ? `${catalogProduct.price.toLocaleString("ru-RU")} ₽` : ""],
-    ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(catalogProduct)}`],
+    ["Код фабрики", variant?.code],
+    ["Ш × Г × В", variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : "")],
+    ["Отделка по прайсу", variant?.finish],
+    ["Материал", variant ? "" : catalogProduct.material], ["Цвет", variant ? "" : catalogProduct.color],
+    ["Стоимость", catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : variant || priceEur !== undefined ? "По запросу" : ""],
+    ["Курс ЦБ от", quote?.effectiveDate],
+    ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(catalogProduct)}${variant ? `?variant=${variant.id}` : ""}`],
     ["Карточка партнёра", catalogProduct.url], ["Фото", catalogProduct.image],
   ] : [
     ["Товар", product],

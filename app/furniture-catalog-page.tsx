@@ -23,7 +23,9 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   const browseOnly = !onClose;
   const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
   const categories = browseOnly ? furnitureCatalogCategories.filter(({ type }) => !["technical_light", "porcelain", "sanitary"].includes(type)) : furnitureCatalogCategories;
-  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:furnitureCatalogCategories.some(c=>c.type===initialCategory)?initialCategory:"sofa"}));
+  const defaultType = browseOnly && initialCategory === "all" ? "all"
+    : furnitureCatalogCategories.some(category=>category.type===initialCategory) ? initialCategory : "sofa";
+  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
   const coveringHistory=useCoveringHistory();
   const [tileDesignOptions,setTileDesignOptions]=useState<string[]>([]);
   const recentIds=surfaceOnly&&surfaceDetails?coveringHistory.products.filter(p=>p.category==='tile').map(p=>p.id).join(','):'';
@@ -81,7 +83,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   },[filters,retry,planning3D,surfaceOnly,surfaceDetails,recentIds,coveringHistory.ready,browseOnly]);
 
   const toggleBrand=(id:string)=>{const selected=filters.brands.includes(id);update({brands:selected?filters.brands.filter(item=>item!==id):[...filters.brands,id],...(!selected&&id==="brand:gomoon"?{type:"technical_light",subtype:""}:{})});};
-  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:initialFilters);setSearchInput("");};
+  const showAllFurniture=()=>{update({type:"all",brands:[],subtype:""});setExpandedCategory(null);};
+  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type});setSearchInput("");};
   const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
 
@@ -99,8 +102,13 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       {onClose&&<button className="room-catalog-close" type="button" onClick={onClose} aria-label="Закрыть каталог">×</button>}
     </header>
     <section className="room-catalog-brands" aria-label="Выбор бренда">
-      <button type="button" className={!filters.brands.length?"active":""} aria-pressed={!filters.brands.length} onClick={()=>update({brands:[]})}><i>RD</i><span><b>Все бренды</b><small>Вся мебель</small></span></button>
-      {brands.map(brand=>browseOnly?<Link key={brand.id} href={publicBrandHref(brand.name)} className="room-catalog-brand-public">{brandLogos[brand.id]?<img className="room-catalog-brand-logo" src={brandLogos[brand.id]} alt="" aria-hidden="true"/>:<i aria-hidden="true">{brand.name.split(/\s+/).map(word=>word[0]).join("").slice(0,2)}</i>}<span><b>{brand.name}</b><small>{brand.count.toLocaleString("ru-RU")} товаров</small></span></Link>:<button key={brand.id} type="button" className={filters.brands.includes(brand.id)?"active":""} disabled={brand.count===0&&!filters.brands.includes(brand.id)} aria-pressed={filters.brands.includes(brand.id)} onClick={()=>toggleBrand(brand.id)}>{brandLogos[brand.id]?<img className="room-catalog-brand-logo" src={brandLogos[brand.id]} alt="" aria-hidden="true"/>:<i aria-hidden="true">{brand.name.split(/\s+/).map(word=>word[0]).join("").slice(0,2)}</i>}<span><b>{brand.name}</b><small>{brand.count.toLocaleString("ru-RU")} товаров</small></span></button>)}
+      <button type="button" className={(browseOnly?filters.type==="all":!filters.brands.length)?"active":""} aria-pressed={browseOnly?filters.type==="all":!filters.brands.length} onClick={()=>browseOnly?showAllFurniture():update({brands:[]})}><i>RD</i><span><b>Все бренды</b>{!browseOnly&&<small>Вся мебель</small>}</span></button>
+      {brands.map(brand=>{
+        const logo=brandLogos[brand.id]?<img className="room-catalog-brand-logo" src={brandLogos[brand.id]} alt=""/>:<i aria-hidden="true">{brand.name.split(/\s+/).map(word=>word[0]).join("").slice(0,2)}</i>;
+        return browseOnly
+          ? <Link key={brand.id} href={publicBrandHref(brand.name)} className="room-catalog-brand-public">{logo}<b>{brand.name}</b></Link>
+          : <button key={brand.id} type="button" className={filters.brands.includes(brand.id)?"active":""} disabled={brand.count===0&&!filters.brands.includes(brand.id)} aria-pressed={filters.brands.includes(brand.id)} onClick={()=>toggleBrand(brand.id)}>{logo}<span><b>{brand.name}</b><small>{brand.count.toLocaleString("ru-RU")} товаров</small></span></button>;
+      })}
     </section>
     {catalogNotice&&<p className="room-catalog-warning" role="status">{catalogNotice}</p>}
     {unavailableSources.length>0&&<p className="room-catalog-warning" role="status">Некоторые бренды временно недоступны. Показываем товары доступных партнёров.</p>}
@@ -109,8 +117,10 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <div className="room-catalog-filter-head"><span>ФИЛЬТРЫ</span>{filterCount>0&&<button type="button" onClick={reset}>Сбросить всё</button>}</div>
         <label className="room-catalog-available"><input type="checkbox" role="switch" checked={filters.available} onChange={event=>update({available:event.target.checked})}/><span className="room-catalog-switch-track" aria-hidden="true"/><span>В наличии</span></label>
         {planning3D&&<label className="room-catalog-available"><input type="checkbox" role="switch" checked={filters.model3d} onChange={e=>update({model3d:e.target.checked})}/><span className="room-catalog-switch-track" aria-hidden="true"/><span>Есть 3D-модель</span></label>}
-        <details className="room-catalog-types" open={cabinetCategory ? true : undefined}><summary>Тип товара <span>{selectedCategory?.name}{filters.subtype?` · ${filters.subtype}`:""}</span></summary>
-          <div className="room-catalog-category-list">{categories.filter(item=>showIndividualCabinets&&["dresser","tv_stand"].includes(item.type)||filters.brands.length!==1||categoryCounts[item.type]===undefined||categoryCounts[item.type]>0).map(item=>{
+        <details className="room-catalog-types" open={cabinetCategory ? true : undefined}><summary>Тип товара <span>{filters.type==="all"?"Все":selectedCategory?.name}{filters.subtype?` · ${filters.subtype}`:""}</span></summary>
+          <div className="room-catalog-category-list">
+          {browseOnly&&<div className="room-catalog-category"><button type="button" className={filters.type==="all"?"active":""} onClick={showAllFurniture}>Все типы</button></div>}
+          {categories.filter(item=>showIndividualCabinets&&["dresser","tv_stand"].includes(item.type)||filters.brands.length!==1||categoryCounts[item.type]===undefined||categoryCounts[item.type]>0).map(item=>{
             const expanded=expandedCategory===item.type;
             const cabinetKind = item.type === "dresser" || item.type === "tv_stand" ? item.type : null;
             return <div className="room-catalog-category" key={item.type}>

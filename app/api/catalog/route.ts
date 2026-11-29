@@ -8,6 +8,7 @@ import { catalogProductHasPhoto, loadStudioCatalog } from "@/lib/studio-catalog"
 import { matchesCatalogSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
+import { applyFugaCatalogPrices } from "@/lib/fuga-catalog-price";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 
 export async function GET(request: Request) {
@@ -48,11 +49,12 @@ export async function GET(request: Request) {
       : (scope === "surfaces" || (type === "porcelain" && !query && !ids.size))
         ? loadSurfaceCatalog().then(products => ({ products, unavailableSources: [] }))
         : loadStudioCatalog());
-    const loadedProducts = scope === "furniture" ? sourceProducts.filter(product =>
+    const loadedProducts = scope === "furniture" ? await applyFugaCatalogPrices(sourceProducts.filter(product =>
       catalogProductHasPhoto(product) && !matchesCatalogType(product, "porcelain", product._trail || "") &&
-      !matchesCatalogType(product, "sanitary", product._trail || "")) : sourceProducts;
+      !matchesCatalogType(product, "sanitary", product._trail || ""))) : sourceProducts;
     const products=search.get("covering")==="1"?loadedProducts.map(p=>{if(!matchesCatalogType(p,'porcelain',p._trail||''))return p;try{const tile=floorTileFromProduct(p);return{...p,catalogImage:p.image,widthMm:tile.widthMm,depthMm:tile.heightMm,heightMm:tile.thicknessMm||null,price:tile.price||0,oldPrice:0};}catch{return p;}}):loadedProducts;
-    const navigation = furnitureCatalogNavigation(products,{type,brands:selectedSources,query});
+    const allTypes = scope === "furniture" && type === "all";
+    const navigation = furnitureCatalogNavigation(products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query});
     // Facets describe the full available assortment, independent of pagination or active filters.
     const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>`${p.widthMm}x${p.depthMm}`))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
     const tileDesignOptions=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')).flatMap(tileDesigns))].sort((a,b)=>a.localeCompare(b,'ru')):[];
@@ -62,7 +64,7 @@ export async function GET(request: Request) {
       // Global search deliberately bypasses sidebar filters; clearing it restores them.
       if (query) {if(!matchesCatalogSearch(product,query))return false;if(search.get("covering")!=="1")return true;}
       if (!matchesFurnitureBrand(product, selectedSources)) return false;
-      if (!matchesCatalogType(product, type, product._trail || "")) return false;
+      if (!allTypes && !matchesCatalogType(product, type, product._trail || "")) return false;
       if (availableOnly && !product.available) return false;
       if (minPrice && (!product.price || product.price < minPrice)) return false;
       if (maxPrice && (!product.price || product.price > maxPrice)) return false;

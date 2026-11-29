@@ -5,5 +5,5 @@ export const metadata: Metadata = { title: "Каталог мебели | Room D
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ type?: string | string[] }> }) {
   const { type } = await searchParams;
-  return <FurnitureCatalogPage initialCategory={type === "dresser" || type === "tv_stand" ? type : undefined} />;
+  return <FurnitureCatalogPage initialCategory={type === "dresser" || type === "tv_stand" ? type : "all"} />;
 }

@@ -31,11 +31,12 @@ jobs:
           PLANNER_BUILD_TOKEN: ${{ github.token }}
           ROOM_DESIGN_MEASURE_AI_MODEL: ${{ secrets.MEASURE_AI_MODEL }}
           ROOM_DESIGN_MEASURE_AI_SERVICE_TIER: ${{ secrets.MEASURE_AI_SERVICE_TIER }}
+          ROOM_DESIGN_FUGA_PRICE_DATA: ${{ secrets.ROOM_DESIGN_FUGA_PRICE_DATA }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER
+          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA
           command_timeout: 18m
           script: |
             set -eu
@@ -237,17 +238,31 @@ jobs:
             git show "$release_sha:scripts/cad/dwg2dxf-linux-wrapper.sh" | cmp - "$converter_dir/dwg2dxf"
             python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" <<'PY'
             from pathlib import Path
-            import os, sys
+            import base64, json, os, re, sys
 
             path = Path(sys.argv[1])
             private_model = os.environ.get("ROOM_DESIGN_MEASURE_AI_MODEL", "").strip()
             private_tier = os.environ.get("ROOM_DESIGN_MEASURE_AI_SERVICE_TIER", "").strip()
             if not private_model or not private_tier or any(c in private_model + private_tier for c in "\r\n"):
                 raise SystemExit("Missing private measured-plan analysis settings")
+            lines = path.read_text(encoding="utf-8").splitlines()
+            fuga_price_data = os.environ.get("ROOM_DESIGN_FUGA_PRICE_DATA", "").strip() or next(
+                (line.partition("=")[2].strip() for line in lines if line.startswith("ROOM_DESIGN_FUGA_PRICE_DATA=")), ""
+            )
+            try:
+                fuga_prices = json.loads(base64.b64decode(fuga_price_data, validate=True))
+                if not isinstance(fuga_prices, dict) or not fuga_prices or any(
+                    not re.fullmatch(r"[A-Z0-9]+-[a-z0-9-]+", selection) or type(price) is not int or price <= 0
+                    for selection, price in fuga_prices.items()
+                ):
+                    raise ValueError
+            except ValueError:
+                raise SystemExit("Missing or invalid private FUGA price data") from None
             updates = {
                 "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
                 "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
                 "ROOM_DESIGN_DATA_DIR": sys.argv[2],
+                "ROOM_DESIGN_FUGA_PRICE_DATA": fuga_price_data,
                 "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
                 "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
                 "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",
@@ -255,7 +270,6 @@ jobs:
                 "ONO_V2_ENABLED": "true",
                 "ROOM_DWG_CONVERTER": sys.argv[3],
             }
-            lines = path.read_text(encoding="utf-8").splitlines()
             output = []
             seen = set()
             for line in lines:

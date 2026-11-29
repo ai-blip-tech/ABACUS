@@ -11,7 +11,7 @@ function OrderSection({title,hint,children}:{title:string;hint:string;children:R
 
 type OrderProps = {product: CabinetOrderProduct; onClose: () => void} & (
  {photo: Blob; catalog?: never} |
- {photo?: never; catalog: {source: string; id: string; image: string}}
+ {photo?: never; catalog: {source: string; id: string; variant?: string; image: string}}
 );
 
 export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
@@ -58,6 +58,7 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
   if(catalog){
    fields.set('catalogSource',catalog.source);
    fields.set('catalogId',catalog.id);
+   if(catalog.variant)fields.set('catalogVariant',catalog.variant);
   }else{
    fields.set('productName',product.name);
    for(const key of ['dimensions','finish','construction','price'] as const)fields.set(key,product[key]);
@@ -87,7 +88,8 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
    <button type="button" className="rd-order-back" disabled={sending} onClick={onClose}>{catalog?'Назад к товару':'Назад к конфигуратору'}</button>
   </div></header>
   <main className="rd-order-main">
-   <h1 id="rd-order-title">Заказ товара</h1>
+   <h1 id="rd-order-title">{catalog?'Заявка на заказ':'Заказ товара'}</h1>
+   {catalog&&<p className="rd-order-lead">Оставьте контакты. Команда Room Design уточнит цену, наличие и условия заказа и свяжется с вами</p>}
    <div className="rd-order-layout">
     <section className="rd-order-panel">
      <div className="rd-order-modes" role="group" aria-label="Способ оформления заказа">
@@ -95,7 +97,7 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
       <button type="button" className="rd-order-button" aria-pressed={mode==='ai'} onClick={()=>setMode('ai')}>С помощью AI</button>
      </div>
      <form className="rd-order-form" hidden={mode!=='manual'} onSubmit={submit} onChange={event=>{updateSummary(event.currentTarget);setError('');}}>
-      <div><h2>Как оформить заказ самостоятельно</h2><p className="rd-order-subtitle">Оставьте контакт для связи по заказу.</p></div>
+      {!catalog&&<div><h2>Как оформить заказ самостоятельно</h2><p className="rd-order-subtitle">Оставьте контакт для связи по заказу.</p></div>}
       <div className="rd-order-fields">
        <label className="rd-order-field rd-order-full">Имя <input name="name" autoComplete="name" maxLength={80} required/></label>
        <label className="rd-order-field">Телефон <input name="phone" type="tel" autoComplete="tel" maxLength={35} placeholder="+7 999 000-00-00" required/></label>
@@ -117,8 +119,11 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
        </OrderSection>
       </div>
       {error&&<p className="rd-order-error" role="alert">{error}</p>}
-      <div><button type="submit" className="rd-order-button rd-order-primary" disabled={sending||!!sent}>{sending?'Отправляем…':'Отправить заказ'}</button></div>
-      {sent&&<p className="rd-order-status" role="status">{sent.preview?`Тестовая заявка сохранена в превью. Получатель — ${CABINET_ORDER_RECIPIENT}.`:'Заявка отправлена. Свяжемся с вами по указанному телефону.'}</p>}
+      <div><button type="submit" className="rd-order-button rd-order-primary" disabled={sending||!!sent}>{sending?'Отправляем…':catalog?'Отправить заявку':'Отправить заказ'}</button></div>
+      {sent&&<p className="rd-order-status" role="status">
+       {catalog?'Заявка принята. Команда Room Design свяжется с вами.':!sent.preview&&'Заявка отправлена. Свяжемся с вами по указанному телефону.'}
+       {sent.preview&&<span>{catalog?' ':''}Тестовая заявка сохранена в превью. Получатель — {CABINET_ORDER_RECIPIENT}.</span>}
+      </p>}
      </form>
      {mode==='ai'&&<section className="rd-order-assistant"><h2>Оформление с помощью AI</h2><p className="rd-order-subtitle">Помощник скоро появится.</p>
       <button type="button" className="rd-order-button" onClick={()=>setMode('manual')}>Оформить самостоятельно</button>

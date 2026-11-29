@@ -1,0 +1,132 @@
+import { cache } from "react";
+import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog";
+import { matchesCatalogType } from "./catalog-filter";
+import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
+import { publicBrandProfile } from "./public-brand-profiles";
+import { applyFugaCatalogPrices } from "./fuga-catalog-price";
+
+const pageSize = 9;
+export const sortOptions = [
+  { value: "", label: "Подборка Room Design" },
+  { value: "price-asc", label: "Сначала дешевле" },
+  { value: "price-desc", label: "Сначала дороже" },
+  { value: "name", label: "По названию" },
+];
+const typeLabels: Record<string, string> = {
+  armchair: "Кресла", chair: "Стулья", sofa: "Диваны", dining_table: "Обеденные столы",
+  coffee_table: "Журнальные столы", desk_table: "Письменные и туалетные столы",
+  console: "Консоли", shoe_rack: "Обувницы", bed: "Кровати", rug: "Ковры",
+  light: "Светильники", cabinet: "Шкафы", dresser: "Комоды", nightstand: "Прикроватные тумбы",
+  tv_stand: "ТВ-тумбы", shelving: "Стеллажи", shelf: "Полки",
+};
+const tableTypes = ["dining_table", "coffee_table", "desk_table"];
+
+export type BrandSearch = Record<string, string | string[] | undefined>;
+export type BrandCard = {
+  id: string;
+  href: string;
+  name: string;
+  image: string;
+  available: boolean;
+  type: string;
+  dimensions: string;
+  article: string;
+  price: string;
+};
+export type BrandChunk = {
+  products: BrandCard[];
+  nextHref: string | null;
+};
+
+const brandData = cache(async (slug: string) => {
+  const { products } = await loadFurnitureCatalog();
+  return applyFugaCatalogPrices(publicBrandProducts(products, slug));
+});
+
+function brandTypes(items: FurnitureCatalogProduct[]) {
+  const types = publicBrandTypes(items).map(({ type, name }) => ({ type: type as string, name: typeLabels[type] || name }));
+  if (types.some(({ type }) => tableTypes.includes(type))) types.push({ type: "tables", name: "Столы" });
+  return types.sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
+}
+
+function filterProducts(items: FurnitureCatalogProduct[], query: string, type: string, stock: boolean) {
+  const terms = normalizeCatalogText(query).split(" ").filter(Boolean);
+  const acceptedTypes = type === "tables" ? tableTypes : [type];
+  return items.filter(product => {
+    if (stock && !product.available) return false;
+    if (type && !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || ""))) return false;
+    const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype].join(" "));
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+function sortProducts(products: FurnitureCatalogProduct[], sort: string, featured: string[] = []) {
+  if (sort === "name") return products.sort((first, second) => first.name.localeCompare(second.name, "ru"));
+  if (sort === "price-asc" || sort === "price-desc") {
+    return products.sort((first, second) => {
+      if (first.price <= 0 || second.price <= 0) return Number(second.price > 0) - Number(first.price > 0);
+      return sort === "price-asc" ? first.price - second.price : second.price - first.price;
+    });
+  }
+  if (!featured.length) return products;
+  const ranks = new Map(featured.map((id, index) => [id, index]));
+  const rank = (product: FurnitureCatalogProduct) => ranks.get(`${product.source}:${product.sourceId}`) ?? ranks.size;
+  return products.sort((first, second) => rank(first) - rank(second));
+}
+
+function brandCard(product: FurnitureCatalogProduct): BrandCard {
+  const dimensions = [product.widthMm, product.depthMm, product.heightMm];
+  return {
+    id: product.id,
+    href: publicProductHref(product),
+    name: product.name,
+    image: product.image,
+    available: product.available,
+    type: publicProductType(product)?.name || "",
+    dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
+    article: product.article,
+    price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",
+  };
+}
+
+export async function getBrandCatalog(brand: string, search: BrandSearch) {
+  const items = await brandData(brand);
+  const name = items[0]?.brand;
+  if (!name) return null;
+  const profile = publicBrandProfile(brand);
+  const base = publicBrandHref(name);
+  const types = brandTypes(items);
+  const query = typeof search.q === "string" ? search.q.trim().slice(0, 100) : "";
+  const type = typeof search.type === "string" && types.some(option => option.type === search.type) ? search.type : "";
+  const sort = typeof search.sort === "string" && sortOptions.some(option => option.value === search.sort) ? search.sort : "";
+  const stock = search.stock === "1";
+  const about = search.tab === "about";
+  const filtered = sortProducts(filterProducts(items, query, type, stock), sort, profile?.featuredSourceIds);
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const requestedPage = typeof search.page === "string" && /^[1-9]\d*$/.test(search.page) ? Number(search.page) : 1;
+  if (!about && requestedPage > pages) return null;
+  const page = Math.min(requestedPage, pages);
+
+  function listHref(target: number, aboutTab = false) {
+    const filters = new URLSearchParams();
+    if (query) filters.set("q", query);
+    if (type) filters.set("type", type);
+    if (sort) filters.set("sort", sort);
+    if (stock) filters.set("stock", "1");
+    if (target > 1) filters.set("page", String(target));
+    if (aboutTab) filters.set("tab", "about");
+    return filters.size ? `${base}?${filters}` : base;
+  }
+
+  const listUrl = listHref(page);
+  const chunk: BrandChunk = {
+    products: filtered.slice((page - 1) * pageSize, page * pageSize).map(brandCard),
+    nextHref: page < pages ? listHref(page + 1) : null,
+  };
+  return {
+    name, base, profile, types, query, type, sort, stock, about, listUrl, chunk,
+    startUrl: listHref(1), aboutUrl: listHref(page, true),
+    total: items.length, filteredCount: filtered.length,
+    hero: profile?.hero ?? items.find(product => product.image),
+  };
+}

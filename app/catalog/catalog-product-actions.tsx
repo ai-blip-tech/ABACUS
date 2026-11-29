@@ -8,7 +8,7 @@ import { CabinetOrder } from "@/room-design-planner/cabinet-order";
 
 export default function CatalogProductActions({ product, catalog }: {
   product: CabinetOrderProduct;
-  catalog: { source: string; id: string; image: string; studioId: string };
+  catalog: { source: string; id: string; variant?: string; image: string; studioId: string };
 }) {
   const [ordering, setOrdering] = useState(false);
   const query = new URLSearchParams({ studioMode: "image", [CATALOG_TRY_ON_QUERY_PARAMETER]: catalog.studioId });

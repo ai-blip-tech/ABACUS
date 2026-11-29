@@ -1,5 +1,5 @@
-import {matchesCatalogType} from "./catalog-filter";
-import {furnitureCatalogCategories} from "./furniture-catalog-options";
+import {matchesCatalogType} from "./catalog-filter.ts";
+import {furnitureCatalogCategories} from "./furniture-catalog-options.ts";
 import type {FurnitureCatalogProduct,FurnitureCatalogSource} from "./furniture-catalog";
 
 const latinBrandSlugs:Record<string,string>={

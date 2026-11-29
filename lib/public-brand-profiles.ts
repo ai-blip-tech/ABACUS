@@ -1,6 +1,7 @@
 type BrandImage = { src: string; alt: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
 type BrandResource = { title: string; description: string; href: string; image?: BrandImage };
+type BrandArticleSection = { title: string; text: string; links?: { label: string; href: string }[] };
 
 export type PublicBrandProfile = {
   officialUrl: string;
@@ -9,8 +10,12 @@ export type PublicBrandProfile = {
   intro: string;
   hero: BrandImage & { caption: string };
   featuredSourceIds: string[];
+  catalogIntro?: string;
+  metadata?: { title: string; description: string };
   aboutHeadline: string;
   aboutText: string;
+  factsSource?: string;
+  aboutSections?: BrandArticleSection[];
   aboutImage: BrandImage;
   facts: { value: string; label: string }[];
   gallery: BrandGalleryPhoto[];
@@ -39,8 +44,37 @@ const profiles: Record<string, PublicBrandProfile> = {
       caption: "MORIA · мрамор",
     },
     featuredSourceIds: ["22052", "25619", "23198", "27189", "25400", "17745", "23279", "17480", "27190"].map(id => `norrmobler:${id}`),
-    aboutHeadline: "Дизайн, который становится частью дома",
-    aboutText: "FUGA выпускает мебель с 1991 года. На собственной фабрике в Коджаэли команда разрабатывает и производит коллекции для гостиных, столовых и спален. В ряде линеек можно подобрать материалы или скомпоновать модули под размеры комнаты.",
+    catalogIntro: "FUGA — мебельная фабрика из Турции, которая выпускает собственные коллекции с 1991 года. В каталоге Room Design представлены её кресла, столы, стулья, тумбы и мебель для спальни. Выберите тип мебели и откройте карточку: у каждого товара свой артикул, по которому можно уточнить размеры, отделку и условия заказа.",
+    metadata: {
+      title: "Мебель FUGA: каталог турецкой фабрики | Room Design",
+      description: "Мебель FUGA в Room Design: кресла, столы, стулья, кровати и тумбы. Сравните размеры и отделку, откройте карточку товара и оставьте заявку на заказ",
+    },
+    aboutHeadline: "FUGA, мебель из Коджаэли",
+    aboutText: "FUGA разрабатывает и производит мебель на собственной фабрике в провинции Коджаэли на северо-западе Турции. В коллекциях есть мягкая мебель и столики для гостиной, обеденные группы, кровати и системы хранения.",
+    factsSource: "https://fugamobilya.com/en/company/about-us",
+    aboutSections: [
+      {
+        title: "Как подобрать мебель FUGA для комнаты",
+        text: "Для гостиной начните с предмета, который задаёт расстановку: дивана, кресла или ТВ-тумбы. Например, MEST и VOYD в каталоге Room Design — две ТВ-тумбы разной ширины. Для столовой подбирайте стол и стулья вместе: проверьте расстояние между ножками стола и место за спинкой стула для прохода. В спальне сравните высоту прикроватной тумбы с высотой кровати, а перед шкафом оставьте место для открывания дверей.",
+        links: [
+          { label: "ТВ-тумба MEST", href: "/catalog/products/norrmobler/26096" },
+          { label: "ТВ-тумба VOYD", href: "/catalog/products/norrmobler/30032" },
+          { label: "Кресло NORDEN", href: "/catalog/products/norrmobler/22052" },
+          { label: "Журнальные столы", href: "/catalog/brands/fuga?type=coffee_table#brand-catalog" },
+          { label: "Стулья", href: "/catalog/brands/fuga?type=chair#brand-catalog" },
+          { label: "Прикроватные тумбы", href: "/catalog/brands/fuga?type=nightstand#brand-catalog" },
+          { label: "Смотреть все товары", href: "/catalog/brands/fuga#brand-catalog" },
+        ],
+      },
+      {
+        title: "Материалы и варианты исполнения",
+        text: "Отделка зависит от модели и артикула. Например, в описании кресла NORDEN указаны кожа и орех, а у журнального стола MORIA MARBLE — столешница из мрамора. На отдельных страницах FUGA есть схемы размеров и инструкции. Используйте их для знакомства с моделью, а размеры и отделку выбранного артикула уточняйте по его карточке или в заявке.",
+      },
+      {
+        title: "Как заказать через Room Design",
+        text: "Откройте карточку нужного товара и нажмите «Заказать». Команда Room Design свяжется с вами, чтобы подтвердить цену, наличие и условия заказа. Если нужна другая отделка или размер, укажите это в заявке: возможность зависит от модели.",
+      },
+    ],
     aboutImage: { src: `${fugaAssets}/freya-brand-about.webp`, alt: "Обеденный стол FUGA FREYA" },
     facts: [
       { value: "Турция", label: "страна производства" },
@@ -54,7 +88,7 @@ const profiles: Record<string, PublicBrandProfile> = {
         src: `${fugaAssets}/factory-production.jpg`,
         alt: "Фасад производственного комплекса FUGA",
         title: "Собственная фабрика",
-        caption: "Производство FUGA расположено в провинции Коджаэли, на северо-западе Турции.",
+        caption: "Фасад производственного комплекса FUGA.",
       },
       {
         src: `${fugaAssets}/factory-design.jpg`,
@@ -84,7 +118,7 @@ const profiles: Record<string, PublicBrandProfile> = {
       },
       {
         title: "Adia Aluma Athens, Curio Collection by Hilton",
-        description: "Проект на 215 номеров в Афинах. FUGA отвечала за мебель и освещение.",
+        description: "Гостиница на 215 номеров в Афинах. По данным FUGA, фабрика отвечала за стационарную и отдельно стоящую мебель, а также за решения по освещению.",
         href: "https://fugamobilya.com/kurumsal/projeler/hilton-adia-aluma-athens",
       },
       {

@@ -26,6 +26,18 @@ const [allTypes, ...categories] = [...typeOptions.matchAll(/<option\b[^>]*>(.*?)
 assert.equal(allTypes, "Все категории");
 assert.ok(categories.length > 1);
 assert.deepEqual(categories, [...categories].sort((first, second) => first.localeCompare(second, "ru-RU")));
+const cardIds = html => [...html.matchAll(/<article class="brand-product-card" id="([^"]+)"/g)].map(([, id]) => id);
+const firstCards = cardIds(fuga);
+assert.equal(firstCards.length, 9);
+assert.match(fuga, /<a\b[^>]*href="\/catalog\/brands\/fuga\?page=2"[^>]*>Показать ещё<\/a>/);
+const secondPage = await page(`${fugaPath}?page=2`,
+  `rel="canonical" href="https://roomdesign.com.ru${fugaPath}?page=2"`);
+const secondCards = cardIds(secondPage);
+assert.equal(secondCards.length, 9);
+assert.ok(secondCards.every(id => !firstCards.includes(id)));
+const secondChunk = await request(`${fugaPath}/items?page=2`);
+assert.equal(secondChunk.status, 200);
+assert.deepEqual((await secondChunk.json()).products.map(product => `product-${encodeURIComponent(product.id)}`), secondCards);
 await page(`${fugaPath}?tab=about`, "Как работает фабрика", "Один день в FUGA", "Каталоги FUGA");
 await page("/catalog/brands/fuga?type=tv_stand", "FUG00143", "/catalog/products/norrmobler/26096", "Посмотреть товар");
 
@@ -39,6 +51,23 @@ const mikel = await page(mikelPath, "FUG00016", "Фотографии от FUGA"
   "Открыть фото 1 на весь экран", "Примерить в интерьере", "Заказать", "Запросить");
 assert.ok(!mikel.includes("Открыть этот артикул у партнёра"), mikelPath);
 await page("/catalog/products/norrmobler/29335", "FUG00279", "Есть у поставщика");
+await page("/catalog/products/norrmobler/22052", "FUG00032", "Кресло полностью изготовлено вручную.");
+
+const moriaPath = "/catalog/products/norrmobler/25619";
+const wood = await page(`${moriaPath}?variant=FSHMA01-wood`, "FUG00051", "850 × 500 × 410 мм", "Не указано поставщиком");
+const marble = await page(moriaPath, "FUG00051", "1800 × 750 × 310 мм", "Мрамор Aura");
+function retailPrice(html) {
+  const amount = /<strong>([\d\s]+) ₽<\/strong>/.exec(html)?.[1];
+  assert.ok(amount, "FUGA retail price must be calculated");
+  return Number(amount.replace(/\s/g, ""));
+}
+assert.ok(retailPrice(marble) > retailPrice(wood));
+const moriaList = await request(`${fugaPath}/items?q=FUG00051`);
+assert.equal(moriaList.status, 200);
+const [moriaTile] = (await moriaList.json()).products;
+assert.equal(moriaTile.article, "FUG00051");
+assert.equal(Number(moriaTile.price.replace(/\D/g, "")), retailPrice(marble));
+
 assert.equal((await request("/catalog/products/norrmobler/nonexistent-release-check")).status, 404);
 await page("/sitemap.xml", "https://roomdesign.com.ru/catalog/brands/fuga", `https://roomdesign.com.ru${mikelPath}`);
 
