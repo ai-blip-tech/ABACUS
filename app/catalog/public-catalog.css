@@ -211,6 +211,10 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 }
 .public-model-dialog-close:hover { background: #eee8df; }
 .public-model-dialog-error { margin: 0; color: #8f1b30; }
+.public-product-breadcrumb a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .public-product-photos { padding: 15px clamp(20px, 6vw, 100px) 46px; }
 .public-product-photos h2 {
   font: 400 clamp(30px, 4vw, 46px)/1 var(--font-cormorant-garamond), serif;

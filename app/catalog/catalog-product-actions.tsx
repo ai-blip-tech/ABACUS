@@ -16,7 +16,9 @@ export default function CatalogProductActions({ product, catalog }: {
   return (
     <div className="public-product-actions">
       <button type="button" className="public-catalog-add" onClick={() => setOrdering(true)}>Заказать</button>
-      <Link className="public-view-product" href={`/?${query}#студия`} prefetch={false}>Примерить в интерьере</Link>
+      <Link className="public-view-product" href={`/?${query}#студия`} target="_blank" rel="noopener" prefetch={false}>
+        Примерить в интерьере
+      </Link>
       {ordering && <CabinetOrder product={product} catalog={catalog} onClose={() => setOrdering(false)} />}
     </div>
   );

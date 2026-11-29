@@ -17,7 +17,21 @@ async function page(path, ...expected) {
 
 await page("/", 'href="/catalog/brands"', "Все производители");
 await page("/catalog/brands", 'href="/catalog/brands/fuga"');
+const fugaPath = "/catalog/brands/fuga";
+const fuga = await page(fugaPath, "Современная мебель с характером", "О фабрике", "Только в наличии");
+const typeOptions = fuga.match(/<select\b[^>]*name="type"[^>]*>(.*?)<\/select>/s)?.[1] ?? "";
+const [allTypes, ...categories] = [...typeOptions.matchAll(/<option\b[^>]*>(.*?)<\/option>/gs)]
+  .map(([, label]) => label);
+assert.equal(allTypes, "Все категории");
+assert.ok(categories.length > 1);
+assert.deepEqual(categories, [...categories].sort((first, second) => first.localeCompare(second, "ru-RU")));
+await page(`${fugaPath}?tab=about`, "Как работает фабрика", "Один день в FUGA", "Каталоги FUGA");
 await page("/catalog/brands/fuga?type=tv_stand", "FUG00143", "/catalog/products/norrmobler/26096", "Посмотреть товар");
+
+const tvList = `${fugaPath}?type=tv_stand`;
+const mest = await page(`/catalog/products/norrmobler/26096?from=${encodeURIComponent(tvList)}`,
+  "FUG00143", "Вернуться в каталог FUGA", `href="${tvList}"`);
+assert.match(mest, /<a\b[^>]*target="_blank"[^>]*>Примерить в интерьере<\/a>/);
 
 const mikelPath = "/catalog/products/norrmobler/23198";
 const mikel = await page(mikelPath, "FUG00016", "Фотографии от FUGA", "Открыть фото фабрики 1 на весь экран",

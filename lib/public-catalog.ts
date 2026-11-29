@@ -41,9 +41,6 @@ export function publicBrandTypes(products:FurnitureCatalogProduct[]){
 }
 
 export function safeCatalogReturn(value:string|undefined,brand:string){
- if(!value)return publicBrandHref(brand);
- try{
-  const decoded=decodeURIComponent(value);
-  return decoded.startsWith("/catalog/brands/")?decoded:publicBrandHref(brand);
- }catch{return publicBrandHref(brand);}
+ const brandHref=publicBrandHref(brand);
+ return value?.startsWith(`${brandHref}?`) ? value : brandHref;
 }

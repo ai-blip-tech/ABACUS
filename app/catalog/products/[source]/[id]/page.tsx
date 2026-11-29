@@ -4,7 +4,7 @@ import {notFound} from "next/navigation";
 import {catalogHasModel3D} from "@/lib/catalog-model3d";
 import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
-import {publicBrandHref,publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
+import {publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
 import CatalogProductActions from "../../../catalog-product-actions";
 import ProductPhotoSlider from "../../../product-photo-slider";
 import ProductFactoryPhotos from "../../../product-factory-photos";
@@ -30,7 +30,9 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||product.sourceId,brand:{"@type":"Brand",name:product.brand},description:product.description||undefined,offers:product.price>0?{"@type":"Offer",priceCurrency:"RUB",price:product.price,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
   <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav></header>
-  <nav className="public-product-breadcrumb" aria-label="Навигация"><Link href="/catalog/brands">Производители</Link><span>/</span><Link href={publicBrandHref(product.brand)}>{product.brand}</Link><span>/</span><b>{product.name}</b></nav>
+  <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
+    <Link href={from}><span aria-hidden="true">← </span>{`Вернуться в каталог ${product.brand}`}</Link>
+  </nav>
   <section className="public-product-detail">
    <ProductPhotoSlider key={product.id} name={product.name} photos={photos}/>
    <article>
@@ -51,7 +53,6 @@ export default async function ProductPage({params,searchParams}:PageProps){
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
     {product.description&&<div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
-    <Link className="public-back-link" href={from}>← Вернуться к списку</Link>
    </article>
   </section>
   {manufacturer && manufacturerPhotos.length > 0 && <section className="public-product-photos">
