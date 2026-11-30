@@ -32,11 +32,12 @@ jobs:
           ROOM_DESIGN_MEASURE_AI_MODEL: ${{ secrets.MEASURE_AI_MODEL }}
           ROOM_DESIGN_MEASURE_AI_SERVICE_TIER: ${{ secrets.MEASURE_AI_SERVICE_TIER }}
           ROOM_DESIGN_FUGA_PRICE_DATA: ${{ secrets.ROOM_DESIGN_FUGA_PRICE_DATA }}
+          ROOM_DESIGN_LUMEN_CENTER_PRICES: ${{ secrets.ROOM_DESIGN_LUMEN_CENTER_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA
+          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES
           command_timeout: 18m
           script: |
             set -eu
@@ -194,6 +195,7 @@ jobs:
                 cp "$env_backup" "$env_file"
                 echo "PRODUCTION_ENV_RESTORED=${env_backup}"
               fi
+              git reset --keep "$previous_sha"
               if [ -n "$rollback_dir" ] && [ -d "$rollback_dir" ]; then
                 if [ -d .next ]; then
                   failed_dir=".next.failed-${release_sha}-$(date +%Y%m%d%H%M%S)"
@@ -205,7 +207,6 @@ jobs:
                 curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/api/health >/dev/null || true
               fi
               cleanup_release_dir
-              git reset --keep "$previous_sha"
               echo "PRODUCTION_SOURCE_ROLLED_BACK=$previous_sha"
               exit "$result"
             }
@@ -258,11 +259,23 @@ jobs:
                     raise ValueError
             except ValueError:
                 raise SystemExit("Missing or invalid private FUGA price data") from None
+            lumen_price_data = os.environ.get("ROOM_DESIGN_LUMEN_CENTER_PRICES", "").strip()
+            try:
+                lumen_prices = json.loads(base64.b64decode(lumen_price_data, validate=True))
+                if not isinstance(lumen_prices, dict) or not lumen_prices or any(
+                    not re.fullmatch(r"[A-Za-z0-9._/+ -]{1,96}", sku) or type(price) is not int or price <= 0
+                    for sku, price in lumen_prices.items()
+                ):
+                    raise ValueError
+            except ValueError:
+                raise SystemExit("Missing or invalid private Lumen Center price data") from None
             updates = {
                 "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
                 "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
                 "ROOM_DESIGN_DATA_DIR": sys.argv[2],
                 "ROOM_DESIGN_FUGA_PRICE_DATA": fuga_price_data,
+                "ROOM_DESIGN_LUMEN_CENTER_ENABLED": "1",
+                "ROOM_DESIGN_LUMEN_CENTER_PRICES": lumen_price_data,
                 "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
                 "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
                 "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogFactoryBaseSelection, catalogFactoryVariant, publicProductVariants } from "../lib/public-product-variants.ts";
 import { rublesWithCurrencyMarkup } from "../lib/catalog-currency.ts";
+import { fugaCatalogMember, mergeFugaCatalogCards } from "../lib/fuga-catalog-groups.ts";
 
 const product = (sourceId, article, color, widthMm, overrides = {}) => ({
   source: "norrmobler", brand: "FUGA", sourceId, article,
@@ -74,4 +75,21 @@ test("FUGA leaves unconfirmed and deferred configurations at the catalog price",
   assert.equal(catalogFactoryVariant(mest, "TYMSD22-porcelain-vitali"), undefined); // Different doors.
   assert.equal(catalogFactoryBaseSelection(sofa), undefined);
   assert.equal(publicProductVariants(sofa, [sofa]).sizes.length, 1);
+});
+
+test("MEST shares a product page while its published finishes retain the exact article and size", () => {
+  const marble = product("21808", "FUG00002", "коричневый", 620);
+  const wood = product("32096", "FUG00261", "коричневый", 520);
+  const products = [wood, marble];
+  const variants = publicProductVariants(marble, products);
+  assert.deepEqual(mergeFugaCatalogCards(products), [marble]);
+  assert.deepEqual(mergeFugaCatalogCards([wood]), [wood]);
+  assert.equal(fugaCatalogMember(products, wood), marble);
+  assert.equal(fugaCatalogMember(products, marble, "FKDMS01-wood"), wood);
+  assert.equal(fugaCatalogMember(products, marble, "FKDMS12-marble-aura"), undefined);
+  assert.equal(variants.current.finish, "Мрамор Riviera");
+  assert.equal(variants.current.dimensions, "620 × 480 × 550 мм");
+  assert.match(variants.allFinishes.find(option => option.finish === "Дерево").href, /21808\?variant=FKDMS01-wood$/);
+  assert.equal(publicProductVariants(marble, products, undefined, "FKDMS01-wood").current.dimensions, "520 × 480 × 550 мм");
+  assert.equal(publicProductVariants(marble, products, undefined, "FKDMS02-wood").current.dimensions, "620 × 480 × 550 мм");
 });

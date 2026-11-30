@@ -7,6 +7,9 @@ import { database } from "@/lib/server-runtime";
 import { lightingInventoryText, orderLightingReferences, TECHNICAL_LIGHTING_TEMPLATE_VERSION, type LightingProductInput, type LightingReferenceInput, type OrderedLightingReference } from "@/lib/technical-lighting-generation";
 import { registerTechnicalLightingOperation } from "@/lib/technical-lighting-operations";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
 
 type TechnicalSharpPipeline = {
   metadata: () => Promise<{ width?: number; height?: number }>;
@@ -451,6 +454,10 @@ async function generateResponse(request: Request) {
   };
   const furnitureImageSourceToBlob = async (source: string, signal?: AbortSignal) => {
     if (source.startsWith("data:")) return dataUrlToBlob(source);
+    if (lumenCatalogEnabled() && isLumenCatalogImage(source)) {
+      const bytes = await readFile(join(process.cwd(), "public", source));
+      return new Blob([new Uint8Array(bytes)], { type: "image/webp" });
+    }
     let imageUrl: URL;
     try {
       imageUrl = new URL(source);
@@ -579,6 +586,7 @@ async function generateResponse(request: Request) {
         if (!body.referenceImage) throw new Error(operation === "material" ? "Загрузите референс материала." : "Загрузите референс предмета.");
         if (body.furnitureReference && [body.furnitureReference.widthMm, body.furnitureReference.depthMm, body.furnitureReference.heightMm].some((value) => !Number.isFinite(value) || Number(value) <= 0)) throw new Error("Укажите ширину, глубину и высоту пользовательского референса.");
         if (body.referenceImage.startsWith("data:")) await validatedEditImage(body.referenceImage, operation === "material" ? "референс материала" : "референс предмета");
+        else if (lumenCatalogEnabled() && isLumenCatalogImage(body.referenceImage)) await imageSourceToBlob(body.referenceImage);
         else {
           const url = new URL(body.referenceImage);
           if (url.protocol !== "https:" || !supportedCatalogHost(url.hostname)) throw new Error("Источник референса материала не поддерживается.");

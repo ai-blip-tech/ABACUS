@@ -9,6 +9,7 @@ import { matchesCatalogSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
 import { applyFugaCatalogPrices } from "@/lib/fuga-catalog-price";
+import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 
 export async function GET(request: Request) {
@@ -54,7 +55,7 @@ export async function GET(request: Request) {
       !matchesCatalogType(product, "sanitary", product._trail || ""))) : sourceProducts;
     const products=search.get("covering")==="1"?loadedProducts.map(p=>{if(!matchesCatalogType(p,'porcelain',p._trail||''))return p;try{const tile=floorTileFromProduct(p);return{...p,catalogImage:p.image,widthMm:tile.widthMm,depthMm:tile.heightMm,heightMm:tile.thicknessMm||null,price:tile.price||0,oldPrice:0};}catch{return p;}}):loadedProducts;
     const allTypes = scope === "furniture" && type === "all";
-    const navigation = furnitureCatalogNavigation(products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query});
+    const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query});
     // Facets describe the full available assortment, independent of pagination or active filters.
     const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>`${p.widthMm}x${p.depthMm}`))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
     const tileDesignOptions=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')).flatMap(tileDesigns))].sort((a,b)=>a.localeCompare(b,'ru')):[];
@@ -84,6 +85,7 @@ export async function GET(request: Request) {
       if (heightMaxMm && (!product.heightMm || product.heightMm > heightMaxMm)) return false;
       return true;
     });
+    if(scope === "furniture" && !ids.size) matched = mergeFugaCatalogCards(matched);
     if(sort==="model3d_first")matched.sort((a,b)=>Number(Boolean(catalogModelUrl(b)))*2+Number(catalogHasModel3D(b))-Number(Boolean(catalogModelUrl(a)))*2-Number(catalogHasModel3D(a)));
     if (sort === "price_asc") matched.sort((left, right) => (left.price || Number.POSITIVE_INFINITY) - (right.price || Number.POSITIVE_INFINITY));
     if (sort === "price_desc") matched.sort((left, right) => (right.price || 0) - (left.price || 0));
@@ -93,7 +95,7 @@ export async function GET(request: Request) {
     const subtypes = navigation.categorySubtypes[type] || [];
     const start = (page - 1) * limit;
     const selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);
-    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
+    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
     return Response.json({
       products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, total: matched.length, page, limit, subtypes, ...navigation,
       brands: (scope === "furniture" ? FURNITURE_CATALOG_SOURCES : [...FURNITURE_CATALOG_SOURCES, {id:"gomoon",name:"GoMoon"}]).map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),

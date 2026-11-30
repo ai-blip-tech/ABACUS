@@ -1,0 +1,81 @@
+.lumen-designer-profile {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 630px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding: 12px clamp(20px, 6vw, 100px) clamp(44px, 6vw, 80px);
+}
+.lumen-designer-profile figure {
+  margin: 0;
+}
+.lumen-designer-profile figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #efebe4;
+}
+.lumen-designer-profile figcaption,
+.lumen-designer-original {
+  margin: 10px 0 0;
+  color: #6e6961;
+  font-size: 14px;
+}
+.lumen-designer-profile h1,
+.lumen-designer-works,
+.lumen-designer-product {
+  font-family: var(--font-cormorant-garamond), serif;
+  font-weight: 500;
+  line-height: 1.04;
+}
+.lumen-designer-profile h1 {
+  margin: 12px 0 0;
+  font-size: clamp(40px, 5.6vw, 76px);
+  overflow-wrap: anywhere;
+}
+.lumen-designer-role {
+  margin: 0;
+  color: #8f1b30;
+  font-size: 14px;
+}
+.lumen-designer-bio {
+  margin: 24px 0 16px;
+  color: #514c45;
+  line-height: 1.7;
+}
+.lumen-designer-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 13px;
+}
+.lumen-designer-sources a {
+  color: #8f1b30;
+  text-underline-offset: 3px;
+}
+.lumen-designer-works {
+  margin: 0 clamp(20px, 6vw, 100px) 14px;
+  padding-top: 24px;
+  border-top: 1px solid #d8d0c5;
+  font-size: clamp(32px, 4vw, 48px);
+}
+.lumen-designer-product {
+  margin: 12px 0 5px;
+  font-size: 24px;
+}
+.lumen-designer-product a {
+  color: inherit;
+  text-decoration: none;
+}
+.lumen-designer-product a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .lumen-designer-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lumen-designer-profile figure {
+    width: min(100%, 330px);
+  }
+}

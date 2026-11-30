@@ -16,7 +16,7 @@ async function page(path, ...expected) {
 }
 
 await page("/", 'href="/catalog/brands"', "Все производители");
-await page("/catalog/brands", 'href="/catalog/brands/fuga"');
+await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const fugaPath = "/catalog/brands/fuga";
 const fuga = await page(fugaPath, "Мебельная фабрика", "С 1991 года", "О фабрике", "Только в наличии");
 assert.ok(!fuga.includes("Современная мебель с характером"));
@@ -56,9 +56,9 @@ await page("/catalog/products/norrmobler/22052", "FUG00032", "Кресло по�
 const moriaPath = "/catalog/products/norrmobler/25619";
 const wood = await page(`${moriaPath}?variant=FSHMA01-wood`, "FUG00051", "850 × 500 × 410 мм", "Не указано поставщиком");
 const marble = await page(moriaPath, "FUG00051", "1800 × 750 × 310 мм", "Мрамор Aura");
-function retailPrice(html) {
+function retailPrice(html, product = "FUGA") {
   const amount = /<strong>([\d\s]+) ₽<\/strong>/.exec(html)?.[1];
-  assert.ok(amount, "FUGA retail price must be calculated");
+  assert.ok(amount, `${product} retail price must be calculated`);
   return Number(amount.replace(/\s/g, ""));
 }
 assert.ok(retailPrice(marble) > retailPrice(wood));
@@ -74,6 +74,30 @@ await page("/sitemap.xml", "https://roomdesign.com.ru/catalog/brands/fuga", `htt
 const photo = await request("/catalog-brand-photos/fuga/mikel-armchair-1.webp", { method: "HEAD" });
 assert.equal(photo.status, 200, "FUGA gallery asset");
 assert.match(photo.headers.get("content-type") || "", /^image\/webp/i);
+
+const nightstand = "/catalog/products/norrmobler/21808";
+const riviera = await page(nightstand, "FUG00002", "2000000078212/main/1.JPG", "Мрамор Riviera", "620 × 480 × 550 мм");
+const nightstandWood = await page(`${nightstand}?variant=FKDMS01-wood`, "FUG00261", "2000000160177/main/1.JPG", "tryProduct=32096", "520 × 480 × 550 мм", "О фабрике");
+assert.ok(retailPrice(riviera) > retailPrice(nightstandWood));
+const oldNightstand = await request("/catalog/products/norrmobler/32096", { redirect: "manual" });
+assert.equal(oldNightstand.status, 308);
+assert.equal(new URL(oldNightstand.headers.get("location"), base).pathname, nightstand);
+assert.equal(new URL(oldNightstand.headers.get("location"), base).searchParams.get("variant"), "FKDMS01-wood");
+
+const lumenBrand = "/catalog/brands/lumen-center";
+const lumen = await page(lumenBrand, "Lumen Center", "Торшеры", "Настольные светильники", "Показать ещё");
+assert.equal(cardIds(lumen).length, 9);
+await page(`${lumenBrand}?tab=about`, "Санто-Стефано-Тичино", "Дизайнеры и коллекции");
+const washingtonPath = "/catalog/products/lumen-center/washington";
+const washington = await page(washingtonPath, "WASH102L", "510 × 390 × 390 мм", "900 лм", "Жан-Мишель Вильмотт", "О фабрике", "Есть у поставщика", "Запросить");
+assert.ok(retailPrice(washington, "Lumen Center") > 0);
+await page("/catalog/brands/lumen-center/designers/jean-michel-wilmotte", "Жан-Мишель Вильмотт", washingtonPath);
+await page("/catalog/products/lumen-center/chiocciola-09", "Другие модели коллекции");
+await page("/sitemap.xml", `https://roomdesign.com.ru${lumenBrand}`, `https://roomdesign.com.ru${washingtonPath}`);
+
+const lumenPhoto = await request("/catalog-brand-photos/lumen-center/swan-wall/main.webp", { method: "HEAD" });
+assert.equal(lumenPhoto.status, 200, "Lumen Center product image");
+assert.match(lumenPhoto.headers.get("content-type") || "", /^image\/webp/i);
 
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");
 console.log("PUBLIC_CATALOG_RELEASE_SMOKE=PASSED");

@@ -134,7 +134,7 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
      <div className="rd-order-product-body">
       <p>Товар</p><h2>{product.name}</h2>
       <dl>{[
-       ['Бренд',product.brand],['Артикул',product.article],['Ш × Г × В',product.dimensions],
+       ['Бренд',product.brand],[product.articleLabel||'Артикул',product.article],['Ш × Г × В',product.dimensions],
        ['Отделка',product.finish],['Конструкция',product.construction],['Стоимость',product.price],
       ].map(([label,value])=>value?<React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>:null)}</dl>
      </div>

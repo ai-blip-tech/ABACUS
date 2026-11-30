@@ -1,51 +1,92 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {notFound} from "next/navigation";
+import {notFound,permanentRedirect} from "next/navigation";
 import {catalogHasModel3D} from "@/lib/catalog-model3d";
 import {fugaEditorialDescription} from "@/lib/fuga-editorial-description";
 import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
-import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
-import {publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
-import {catalogFactoryBaseSelection,catalogFactoryVariant,publicProductVariants} from "@/lib/public-product-variants";
+import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
+import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
+import {lumenDesignerForProduct,lumenDesignerProfile} from "@/lib/lumen-center-designers";
+import {lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
+import {publicBrandProfile} from "@/lib/public-brand-profiles";
+import {publicBrandHref,publicBrandSlug,publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
+import {publicCollectionProducts} from "@/lib/public-product-collection";
+import {catalogFactoryBaseSelection,catalogFactoryVariant,lumenProductVariants,publicProductVariants} from "@/lib/public-product-variants";
 import CatalogProductActions from "../../../catalog-product-actions";
 import CatalogProductOptions from "../../../catalog-product-options";
 import ProductPhotoSlider from "../../../product-photo-slider";
 import ProductFactoryPhotos from "../../../product-factory-photos";
 import ProductModelRequest from "../../../product-model-request";
+import CatalogProductShelf, {type ShelfProduct} from "../../../catalog-product-shelf";
+import RecentlyViewedProducts from "../../../recently-viewed-products";
 
 type PageProps={params:Promise<{source:string;id:string}>;searchParams:Promise<{from?:string|string[];variant?:string|string[]}>};
+const collectionShelfSize = 12;
+
+function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
+ return {href:publicProductHref(product),name:product.name,image:product.image,brand:product.brand,article:product.article};
+}
+
 async function productData(source:string,id:string,variantId?:string){
  const {products}=await loadFurnitureCatalog();
  const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
  if(!product)return null;
- const variant=variantId?catalogFactoryVariant(product,variantId):undefined;
- if(variantId&&!variant)return null;
- return {...product,variant,description:fugaEditorialDescription(product,products),variants:publicProductVariants(product,products,undefined,variant?.id)};
+ const local=product.source==="lumen-center"?lumenProduct(product.sourceId):undefined;
+ if(local){
+  const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
+  if(!selection)return null;
+  return {...product,article:selection.sku,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+   variants:lumenProductVariants(product,local,selection.sku)};
+ }
+ const card=fugaCatalogMember(products,product) ?? product;
+ const alias=card.sourceId!==product.sourceId;
+ const selectedId=variantId ?? (alias ? catalogFactoryBaseSelection(product) : undefined);
+ const variant=selectedId?catalogFactoryVariant(card,selectedId):undefined;
+ if(selectedId&&!variant)return null;
+ const published=variant&&fugaCatalogMember(products,card,variant.id);
+ const selected=published||card;
+ const customFinish=Boolean(variant&&!published&&fugaCatalogGroup(card));
+ return {...selected,name:card.name,variant,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
+  description:fugaEditorialDescription(selected,products),variants:publicProductVariants(card,products,undefined,variant?.id)};
 }
-export async function generateMetadata({params}:PageProps):Promise<Metadata>{const{source,id}=await params,product=await productData(source,id);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},openGraph:{title:product.name,images:[product.image],url:canonical}};}
+export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},openGraph:{title:product.name,images:[product.image],url:canonical}};}
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
  const product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);
  if(!product)notFound();
- const {variant}=product;
+ const {variant,local,selection,card,alias,customFinish}=product;
  const type=publicProductType(product),from=safeCatalogReturn(typeof query.from==="string"?query.from:undefined,product.brand);
+ if(alias){
+  const target=product.variants.current.href;
+  permanentRedirect(typeof query.from==="string"?`${target}${target.includes("?")?"&":"?"}from=${encodeURIComponent(from)}`:target);
+ }
+ const grouped=fugaCatalogGroup(card);
+ const customConfiguration=customFinish || Boolean(variant&&!grouped);
+ const selectedCatalogVariant=selection?.sku??variant?.id??(grouped?catalogFactoryBaseSelection(product):undefined);
  const upholstered=["sofa","bed","ottoman","armchair","chair","bench","bar-stool"].some(kind=>kind===type?.type)
   || /^(?:Кресло|Стул|Пуф|Банкетка)\s/i.test(product.name);
  const hasModel = catalogHasModel3D(product);
  const modelStatus = hasModel ? "Есть у поставщика" : "Не указано поставщиком";
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
- const quote = priceEur === undefined ? null : await fugaRetailQuote(priceEur);
- const priceRub = variant || priceEur !== undefined ? quote?.rubles ?? 0 : product.price;
+ const quote = selection ? await lumenRetailQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+ const priceRub = local || variant || priceEur !== undefined ? quote?.rubles ?? 0 : product.price;
  const price = priceRub > 0 ? `${priceRub.toLocaleString("ru-RU")} ₽` : "Цена по запросу";
  const photos = [...new Set([product.image, ...product.images].filter(Boolean))];
  const manufacturer = fugaProductGallery(product);
- const manufacturerPhotos = manufacturer?.images.filter(image => !photos.includes(image)) ?? [];
+ const manufacturerPhotos = (local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
+ const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
+ const designer = local && lumenDesignerProfile(lumenDesignerForProduct(local.id));
+ const collection = publicCollectionProducts(card, product.catalog);
+ const collectionHref = collection && collection.products.length > collectionShelfSize
+  ? `${publicBrandHref(product.brand)}?${new URLSearchParams({collection:collection.key})}#brand-catalog` : undefined;
+ const current = shelfProduct(card);
  const detailRows = [
-  ["Бренд",product.brand],["Артикул",product.article],["Тип",type?.name||product.subtype],
+  ["Бренд",product.brand],[customFinish?"Артикул базовой модели":"Артикул",product.article],["Тип",local?product.subtype:type?.name||product.subtype],
   ["Код фабрики",variant?.code],
-  ["Материалы",variant?undefined:product.material],["Цвет",variant?undefined:product.color],
+  ["Материалы",customConfiguration?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
+  ...(selection?.specs.map(({name,value})=>[name,value])??[]),
  ].filter(([,value]) => Boolean(value));
  const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||product.sourceId,brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!variant&&priceRub>0?{"@type":"Offer",priceCurrency:"RUB",price:priceRub,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
@@ -58,29 +99,39 @@ export default async function ProductPage({params,searchParams}:PageProps){
    <article>
     <small>{product.brand}</small>
     <h1>{product.name}</h1>
-    {product.article && <p>Артикул: <b>{product.article}</b></p>}
+    {product.article && <p>{customFinish?"Артикул базовой модели":"Артикул"}: <b>{product.article}</b></p>}
     <strong>{price}</strong>
-    <span className={!variant&&product.available?"available":"order"}>{variant?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>
-    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered}/>
-    {variant && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
+    <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>
+    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local}/>
+    {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
+    {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
     <CatalogProductActions key={product.variants.current.href}
-     product={{name:product.name,brand:product.brand,article:product.article,dimensions:product.variants.current.dimensions,
+     product={{name:product.name,brand:product.brand,article:product.article,articleLabel:customFinish?"Артикул базовой модели":undefined,dimensions:product.variants.current.dimensions,
       finish:product.variants.current.finish,construction:"",price}}
-     catalog={{source:product.source,id:product.sourceId,variant:variant?.id,image:product.image,studioId:product.id}}/>
+     catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,image:product.image,studioId:product.id}}/>
     <dl>
-     <div><dt>3D-модель</dt><dd className={hasModel?"public-model-available":"public-model-request-cell"}>
-      <span>{modelStatus}</span>
-      {!hasModel && <ProductModelRequest key={product.id} product={{name:product.name,article:product.article,source:product.source,id:product.sourceId}}/>}
+     <div><dt>3D-модель</dt><dd className="public-model-request-cell">
+      <span className={hasModel?"public-model-available":undefined}>{modelStatus}</span>
+      <ProductModelRequest key={product.variants.current.href} product={{name:product.name,article:customConfiguration?(variant?.code||product.article):product.article,source:product.source,id:product.sourceId,variant:selectedCatalogVariant}}/>
      </dd></div>
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+     {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-designer-link" href={designer.href}>{designer.name}</Link></dd></div>}
     </dl>
-    {!variant&&product.description&&<div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
+    {!customConfiguration&&product.description&&<div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
    </article>
   </section>
-  {manufacturer && manufacturerPhotos.length > 0 && <section className="public-product-photos">
-   <h2>Фотографии от FUGA</h2>
-   <p>На фотографиях фабрики отделка может отличаться от выбранного артикула. <a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a></p>
-   <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos}/>
+  {collection && <CatalogProductShelf id="product-collection" title={`Другие модели коллекции ${collection.name}`}
+   products={collection.products.slice(0,collectionShelfSize).map(shelfProduct)} moreHref={collectionHref}/>}
+  <RecentlyViewedProducts current={current}/>
+  {manufacturerPhotos.length > 0 && <section className="public-product-photos">
+   <h2>{`Фотографии от ${product.brand}`}</h2>
+   <p>На фотографиях фабрики отделка может отличаться от выбранного артикула. {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
+   <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
+  </section>}
+  {brandProfile && <section className="public-product-factory-about" aria-labelledby="product-factory-about-title">
+   <h2 id="product-factory-about-title">{`О фабрике ${product.brand}`}</h2>
+   <p>{brandProfile.aboutText}</p>
+   <Link href={`${publicBrandHref(product.brand)}?tab=about#brand-catalog`}>Подробнее о фабрике <span aria-hidden="true">→</span></Link>
   </section>}
  </main>;
 }

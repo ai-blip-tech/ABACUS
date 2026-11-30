@@ -17,15 +17,15 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const [{ brand }, search] = await Promise.all([params, searchParams]);
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) return {};
-  const { name, base, listUrl, about, query, type, sort, stock, profile } = catalog;
+  const { name, base, listUrl, about, query, type, sort, stock, collection, profile } = catalog;
   const title = profile?.metadata?.title ?? `${name}: мебель и товары | Room Design`;
   const description = profile?.metadata?.description ?? `Весь опубликованный ассортимент ${name} в каталоге Room Design.`;
-  const canonical = `https://roomdesign.com.ru${about ? base : listUrl}`;
+  const canonical = `https://roomdesign.com.ru${about || collection ? base : listUrl}`;
   return {
     title, description,
     alternates: { canonical },
     ...(profile?.metadata ? { openGraph: { title, description, url: canonical, images: [{ url: new URL(profile.hero.src, canonical).href, alt: profile.hero.alt }] } } : {}),
-    ...(query || type || sort || stock ? { robots: { index: false, follow: true } } : {}),
+    ...(query || type || sort || stock || collection ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -42,7 +42,7 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
             {facts.map(fact => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
           </dl>
           {profile?.factsSource && <p className="brand-facts-source">
-            <a href={profile.factsSource} target="_blank" rel="noreferrer">Данные о производстве — по сведениям FUGA ↗</a>
+            <a href={profile.factsSource} target="_blank" rel="noreferrer">Данные о производстве — по сведениям {name} ↗</a>
           </p>}
         </div>
         {profile && <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />}
@@ -83,7 +83,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const [{ brand }, search] = await Promise.all([params, searchParams]);
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) notFound();
-  const { name, base, profile, hero, types, query, type, sort, stock, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
+  const { name, base, profile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
   const logo = publicBrandLogo(brand);
 
   return (
@@ -127,11 +127,11 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         {about ? <BrandAbout profile={profile} name={name} count={total} /> : (
           <section className="brand-catalog" id="brand-catalog" aria-labelledby="brand-catalog-title">
             <div className="brand-catalog-heading">
-              <h2 id="brand-catalog-title">Товары {name}</h2>
+              <h2 id="brand-catalog-title">{collectionName ? `Коллекция ${collectionName}` : `Товары ${name}`}</h2>
               <p aria-live="polite">Товаров <strong>{filteredCount.toLocaleString("ru-RU")}</strong>{filteredCount !== total && ` из ${total.toLocaleString("ru-RU")}`}</p>
             </div>
             {profile?.catalogIntro && <p className="brand-catalog-intro">{profile.catalogIntro}</p>}
-            <BrandFilters {...{ base, types, sortOptions, query, type, sort, stock }} />
+            <BrandFilters {...{ base, types, sortOptions, query, type, sort, stock, collection }} />
             <BrandProductList key={listUrl} initial={chunk} listUrl={listUrl} startUrl={startUrl} />
           </section>
         )}

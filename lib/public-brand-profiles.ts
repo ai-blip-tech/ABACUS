@@ -29,10 +29,59 @@ const publicBrandLogos: Record<string, string> = {
   "norr-carpets": "/catalog-brands/norr-carpets.png",
   "seyvaa-paris": "/catalog-brands/seyvaa.svg",
   mobliberica: "/catalog-brands/mobliberica.webp",
+  "lumen-center": "/catalog-brands/lumen-center.png",
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
+const lumenAssets = "/catalog-brand-photos/lumen-center";
 const profiles: Record<string, PublicBrandProfile> = {
+  "lumen-center": {
+    officialUrl: "https://lumencenteritalia.com/en/",
+    manufacturer: "Фабрика света",
+    origin: ["Италия", "С 1976 года"],
+    intro: "Итальянские светильники для дома и общественных пространств. От настольных моделей Жан-Мишеля Вильмотта до подвесных коллекций Паоло Каппелло.",
+    hero: { src: `${lumenAssets}/washington/main.webp`, alt: "Настольный светильник Lumen Center WASHINGTON", caption: "WASHINGTON · Жан-Мишель Вильмотт" },
+    featuredSourceIds: ["washington", "mcp", "zero-s-m-l", "swan-table", "brawall-s-m-l", "flat", "odile-s-m", "take-open-air-21", "washington-wall"].map(id => `lumen-center:${id}`),
+    catalogIntro: "Выберите тип светильника, затем откройте карточку модели. Размеры, отделки, параметры света и цены зависят от артикула.",
+    metadata: {
+      title: "Светильники Lumen Center Italia | Room Design",
+      description: "Торшеры, бра, настольные, подвесные, потолочные и уличные светильники Lumen Center. Выберите размер и отделку, чтобы узнать цену и оставить заявку.",
+    },
+    aboutHeadline: "Lumen Center Italia",
+    aboutText: "Lumen Center начал работу во Франции в 1976 году под художественным руководством Жиля Дерена. В 1992 году компания перешла к итальянским владельцам. Сегодня фабрика выпускает светильники в Санто-Стефано-Тичино, рядом с Миланом.",
+    factsSource: "https://lumencenteritalia.com/en/history/",
+    aboutImage: { src: `${lumenAssets}/brand/history-torchere.webp`, alt: "Настенный светильник TORCHÉRE из истории Lumen Center" },
+    facts: [
+      { value: "Италия", label: "страна производства" },
+      { value: "1976", label: "год основания" },
+      { value: "Милан", label: "район, где работает фабрика" },
+    ],
+    aboutSections: [
+      {
+        title: "Дизайнеры и коллекции",
+        text: "Жиль Дерен создал торшер MCP в 1979 году, и модель вошла в постоянную коллекцию Музея декоративного искусства Монреаля. Для Lumen Center также работали Жан-Мишель Вильмотт, Паоло Каппелло и студия VillaTosca.",
+        links: [
+          { label: "Торшер MCP", href: "/catalog/products/lumen-center/mcp" },
+          { label: "Настольная лампа WASHINGTON", href: "/catalog/products/lumen-center/washington" },
+          { label: "Дизайнеры Lumen Center", href: "https://lumencenteritalia.com/en/designers/" },
+        ],
+      },
+      {
+        title: "Свет для интерьеров и выставок",
+        text: "Фабрика участвовала в оформлении отеля Royal Pines в японской Ураве, освещении зоны японского павильона на Expo 2015 и экспозиции Пинакотеки Амброзиана в Милане.",
+      },
+    ],
+    gallery: [
+      { src: `${lumenAssets}/brand/history-mcp.webp`, alt: "Lumen Center MCP в интерьере", title: "MCP", caption: "Торшер по проекту Жиля Дерена." },
+      { src: `${lumenAssets}/brand/history-torchere.webp`, alt: "Lumen Center TORCHÉRE в интерьере", title: "TORCHÉRE", caption: "Настенная модель Жиля Дерена." },
+      { src: `${lumenAssets}/brand/history-seaflower.webp`, alt: "Торшер Lumen Center SEAFLOWER 09", title: "SEAFLOWER 09", caption: "Модель из коллекции фабрики." },
+    ],
+    resources: [
+      { title: "История фабрики", description: "Основатели, дизайнеры и проекты Lumen Center.", href: "https://lumencenteritalia.com/en/history/" },
+      { title: "Общий каталог", description: "Коллекции и технические характеристики светильников.", href: "https://lumencenteritalia.com/en/general-catalogue/" },
+      { title: "Дизайнеры", description: "Авторы моделей Lumen Center.", href: "https://lumencenteritalia.com/en/designers/" },
+    ],
+  },
   fuga: {
     officialUrl: "https://fugamobilya.com/ru/",
     manufacturer: "Мебельная фабрика",

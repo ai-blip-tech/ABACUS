@@ -1,11 +1,13 @@
-export type FurnitureCatalogSource = "norrmobler" | "leve-home";
+import { loadLumenCenterCatalog } from "./lumen-center-source.ts";
+
+export type FurnitureCatalogSource = "norrmobler" | "leve-home" | "lumen-center";
 
 type Category = { id: string; parentId: string; name: string };
 
 export type FurnitureCatalogProduct = {
   hasModel3D?: boolean; model3dUrl?: string; id: string; sourceId: string; source: FurnitureCatalogSource; name: string; article: string;
   image: string; images: string[]; url: string; price: number; oldPrice: number; available: boolean;
-  category: string; subtype: string; color: string; material: string; brand: string;
+  category: string; subtype: string; color: string; material: string; brand: string; manufacturer?: string; collection?: string;
   widthMm: number | null; depthMm: number | null; heightMm: number | null; description: string;
   parameters: Array<{ name: string; value: string }>; _trail?: string; _updatedAt?: string;
 };
@@ -14,6 +16,7 @@ export const FURNITURE_CATALOG_SOURCES = [
   { id: "norrmobler" as const, name: "NORR Møbler", feedUrl: "https://norrmobler.ru/yml.php" },
   { id: "leve-home" as const, name: "LEVE HOME", feedUrl: "https://rom-divan.ru/xml/leve.xml" },
 ];
+type FurnitureFeedSource = (typeof FURNITURE_CATALOG_SOURCES)[number]["id"];
 
 export const NORR_ALLOWED_PRODUCT_BRANDS = ["NORR Mobler", "ROM", "NORR Carpets", "FUGA", "SEYVAA PARIS", "MOBLIBERICA"] as const;
 const normalizeBrand = (value: string) => value.toLocaleUpperCase("ru-RU").replace(/Ё/g, "Е").replace(/[^A-ZА-Я0-9]+/g, " ").trim();
@@ -40,7 +43,7 @@ const primaryProductImage = (images: string[]) => images.find((image) => /\/main
 const centimetersToMillimeters = (value?: string) => { const number = Number(String(value || "").replace(",", ".").replace(/[^\d.]/g, "")); return Number.isFinite(number) && number > 0 ? Math.round(number * 10) : null; };
 const dimensionFromSlashValue = (value: string, index: number) => centimetersToMillimeters(value.split("/")[index]);
 
-export function parseFurnitureCatalog(xml: string, source: FurnitureCatalogSource,options:{surfaceOnly?:boolean}={}): FurnitureCatalogProduct[] {
+export function parseFurnitureCatalog(xml: string, source: FurnitureFeedSource,options:{surfaceOnly?:boolean}={}): FurnitureCatalogProduct[] {
   const sourceConfig = FURNITURE_CATALOG_SOURCES.find((item) => item.id === source)!;
   const categories = new Map<string, Category>();
   for (const match of xml.matchAll(/<category\b([^>]*)>([\s\S]*?)<\/category>/gi)) {
@@ -72,7 +75,8 @@ export function parseFurnitureCatalog(xml: string, source: FurnitureCatalogSourc
       category: categories.get(categoryId)?.name || "Каталог", subtype: rawType || categories.get(categoryId)?.name || "",
       color: params["Цвет"] || params["Цвет корпуса"] || params["Ткань Цвет"] || params["Цвет столешницы"] || "",
       material: params["Материал"] || params["Материал обивки"] || params["Материал корпуса"] || params["Материал столешницы"] || "",
-      brand,
+      brand, manufacturer: params["Производитель"] || params["Бренд"] || tag(body, "vendor") || undefined,
+      collection: tag(body, "collection") || tag(body, "model") || undefined,
       widthMm: centimetersToMillimeters(params["Габаритная ширина"]) || dimensionFromSlashValue(dimensions, 0),
       depthMm: centimetersToMillimeters(params["Габаритная глубина"]) || dimensionFromSlashValue(dimensions, 1),
       heightMm: centimetersToMillimeters(params["Габаритная высота"]) || dimensionFromSlashValue(dimensions, 2),
@@ -93,9 +97,12 @@ async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[nu
 }
 
 export async function loadFurnitureCatalog() {
-  const results = await Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(loadFurnitureSource));
-  const products = results.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  const [results, local] = await Promise.all([
+    Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(loadFurnitureSource)),
+    loadLumenCenterCatalog(),
+  ]);
+  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...local];
   if (!products.length) throw new Error("No furniture feeds are available");
-  const unavailableSources = results.flatMap((result, index) => result.status === "rejected" ? [FURNITURE_CATALOG_SOURCES[index].id] : []);
+  const unavailableSources: FurnitureCatalogSource[] = results.flatMap((result, index) => result.status === "rejected" ? [FURNITURE_CATALOG_SOURCES[index].id] : []);
   return { products, unavailableSources };
 }

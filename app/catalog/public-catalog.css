@@ -154,6 +154,9 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   text-overflow: ellipsis;
   color: #282622;
 }
+.public-product-option-value--wrap {
+  white-space: normal;
+}
 .public-product-option select {
   appearance: none;
   min-width: 0;
@@ -183,11 +186,32 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   margin: 0;
   display: inline-grid;
   place-items: center;
-  min-height: 46px;
+  height: 46px;
   padding: 11px 19px;
   font: 600 13px var(--font-manrope), sans-serif;
 }
+.public-product-actions > .public-view-product:is(:hover, :focus-visible) {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
+}
+.public-product-actions > .public-view-product:focus-visible {
+  outline: 2px solid #8f1b30;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .public-product-actions > .public-view-product:is(:hover, :focus-visible) {
+    background-size: 320% 100%;
+    animation: public-interior-gradient 4s ease-in-out infinite alternate;
+  }
+}
+@keyframes public-interior-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
 .public-model-available { color: #376c51; font-weight: 600; }
+.public-product-designer-link { color: #8f1b30; text-underline-offset: 3px; }
+.public-product-designer-link:hover { color: #651422; }
 .public-model-request-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .public-model-request-button {
   padding: 6px 11px;
@@ -255,13 +279,77 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.public-product-shelf,
+.public-product-factory-about {
+  margin-inline: clamp(20px, 6vw, 100px);
+  padding-block: 26px 30px;
+  border-top: 1px solid #d8d0c5;
+}
+.public-product-shelf-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+.public-product-shelf-heading h2 {
+  margin: 0;
+  font: 400 clamp(22px, 2.65vw, 31px)/1 var(--font-cormorant-garamond), serif;
+}
+.public-product-shelf-heading a { color: #8f1b30; font-size: 13px; text-underline-offset: 3px; }
+.public-product-shelf-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(100px, 15.5vw, 155px);
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 12px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #b9ac9c transparent;
+}
+.public-product-shelf-list li {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.public-product-shelf-list a {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 9px;
+  border: 1px solid #e2dcd3;
+  background: #fffdf9;
+  color: inherit;
+  text-decoration: none;
+}
+.public-product-shelf-list a:is(:hover, :focus-visible) .public-product-shelf-model {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-product-shelf-list a:focus-visible { outline: 2px solid #8f1b30; outline-offset: -2px; }
+.public-product-shelf-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+}
+.public-product-shelf-model { margin: 8px 4px 4px; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.public-product-shelf-list small { margin: auto 4px 0; color: #6d675f; font-size: 11px; overflow-wrap: anywhere; }
 .public-product-photos { padding: 15px clamp(20px, 6vw, 100px) 46px; }
-.public-product-photos h2 {
+.public-product-photos h2,
+.public-product-factory-about h2 {
   font: 400 clamp(30px, 4vw, 46px)/1 var(--font-cormorant-garamond), serif;
   margin: 0 0 12px;
 }
 .public-product-photos p { color: #6d675f; margin: 0 0 18px; font-size: 13px; }
 .public-product-photos a { color: #8f1b30; }
+.public-product-factory-about { padding-bottom: 46px; }
+.public-product-factory-about p { max-width: 70ch; margin: 0 0 16px; color: #625d55; line-height: 1.65; }
+.public-product-factory-about a { color: #8f1b30; font-size: 13px; text-underline-offset: 3px; }
 .public-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .public-photo-grid img {
   display: block;

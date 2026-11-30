@@ -12,9 +12,10 @@ type Props = {
   type: string;
   sort: string;
   stock: boolean;
+  collection: string;
 };
 
-export default function BrandFilters({ base, types, sortOptions, query, type, sort, stock }: Props) {
+export default function BrandFilters({ base, types, sortOptions, query, type, sort, stock, collection }: Props) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -36,7 +37,7 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
     clearTimeout(timer.current);
     const data = new FormData(form);
     const params = new URLSearchParams();
-    for (const field of ["q", "type", "sort", "stock"]) {
+    for (const field of ["q", "type", "sort", "stock", "collection"]) {
       const value = String(data.get(field) ?? "").trim();
       if (value) params.set(field, value);
     }
@@ -56,6 +57,7 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
         apply(event.currentTarget);
       }}
     >
+      {collection && <input type="hidden" name="collection" value={collection} />}
       <label className="brand-filter-search">
         <span>Поиск по каталогу фабрики</span>
         <span className="brand-filter-icon">

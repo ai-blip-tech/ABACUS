@@ -4,6 +4,10 @@ import { matchesCatalogType } from "./catalog-filter";
 import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price";
+import { mergeFugaCatalogCards } from "./fuga-catalog-groups";
+import { lumenProductTypes } from "./lumen-center-catalog";
+import { lumenProduct } from "./lumen-center-source";
+import { publicProductCollection } from "./public-product-collection";
 
 const pageSize = 9;
 export const sortOptions = [
@@ -44,6 +48,12 @@ const brandData = cache(async (slug: string) => {
 });
 
 function brandTypes(items: FurnitureCatalogProduct[]) {
+  if (items[0]?.source === "lumen-center") {
+    const available = new Set(items.map(item => item.subtype));
+    return Object.entries(lumenProductTypes).filter(([, entry]) => available.has(entry.label))
+      .map(([type, { label: name }]) => ({ type: `light-${type}`, name }))
+      .sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
+  }
   const types = publicBrandTypes(items).map(({ type, name }) => ({ type: type as string, name: typeLabels[type] || name }));
   if (types.some(({ type }) => tableTypes.includes(type))) types.push({ type: "tables", name: "Столы" });
   return types.sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
@@ -54,8 +64,9 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
   const acceptedTypes = type === "tables" ? tableTypes : [type];
   return items.filter(product => {
     if (stock && !product.available) return false;
-    if (type && !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || ""))) return false;
-    const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype].join(" "));
+    const local = product.source === "lumen-center" ? lumenProduct(product.sourceId) : undefined;
+    if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || "")))) return false;
+    const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? [])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
 }
@@ -82,7 +93,7 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     name: product.name,
     image: product.image,
     available: product.available,
-    type: publicProductType(product)?.name || "",
+    type: product.source === "lumen-center" ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,
     price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",
@@ -101,7 +112,10 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const sort = typeof search.sort === "string" && sortOptions.some(option => option.value === search.sort) ? search.sort : "";
   const stock = search.stock === "1";
   const about = search.tab === "about";
-  const filtered = sortProducts(filterProducts(items, query, type, stock), sort, profile?.featuredSourceIds);
+  const collection = typeof search.collection === "string" ? search.collection.slice(0, 256) : "";
+  const collectionItems = collection ? items.filter(product => publicProductCollection(product)?.key === collection) : items;
+  const collectionName = collection && collectionItems[0] ? publicProductCollection(collectionItems[0])?.name : undefined;
+  const filtered = sortProducts(mergeFugaCatalogCards(filterProducts(collectionItems, query, type, stock)), sort, profile?.featuredSourceIds);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const requestedPage = typeof search.page === "string" && /^[1-9]\d*$/.test(search.page) ? Number(search.page) : 1;
   if (!about && requestedPage > pages) return null;
@@ -113,6 +127,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
     if (type) filters.set("type", type);
     if (sort) filters.set("sort", sort);
     if (stock) filters.set("stock", "1");
+    if (collection) filters.set("collection", collection);
     if (target > 1) filters.set("page", String(target));
     if (aboutTab) filters.set("tab", "about");
     return filters.size ? `${base}?${filters}` : base;
@@ -124,9 +139,9 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
     nextHref: page < pages ? listHref(page + 1) : null,
   };
   return {
-    name, base, profile, types, query, type, sort, stock, about, listUrl, chunk,
+    name, base, profile, types, query, type, sort, stock, collection, collectionName, about, listUrl, chunk,
     startUrl: listHref(1), aboutUrl: listHref(page, true),
-    total: items.length, filteredCount: filtered.length,
+    total: mergeFugaCatalogCards(items).length, filteredCount: filtered.length,
     hero: profile?.hero ?? items.find(product => product.image),
   };
 }

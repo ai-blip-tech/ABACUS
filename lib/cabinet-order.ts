@@ -18,6 +18,7 @@ export type CabinetOrderProduct = {
   construction: string;
   price: string;
   article?: string;
+  articleLabel?: string;
   brand?: string;
 };
 
