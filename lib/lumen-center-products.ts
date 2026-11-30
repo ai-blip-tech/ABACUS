@@ -10,7 +10,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/torchere/factory-1.webp",
       "/catalog-brand-photos/lumen-center/torchere/factory-2.webp"
     ],
-    "description": "TORCHÉRE из коллекции Lumen Center.",
+    "description": "В 1984 году Жиль Дерен перенёс образ старинного факела в современный интерьер. TORCHÉRE закрепляется на стене, от которой свет отражается и рассеивается по комнате. От прежнего образа у Lumen Center остался вытянутый силуэт и узнаваемый вечерний эффект: свет словно поднимается от одной точки.",
     "official": "https://lumencenteritalia.com/en/prodotto/torchere/",
     "variants": [
       {
@@ -34,6 +34,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2845 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Крепление к стене, питание от розетки у пола"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
           }
         ]
       },
@@ -58,6 +70,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2845 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Крепление к стене, питание от розетки у пола"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
           }
         ]
       },
@@ -82,11 +106,26 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2845 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Крепление к стене, питание от розетки у пола"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Torchere.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Torchere.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/torchere-1.pdf"
+    }
   },
   {
     "id": "trylon",
@@ -97,7 +136,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/trylon/factory-1.webp",
       "/catalog-brand-photos/lumen-center/trylon/factory-2.webp"
     ],
-    "description": "TRYLON из коллекции Lumen Center.",
+    "description": "Жиль Дерен спроектировал TRYLON в 1987 году. От привычного бра он оставил тонкий треугольный силуэт, похожий на короткий штрих на стене. В этом светильнике Lumen Center особенно выразителен контраст: строгую границу корпуса смягчает свет вокруг него.",
     "official": "https://lumencenteritalia.com/en/prodotto/trylon/",
     "variants": [
       {
@@ -121,6 +160,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -145,6 +188,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -169,11 +216,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Trylon.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Trylon.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Trylon.zip"
+    }
   },
   {
     "id": "mcp",
@@ -185,7 +239,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/mcp/factory-2.webp",
       "/catalog-brand-photos/lumen-center/mcp/factory-3.webp"
     ],
-    "description": "Торшер Жиля Дерена, созданный в 1979 году. Модель входит в постоянную коллекцию Музея декоративного искусства Монреаля.",
+    "description": "В 1979 году Жиль Дерен посвятил торшер MCP французскому архитектору Пьеру Шаро. Это посвящение чувствуется в самой форме: ясные линии и окрашенный алюминий напоминают о времени, когда индустриальные материалы стали частью домашнего интерьера. Сегодня MCP остаётся одной из моделей, с которых стоит начать знакомство с Lumen Center.",
     "official": "https://lumencenteritalia.com/en/prodotto/mcp/",
     "variants": [
       {
@@ -209,6 +263,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -233,6 +291,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -248,7 +310,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/eagle/factory-1.webp",
       "/catalog-brand-photos/lumen-center/eagle/factory-2.webp"
     ],
-    "description": "EAGLE из коллекции Lumen Center.",
+    "description": "В 1984 году Жиль Дерен превратил размах орлиных крыльев в линию настенного светильника. У EAGLE от этого образа остался сам жест: широкий, лёгкий силуэт и свет, который поднимается по стене. Так ранняя модель Lumen Center сохраняет сходство с птицей, не повторяя ни одной буквальной детали.",
     "official": "https://lumencenteritalia.com/en/prodotto/eagle/",
     "variants": [
       {
@@ -272,6 +334,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -296,6 +362,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -320,6 +390,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -339,7 +413,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/mja/factory-5.webp",
       "/catalog-brand-photos/lumen-center/mja/factory-6.webp"
     ],
-    "description": "MJA из коллекции Lumen Center.",
+    "description": "В 1930 году Жак Адне построил MJA на встрече двух форм: строгого основания и округлого подвижного отражателя. Латунная настольная лампа напоминает небольшую архитектурную модель, в которой всё подчинено одному движению света. Сегодня этот ранний проект французского дизайнера выпускает итальянская Lumen Center.",
     "official": "https://lumencenteritalia.com/en/prodotto/mja/",
     "variants": [
       {
@@ -351,6 +425,14 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -363,6 +445,14 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -375,6 +465,14 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -387,11 +485,22 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-MJA.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-MJA.zip",
+    "documents": {
+      "photometry": "https://lumencenteritalia.com/wp-content/uploads/2023/07/MJA.zip"
+    }
   },
   {
     "id": "diane",
@@ -403,34 +512,68 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/diane/factory-2.webp",
       "/catalog-brand-photos/lumen-center/diane/factory-3.webp"
     ],
-    "description": "DIANE из коллекции Lumen Center.",
+    "description": "В 1932 году Жак Адне спроектировал DIANE так, словно остановил солнце на линии горизонта. Между двумя латунными опорами он поместил подвижный сферический отражатель, а внизу оставил строгую геометрию основания. В коллекции итальянской Lumen Center эта настольная лампа сохраняет лёгкость раннего модернизма.",
     "official": "https://lumencenteritalia.com/en/prodotto/diane/",
     "variants": [
       {
         "sku": "DIA102",
-        "finish": "Чёрный матовый",
+        "finish": "Чёрный матовый · мрамор Verde Alpi",
         "size": "320 × 160 × 290 мм (Ш × Г × В)",
-        "light": "Вкл./выкл.",
+        "light": "Выключатель на основании",
         "specs": [
           {
             "name": "Управление",
-            "value": "Вкл./выкл."
+            "value": "Выключатель на основании"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
       {
         "sku": "DIA150",
-        "finish": "Хром",
+        "finish": "Хром · мрамор Nero Marquina",
         "size": "320 × 160 × 290 мм (Ш × Г × В)",
-        "light": "",
-        "specs": []
+        "light": "Выключатель на основании",
+        "specs": [
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Управление",
+            "value": "Выключатель на основании"
+          }
+        ]
       },
       {
         "sku": "DIA154",
-        "finish": "Золото 24K",
+        "finish": "Золото 24K · белый каррарский мрамор",
         "size": "320 × 160 × 290 мм (Ш × Г × В)",
-        "light": "",
-        "specs": []
+        "light": "Выключатель на основании",
+        "specs": [
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E14"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Управление",
+            "value": "Выключатель на основании"
+          }
+        ]
       }
     ]
   },
@@ -445,51 +588,123 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/quadro/factory-3.webp",
       "/catalog-brand-photos/lumen-center/quadro/factory-4.webp"
     ],
-    "description": "QUADRO из коллекции Lumen Center.",
+    "description": "Жак Адне спроектировал QUADRO в 1929 году. Спустя десятилетия к этому рисунку вернулся Жиль Дерен, художественный руководитель Lumen Center. Настольный светильник и сегодня узнаётся по строгой геометрии: в ней осталась сдержанность эпохи, когда привычные предметы заново переосмысливали средствами архитектуры.",
     "official": "https://lumencenteritalia.com/en/prodotto/quadro/",
     "variants": [
       {
         "sku": "QUADL102V7",
-        "finish": "Чёрный матовый",
+        "finish": "Чёрный матовый · мрамор Verde Alpi",
         "size": "600 × 110 × 580 мм (Ш × Г × В)",
-        "light": "Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на основании",
         "specs": [
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на основании"
           },
           {
             "name": "Световой поток",
             "value": "2000 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "8 × 2 Вт (16 Вт суммарно)"
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь и мрамор"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
       {
         "sku": "QUADL150N7",
-        "finish": "Хром",
+        "finish": "Хром · мрамор Nero Marquina",
         "size": "600 × 110 × 580 мм (Ш × Г × В)",
-        "light": "2700 К",
+        "light": "2700 К · Кнопочный диммер на основании",
         "specs": [
           {
             "name": "Цветовая температура",
             "value": "2700 К"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "8 × 2 Вт (16 Вт суммарно)"
+          },
+          {
+            "name": "Световой поток",
+            "value": "2000 лм"
+          },
+          {
+            "name": "Управление",
+            "value": "Кнопочный диммер на основании"
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь и мрамор"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
       {
         "sku": "QUADL154B7",
-        "finish": "Золото 24K",
+        "finish": "Золото 24K · белый каррарский мрамор",
         "size": "600 × 110 × 580 мм (Ш × Г × В)",
-        "light": "2700 К",
+        "light": "2700 К · Кнопочный диммер на основании",
         "specs": [
           {
             "name": "Цветовая температура",
             "value": "2700 К"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "8 × 2 Вт (16 Вт суммарно)"
+          },
+          {
+            "name": "Световой поток",
+            "value": "2000 лм"
+          },
+          {
+            "name": "Управление",
+            "value": "Кнопочный диммер на основании"
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь и мрамор"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-QUADRO.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-QUADRO.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-QUADRO.zip",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/QUADRO.pdf"
+    }
   },
   {
     "id": "washington",
@@ -502,14 +717,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/washington/factory-2.webp",
       "/catalog-brand-photos/lumen-center/washington/factory-3.webp"
     ],
-    "description": "Настольная модель Жан-Мишеля Вильмотта с поворотным плафоном. Яркость регулируется кнопочным диммером.",
+    "description": "В 1983 году французский архитектор Жан-Мишель Вильмотт придумал WASHINGTON для посольства Франции в Вашингтоне. Сегодня эта настольная лампа входит в коллекцию итальянской фабрики Lumen Center. В её силуэте легко узнать руку архитектора: строгий цилиндр и тонкий поворотный отражатель. Стоит чуть наклонить его, и свет ложится точно туда, где раскрыта книга.",
     "official": "https://lumencenteritalia.com/en/prodotto/washington/",
     "variants": [
       {
         "sku": "WASH102L",
         "finish": "Чёрный матовый",
         "size": "510 × 390 × 390 мм (Ш × Г × В)",
-        "light": "2700 К · Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на кабеле",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -517,7 +732,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на кабеле"
           },
           {
             "name": "Мощность",
@@ -526,6 +741,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий и латунь"
           }
         ]
       },
@@ -533,7 +756,7 @@ const products: LumenProduct[] = [
         "sku": "WASH150L",
         "finish": "Хром",
         "size": "510 × 390 × 390 мм (Ш × Г × В)",
-        "light": "2700 К · Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на кабеле",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -541,7 +764,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на кабеле"
           },
           {
             "name": "Мощность",
@@ -550,6 +773,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий и латунь"
           }
         ]
       },
@@ -557,7 +788,7 @@ const products: LumenProduct[] = [
         "sku": "WASH151L",
         "finish": "Сатинированное золото",
         "size": "510 × 390 × 390 мм (Ш × Г × В)",
-        "light": "2700 К · Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на кабеле",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -565,7 +796,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на кабеле"
           },
           {
             "name": "Мощность",
@@ -574,11 +805,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий и латунь"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-WASHINGTON-COLLECTION.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-WASHINGTON-COLLECTION.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/WASHINGTON.pdf"
+    }
   },
   {
     "id": "washington-40-anniversary",
@@ -591,14 +833,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/washington-40-anniversary/factory-2.webp",
       "/catalog-brand-photos/lumen-center/washington-40-anniversary/factory-3.webp"
     ],
-    "description": "Лимитированное исполнение настольной лампы WASHINGTON. В прайсе указаны сатинированный чёрный никель и шлифованная медь.",
+    "description": "К сорокалетию WASHINGTON фабрика Lumen Center вернулась к лампе, созданной Жан-Мишелем Вильмоттом для французского посольства. В юбилейной серии появились две отделки: шлифованная медь привносит тёплый отблеск, сатинированный чёрный никель подчёркивает строгую линию. Сам силуэт, по которому узнают модель 1983 года, остался прежним.",
     "official": "https://lumencenteritalia.com/en/prodotto/washington/",
     "variants": [
       {
         "sku": "WASH158L",
-        "finish": "Сатинированный чёрный никель",
+        "finish": "Чёрный сатинированный никель",
         "size": "510 × 390 × 390 мм (Ш × Г × В)",
-        "light": "2700 К · Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на кабеле",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -606,7 +848,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на кабеле"
           },
           {
             "name": "Мощность",
@@ -615,14 +857,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий и латунь"
           }
         ]
       },
       {
         "sku": "WASH163L",
-        "finish": "Шлифованная медь",
+        "finish": "Брашированная медь",
         "size": "510 × 390 × 390 мм (Ш × Г × В)",
-        "light": "2700 К · Кнопочный диммер",
+        "light": "2700 К · Кнопочный диммер на кабеле",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -630,7 +880,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на кабеле"
           },
           {
             "name": "Мощность",
@@ -639,11 +889,23 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий и латунь"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-WASHINGTON-COLLECTION.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-WASHINGTON-COLLECTION.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/WASHINGTON.pdf"
+    },
+    "descriptionNote": "По данным фабрики, в серии изготовлено по 40 экземпляров каждой отделки."
   },
   {
     "id": "blum",
@@ -654,7 +916,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/blum/factory-1.webp",
       "/catalog-brand-photos/lumen-center/blum/factory-2.webp"
     ],
-    "description": "BLUM из коллекции Lumen Center.",
+    "description": "В 1997 году Бернар Брусс придумал для BLUM силуэт, в котором можно увидеть и каплю воды, и ещё не раскрывшийся цветок. У металлического бра Lumen Center почти нет лишних линий. Именно поэтому знакомая природная форма здесь остаётся намёком, а не превращается в орнамент.",
     "official": "https://lumencenteritalia.com/en/prodotto/blum/",
     "variants": [
       {
@@ -678,6 +940,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -702,6 +968,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -726,6 +996,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -744,7 +1018,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/orbit/factory-4.webp",
       "/catalog-brand-photos/lumen-center/orbit/factory-5.webp"
     ],
-    "description": "ORBIT из коллекции Lumen Center.",
+    "description": "В 1981 году Кевин Грей спроектировал настольную лампу ORBIT. В её силуэте линии, сфера и полусфера сходятся так, будто один элемент только что описал дугу вокруг другого. Эта работа из коллекции Lumen Center переносит в интерьер ощущение движения, хотя сама лампа неподвижна.",
     "official": "https://lumencenteritalia.com/en/prodotto/orbit/",
     "variants": [
       {
@@ -768,6 +1042,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -792,6 +1070,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -816,6 +1098,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -831,7 +1117,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/victory/factory-1.webp",
       "/catalog-brand-photos/lumen-center/victory/factory-2.webp"
     ],
-    "description": "VICTORY из коллекции Lumen Center.",
+    "description": "В 1984 году дизайнер, работавший под именем Artoff, сделал букву V основой торшера VICTORY. Фабрика сравнивает силуэт с древним победным трофеем. В современной комнате эта отсылка почти незаметна: сначала видишь лёгкую латунную конструкцию и плафон, который можно повернуть вслед за светом.",
     "official": "https://lumencenteritalia.com/en/prodotto/victory/",
     "variants": [
       {
@@ -855,6 +1141,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -879,6 +1169,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -903,11 +1197,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Victory.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Victory.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/VICTORY-1.pdf"
+    }
   },
   {
     "id": "tmb-02",
@@ -919,14 +1220,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/tmb-02/factory-1.webp",
       "/catalog-brand-photos/lumen-center/tmb-02/factory-2.webp"
     ],
-    "description": "TMB 02 из коллекции Lumen Center.",
+    "description": "На небольшом вечернем столе TMB 02 особенно хороша в отделке, которую хочется рассмотреть вблизи: металл ловит свет и сам становится частью композиции. Латунь и сталь дают настольной лампе Lumen Center строгий, но тёплый характер, а яркость можно менять прямо на корпусе.",
     "official": "https://lumencenteritalia.com/en/prodotto/tmb-02/",
     "variants": [
       {
         "sku": "TMB02152",
         "finish": "Сатинированная латунь",
         "size": "240 × 170 × 460 мм (Ш × Г × В)",
-        "light": "3000 К",
+        "light": "3000 К · Диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -939,6 +1240,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Диммер на корпусе"
           }
         ]
       },
@@ -946,7 +1255,7 @@ const products: LumenProduct[] = [
         "sku": "TMB02175",
         "finish": "Окраска под бронзу",
         "size": "240 × 170 × 460 мм (Ш × Г × В)",
-        "light": "3000 К",
+        "light": "3000 К · Диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -959,6 +1268,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Диммер на корпусе"
           }
         ]
       }
@@ -975,14 +1292,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/tmb-11/factory-1.webp",
       "/catalog-brand-photos/lumen-center/tmb-11/factory-2.webp"
     ],
-    "description": "TMB 11 из коллекции Lumen Center.",
+    "description": "У TMB 11 два источника света, и даже в полумраке этот торшер не теряет своей формы. Латунь даёт тёплый отблеск рядом со строгим металлом, а яркость можно менять прямо на корпусе. В этом светильнике Lumen Center вечерний свет и отделка работают вместе.",
     "official": "",
     "variants": [
       {
         "sku": "TMB11152",
         "finish": "Сатинированная латунь",
         "size": "410 × 260 × 1750 мм (Ш × Г × В)",
-        "light": "3000 К",
+        "light": "3000 К · Диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -990,11 +1307,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "34 Вт+15 Вт"
+            "value": "34 Вт + 15 Вт"
           },
           {
             "name": "Световой поток",
             "value": "4100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Диммер на корпусе"
           }
         ]
       },
@@ -1002,7 +1327,7 @@ const products: LumenProduct[] = [
         "sku": "TMB11175",
         "finish": "Окраска под бронзу",
         "size": "410 × 260 × 1750 мм (Ш × Г × В)",
-        "light": "3000 К",
+        "light": "3000 К · Диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1010,11 +1335,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "34 Вт+15 Вт"
+            "value": "34 Вт + 15 Вт"
           },
           {
             "name": "Световой поток",
             "value": "4100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Диммер на корпусе"
           }
         ]
       }
@@ -1031,14 +1364,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/grus/factory-3.webp",
       "/catalog-brand-photos/lumen-center/grus/factory-4.webp"
     ],
-    "description": "Торшер GRUS с чёрным металлическим корпусом и тканевым абажуром. Цвет абажура можно выбрать в комплектации.",
+    "description": "В тонкой стойке GRUS легко увидеть журавля перед взлётом. Альберто Саджа и Валерио Соммелла собрали форму из наклонов, шарнира и натянутого металлического троса. Тканевый рассеиватель смягчает этот точный рисунок, и у скульптурного торшера Lumen Center появляется домашний характер.",
     "official": "https://lumencenteritalia.com/en/prodotto/grus/",
     "variants": [
       {
         "sku": "GRU103BC",
         "finish": "Белый текстиль",
         "size": "Вылет 2200 мм · высота до 2300 мм · абажур Ø 600 мм",
-        "light": "3 × E27 · ножной диммер",
+        "light": "Ножной диммер, при совместимых лампах",
         "specs": [
           {
             "name": "Корпус",
@@ -1046,7 +1379,15 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Ножной диммер"
+            "value": "Ножной диммер, при совместимых лампах"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "3 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -1054,7 +1395,7 @@ const products: LumenProduct[] = [
         "sku": "GRU103R",
         "finish": "Винно-красный текстиль",
         "size": "Вылет 2200 мм · высота до 2300 мм · абажур Ø 600 мм",
-        "light": "3 × E27 · ножной диммер",
+        "light": "Ножной диммер, при совместимых лампах",
         "specs": [
           {
             "name": "Корпус",
@@ -1062,7 +1403,15 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Ножной диммер"
+            "value": "Ножной диммер, при совместимых лампах"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "3 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -1070,7 +1419,7 @@ const products: LumenProduct[] = [
         "sku": "GRU103M",
         "finish": "Мятный текстиль",
         "size": "Вылет 2200 мм · высота до 2300 мм · абажур Ø 600 мм",
-        "light": "3 × E27 · ножной диммер",
+        "light": "Ножной диммер, при совместимых лампах",
         "specs": [
           {
             "name": "Корпус",
@@ -1078,7 +1427,15 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Ножной диммер"
+            "value": "Ножной диммер, при совместимых лампах"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "3 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
@@ -1096,14 +1453,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/skylines-s-p/factory-2.webp",
       "/catalog-brand-photos/lumen-center/skylines-s-p/factory-3.webp"
     ],
-    "description": "SKYLINES S&P из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У SKYLINES S&P металлическая линия заканчивается стеклянным цветком. На просвете у Pyrex хорошо видны грани, и эта небольшая деталь собирает на себе внимание. Потолочная модель AHLUX позволяет выбрать высоту, чтобы стеклянный акцент оказался именно там, где нужен свет.",
     "official": "",
     "variants": [
       {
         "sku": "SKY36103S",
         "finish": "Чёрный FT",
         "size": "Корпус 860 × 180 мм · общая высота 3500 мм",
-        "light": "2700 К · DALI",
+        "light": "2700 К · DALI / Push",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1111,7 +1468,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "DALI"
+            "value": "DALI / Push"
           },
           {
             "name": "Мощность",
@@ -1120,6 +1477,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1127,7 +1488,7 @@ const products: LumenProduct[] = [
         "sku": "SKY36103S30",
         "finish": "Чёрный FT",
         "size": "Корпус 860 × 180 мм · общая высота 3500 мм",
-        "light": "3000 К · DALI",
+        "light": "3000 К · DALI / Push",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1135,7 +1496,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "DALI"
+            "value": "DALI / Push"
           },
           {
             "name": "Мощность",
@@ -1144,6 +1505,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1151,7 +1516,7 @@ const products: LumenProduct[] = [
         "sku": "SKY36103M",
         "finish": "Чёрный FT",
         "size": "Корпус 1320 × 240 мм · общая высота 3500 мм",
-        "light": "2700 К · DALI",
+        "light": "2700 К · DALI / Push",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1159,7 +1524,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "DALI"
+            "value": "DALI / Push"
           },
           {
             "name": "Мощность",
@@ -1168,6 +1533,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1175,7 +1544,7 @@ const products: LumenProduct[] = [
         "sku": "SKY36103M30",
         "finish": "Чёрный FT",
         "size": "Корпус 1320 × 240 мм · общая высота 3500 мм",
-        "light": "3000 К · DALI",
+        "light": "3000 К · DALI / Push",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1183,7 +1552,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "DALI"
+            "value": "DALI / Push"
           },
           {
             "name": "Мощность",
@@ -1192,6 +1561,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -1207,7 +1580,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/skylines-suspension/factory-1.webp",
       "/catalog-brand-photos/lumen-center/skylines-suspension/factory-2.webp"
     ],
-    "description": "Подвесной металлический светильник со стеклянным рассеивателем Pyrex в форме цветка.",
+    "description": "У подвесного SKYLINES на конце тонкой линии словно раскрывается стеклянный цветок. В этом светильнике AHLUX латунная деталь добавляет тёплый тон рядом с прозрачным Pyrex. Несколько таких подвесов можно развести по высоте, чтобы каждый цветок читался отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/skylines-suspension/",
     "variants": [
       {
@@ -1231,6 +1604,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1255,6 +1632,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1279,6 +1660,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1303,11 +1688,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-skylines-sospensione.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-skylines-sospensione.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/SKYLINES-SUSasta-1.pdf"
+    }
   },
   {
     "id": "seaflower",
@@ -1318,7 +1710,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/seaflower/factory-1.webp",
       "/catalog-brand-photos/lumen-center/seaflower/factory-2.webp"
     ],
-    "description": "SEAFLOWER 09 из коллекции Lumen Center.",
+    "description": "Lumen Center связывает появление SEAFLOWER с проектом для миланской Библиотеки Амброзиана в 2015 году. В нынешнем торшере тонкий металл встречается с мрамором Verde Alpi. Поворотный источник позволяет направить свет на страницу, а тёмно-зелёный камень придаёт лёгкому силуэту вес.",
     "official": "https://lumencenteritalia.com/en/prodotto/seaflower-09/",
     "variants": [
       {
@@ -1342,6 +1734,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1000 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "56°"
           }
         ]
       }
@@ -1358,7 +1758,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/luxsi-09/factory-1.webp",
       "/catalog-brand-photos/lumen-center/luxsi-09/factory-2.webp"
     ],
-    "description": "LUXSI 09 из коллекции Lumen Center.",
+    "description": "LUXSI 09 сосредотачивает вечер вокруг того, чем вы заняты: книги, альбома или чертежа. Световая головка направляется на нужный участок, а строгость стойки оставляет заметным именно свет. За лаконичным обликом этого торшера AHLUX скрывается продуманная лампа для чтения.",
     "official": "https://lumencenteritalia.com/en/prodotto/luxsi-09/",
     "variants": [
       {
@@ -1382,6 +1782,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "43°"
           }
         ]
       },
@@ -1406,6 +1814,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "43°"
           }
         ]
       }
@@ -1421,14 +1837,14 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/luxsi-11/factory-1.webp"
     ],
-    "description": "LUXSI 11 из коллекции Lumen Center.",
+    "description": "Стойка LUXSI 11 слегка изгибается кверху, и этот изгиб продолжается в направлении света. Высоту можно изменить, головку наклонить, а мраморное основание удерживает лёгкую на вид конструкцию. Белая Каррара здесь работает наравне с металлом, задавая итальянскому торшеру его характер.",
     "official": "https://lumencenteritalia.com/en/prodotto/luxsi-11/",
     "variants": [
       {
         "sku": "LUX11103",
         "finish": "Чёрный FT · B",
         "size": "Высота 2150–2950 мм · основание Ø 415 мм",
-        "light": "Ножной диммер",
+        "light": "2700 К · Ножной диммер",
         "specs": [
           {
             "name": "Управление",
@@ -1441,6 +1857,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "45°"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 К"
+          },
+          {
+            "name": "Материал",
+            "value": "Белый каррарский мрамор в основании"
           }
         ]
       },
@@ -1453,6 +1885,14 @@ const products: LumenProduct[] = [
           {
             "name": "Цветовая температура",
             "value": "2700 К"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "45°"
           }
         ]
       }
@@ -1468,7 +1908,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/chiocciola-02/factory-1.webp"
     ],
-    "description": "CHIOCCIOLA 02 из коллекции Lumen Center.",
+    "description": "У CHIOCCIOLA 02 есть любимый масштаб: лист бумаги, разворот книги, небольшая работа, которую хочется закончить при хорошем свете. Шарнир позволяет наклонить световую головку, а круглое основание собирает силуэт, как точка в конце строки. Настольный светильник придумала студия AHLUX для Lumen Center.",
     "official": "https://lumencenteritalia.com/en/prodotto/chiocciola-02/",
     "variants": [
       {
@@ -1492,6 +1932,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1000 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "56°"
           }
         ]
       },
@@ -1516,6 +1964,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1000 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "56°"
           }
         ]
       }
@@ -1533,7 +1989,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/chiocciola-09/factory-2.webp",
       "/catalog-brand-photos/lumen-center/chiocciola-09/factory-3.webp"
     ],
-    "description": "CHIOCCIOLA 09 из коллекции Lumen Center.",
+    "description": "С CHIOCCIOLA 09 можно дочитать главу, не включая свет во всей комнате. Направление луча меняется вместе с наклоном головки, а яркость регулируется ногой. У торшера AHLUX для Lumen Center спокойное сочетание металла и дерева: достаточно выразительное днём и ненавязчивое вечером.",
     "official": "https://lumencenteritalia.com/en/prodotto/chiocciola-09/",
     "variants": [
       {
@@ -1557,6 +2013,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "50°"
           }
         ]
       },
@@ -1581,11 +2045,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "50°"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Chiocciola-09-3d.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Chiocciola-09-3d.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/CHIOCCIOLA09.pdf"
+    }
   },
   {
     "id": "chiocciola-11",
@@ -1598,14 +2073,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/chiocciola-11/factory-2.webp",
       "/catalog-brand-photos/lumen-center/chiocciola-11/factory-3.webp"
     ],
-    "description": "CHIOCCIOLA 11 из коллекции Lumen Center.",
+    "description": "В CHIOCCIOLA 11 студия AHLUX соединила тонкую телескопическую стойку, орех и колёса из белого каррарского мрамора. За лёгким силуэтом скрывается подвижный свет: можно менять наклон и переводить луч с одной части комнаты на другую. Каррарский камень придаёт этой вещи характер итальянского предметного дизайна.",
     "official": "https://lumencenteritalia.com/en/prodotto/chiocciola-11/",
     "variants": [
       {
         "sku": "CHIO11103",
         "finish": "Чёрный FT",
         "size": "Высота 2100–2900 мм · основание 150 × 500 мм",
-        "light": "Ножной диммер",
+        "light": "2700 К · Ножной диммер",
         "specs": [
           {
             "name": "Управление",
@@ -1618,6 +2093,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "45°"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 К"
+          },
+          {
+            "name": "Материал",
+            "value": "Белый каррарский мрамор в основании"
           }
         ]
       },
@@ -1630,6 +2121,14 @@ const products: LumenProduct[] = [
           {
             "name": "Цветовая температура",
             "value": "2700 К"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "45°"
           }
         ]
       }
@@ -1645,7 +2144,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/kiron/factory-1.webp",
       "/catalog-brand-photos/lumen-center/kiron/factory-2.webp"
     ],
-    "description": "KIRON из коллекции Lumen Center.",
+    "description": "У KIRON тонкая металлическая штанга тянется вперёд, словно торшер на мгновение ожил. Деревянная конструкция опирается на два колеса из белого каррарского мрамора. Студия AHLUX сравнивает этот силуэт с кентавром, несущим свет. Итальянский камень придаёт этой почти подвижной фигуре вес.",
     "official": "https://lumencenteritalia.com/en/prodotto/kiron/",
     "variants": [
       {
@@ -1669,6 +2168,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">97"
+          },
+          {
+            "name": "Угол светового пучка",
+            "value": "45°"
+          },
+          {
+            "name": "Материал",
+            "value": "Дуб и белый каррарский мрамор"
           }
         ]
       }
@@ -1687,14 +2198,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/astolfo/factory-3.webp",
       "/catalog-brand-photos/lumen-center/astolfo/factory-4.webp"
     ],
-    "description": "ASTOLFO из коллекции Lumen Center.",
+    "description": "У ASTOLFO два света. Один идёт вдоль чёрной стойки, другой появляется за массивным основанием из итальянского ореха. Амедео Кавалькини оставил дереву вес и фактуру, а алюминию отдал тонкую линию. Так торшер Lumen Center освещает пространство вокруг себя, оставаясь в нём почти графическим знаком.",
     "official": "https://lumencenteritalia.com/en/prodotto/astolfo/",
     "variants": [
       {
         "sku": "AST11LN",
         "finish": "Чёрный алюминий · массив ореха",
         "size": "2020 × 245 × 1430 мм (Ш × Г × В)",
-        "light": "3000 К · Кнопочный диммер",
+        "light": "3000 К · Кнопочный диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1702,20 +2213,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на корпусе"
           },
           {
             "name": "Мощность",
-            "value": "36 Вт+24 Вт"
+            "value": "36 Вт + 24 Вт"
           },
           {
             "name": "Световой поток",
             "value": "5400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Чёрный анодированный алюминий, массив ореха"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Astolfo.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Astolfo.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ASTOLFO-1.pdf"
+    }
   },
   {
     "id": "astolfo-ht",
@@ -1727,14 +2249,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/astolfo-ht/factory-1.webp",
       "/catalog-brand-photos/lumen-center/astolfo-ht/factory-2.webp"
     ],
-    "description": "ASTOLFO HT из коллекции Lumen Center.",
+    "description": "В ASTOLFO HT наклон световой стойки меняется простым движением: для неё в основании предусмотрено несколько положений. Тёмный алюминий на фоне дуба похож на штрих тушью по тёплой бумаге. В этом торшере Lumen Center даже положение корпуса становится частью светового рисунка.",
     "official": "https://lumencenteritalia.com/en/prodotto/astolfo-ht/",
     "variants": [
       {
         "sku": "AST11LRHT",
         "finish": "Чёрный алюминий · дуб",
         "size": "2020 × 245 × 1430 мм (Ш × Г × В)",
-        "light": "3000 К · Кнопочный диммер",
+        "light": "3000 К · Кнопочный диммер на корпусе",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -1742,7 +2264,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Кнопочный диммер"
+            "value": "Кнопочный диммер на корпусе"
           },
           {
             "name": "Мощность",
@@ -1751,11 +2273,23 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3240 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Чёрный анодированный алюминий, дуб"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Astolfo-HT.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Astolfo-HT.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ASTOLFO-HT.pdf",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ASTOLFO-HT-1.pdf"
+    }
   },
   {
     "id": "morgana",
@@ -1767,7 +2301,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/morgana/factory-1.webp",
       "/catalog-brand-photos/lumen-center/morgana/factory-2.webp"
     ],
-    "description": "MORGANA из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "MORGANA похожа на длинный штрих, проведённый в воздухе. В этом подвесе Амедео Кавалькини направление света можно выбрать при монтаже: на поверхность под лампой или вверх, к потолку. Та же линия становится то ясным светом над столом, то мягким отражённым свечением.",
     "official": "",
     "variants": [
       {
@@ -1791,6 +2325,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1815,6 +2353,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1839,6 +2381,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1863,6 +2409,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1887,6 +2437,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1911,6 +2465,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1935,6 +2493,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1959,6 +2521,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -1983,6 +2549,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2007,6 +2577,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2031,6 +2605,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2055,6 +2633,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2079,6 +2661,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2103,6 +2689,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2127,6 +2717,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2151,6 +2745,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2175,6 +2773,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2199,10 +2801,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-MORGANA.zip",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/MORGANA.pdf"
+    }
   },
   {
     "id": "sibylla",
@@ -2215,22 +2825,38 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/sibylla/factory-2.webp",
       "/catalog-brand-photos/lumen-center/sibylla/factory-3.webp"
     ],
-    "description": "SIBYLLA из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "Днём SIBYLLA читается в интерьере как тонкая линия, а вечером её свет может менять настроение комнаты. Подвес Амедео Кавалькини можно поднимать и опускать, а яркость и оттенок белого света регулируются по Bluetooth. Один и тот же светильник играет по-разному над столом во время работы и после неё.",
     "official": "",
     "variants": [
       {
         "sku": "SIB33S172",
         "finish": "Натуральный анодированный алюминий",
         "size": "Длина 1430 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "24 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2238,15 +2864,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33S174",
         "finish": "Чёрный анодированный алюминий",
         "size": "Длина 1430 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "24 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2254,15 +2896,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33S177",
         "finish": "Золото шампань",
         "size": "Длина 1430 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "24 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2270,15 +2928,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33M172",
         "finish": "Натуральный анодированный алюминий",
         "size": "Длина 1790 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "30 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2286,15 +2960,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33M174",
         "finish": "Чёрный анодированный алюминий",
         "size": "Длина 1790 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "30 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2302,15 +2992,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33M177",
         "finish": "Золото шампань",
         "size": "Длина 1790 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "30 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2318,15 +3024,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33L172",
         "finish": "Натуральный анодированный алюминий",
         "size": "Длина 2090 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "36 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2334,15 +3056,31 @@ const products: LumenProduct[] = [
         "sku": "SIB33L174",
         "finish": "Чёрный анодированный алюминий",
         "size": "Длина 2090 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "36 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2350,19 +3088,38 @@ const products: LumenProduct[] = [
         "sku": "SIB33L177",
         "finish": "Золото шампань",
         "size": "Длина 2090 мм · подвес до 2000 мм",
-        "light": "2700 К",
+        "light": "2700–6300 К · Bluetooth · Dynamic White Control",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "2700 К"
+            "value": "2700–6300 К"
           },
           {
             "name": "Мощность",
             "value": "36 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Управление",
+            "value": "Bluetooth · Dynamic White Control"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/SIBYLLA.pdf"
+    }
   },
   {
     "id": "outline",
@@ -2374,18 +3131,18 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/outline/factory-2.webp",
       "/catalog-brand-photos/lumen-center/outline/factory-3.webp"
     ],
-    "description": "OUTLINE из коллекции Lumen Center.",
+    "description": "Франческо Мурано заставляет смотреть не только на OUTLINE, но и на стену вокруг него. Тонкий корпус отступает на второй план, а отражённый свет напоминает след от чиркнувшей спички. У Lumen Center есть исполнение с белым светом и вариант с красным акцентом: именно свет здесь меняет рисунок.",
     "official": "https://lumencenteritalia.com/en/prodotto/outline/",
     "variants": [
       {
         "sku": "OUT172103",
         "finish": "Алюминий · чёрный",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "3000 К · Вкл./выкл. · OUT172103",
+        "light": "3000 К · белый + красный",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "3000 К"
+            "value": "3000 К (белый свет)"
           },
           {
             "name": "Управление",
@@ -2393,11 +3150,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "12 Вт"
+            "value": "Белый 12 Вт + красный 1 Вт"
           },
           {
             "name": "Световой поток",
-            "value": "1560 лм"
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2405,11 +3174,11 @@ const products: LumenProduct[] = [
         "sku": "OUT172105",
         "finish": "Алюминий · белый",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "3000 К · Вкл./выкл. · OUT172105",
+        "light": "3000 К · белый + красный",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "3000 К"
+            "value": "3000 К (белый свет)"
           },
           {
             "name": "Управление",
@@ -2417,11 +3186,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "12 Вт"
+            "value": "Белый 12 Вт + красный 1 Вт"
           },
           {
             "name": "Световой поток",
-            "value": "1560 лм"
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2429,11 +3210,11 @@ const products: LumenProduct[] = [
         "sku": "OUT172103W",
         "finish": "Алюминий · чёрный",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "3000 К · Вкл./выкл. · OUT172103W",
+        "light": "3000 К · только белый",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "3000 К"
+            "value": "3000 К (белый свет)"
           },
           {
             "name": "Управление",
@@ -2441,11 +3222,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "12 Вт"
+            "value": "Белый 12 Вт"
           },
           {
             "name": "Световой поток",
-            "value": "1560 лм"
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -2453,11 +3246,11 @@ const products: LumenProduct[] = [
         "sku": "OUT172105W",
         "finish": "Алюминий · белый",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "3000 К · Вкл./выкл. · OUT172105W",
+        "light": "3000 К · только белый",
         "specs": [
           {
             "name": "Цветовая температура",
-            "value": "3000 К"
+            "value": "3000 К (белый свет)"
           },
           {
             "name": "Управление",
@@ -2465,40 +3258,103 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "12 Вт"
+            "value": "Белый 12 Вт"
           },
           {
             "name": "Световой поток",
-            "value": "1560 лм"
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
       {
         "sku": "OUT177103W",
-        "finish": "Золото шампань · бронза",
+        "finish": "Золото шампань · чёрный",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "Вкл./выкл.",
+        "light": "3000 К · только белый",
         "specs": [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К (белый свет)"
+          },
+          {
+            "name": "Мощность",
+            "value": "Белый 12 Вт"
+          },
+          {
+            "name": "Световой поток",
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
       {
         "sku": "OUT177105W",
-        "finish": "Чёрный",
+        "finish": "Золото шампань · белый",
         "size": "210 × 40 × 1050 мм (Ш × Г × В)",
-        "light": "Вкл./выкл.",
+        "light": "3000 К · только белый",
         "specs": [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К (белый свет)"
+          },
+          {
+            "name": "Мощность",
+            "value": "Белый 12 Вт"
+          },
+          {
+            "name": "Световой поток",
+            "value": "1560 лм (белый свет)"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-OUTLINE.3dm.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-OUTLINE.3dm.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-OUTLINE.3dm.zip"
+    }
   },
   {
     "id": "flat",
@@ -2513,7 +3369,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/flat/factory-4.webp",
       "/catalog-brand-photos/lumen-center/flat/factory-5.webp"
     ],
-    "description": "FLAT из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У FLAT световые точки вытянуты в ряд, словно студия VillaTosca провела одну длинную линию над столом. Свет идёт в двух направлениях, выделяя поверхность под подвесом и не оставляя потолок в тени. Этот ритм узнаваем у всей линейки FLAT итальянской Lumen Center.",
     "official": "",
     "variants": [
       {
@@ -2537,6 +3393,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2250 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2561,6 +3421,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2250 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2585,6 +3449,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2250 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2609,6 +3477,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2633,6 +3505,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2657,6 +3533,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2681,6 +3561,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2850 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2705,6 +3589,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2850 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2729,6 +3617,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2850 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2753,6 +3645,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2777,6 +3673,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2801,6 +3701,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2825,6 +3729,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2849,6 +3757,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2873,6 +3785,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2897,6 +3813,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2921,6 +3841,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -2945,6 +3869,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -2960,7 +3888,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/flat-ring/factory-1.webp",
       "/catalog-brand-photos/lumen-center/flat-ring/factory-2.webp"
     ],
-    "description": "FLAT RING из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У FLAT RING световые точки обходят круг, оставляя середину свободной. Снизу видно, как из повторяющегося ритма складывается цельный подвес, а свет работает и вверх, и вниз. VillaTosca использует простую геометрию, которую хочется рассмотреть с разных мест за столом.",
     "official": "",
     "variants": [
       {
@@ -2984,6 +3912,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3008,6 +3940,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3032,6 +3968,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3056,6 +3996,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1890 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3080,6 +4024,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1890 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3104,6 +4052,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1890 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3128,6 +4080,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3152,6 +4108,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3176,6 +4136,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3420 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3200,6 +4164,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3224,6 +4192,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3248,6 +4220,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3272,6 +4248,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3296,6 +4276,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3320,6 +4304,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3344,6 +4332,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3368,6 +4360,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3392,6 +4388,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -3409,7 +4409,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/flat-saturn/factory-3.webp",
       "/catalog-brand-photos/lumen-center/flat-saturn/factory-4.webp"
     ],
-    "description": "FLAT SATURN из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У FLAT SATURN несколько колец встречаются в одном подвесе. Когда на него смотришь из разных точек комнаты, круги меняют взаимное положение и композиция каждый раз выглядит чуть иначе. Направленный и отражённый свет дают этой работе VillaTosca ту же глубину, что и её геометрия.",
     "official": "",
     "variants": [
       {
@@ -3433,6 +4433,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3457,6 +4461,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3481,6 +4489,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3505,6 +4517,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5670 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3529,6 +4545,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5670 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3553,6 +4573,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5670 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3577,6 +4601,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "10170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3601,6 +4629,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "10170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3625,6 +4657,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "10170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3649,6 +4685,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3673,6 +4713,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3697,6 +4741,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3721,6 +4769,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3745,6 +4797,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3769,6 +4825,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "11900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3793,6 +4853,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "13323 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3817,6 +4881,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "13323 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -3841,6 +4909,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "13323 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -3856,7 +4928,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/planets-08/factory-1.webp",
       "/catalog-brand-photos/lumen-center/planets-08/factory-2.webp"
     ],
-    "description": "PLANETS 08 из коллекции Lumen Center.",
+    "description": "В PLANETS 08 восемь сфер из опалового стекла образуют лёгкое созвездие. Латунная конструкция держит рисунок, но главным остаётся белый свет шаров. В этом подвесе Jamo Associates для Lumen Center интересно разглядывать не только сами сферы, но и свободное пространство между ними.",
     "official": "https://lumencenteritalia.com/en/prodotto/planets-08/",
     "variants": [
       {
@@ -3884,7 +4956,8 @@ const products: LumenProduct[] = [
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/Planet-8.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/Planet-8.zip",
+    "descriptionNote": "Восемь ламп E14 приобретаются отдельно. Возможность диммирования зависит от выбранных ламп."
   },
   {
     "id": "planets-13",
@@ -3897,7 +4970,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/planets-13/factory-2.webp",
       "/catalog-brand-photos/lumen-center/planets-13/factory-3.webp"
     ],
-    "description": "PLANETS 13 из коллекции Lumen Center.",
+    "description": "У PLANETS 13 тринадцать опаловых сфер собираются в насыщенный световой рисунок. С разных сторон группы перекрывают друг друга, и привычная люстра начинает восприниматься как объёмная композиция. Латунь удерживает общую геометрию, оставляя свету роль главного материала.",
     "official": "https://lumencenteritalia.com/en/prodotto/planets-13/",
     "variants": [
       {
@@ -3925,7 +4998,8 @@ const products: LumenProduct[] = [
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/Planet-13.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/Planet-13.zip",
+    "descriptionNote": "Тринадцать ламп E14 приобретаются отдельно. Возможность диммирования зависит от выбранных ламп."
   },
   {
     "id": "odile-21",
@@ -3937,7 +5011,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/odile-21/factory-1.webp",
       "/catalog-brand-photos/lumen-center/odile-21/factory-2.webp"
     ],
-    "description": "ODILE 21 из коллекции Lumen Center.",
+    "description": "В ODILE 21 Паоло Каппелло оставил бра простую, легко узнаваемую форму. Поворот к цвету меняет настроение: сдержанный тон растворяет светильник на стене, насыщенный делает его частью рисунка комнаты. Металлический корпус и точёный алюминиевый плафон сохраняют ясный силуэт в обоих случаях.",
     "official": "https://lumencenteritalia.com/en/prodotto/odile-21/",
     "variants": [
       {
@@ -3951,8 +5025,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -3967,8 +5045,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -3983,8 +5065,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -3999,8 +5085,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4015,8 +5105,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4031,8 +5125,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4047,13 +5145,20 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-ODILE-FAMILY-1.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-ODILE-FAMILY-1.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ODILE-PARETE.pdf"
+    }
   },
   {
     "id": "odile-s-m",
@@ -4066,7 +5171,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/odile-s-m/factory-2.webp",
       "/catalog-brand-photos/lumen-center/odile-s-m/factory-3.webp"
     ],
-    "description": "Модель Паоло Каппелло с плафоном из точёного алюминия. Два диаметра и несколько цветов.",
+    "description": "Над столом ODILE напоминает цветовую ноту, которую можно оставить одну или повторить. Паоло Каппелло выбрал для плафона точёный алюминий и простую форму, которую легко узнать и в светлом, и в насыщенном цвете. Несколько подвесов Lumen Center позволяют варьировать эту тему, как мотив в комнате.",
     "official": "https://lumencenteritalia.com/en/prodotto/odile-s-m/",
     "variants": [
       {
@@ -4080,8 +5185,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4096,8 +5205,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4112,8 +5225,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4128,8 +5245,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4144,8 +5265,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4160,8 +5285,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4176,8 +5305,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4192,8 +5325,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4208,8 +5345,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4224,8 +5365,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4240,8 +5385,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4256,8 +5405,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4272,8 +5425,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -4288,13 +5445,20 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-ODILE-FAMILY.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-ODILE-FAMILY.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ODILE_2025.pdf"
+    }
   },
   {
     "id": "zero-s-m-l",
@@ -4308,7 +5472,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-s-m-l/factory-3.webp",
       "/catalog-brand-photos/lumen-center/zero-s-m-l/factory-4.webp"
     ],
-    "description": "Подвесной светильник из точёного алюминия. Размер, оттенок света и драйвер зависят от артикула.",
+    "description": "Подвесной ZERO Паоло Каппелло опускает световой круг в пространство комнаты. Днём заметен тонкий контур точёного алюминия, вечером взгляд переходит к свету под ним. Подвес работает в одиночку, а в группе несколько кругов разного масштаба задают собственный ритм.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-s-m-l/",
     "variants": [
       {
@@ -4332,6 +5496,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4356,6 +5528,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4380,6 +5560,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4404,6 +5592,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4428,6 +5624,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4452,6 +5656,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4476,6 +5688,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4500,6 +5720,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4524,6 +5752,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4548,6 +5784,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4572,6 +5816,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4596,6 +5848,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4620,6 +5880,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4644,6 +5912,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4668,6 +5944,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4692,6 +5976,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4716,6 +6008,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4740,6 +6040,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4764,6 +6072,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4788,6 +6104,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4812,6 +6136,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4836,6 +6168,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4860,6 +6200,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4884,6 +6232,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -4908,6 +6264,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4932,6 +6296,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4956,6 +6328,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -4980,6 +6360,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5004,6 +6392,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5028,6 +6424,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5052,6 +6456,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5076,6 +6488,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5100,6 +6520,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5124,6 +6552,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5148,6 +6584,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5172,6 +6616,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5196,6 +6648,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5220,6 +6680,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5244,6 +6712,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5268,6 +6744,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5292,6 +6776,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5316,6 +6808,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5340,6 +6840,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5364,6 +6872,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5388,6 +6904,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5412,6 +6936,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5436,6 +6968,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5460,6 +7000,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5484,6 +7032,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5508,6 +7064,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5532,6 +7096,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5556,6 +7128,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5580,6 +7160,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5604,6 +7192,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5628,6 +7224,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5652,6 +7256,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5676,6 +7288,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5700,6 +7320,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5724,6 +7352,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5748,6 +7384,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -5772,6 +7416,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5796,6 +7448,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5820,6 +7480,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5844,6 +7512,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5868,6 +7544,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5892,6 +7576,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3456 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5916,6 +7608,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5940,6 +7640,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5964,6 +7672,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -5988,6 +7704,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6012,6 +7736,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6036,11 +7768,22 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/zero-family-suspension-3d.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/zero-family-suspension-3d.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/ZERO-S-M-L.pdf"
+    }
   },
   {
     "id": "zero-40-50-60-80",
@@ -6054,7 +7797,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-40-50-60-80/factory-3.webp",
       "/catalog-brand-photos/lumen-center/zero-40-50-60-80/factory-4.webp"
     ],
-    "description": "Потолочное исполнение серии ZERO. Диаметр, отделку и параметры света можно выбрать в карточке.",
+    "description": "В потолочном ZERO круг держится почти у самой плоскости потолка. Точёный алюминиевый корпус очерчивает границу света, не добавляя лишних деталей. У Паоло Каппелло эта простая форма может быть тихой частью интерьера или заметным акцентом: всё решают масштаб и отделка.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-30-40-50-60-80/",
     "variants": [
       {
@@ -6078,6 +7821,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6102,6 +7853,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6126,6 +7885,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6150,6 +7917,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6174,6 +7949,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6198,6 +7981,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6222,6 +8013,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6246,6 +8045,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6270,6 +8077,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6294,6 +8109,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6318,6 +8141,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6342,6 +8173,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6366,6 +8205,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6390,6 +8237,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6414,6 +8269,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6438,6 +8301,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6462,6 +8333,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6486,6 +8365,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6510,6 +8397,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6534,6 +8429,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6558,6 +8461,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6582,6 +8493,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6606,6 +8525,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6630,6 +8557,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "100–240 В"
           }
         ]
       },
@@ -6654,6 +8589,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6678,6 +8621,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6702,6 +8653,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6726,6 +8685,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6750,6 +8717,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6774,6 +8749,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6798,6 +8781,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6822,6 +8813,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6846,6 +8845,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6870,6 +8877,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6894,6 +8909,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6918,6 +8941,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -6942,6 +8973,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6966,6 +9005,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -6990,6 +9037,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7014,6 +9069,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7038,6 +9101,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7062,6 +9133,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7086,6 +9165,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7110,6 +9197,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7134,6 +9229,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7158,6 +9261,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7182,6 +9293,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7206,6 +9325,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7230,6 +9357,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7254,6 +9389,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7278,6 +9421,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7302,6 +9453,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7326,6 +9485,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7350,6 +9517,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7374,6 +9549,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7398,6 +9581,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7422,6 +9613,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7446,6 +9645,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7470,6 +9677,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7494,6 +9709,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7518,6 +9741,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7542,6 +9773,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7566,6 +9805,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7590,6 +9837,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7614,6 +9869,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7638,6 +9901,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7662,6 +9933,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7686,6 +9965,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7710,6 +9997,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7734,6 +10029,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7758,6 +10061,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7782,6 +10093,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -7806,6 +10125,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7830,6 +10157,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7854,6 +10189,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7878,6 +10221,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7902,6 +10253,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7926,6 +10285,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7950,6 +10317,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7974,6 +10349,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -7998,6 +10381,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8022,6 +10413,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8046,6 +10445,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8070,6 +10477,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8094,6 +10509,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8118,6 +10541,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8142,6 +10573,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8166,6 +10605,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8190,6 +10637,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8214,6 +10669,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8238,6 +10701,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8262,6 +10733,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8286,6 +10765,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8310,6 +10797,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8334,6 +10829,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8358,6 +10861,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8382,6 +10893,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8406,6 +10925,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8430,6 +10957,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8454,6 +10989,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8478,6 +11021,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8502,6 +11053,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8526,6 +11085,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8550,6 +11117,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8574,6 +11149,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8598,6 +11181,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8622,6 +11213,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8646,6 +11245,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -8670,6 +11277,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8694,6 +11309,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8718,6 +11341,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8742,6 +11373,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8766,6 +11405,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8790,6 +11437,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8814,6 +11469,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8838,6 +11501,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8862,6 +11533,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8886,6 +11565,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8910,6 +11597,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -8934,6 +11629,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       }
@@ -8951,7 +11654,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-02/factory-2.webp",
       "/catalog-brand-photos/lumen-center/zero-02/factory-3.webp"
     ],
-    "description": "ZERO 02 из коллекции Lumen Center.",
+    "description": "ZERO 02 оставляет в поле зрения спокойный круг и тонкую опору. В настольном светильнике Паоло Каппелло яркость меняется у основания, поэтому один и тот же предмет легко переходит от рабочего света к вечернему. Лаконичная геометрия серии Lumen Center от этого не теряет выразительности.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-02/",
     "variants": [
       {
@@ -8975,6 +11678,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -8999,6 +11706,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9023,6 +11734,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9047,6 +11762,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9071,6 +11790,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9095,6 +11818,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9119,6 +11846,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9143,6 +11874,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9167,6 +11902,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9191,6 +11930,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9215,6 +11958,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9239,6 +11986,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -9255,7 +12006,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-09/factory-1.webp",
       "/catalog-brand-photos/lumen-center/zero-09/factory-2.webp"
     ],
-    "description": "ZERO 09 из коллекции Lumen Center.",
+    "description": "Есть свет, который хочется приблизить к книге, пока остальная комната остаётся в полумраке. У торшера ZERO 09 высоту можно менять, а яркость регулируется ногой. Паоло Каппелло оставил читающему эту свободу, сохранив чистый круг, по которому узнают серию ZERO.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-09/",
     "variants": [
       {
@@ -9279,6 +12030,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9303,6 +12058,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1150 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9327,6 +12086,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9351,6 +12114,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -9367,7 +12134,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-11/factory-1.webp",
       "/catalog-brand-photos/lumen-center/zero-11/factory-2.webp"
     ],
-    "description": "ZERO 11 из коллекции Lumen Center.",
+    "description": "Изогнутая стойка ZERO 11 уводит свет от основания туда, где он нужен. У световой точки меняются и высота, и вылет. Благодаря этому круг Паоло Каппелло может оказаться над креслом или ближе к центру комнаты, а сам торшер Lumen Center не приходится переставлять.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-11/",
     "variants": [
       {
@@ -9391,6 +12158,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9415,6 +12186,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2020 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9439,6 +12214,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9463,6 +12242,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -9478,7 +12261,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/sumo-s-m-l/factory-1.webp"
     ],
-    "description": "SUMO S-M-L из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У SUMO поверхность напоминает лёд: даже до включения света заметна её мелкая фактура. Вечером рассеиватель становится светящимся объёмом, а плотная на вид форма кажется легче. Подвесы VillaTosca для Lumen Center можно сочетать, сохраняя общий рисунок материала.",
     "official": "https://lumencenteritalia.com/en/prodotto/sumo-s-m-l/",
     "variants": [
       {
@@ -9492,8 +12275,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9508,8 +12295,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9524,8 +12315,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
@@ -9541,7 +12336,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/icelight-20-60/factory-1.webp"
     ],
-    "description": "ICELIGHT 20-60 из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У ICELIGHT белая сфера выглядит прохладной, словно её поверхность бережёт дневной свет. Включённый подвес открывает вторую сторону этого образа: опаловый корпус превращается в цельный светящийся объём. В серии VillaTosca для Lumen Center можно сочетать сферы разного масштаба.",
     "official": "https://lumencenteritalia.com/en/prodotto/ice-light-20-30-45-60/",
     "variants": [
       {
@@ -9555,8 +12350,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9571,8 +12370,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9587,8 +12390,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9603,13 +12410,20 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3d-icelight.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3d-icelight.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2024/01/ICELIGHT-20-30-45-60.pdf"
+    }
   },
   {
     "id": "fullmoon-20-60",
@@ -9620,7 +12434,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/fullmoon-20-60/factory-1.webp"
     ],
-    "description": "FULLMOON 20-60 из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "FULLMOON выглядит так, будто в комнате оставили висеть белую луну. Матовая сфера студии VillaTosca заметна днём, но вечером форма особенно цельная: свет читается по всему объёму. Один подвес сохраняет простоту, а несколько сфер разного масштаба образуют собственное созвездие.",
     "official": "",
     "variants": [
       {
@@ -9634,8 +12448,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9650,8 +12468,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9666,8 +12488,12 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       },
@@ -9682,12 +12508,19 @@ const products: LumenProduct[] = [
             "value": "По лампе"
           },
           {
-            "name": "Цоколь",
-            "value": "E27"
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3D-FULLMOON.zip"
+    }
   },
   {
     "id": "take-plus-bt",
@@ -9700,7 +12533,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/take-plus-bt/factory-2.webp",
       "/catalog-brand-photos/lumen-center/take-plus-bt/factory-3.webp"
     ],
-    "description": "TAKE PLUS BT из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У торшера TAKÉ PLUS BT свет поднимается по вертикали, складываясь из отдельных секций. Этот ритм остаётся видимым даже при приглушённой яркости, когда в комнате хочется оставить только один источник. В линейке Lumen Center такой напольный светильник работает как самостоятельная световая скульптура.",
     "official": "",
     "variants": [
       {
@@ -9724,6 +12557,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9748,6 +12585,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9772,6 +12613,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9796,6 +12641,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9820,6 +12669,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9844,10 +12697,17 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/Take-Plus-BT.zip"
+    }
   },
   {
     "id": "take-plus-s3-s6",
@@ -9860,7 +12720,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/take-plus-s3-s6/factory-2.webp",
       "/catalog-brand-photos/lumen-center/take-plus-s3-s6/factory-3.webp"
     ],
-    "description": "TAKE PLUS S3-S6 из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "В подвесном TAKÉ PLUS световые секции выстроены в линию. Наклон можно менять при установке, и от этого зависит, будет ли линия спокойной горизонталью или заметным диагональным жестом. Опаловый материал собирает свет в мягкое белое свечение, не скрывая ритм секций.",
     "official": "https://lumencenteritalia.com/en/prodotto/take-plus-s3-s4-s5-s6/",
     "variants": [
       {
@@ -9884,6 +12744,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9908,6 +12772,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9928,6 +12796,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9948,6 +12820,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9972,6 +12848,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -9996,6 +12876,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10016,6 +12900,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10036,6 +12924,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10060,6 +12952,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10084,6 +12980,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10104,6 +13004,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10124,6 +13028,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10148,6 +13056,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10172,6 +13084,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10192,6 +13108,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10212,6 +13132,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -10228,7 +13152,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/take-plus-bt-s-p/factory-1.webp",
       "/catalog-brand-photos/lumen-center/take-plus-bt-s-p/factory-2.webp"
     ],
-    "description": "TAKE PLUS BT S&P из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "TAKÉ PLUS BT S&P выглядит как световая ось, которую в комнате провели между потолком и полом. Последовательность модулей придаёт вертикали ритм. У этой модели Lumen Center важен не только сам свет, но и расстояние, которое он зрительно связывает.",
     "official": "",
     "variants": [
       {
@@ -10252,6 +13176,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10276,6 +13204,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10300,6 +13232,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10324,6 +13260,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10348,6 +13288,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -10372,6 +13316,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -10387,7 +13335,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/take-open-air-03-10-11/factory-1.webp",
       "/catalog-brand-photos/lumen-center/take-open-air-03-10-11/factory-2.webp"
     ],
-    "description": "TAKE OPEN AIR 03-10-11 из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "В сумерках TAKÉ OPEN AIR появляется между растениями светлой вертикалью. Уличные модели Lumen Center можно собрать в ряд вдоль дорожки или оставить поодиночке там, где саду нужен световой ориентир. Для каждого исполнения способ крепления выбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/take-open-air-03-10-11/",
     "variants": [
       {
@@ -10399,6 +13347,22 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Напольная установка. Основание BOUTB или грунтовый крепёж BUOTP приобретаются отдельно."
+          },
+          {
+            "name": "Комплектация",
+            "value": "Светильник. Лампа и крепёж приобретаются отдельно."
           }
         ]
       },
@@ -10411,6 +13375,22 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Напольная установка. Основание BOUTB или грунтовый крепёж BUOTP приобретаются отдельно."
+          },
+          {
+            "name": "Комплектация",
+            "value": "Светильник. Лампа и крепёж приобретаются отдельно."
           }
         ]
       },
@@ -10423,11 +13403,32 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Напольная установка. Основание BOUTB или грунтовый крепёж BUOTP приобретаются отдельно."
+          },
+          {
+            "name": "Комплектация",
+            "value": "Светильник. Лампа и крепёж приобретаются отдельно."
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/take-03-10-11-3d.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/take-03-10-11-3d.zip",
+    "compatibleProducts": [
+      "base-mobile",
+      "picket",
+      "cable-4-10mt"
+    ]
   },
   {
     "id": "take-open-air-21",
@@ -10438,7 +13439,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/take-open-air-21/factory-1.webp"
     ],
-    "description": "TAKE OPEN AIR 21 из коллекции Lumen Center.",
+    "description": "TAKÉ OPEN AIR 21 продолжает тему садового света уже на фасаде. Вместо стойки среди растений здесь световой акцент связан с плоскостью стены. Настенная модель Lumen Center помогает обозначить вход или край террасы, сохраняя общую интонацию уличной коллекции.",
     "official": "https://lumencenteritalia.com/en/prodotto/take-open-air-21/",
     "variants": [
       {
@@ -10450,6 +13451,18 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "По лампе"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Лампы",
+            "value": "Приобретаются отдельно"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Настенный монтаж"
           }
         ]
       }
@@ -10466,14 +13479,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/tob-line/factory-1.webp",
       "/catalog-brand-photos/lumen-center/tob-line/factory-2.webp"
     ],
-    "description": "Подвесная модель с прямым корпусом. Потолочная чашка и драйвер заказываются отдельно.",
+    "description": "У TØB LINE гладкая латунная трубка выглядит как тонкая черта, поставленная в воздухе вертикально. На ней нет рельефа, поэтому взгляд задерживается на поверхности металла и на свете внизу. Для этого подвеса Lumen Center отдельно подбирают совместимую потолочную чашку с драйвером.",
     "official": "https://lumencenteritalia.com/en/prodotto/tob/",
     "variants": [
       {
         "sku": "TB30L15027",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10481,11 +13494,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10493,7 +13526,7 @@ const products: LumenProduct[] = [
         "sku": "TB30L15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10501,11 +13534,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10513,7 +13566,7 @@ const products: LumenProduct[] = [
         "sku": "TB30L15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10521,11 +13574,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10533,7 +13606,7 @@ const products: LumenProduct[] = [
         "sku": "TB30L150",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10541,11 +13614,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10553,7 +13646,7 @@ const products: LumenProduct[] = [
         "sku": "TB30L153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10561,11 +13654,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10573,7 +13686,7 @@ const products: LumenProduct[] = [
         "sku": "TB30L157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10581,11 +13694,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10593,7 +13726,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L15027",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10601,11 +13734,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10613,7 +13766,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10621,11 +13774,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10633,7 +13806,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10641,11 +13814,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10653,7 +13846,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L150",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10661,11 +13854,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10673,7 +13886,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10681,11 +13894,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10693,7 +13926,7 @@ const products: LumenProduct[] = [
         "sku": "TB50L157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10701,11 +13934,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10713,7 +13966,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L15027",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10721,11 +13974,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10733,7 +14006,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10741,11 +14014,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10753,7 +14046,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10761,11 +14054,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10773,7 +14086,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L150",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10781,11 +14094,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10793,7 +14126,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10801,11 +14134,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10813,7 +14166,7 @@ const products: LumenProduct[] = [
         "sku": "TB80L157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10821,16 +14174,44 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "ros-dri",
+      "ros-in-dri-recessed",
+      "ros-multi-dri-3-6"
+    ]
   },
   {
     "id": "tob-stripes",
@@ -10842,14 +14223,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/tob-stripes/factory-1.webp",
       "/catalog-brand-photos/lumen-center/tob-stripes/factory-2.webp"
     ],
-    "description": "Подвесной светильник серии TØB. Потолочная чашка и драйвер заказываются отдельно.",
+    "description": "На TØB STRIPES свет дня задерживается в продольных бороздках. Благодаря этому даже узкая латунная трубка кажется объёмной, хотя её силуэт остаётся предельно простым. Этот подвес Lumen Center можно использовать в композиции; совместимая чашка с драйвером приобретается отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/tob/",
     "variants": [
       {
         "sku": "TB30S15027",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10857,11 +14238,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10869,7 +14270,7 @@ const products: LumenProduct[] = [
         "sku": "TB30S15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10877,11 +14278,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10889,7 +14310,7 @@ const products: LumenProduct[] = [
         "sku": "TB30S15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10897,11 +14318,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10909,7 +14350,7 @@ const products: LumenProduct[] = [
         "sku": "TB30S150",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10917,11 +14358,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10929,7 +14390,7 @@ const products: LumenProduct[] = [
         "sku": "TB30S153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10937,11 +14398,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10949,7 +14430,7 @@ const products: LumenProduct[] = [
         "sku": "TB30S157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10957,11 +14438,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10969,7 +14470,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S15027",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10977,11 +14478,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -10989,7 +14510,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -10997,11 +14518,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11009,7 +14550,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11017,11 +14558,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11029,7 +14590,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S150",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11037,11 +14598,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11049,7 +14630,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11057,11 +14638,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11069,7 +14670,7 @@ const products: LumenProduct[] = [
         "sku": "TB50S157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11077,11 +14678,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11089,7 +14710,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S15027",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11097,11 +14718,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11109,7 +14750,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11117,11 +14758,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11129,7 +14790,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11137,11 +14798,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11149,7 +14830,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S150",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11157,11 +14838,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11169,7 +14870,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11177,11 +14878,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11189,7 +14910,7 @@ const products: LumenProduct[] = [
         "sku": "TB80S157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11197,16 +14918,44 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "ros-dri",
+      "ros-in-dri-recessed",
+      "ros-multi-dri-3-6"
+    ]
   },
   {
     "id": "tob-twist",
@@ -11218,14 +14967,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/tob-twist/factory-1.webp",
       "/catalog-brand-photos/lumen-center/tob-twist/factory-2.webp"
     ],
-    "description": "Подвесной светильник серии TØB. Потолочная чашка и драйвер заказываются отдельно.",
+    "description": "Линии на корпусе TØB TWIST оборачиваются вокруг металла, и подвес выглядит чуть по-разному с каждой стороны. В этой вещи Lumen Center достаточно лёгкого поворота формы, чтобы строгая вертикаль стала выразительной. Совместимая потолочная чашка с драйвером приобретается отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/tob/",
     "variants": [
       {
         "sku": "TB30T15027",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11233,11 +14982,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11245,7 +15014,7 @@ const products: LumenProduct[] = [
         "sku": "TB30T15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11253,11 +15022,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11265,7 +15054,7 @@ const products: LumenProduct[] = [
         "sku": "TB30T15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11273,11 +15062,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11285,7 +15094,7 @@ const products: LumenProduct[] = [
         "sku": "TB30T150",
         "finish": "Хром",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11293,11 +15102,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11305,7 +15134,7 @@ const products: LumenProduct[] = [
         "sku": "TB30T153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11313,11 +15142,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11325,7 +15174,7 @@ const products: LumenProduct[] = [
         "sku": "TB30T157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 300 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11333,11 +15182,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11345,7 +15214,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T15027",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11353,11 +15222,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11365,7 +15254,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11373,11 +15262,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11385,7 +15294,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11393,11 +15302,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11405,7 +15334,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T150",
         "finish": "Хром",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11413,11 +15342,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11425,7 +15374,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11433,11 +15382,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11445,7 +15414,7 @@ const products: LumenProduct[] = [
         "sku": "TB50T157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 500 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11453,11 +15422,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11465,7 +15454,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T15027",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11473,11 +15462,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11485,7 +15494,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T15327",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11493,11 +15502,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11505,7 +15534,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T15727",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "2700 К · Драйвер отдельно",
+        "light": "2700 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11513,11 +15542,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "540 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11525,7 +15574,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T150",
         "finish": "Хром",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11533,11 +15582,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11545,7 +15614,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T153",
         "finish": "Полированная латунь",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11553,11 +15622,31 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       },
@@ -11565,7 +15654,7 @@ const products: LumenProduct[] = [
         "sku": "TB80T157",
         "finish": "Чёрный никель",
         "size": "Длина корпуса 800 мм · Ø 30 мм · кабель до 3000 мм",
-        "light": "3000 К · Драйвер отдельно",
+        "light": "3000 К · TRIAC с совместимым драйвером",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -11573,16 +15662,44 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Драйвер отдельно"
+            "value": "TRIAC с совместимым драйвером"
           },
           {
             "name": "Световой поток",
             "value": "600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Приобретается отдельно"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Подвес со встроенным LED. Потолочная чашка и драйвер приобретаются отдельно."
+          },
+          {
+            "name": "Материал",
+            "value": "Латунь"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-TOB.zip",
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "ros-dri",
+      "ros-in-dri-recessed",
+      "ros-multi-dri-3-6"
+    ]
   },
   {
     "id": "ego-l-xl-xxl",
@@ -11595,7 +15712,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/ego-l-xl-xxl/factory-2.webp",
       "/catalog-brand-photos/lumen-center/ego-l-xl-xxl/factory-3.webp"
     ],
-    "description": "EGO L-XL-XXL из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "Подвесной EGO ведёт свет по горизонтали. Длинный корпус над столом подчёркивает его линию, а белый опаловый рассеиватель не дробит рисунок на отдельные точки. В этой модели VillaTosca язык итальянского светового дизайна предельно собран: одна линия, один световой акцент.",
     "official": "https://lumencenteritalia.com/en/prodotto/ego-l-xl-xxl/",
     "variants": [
       {
@@ -11619,6 +15736,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11643,6 +15764,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11667,6 +15792,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11691,6 +15820,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11715,6 +15848,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11739,6 +15876,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3360 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11763,6 +15904,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11787,6 +15932,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11811,6 +15960,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11835,6 +15988,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11859,6 +16016,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11883,6 +16044,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11907,6 +16072,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11931,6 +16100,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11955,6 +16128,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -11979,6 +16156,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12003,6 +16184,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12027,11 +16212,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3d-ego-sospensoni.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3d-ego-sospensoni.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2024/01/3d-ego-sospensoni.zip"
+    }
   },
   {
     "id": "ego-11-12",
@@ -12043,7 +16235,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/ego-11-12/factory-1.webp",
       "/catalog-brand-photos/lumen-center/ego-11-12/factory-2.webp"
     ],
-    "description": "EGO 11-12 из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "EGO от VillaTosca видно прежде всего как вертикаль, словно в комнате появилась светящаяся черта. Алюминиевый корпус сохраняет строгий индустриальный силуэт, опаловый рассеиватель смягчает свет. Яркость этого торшера Lumen Center можно менять прямо на корпусе.",
     "official": "https://lumencenteritalia.com/en/prodotto/ego-11-12/",
     "variants": [
       {
@@ -12067,6 +16259,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12091,6 +16287,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12115,6 +16315,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12139,6 +16343,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12163,6 +16371,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12187,6 +16399,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4080 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12211,6 +16427,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12235,6 +16455,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12259,6 +16483,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12283,6 +16511,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12307,6 +16539,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12331,11 +16567,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3d-ego-terra.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3d-ego-terra.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3d-ego-terra.zip"
+    }
   },
   {
     "id": "concorde",
@@ -12346,7 +16589,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/concorde/factory-1.webp",
       "/catalog-brand-photos/lumen-center/concorde/factory-2.webp"
     ],
-    "description": "CONCORDE из коллекции Lumen Center.",
+    "description": "В CONCORDE студия VillaTosca увидела в парижском обелиске силуэт для итальянского торшера. Корпус сужается кверху, и отражённый свет продолжает эту вертикаль уже на стене и потолке. От монументального прототипа осталась ясная линия, которой хватает, чтобы удержать взгляд и в жилой комнате.",
     "official": "https://lumencenteritalia.com/en/prodotto/concorde/",
     "variants": [
       {
@@ -12370,6 +16613,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12394,6 +16641,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12418,6 +16669,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -12434,7 +16689,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/gilles-s-m-l/factory-2.webp",
       "/catalog-brand-photos/lumen-center/gilles-s-m-l/factory-3.webp"
     ],
-    "description": "GILLES S-M-L из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "У GILLES строгий корпус и двойной луч, который меняет характер стены. Свет расходится выше и ниже светильника, и компактное бра становится частью архитектуры комнаты. Так студия VillaTosca получила выразительный рисунок без сложного силуэта и видимого декора.",
     "official": "https://lumencenteritalia.com/en/prodotto/gilles/",
     "variants": [
       {
@@ -12458,6 +16713,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12482,6 +16741,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12506,6 +16769,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12530,6 +16797,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12554,6 +16825,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12578,6 +16853,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12602,6 +16881,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12626,6 +16909,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12650,6 +16937,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12674,6 +16965,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12698,6 +16993,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12722,6 +17021,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12746,6 +17049,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12770,6 +17077,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12794,6 +17105,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12818,6 +17133,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4800 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12842,6 +17161,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12866,6 +17189,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12890,6 +17217,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12914,6 +17245,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12938,6 +17273,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12962,6 +17301,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -12986,6 +17329,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -13010,11 +17357,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "7200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/gilles-3d.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/gilles-3d.zip",
+    "documents": {
+      "photometry": "https://lumencenteritalia.com/wp-content/uploads/2023/07/GILLES.zip"
+    }
   },
   {
     "id": "hinode",
@@ -13025,7 +17379,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/hinode/factory-1.webp",
       "/catalog-brand-photos/lumen-center/hinode/factory-2.webp"
     ],
-    "description": "HINODE из коллекции Lumen Center.",
+    "description": "Свет HINODE напоминает линию горизонта, на которой день ещё не успел погаснуть. Сэцу и Синобу Ито прорезали в корпусе отверстие, через которое свет выходит вперёд и отражается вокруг светильника. Так в настенной модели Lumen Center знакомое природное явление стало частью интерьера.",
     "official": "https://lumencenteritalia.com/en/prodotto/hinode/",
     "variants": [
       {
@@ -13049,6 +17403,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3850 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -13073,6 +17431,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3850 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -13089,7 +17451,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/brawall-s-m-l/factory-2.webp",
       "/catalog-brand-photos/lumen-center/brawall-s-m-l/factory-3.webp"
     ],
-    "description": "BRAWALL S-M-L из коллекции Lumen Center. Выберите исполнение и размер по артикулам фабрики.",
+    "description": "Когда BRAWALL включается, сначала замечаешь свет вокруг круга, а уже потом сам светильник. Бра из литого алюминия направляет свет на стену, и ровный контур проступает на её фоне. Из кругов разного масштаба можно собрать световую композицию без единой лишней линии.",
     "official": "https://lumencenteritalia.com/en/prodotto/brawall/",
     "variants": [
       {
@@ -13113,6 +17475,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13137,6 +17511,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13161,6 +17547,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13185,6 +17583,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13209,6 +17619,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13233,6 +17655,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13257,6 +17691,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13281,6 +17727,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13305,6 +17763,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13329,6 +17799,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13353,6 +17835,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13377,6 +17871,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "330 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13401,6 +17907,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13425,6 +17943,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13449,6 +17979,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13473,6 +18015,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13497,6 +18051,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13521,6 +18087,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13545,6 +18123,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13569,6 +18159,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13593,6 +18195,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13617,6 +18231,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13641,6 +18267,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13665,6 +18303,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "801 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13689,6 +18339,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13713,6 +18375,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13737,6 +18411,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13761,6 +18447,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13785,6 +18483,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13809,6 +18519,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13833,6 +18555,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13857,6 +18591,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13881,6 +18627,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13905,6 +18663,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13929,6 +18699,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -13953,11 +18735,27 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1264 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Материал",
+            "value": "Алюминий"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-BRAWALL.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2023/07/3D-BRAWALL.zip",
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/BRAWALL_BRIWALL.pdf",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/BRAWALL.pdf"
+    }
   },
   {
     "id": "brac",
@@ -13972,7 +18770,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/brac/factory-4.webp",
       "/catalog-brand-photos/lumen-center/brac/factory-5.webp"
     ],
-    "description": "Круглое основание со встроенным драйвером и источниками света. Для сборки нужны отдельные крышка и комплект колец. Цена на карточке относится к основанию.",
+    "description": "Круг в BRAC можно оставить спокойным или подчеркнуть цветными кольцами: от этого меняется характер всей потолочной композиции. Здесь представлен её рабочий элемент, круглое основание Lumen Center с драйвером и источником света. Крышку и набор колец подбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/brac/",
     "variants": [
       {
@@ -13991,11 +18789,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14015,11 +18825,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14039,11 +18861,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14063,7 +18897,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14083,7 +18929,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14103,7 +18961,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14128,6 +18998,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14152,6 +19034,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14176,6 +19070,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14196,6 +19102,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14216,6 +19134,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14236,6 +19166,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14260,6 +19202,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4140 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14284,6 +19238,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4140 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14308,6 +19274,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4140 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14328,6 +19306,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "6 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14348,6 +19338,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "6 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14368,6 +19370,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "6 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14392,6 +19406,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6950 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14416,6 +19442,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6950 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14440,6 +19478,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "6950 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14460,6 +19510,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "10 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14480,6 +19542,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "10 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14500,10 +19574,25 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "10 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/BRAC.pdf"
+    }
   },
   {
     "id": "brick-quadro",
@@ -14515,7 +19604,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/brick-quadro/factory-1.webp",
       "/catalog-brand-photos/lumen-center/brick-quadro/factory-2.webp"
     ],
-    "description": "Квадратное основание с драйвером и источниками света. Для сборки нужны крышка и комплект колец. Цена относится к основанию.",
+    "description": "У BRICK QUADRO свет собран в квадрат, как рисунок внутри рамы. В системе Lumen Center цвет лицевой детали и колец меняет впечатление от этой строгой геометрии. На карточке представлено основание со световым модулем и драйвером; крышка и кольца подбираются отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/brick/",
     "variants": [
       {
@@ -14534,11 +19623,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14558,11 +19659,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14582,11 +19695,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14606,7 +19731,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14626,7 +19763,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14646,7 +19795,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14671,6 +19832,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14695,6 +19868,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14719,6 +19904,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14739,6 +19936,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14759,6 +19968,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14779,6 +20000,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       }
@@ -14794,7 +20027,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/brick-retto/factory-1.webp",
       "/catalog-brand-photos/lumen-center/brick-retto/factory-2.webp"
     ],
-    "description": "Прямоугольное основание с драйвером и источниками света. Крышка и комплект колец заказываются отдельно. Цена относится к основанию.",
+    "description": "Вытянутая форма BRICK RETTO задаёт потолку направление. Эту алюминиевую основу можно обыграть цветом крышки и колец, сохранив чёткий прямоугольный контур. На карточке именно основание с источниками света и драйвером; лицевые детали приобретаются отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/brick/",
     "variants": [
       {
@@ -14818,6 +20051,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1380 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14842,6 +20087,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1380 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14866,6 +20123,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1380 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14886,6 +20155,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "2 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14906,6 +20187,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "2 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14926,6 +20219,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "2 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14950,6 +20255,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14974,6 +20291,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -14998,6 +20327,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2760 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15018,6 +20359,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15038,6 +20391,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15058,6 +20423,18 @@ const products: LumenProduct[] = [
           {
             "name": "Мощность",
             "value": "4 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       }
@@ -15077,7 +20454,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/domino/factory-5.webp",
       "/catalog-brand-photos/lumen-center/domino/factory-6.webp"
     ],
-    "description": "Основание для модульной системы BRAC / BRICK / DOMINO. Крышка и кольцо заказываются отдельно. Цена относится к основанию со светодиодом и драйвером.",
+    "description": "В DOMINO отдельные модули складываются в рисунок, который можно продолжать по потолку. Такая система Lumen Center особенно выразительна там, где свету нужно повторить ритм пространства. На карточке представлен элемент со светом; остальные позиции композиции подбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/domino/",
     "variants": [
       {
@@ -15096,11 +20473,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15120,11 +20509,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15144,11 +20545,23 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
           },
           {
             "name": "Световой поток",
             "value": "690 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15168,7 +20581,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15188,7 +20613,19 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       },
@@ -15208,11 +20645,27 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Мощность",
-            "value": "5,8 Вт"
+            "value": "1 × 5,8 Вт"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Оптика",
+            "value": "Wide (штатная)"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основание, световые модули и драйвер. Декоративная крышка и кольца приобретаются отдельно."
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/DOMINO-1.pdf",
+      "photometry": "https://lumencenteritalia.com/wp-content/uploads/2023/07/DOMINO.zip"
+    }
   },
   {
     "id": "domino-zero",
@@ -15224,7 +20677,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/domino-zero/factory-1.webp",
       "/catalog-brand-photos/lumen-center/domino-zero/factory-2.webp"
     ],
-    "description": "Соединительная панель системы DOMINO без источника света. Декоративная крышка заказывается отдельно.",
+    "description": "В композиции важен не только свет, но и пауза между световыми точками. DOMINO ZERO даёт системе DOMINO именно такую паузу: это глухая панель Lumen Center, которая продолжает рисунок соседних модулей, но сама не светится.",
     "official": "https://lumencenteritalia.com/en/prodotto/domino/",
     "variants": [
       {
@@ -15232,16 +20685,30 @@ const products: LumenProduct[] = [
         "finish": "Чёрный FT",
         "size": "265 × 290 мм · толщина 37 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Пассивная панель. Световой модуль и драйвер не входят."
+          }
+        ]
       },
       {
         "sku": "DOMIZ105",
         "finish": "Белый FT",
         "size": "265 × 290 мм · толщина 37 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Пассивная панель. Световой модуль и драйвер не входят."
+          }
+        ]
       }
-    ]
+    ],
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2023/07/DOMINO-1.pdf",
+      "photometry": "https://lumencenteritalia.com/wp-content/uploads/2023/07/DOMINO.zip"
+    }
   },
   {
     "id": "minus",
@@ -15253,7 +20720,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/minus/factory-3.webp",
       "/catalog-brand-photos/lumen-center/minus/factory-4.webp"
     ],
-    "description": "MINUS из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "У MINUS светильник почти уступает место свету. Чёткий силуэт прерывает плоскость стены, а вокруг него появляется световой рисунок. Настенный свет Lumen Center здесь рассчитан на внимательный взгляд: выразительность возникает из малого числа деталей.",
     "official": "https://lumencenteritalia.com/en/prodotto/minus/",
     "variants": [
       {
@@ -15277,6 +20744,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15301,6 +20772,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15325,6 +20800,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15349,6 +20828,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15373,6 +20856,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15397,6 +20884,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15421,6 +20912,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15445,6 +20940,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15469,6 +20968,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15493,6 +20996,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15517,6 +21024,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15541,6 +21052,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15565,6 +21080,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15589,6 +21108,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15613,6 +21136,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15637,11 +21164,19 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2580 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
     ],
-    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/12/3D_MINUS.zip"
+    "modelArchive": "https://lumencenteritalia.com/wp-content/uploads/2024/12/3D_MINUS.zip",
+    "documents": {
+      "model": "https://lumencenteritalia.com/wp-content/uploads/2024/12/3D_MINUS.zip",
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2024/12/MINUS-2025.04.29.pdf"
+    }
   },
   {
     "id": "doppio-zero",
@@ -15653,7 +21188,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/doppio-zero/factory-2.webp",
       "/catalog-brand-photos/lumen-center/doppio-zero/factory-3.webp"
     ],
-    "description": "DOPPIO ZERO из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "Два световых диска DOPPIO ZERO держат взгляд на разной высоте. В подвесе Паоло Каппелло круг перестаёт быть одиночным знаком: меньший и больший элементы читаются как одна композиция. Такой дизайнерский свет Lumen Center становится центром комнаты даже до того, как его включат.",
     "official": "https://lumencenteritalia.com/en/prodotto/doppio-zero/",
     "variants": [
       {
@@ -15677,6 +21212,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15701,6 +21240,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15725,6 +21268,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15749,6 +21296,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3170 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15773,6 +21324,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15797,6 +21352,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15821,6 +21380,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15845,6 +21408,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15869,6 +21436,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5476 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15893,6 +21464,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5476 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15917,6 +21492,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5476 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15941,6 +21520,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5476 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15965,6 +21548,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -15989,6 +21576,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16013,6 +21604,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16037,6 +21632,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5700 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -16053,14 +21652,14 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/frame/factory-4.webp",
       "/catalog-brand-photos/lumen-center/frame/factory-5.webp"
     ],
-    "description": "FRAME из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "FRAME очерчивает светом геометрическую рамку, оставляя середину свободной. В этой работе Габи Перетто свет смягчает призматический экран, а яркость меняется движением руки у датчика. Форма остаётся ясной даже тогда, когда интенсивность света меняется.",
     "official": "https://lumencenteritalia.com/en/prodotto/frame-quadro-retto/",
     "variants": [
       {
         "sku": "FRAQ3310327",
         "finish": "Чёрный FT",
         "size": "1000 × 1000 мм · толщина 30 мм",
-        "light": "2700 К · Вкл./выкл.",
+        "light": "2700 К · Бесконтактный диммер на светильнике",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -16068,7 +21667,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Вкл./выкл."
+            "value": "Бесконтактный диммер на светильнике"
           },
           {
             "name": "Мощность",
@@ -16077,6 +21676,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2520 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Вкл./выкл."
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -16084,7 +21695,7 @@ const products: LumenProduct[] = [
         "sku": "FRAQ33103",
         "finish": "Чёрный FT",
         "size": "1000 × 1000 мм · толщина 30 мм",
-        "light": "3000 К · Вкл./выкл.",
+        "light": "3000 К · Бесконтактный диммер на светильнике",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -16092,7 +21703,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Вкл./выкл."
+            "value": "Бесконтактный диммер на светильнике"
           },
           {
             "name": "Мощность",
@@ -16101,6 +21712,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2520 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Вкл./выкл."
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -16108,7 +21731,7 @@ const products: LumenProduct[] = [
         "sku": "FRAR3310327",
         "finish": "Чёрный FT",
         "size": "1700 × 600 мм · толщина 30 мм",
-        "light": "2700 К · Вкл./выкл.",
+        "light": "2700 К · Бесконтактный диммер на светильнике",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -16116,7 +21739,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Вкл./выкл."
+            "value": "Бесконтактный диммер на светильнике"
           },
           {
             "name": "Мощность",
@@ -16125,6 +21748,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Вкл./выкл."
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       },
@@ -16132,7 +21767,7 @@ const products: LumenProduct[] = [
         "sku": "FRAR33103",
         "finish": "Чёрный FT",
         "size": "1700 × 600 мм · толщина 30 мм",
-        "light": "3000 К · Вкл./выкл.",
+        "light": "3000 К · Бесконтактный диммер на светильнике",
         "specs": [
           {
             "name": "Цветовая температура",
@@ -16140,7 +21775,7 @@ const products: LumenProduct[] = [
           },
           {
             "name": "Управление",
-            "value": "Вкл./выкл."
+            "value": "Бесконтактный диммер на светильнике"
           },
           {
             "name": "Мощность",
@@ -16149,10 +21784,25 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "5600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Драйвер",
+            "value": "Вкл./выкл."
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP20"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2025/03/FRAME-QUADRO-RETTO.pdf"
+    }
   },
   {
     "id": "sake",
@@ -16164,7 +21814,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/sake/factory-3.webp",
       "/catalog-brand-photos/lumen-center/sake/factory-4.webp"
     ],
-    "description": "SAKÈ из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "У SAKÈ свет открывает фактуру дерева. Рядом с тёмной частью корпуса орех выглядит теплее, и настенный светильник Габи Перетто воспринимается как предмет, который хочется рассмотреть вблизи. Днём заметен материал, к вечеру внимание переходит к световому пятну вокруг него.",
     "official": "https://lumencenteritalia.com/en/prodotto/sake-1-2/",
     "variants": [
       {
@@ -16188,6 +21838,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1980 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16212,6 +21866,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1980 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16232,6 +21890,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "2 × 12 Вт"
           }
         ]
       },
@@ -16252,6 +21918,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2560 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Мощность",
+            "value": "2 × 12 Вт"
           }
         ]
       }
@@ -16267,7 +21941,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/washington-wall/factory-2.webp",
       "/catalog-brand-photos/lumen-center/washington-wall/factory-3.webp"
     ],
-    "description": "Настенное исполнение WASHINGTON. Три отделки и управление яркостью TRIAC.",
+    "description": "У WASHINGTON WALL есть настольный предшественник: лампа, которую Жан-Мишель Вильмотт придумал в 1983 году для посольства Франции в Вашингтоне. Lumen Center перенесла её сдержанную геометрию на стену. Знакомая линия отражателя теперь читается на вертикальной плоскости, не занимая поверхность стола.",
     "official": "https://lumencenteritalia.com/en/prodotto/washington-wall/",
     "variants": [
       {
@@ -16291,6 +21965,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Настенный монтаж"
           }
         ]
       },
@@ -16315,6 +21997,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Настенный монтаж"
           }
         ]
       },
@@ -16339,6 +22029,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "900 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Настенный монтаж"
           }
         ]
       }
@@ -16354,7 +22052,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/skylines-wall-ceiling/factory-2.webp"
     ],
-    "description": "SKYLINES WALL – CEILING из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "Свет проходит через рифлёное стекло SKYLINES и подчёркивает его рисунок. В этой версии Lumen Center стеклянный акцент рассчитан на настенное или потолочное размещение. Чёрный металл и небольшая латунная деталь заметны и днём, но вечером главная роль остаётся у стекла.",
     "official": "https://lumencenteritalia.com/en/prodotto/skylines-wall-ceiling/",
     "variants": [
       {
@@ -16378,6 +22076,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16402,6 +22104,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3120 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
@@ -16420,7 +22126,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/swan-table/factory-4.webp",
       "/catalog-brand-photos/lumen-center/swan-table/factory-5.webp"
     ],
-    "description": "SWAN TABLE из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "Карло Форколини наклонил консоль SWAN TABLE так, чтобы свет уходил к столу. Днём в этой лампе замечаешь её профиль, а вечером внимание переходит к странице под светом. В настольной модели Lumen Center одна ясная линия задаёт и облик, и направление света.",
     "official": "https://lumencenteritalia.com/en/prodotto/swan-table/",
     "variants": [
       {
@@ -16444,6 +22150,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16468,6 +22178,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16492,6 +22206,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16516,6 +22234,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16540,6 +22262,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16564,6 +22290,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16588,6 +22318,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16612,6 +22346,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16636,6 +22374,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16660,6 +22402,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16684,6 +22430,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16708,6 +22458,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16732,6 +22486,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16756,10 +22514,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "500 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2025/03/SWAN-TABLE_REV.B.pdf",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2025/03/SWAN-FAMILY.pdf"
+    }
   },
   {
     "id": "swan-floor",
@@ -16771,7 +22537,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/swan-floor/factory-2.webp",
       "/catalog-brand-photos/lumen-center/swan-floor/factory-3.webp"
     ],
-    "description": "SWAN FLOOR из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "У SWAN FLOOR свет вырастает из тонкой металлической линии. Карло Форколини поднял изгиб, узнаваемый по всей коллекции Swan, в масштаб торшера и оставил основание спокойным. В комнате остаётся лёгкий силуэт: он заметен рядом с крупной мебелью, но не спорит с ней.",
     "official": "https://lumencenteritalia.com/en/prodotto/swan-floor/",
     "variants": [
       {
@@ -16795,6 +22561,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16819,6 +22589,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16843,6 +22617,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16867,6 +22645,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16891,6 +22673,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16915,6 +22701,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16939,6 +22729,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16963,6 +22757,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -16987,6 +22785,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17011,6 +22813,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17035,6 +22841,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17059,6 +22869,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17083,6 +22897,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17107,10 +22925,17 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2025/03/SWAN-FAMILY.pdf"
+    }
   },
   {
     "id": "swan-wall",
@@ -17122,7 +22947,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/swan-wall/factory-2.webp",
       "/catalog-brand-photos/lumen-center/swan-wall/factory-3.webp"
     ],
-    "description": "SWAN WALL из коллекции Lumen Center. Доступные исполнения указаны в карточке.",
+    "description": "В SWAN WALL изогнутая металлическая линия выступает из стены, будто Карло Форколини продолжил рисунок уже в воздухе. Этот светильник итальянской Lumen Center замечаешь сбоку: там особенно хорошо видно, как профиль отделяется от плоскости. В паре такие бра задают стене спокойный ритм.",
     "official": "https://lumencenteritalia.com/en/prodotto/swan-wall/",
     "variants": [
       {
@@ -17146,6 +22971,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17170,6 +22999,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17194,6 +23027,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17218,6 +23055,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17242,6 +23083,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17266,6 +23111,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17290,6 +23139,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17314,6 +23167,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17338,6 +23195,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17362,6 +23223,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17386,6 +23251,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17410,6 +23279,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17434,6 +23307,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -17458,10 +23335,18 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1600 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "documents": {
+      "manual": "https://lumencenteritalia.com/wp-content/uploads/2025/03/SWAN-WALL_REV.B.pdf",
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2025/03/SWAN-FAMILY.pdf"
+    }
   },
   {
     "id": "zero-wall",
@@ -17475,7 +23360,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/zero-wall/factory-4.webp",
       "/catalog-brand-photos/lumen-center/zero-wall/factory-5.webp"
     ],
-    "description": "Настенная версия серии ZERO. Варианты отличаются диаметром, отделкой и драйвером.",
+    "description": "На стене круг ZERO воспринимается иначе, чем в подвесе: он становится частью самой плоскости. Свет проявляет границу алюминиевого корпуса, словно обводит предмет, который днём почти сливался со стеной. В этом бра Паоло Каппелло сводит дизайнерское освещение к одному ясному знаку.",
     "official": "https://lumencenteritalia.com/en/prodotto/zero-wall-30-40-50-60/",
     "variants": [
       {
@@ -17499,6 +23384,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17523,6 +23416,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17547,6 +23448,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17571,6 +23480,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17595,6 +23512,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17619,6 +23544,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17643,6 +23576,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17667,6 +23608,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17691,6 +23640,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17715,6 +23672,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17739,6 +23704,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17763,6 +23736,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -17787,6 +23768,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17811,6 +23800,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17835,6 +23832,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17859,6 +23864,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17883,6 +23896,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17907,6 +23928,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "940 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17931,6 +23960,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17955,6 +23992,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -17979,6 +24024,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18003,6 +24056,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18027,6 +24088,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18051,6 +24120,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "960 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18075,6 +24152,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18099,6 +24184,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18123,6 +24216,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18147,6 +24248,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18171,6 +24280,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18195,6 +24312,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18219,6 +24344,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18243,6 +24376,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18267,6 +24408,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18291,6 +24440,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18315,6 +24472,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18339,6 +24504,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18363,6 +24536,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18387,6 +24568,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18411,6 +24600,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18435,6 +24632,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18459,6 +24664,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18483,6 +24696,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2100 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18507,6 +24728,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18531,6 +24760,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18555,6 +24792,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18579,6 +24824,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18603,6 +24856,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18627,6 +24888,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2200 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18651,6 +24920,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18675,6 +24952,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18699,6 +24984,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18723,6 +25016,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18747,6 +25048,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18771,6 +25080,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18795,6 +25112,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18819,6 +25144,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18843,6 +25176,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18867,6 +25208,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18891,6 +25240,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18915,6 +25272,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -18939,6 +25304,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18963,6 +25336,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -18987,6 +25368,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19011,6 +25400,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19035,6 +25432,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19059,6 +25464,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3260 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19083,6 +25496,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19107,6 +25528,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19131,6 +25560,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19155,6 +25592,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19179,6 +25624,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19203,6 +25656,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "3400 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19227,6 +25688,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19251,6 +25720,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19275,6 +25752,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19299,6 +25784,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19323,6 +25816,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19347,6 +25848,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19371,6 +25880,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19395,6 +25912,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19419,6 +25944,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19443,6 +25976,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19467,6 +26008,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19491,6 +26040,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "220–240 В"
           }
         ]
       },
@@ -19515,6 +26072,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19539,6 +26104,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19563,6 +26136,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19587,6 +26168,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19611,6 +26200,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19635,6 +26232,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4300 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19659,6 +26264,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19683,6 +26296,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19707,6 +26328,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19731,6 +26360,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19755,6 +26392,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       },
@@ -19779,6 +26424,14 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "4480 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
+          },
+          {
+            "name": "Питание",
+            "value": "110–240 В"
           }
         ]
       }
@@ -19796,7 +26449,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/eventisette/factory-4.webp",
       "/catalog-brand-photos/lumen-center/eventisette/factory-5.webp"
     ],
-    "description": "Подвесное основание из системы I Torniti. Совместимый плафон приобретается отдельно.",
+    "description": "В EVENTISETTE рисунок начинается с тонкого шнура и продолжается плафоном, который выбирает сам покупатель. За счёт этого подвес Габи Перетто может выглядеть по-разному, сохраняя одну конструкцию. На карточке представлено подвесное основание I Torniti с регулируемым кабелем; плафон приобретается отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -19808,6 +26461,18 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "По лампе"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основа. Плафон приобретается отдельно."
+          },
+          {
+            "name": "Совместимые плафоны",
+            "value": "BELL, FLUTE, OPIUM, PETIT, SAIGON"
           }
         ]
       },
@@ -19820,10 +26485,30 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "По лампе"
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основа. Плафон приобретается отдельно."
+          },
+          {
+            "name": "Совместимые плафоны",
+            "value": "BELL, FLUTE, OPIUM, PETIT, SAIGON"
           }
         ]
       }
-    ]
+    ],
+    "compatibleProducts": [
+      "bell",
+      "flute",
+      "opium",
+      "petit",
+      "saigon"
+    ],
+    "component": true
   },
   {
     "id": "lancia",
@@ -19837,7 +26522,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/lancia/factory-4.webp",
       "/catalog-brand-photos/lumen-center/lancia/factory-5.webp"
     ],
-    "description": "Настенное основание системы I Torniti. Совместимый плафон приобретается отдельно.",
+    "description": "LANCIA выносит свет далеко от стены на тонкой наклонной штанге. В силуэте, придуманном Габи Перетто, есть смелость чертежа: одна диагональ меняет восприятие всей плоскости. Это настенная основа системы I Torniti; совместимый плафон выбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/lancia/",
     "variants": [
       {
@@ -19849,10 +26534,30 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основа. Плафон приобретается отдельно."
+          },
+          {
+            "name": "Совместимые плафоны",
+            "value": "BELL, FLUTE, OPIUM, PETIT, SAIGON"
           }
         ]
       }
-    ]
+    ],
+    "compatibleProducts": [
+      "bell",
+      "flute",
+      "opium",
+      "petit",
+      "saigon"
+    ],
+    "component": true
   },
   {
     "id": "edera",
@@ -19866,7 +26571,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/edera/factory-4.webp",
       "/catalog-brand-photos/lumen-center/edera/factory-5.webp"
     ],
-    "description": "Настенное основание системы I Torniti. Совместимые плафоны приобретаются отдельно.",
+    "description": "Линия EDERA поднимается по стене и уходит в сторону, как побег, которому дали место расти. Габи Перетто оставил её конец открытым для выбранного плафона. На этой карточке Lumen Center представлена настенная основа I Torniti: совместимый плафон подбирается отдельно и задаёт финальный силуэт.",
     "official": "https://lumencenteritalia.com/en/prodotto/edera/",
     "variants": [
       {
@@ -19878,10 +26583,30 @@ const products: LumenProduct[] = [
           {
             "name": "Управление",
             "value": "Вкл./выкл."
+          },
+          {
+            "name": "Цоколь и число ламп",
+            "value": "1 × E27"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Основа. Плафон приобретается отдельно."
+          },
+          {
+            "name": "Совместимые плафоны",
+            "value": "BELL, FLUTE, OPIUM, PETIT, SAIGON"
           }
         ]
       }
-    ]
+    ],
+    "compatibleProducts": [
+      "bell",
+      "flute",
+      "opium",
+      "petit",
+      "saigon"
+    ],
+    "component": true
   },
   {
     "id": "cluster",
@@ -19892,7 +26617,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/cluster/factory-2.webp",
       "/catalog-brand-photos/lumen-center/cluster/factory-3.webp"
     ],
-    "description": "Для подвесов ICELIGHT, SUMO, FULLMOON и ODILE.",
+    "description": "Один подвес может стать отправной точкой для целого созвездия. Потолочная чашка CLUSTER собирает в общей точке несколько светильников: ICELIGHT, SUMO, FULLMOON или ODILE. Это элемент композиции Lumen Center, а сами подвесы выбираются отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/cluster/",
     "variants": [
       {
@@ -19900,7 +26625,16 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 120 мм · высота 120 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Число подвесов",
+            "value": "До 9"
+          },
+          {
+            "name": "Совместимость",
+            "value": "ICELIGHT, SUMO, FULLMOON, ODILE"
+          }
+        ]
       }
     ]
   },
@@ -19915,7 +26649,7 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/multi-3-5/factory-4.webp",
       "/catalog-brand-photos/lumen-center/multi-3-5/factory-5.webp"
     ],
-    "description": "Для подвесов ICELIGHT, SUMO, FULLMOON и ODILE.",
+    "description": "Несколько подвесов можно собрать вокруг одной линии взгляда. MULTI 3/5 даёт им общую потолочную точку и позволяет выстроить собственный ритм. Чашка Lumen Center предназначена для совместимых моделей ICE FAMILY и ODILE; подвесы в комплект не входят.",
     "official": "https://lumencenteritalia.com/en/prodotto/multi-3-5/",
     "variants": [
       {
@@ -19923,14 +26657,32 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 360 мм · высота 30 мм · 3 подвеса",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "ICELIGHT, SUMO, FULLMOON, ODILE"
+          },
+          {
+            "name": "Кабель",
+            "value": "До 3000 мм"
+          }
+        ]
       },
       {
         "sku": "IOSM5",
         "finish": "Белый FT",
         "size": "Ø 480 мм · высота 30 мм · 5 подвесов",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "ICELIGHT, SUMO, FULLMOON, ODILE"
+          },
+          {
+            "name": "Кабель",
+            "value": "До 3000 мм"
+          }
+        ]
       }
     ]
   },
@@ -19945,22 +26697,40 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/pendant-3-5/factory-4.webp",
       "/catalog-brand-photos/lumen-center/pendant-3-5/factory-5.webp"
     ],
-    "description": "Для подвесов ICELIGHT, SUMO, FULLMOON и ODILE.",
+    "description": "Несколько светящихся форм могут висеть порознь и всё же выглядеть как одна композиция. PENDANT 3/5 помогает собрать эту группу у потолка. Это монтажная комплектующая Lumen Center для совместимых подвесов ICE FAMILY и ODILE; сами светильники выбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/pendant-3-5/",
     "variants": [
       {
         "sku": "ILPEN3",
         "finish": "Белый FT",
-        "size": "Ø 800 мм · высота 330 мм · 3 подвеса",
+        "size": "Чашка Ø 220 × 330 мм · композиция Ø до 800 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "ICELIGHT, SUMO, FULLMOON, ODILE"
+          },
+          {
+            "name": "Кабель",
+            "value": "До 3000 мм"
+          }
+        ]
       },
       {
         "sku": "ILPEN5",
         "finish": "Белый FT",
         "size": "Ø 800 мм · высота 330 мм · 5 подвесов",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "ICELIGHT, SUMO, FULLMOON, ODILE"
+          },
+          {
+            "name": "Кабель",
+            "value": "До 3000 мм"
+          }
+        ]
       }
     ]
   },
@@ -19972,7 +26742,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/decentral-mount-kit/factory-2.webp"
     ],
-    "description": "Децентрализованное крепление. Совместимый светильник уточняется при заказе.",
+    "description": "Световой акцент не всегда нужен прямо под точкой вывода кабеля. Крепёж Lumen Center позволяет вынести точку подвеса в сторону при совместимом монтаже. Это отдельная монтажная деталь, не светильник и не потолочная чашка.",
     "official": "https://lumencenteritalia.com/en/prodotto/decentral-mount-kit/",
     "variants": [
       {
@@ -20006,7 +26776,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/base-mobile/factory-2.webp"
     ],
-    "description": "Для серии TAKÉ OPEN AIR 03, 10 и 11.",
+    "description": "Часть вечернего света в саду можно перенести ближе к дому. Это отдельное основание превращает совместимый TAKÉ OPEN AIR 03, 10 или 11 в свободно стоящую композицию. Сам светильник в комплект не входит.",
     "official": "https://lumencenteritalia.com/en/prodotto/base-mobile/",
     "variants": [
       {
@@ -20014,8 +26784,16 @@ const products: LumenProduct[] = [
         "finish": "Чёрный FT",
         "size": "Ø 250 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "TAKÉ OPEN AIR 03, 10 и 11"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "take-open-air-03-10-11"
     ]
   },
   {
@@ -20024,7 +26802,7 @@ const products: LumenProduct[] = [
     "type": "accessory",
     "image": "/catalog-brand-photos/lumen-center/picket/factory-1.webp",
     "photos": [],
-    "description": "Для серии TAKÉ OPEN AIR 03, 10 и 11.",
+    "description": "Уличный свет не обязан начинаться у стены дома. Грунтовый крепёж позволяет поставить совместимый TAKÉ OPEN AIR 03, 10 или 11 среди растений или вдоль дорожки. После монтажа внимание остаётся на светильнике и том, что он освещает; в комплект входит только крепёж.",
     "official": "https://lumencenteritalia.com/en/prodotto/picket/",
     "variants": [
       {
@@ -20032,9 +26810,18 @@ const products: LumenProduct[] = [
         "finish": "Цинк",
         "size": "Ø 70 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "TAKÉ OPEN AIR 03, 10 и 11"
+          }
+        ]
       }
-    ]
+    ],
+    "compatibleProducts": [
+      "take-open-air-03-10-11"
+    ],
+    "descriptionNote": "Материал крепежа — цинк."
   },
   {
     "id": "cable-4-10mt",
@@ -20044,7 +26831,7 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/cable-4-10mt/factory-2.webp"
     ],
-    "description": "Для серии TAKÉ OPEN AIR 03, 10 и 11.",
+    "description": "У садового света своя география: к вечеру хочется подсветить не только место у дома, но и дальнюю часть дорожки. Чёрный кабель Lumen Center помогает выбрать нужную точку установки TAKÉ OPEN AIR 03, 10 или 11. Это отдельная комплектующая, без светильника.",
     "official": "https://lumencenteritalia.com/en/prodotto/cable-4-10mt/",
     "variants": [
       {
@@ -20052,15 +26839,28 @@ const products: LumenProduct[] = [
         "finish": "Чёрный",
         "size": "Длина 4 м",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "TAKÉ OPEN AIR 03, 10 и 11"
+          }
+        ]
       },
       {
         "sku": "CAV10",
         "finish": "Чёрный",
         "size": "Длина 10 м",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Совместимость",
+            "value": "TAKÉ OPEN AIR 03, 10 и 11"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "take-open-air-03-10-11"
     ]
   },
   {
@@ -20071,23 +26871,57 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/ros-dri/factory-2.webp"
     ],
-    "description": "Потолочная чашка с драйвером TRIAC для TØB 30, 50 и 80.",
+    "description": "Тонкий подвес TØB начинается у потолка с небольшой чашки. В ROS-DRI Lumen Center скрывает внутри неё драйвер, оставляя на виду чистый переход от потолка к светильнику. Чашка рассчитана на один совместимый TØB; сам подвес приобретается отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/ros-dri/",
     "variants": [
       {
         "sku": "RODR103",
         "finish": "Чёрный FT",
         "size": "Ø 50 мм · высота 140 мм",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       },
       {
         "sku": "RODR105",
         "finish": "Белый FT",
         "size": "Ø 50 мм · высота 140 мм",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       }
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "tob-line",
+      "tob-stripes",
+      "tob-twist"
     ]
   },
   {
@@ -20098,16 +26932,37 @@ const products: LumenProduct[] = [
     "photos": [
       "/catalog-brand-photos/lumen-center/ros-in-dri-recessed/factory-2.webp"
     ],
-    "description": "Потолочная чашка с драйвером TRIAC для TØB 30, 50 и 80.",
+    "description": "Когда в интерьере важна непрерывная плоскость потолка, на виду хочется оставить лишь тонкую линию подвеса. Встраиваемая ROS-IN-DRI помогает добиться этого с TØB, а драйвер находится внутри чашки. Подвес приобретается отдельно; условия встраивания нужно сверить до монтажа.",
     "official": "https://lumencenteritalia.com/en/prodotto/ros-in-dri-recessed/",
     "variants": [
       {
         "sku": "ROINDR105",
         "finish": "Белый FT",
         "size": "Ø 60 мм · отверстие Ø 50 мм",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       }
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "tob-line",
+      "tob-stripes",
+      "tob-twist"
     ]
   },
   {
@@ -20121,37 +26976,97 @@ const products: LumenProduct[] = [
       "/catalog-brand-photos/lumen-center/ros-multi-dri-3-6/factory-4.webp",
       "/catalog-brand-photos/lumen-center/ros-multi-dri-3-6/factory-5.webp"
     ],
-    "description": "Потолочная чашка с драйвером TRIAC для TØB 30, 50 и 80.",
+    "description": "С ROS-MULTI-DRI несколько TØB начинаются в одной потолочной точке, а ниже расходятся в световую композицию. Чашка Lumen Center с драйвером рассчитана на три или шесть подвесов в зависимости от исполнения. Сами светильники в комплект не входят.",
     "official": "https://lumencenteritalia.com/en/prodotto/ros-multi-dri-3-6/",
     "variants": [
       {
         "sku": "ROMDR3103",
         "finish": "Чёрный FT",
         "size": "Ø 290 мм · высота 40 мм · 3 подвесов",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       },
       {
         "sku": "ROMDR3105",
         "finish": "Белый FT",
         "size": "Ø 290 мм · высота 40 мм · 3 подвесов",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       },
       {
         "sku": "ROMDR6103",
         "finish": "Чёрный FT",
         "size": "Ø 390 мм · высота 40 мм · 6 подвесов",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       },
       {
         "sku": "ROMDR6105",
         "finish": "Белый FT",
         "size": "Ø 390 мм · высота 40 мм · 6 подвесов",
-        "light": "",
-        "specs": []
+        "light": "TRIAC",
+        "specs": [
+          {
+            "name": "Управление",
+            "value": "TRIAC"
+          },
+          {
+            "name": "Совместимость",
+            "value": "TØB 30, 50 и 80"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Потолочная чашка с драйвером. Подвес приобретается отдельно."
+          }
+        ]
       }
+    ],
+    "documents": {
+      "datasheet": "https://lumencenteritalia.com/wp-content/uploads/2023/07/TOB-1.pdf"
+    },
+    "compatibleProducts": [
+      "tob-line",
+      "tob-stripes",
+      "tob-twist"
     ]
   },
   {
@@ -20161,7 +27076,7 @@ const products: LumenProduct[] = [
     "collection": "I TORNITI",
     "image": "/catalog-brand-photos/lumen-center/opium/main.webp",
     "photos": [],
-    "description": "Плафон серии I Torniti. Совместимое основание заказывается отдельно.",
+    "description": "OPIUM даёт композиции I Torniti плавный контур. Издали форма воспринимается цельным пятном, вблизи внимание задерживается на изгибе. Это отдельный плафон Lumen Center; совместимое основание и источник света подбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -20169,50 +27084,118 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP112P",
         "finish": "112 Glossy Black",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP138P",
         "finish": "Красно-коричневый FT",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP180P",
         "finish": "180 Glossy Olive",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP181P",
         "finish": "181 Glossy Cream",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP182P",
         "finish": "182 Glossy Wine",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TOROP183P",
         "finish": "183 Warm Grey",
         "size": "Ø 350 мм · высота 260 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "eventisette",
+      "edera",
+      "lancia"
     ]
   },
   {
@@ -20222,7 +27205,7 @@ const products: LumenProduct[] = [
     "collection": "I TORNITI",
     "image": "/catalog-brand-photos/lumen-center/saigon/main.webp",
     "photos": [],
-    "description": "Плафон серии I Torniti. Совместимое основание заказывается отдельно.",
+    "description": "В I Torniti выбор плафона меняет пропорции всего светильника. SAIGON укрупняет этот акцент: взгляд сначала задерживается на плафоне, затем замечает штангу или подвес. Это отдельная деталь Lumen Center; совместимое основание выбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -20230,50 +27213,118 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA112P",
         "finish": "112 Glossy Black",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA138P",
         "finish": "Красно-коричневый FT",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA180P",
         "finish": "180 Glossy Olive",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA181P",
         "finish": "181 Glossy Cream",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA182P",
         "finish": "182 Glossy Wine",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORSA183P",
         "finish": "183 Warm Grey",
         "size": "Ø 370 мм · высота 195 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "eventisette",
+      "edera",
+      "lancia"
     ]
   },
   {
@@ -20283,7 +27334,7 @@ const products: LumenProduct[] = [
     "collection": "I TORNITI",
     "image": "/catalog-brand-photos/lumen-center/bell/main.webp",
     "photos": [],
-    "description": "Плафон серии I Torniti. Совместимое основание заказывается отдельно.",
+    "description": "В системе I Torniti именно плафон задаёт характер светильника. BELL добавляет композиции округлый, собранный силуэт: белый акцент, который хорошо читается и при дневном свете. Это отдельная деталь Lumen Center, для неё нужно совместимое основание I Torniti.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -20291,50 +27342,118 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE112P",
         "finish": "112 Glossy Black",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE138P",
         "finish": "Красно-коричневый FT",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE180P",
         "finish": "180 Glossy Olive",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE181P",
         "finish": "181 Glossy Cream",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE182P",
         "finish": "182 Glossy Wine",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORBE183P",
         "finish": "183 Warm Grey",
         "size": "Ø 380 мм · высота 190 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "eventisette",
+      "edera",
+      "lancia"
     ]
   },
   {
@@ -20344,7 +27463,7 @@ const products: LumenProduct[] = [
     "collection": "I TORNITI",
     "image": "/catalog-brand-photos/lumen-center/flute/main.webp",
     "photos": [],
-    "description": "Плафон серии I Torniti. Совместимое основание заказывается отдельно.",
+    "description": "Вытянутый силуэт FLUTE добавляет светильнику I Torniti строгую вертикаль. Особенно хорошо этот плафон читается в ряду подвесов, где важен ритм, а не массивность. На карточке представлена отдельная деталь системы Lumen Center; основание подбирают отдельно.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -20352,50 +27471,118 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU112P",
         "finish": "112 Glossy Black",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU138P",
         "finish": "Красно-коричневый FT",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU180P",
         "finish": "180 Glossy Olive",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU181P",
         "finish": "181 Glossy Cream",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU182P",
         "finish": "182 Glossy Wine",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORFLU183P",
         "finish": "183 Warm Grey",
         "size": "Ø 160 мм · высота 275 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "eventisette",
+      "edera",
+      "lancia"
     ]
   },
   {
@@ -20405,7 +27592,7 @@ const products: LumenProduct[] = [
     "collection": "I TORNITI",
     "image": "/catalog-brand-photos/lumen-center/petit/main.webp",
     "photos": [],
-    "description": "Плафон серии I Torniti. Совместимое основание заказывается отдельно.",
+    "description": "PETIT меняет масштаб композиции I Torniti. Небольшой плафон оставляет больше воздуха вокруг подвеса и уместен там, где нужен лёгкий световой акцент. Lumen Center предлагает его как самостоятельную деталь; для сборки понадобится совместимое основание.",
     "official": "https://lumencenteritalia.com/en/prodotto/eventisette/",
     "variants": [
       {
@@ -20413,50 +27600,118 @@ const products: LumenProduct[] = [
         "finish": "Белый FT",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET112P",
         "finish": "112 Glossy Black",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET138P",
         "finish": "Красно-коричневый FT",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET180P",
         "finish": "180 Glossy Olive",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET181P",
         "finish": "181 Glossy Cream",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET182P",
         "finish": "182 Glossy Wine",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       },
       {
         "sku": "TORPET183P",
         "finish": "183 Warm Grey",
         "size": "Ø 120 мм · высота 140 мм",
         "light": "",
-        "specs": []
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Только плафон. Основа приобретается отдельно."
+          },
+          {
+            "name": "Совместимые основы",
+            "value": "EVENTISETTE, EDERA, LANCIA"
+          }
+        ]
       }
+    ],
+    "compatibleProducts": [
+      "eventisette",
+      "edera",
+      "lancia"
     ]
   },
   {
@@ -20466,7 +27721,7 @@ const products: LumenProduct[] = [
     "image": "/catalog-brand-photos/lumen-center/crochet/main.webp",
     "photos": [],
     "diagram": true,
-    "description": "Настенный светильник в трёх размерах. На чертеже показано исполнение S.",
+    "description": "У настенного CROCHET свет становится частью стены: мягко проступает рядом с корпусом и смягчает его контур. Один светильник выглядит как отдельный акцент; несколько повторяют этот жест в ритме. В коллекции Lumen Center это одна из самых спокойных форм дизайнерского света.",
     "official": "",
     "variants": [
       {
@@ -20490,6 +27745,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "870 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20514,6 +27773,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "870 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20538,6 +27801,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "870 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20562,6 +27829,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20586,6 +27857,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20610,6 +27885,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "910 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20634,6 +27913,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20658,6 +27941,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20682,6 +27969,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1750 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20706,6 +27997,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1820 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20730,6 +28025,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1820 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20754,6 +28053,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "1820 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20778,6 +28081,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2620 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20802,6 +28109,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2620 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20826,6 +28137,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2620 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20850,6 +28165,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2730 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20874,6 +28193,10 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2730 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       },
@@ -20898,10 +28221,15 @@ const products: LumenProduct[] = [
           {
             "name": "Световой поток",
             "value": "2730 лм"
+          },
+          {
+            "name": "Индекс цветопередачи (CRI)",
+            "value": ">90"
           }
         ]
       }
-    ]
+    ],
+    "descriptionNote": "На чертеже показано исполнение S."
   }
 ];
 

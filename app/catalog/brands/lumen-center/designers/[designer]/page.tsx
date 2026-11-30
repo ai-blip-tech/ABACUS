@@ -32,8 +32,9 @@ export default async function DesignerPage({ params }: DesignerPageProps) {
         <Link href="/" className="room-design-wordmark">ROOM DESIGN</Link>
         <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav>
       </header>
-      <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
-        <Link href={showroom}><span aria-hidden="true">← </span>Вернуться в каталог Lumen Center</Link>
+      <nav className="public-product-breadcrumb lumen-designer-backlinks" aria-label="Навигация профиля">
+        <Link href="/designers"><span aria-hidden="true">← </span>Все дизайнеры</Link>
+        <Link href={showroom}>Каталог Lumen Center</Link>
       </nav>
       <section className="lumen-designer-profile" aria-labelledby="lumen-designer-name">
         <figure>

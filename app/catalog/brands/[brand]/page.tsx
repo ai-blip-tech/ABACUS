@@ -38,6 +38,9 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
           <p className="brand-kicker">О фабрике · {name}</p>
           <h2 id="brand-about-title">{profile?.aboutHeadline ?? `О производителе ${name}`}</h2>
           {profile && <p>{profile.aboutText}</p>}
+          {profile?.timeline && <ol className="brand-timeline">
+            {profile.timeline.map(({ year, text }) => <li key={year}><strong>{year}</strong> {text}</li>)}
+          </ol>}
           <dl className="brand-facts">
             {facts.map(fact => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
           </dl>
@@ -50,6 +53,15 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
       {profile?.aboutSections?.map((section, index) => (
         <section key={section.title} className="brand-about-section brand-about-editorial" aria-labelledby={`brand-editorial-${index}`}>
           <h2 id={`brand-editorial-${index}`}>{section.title}</h2>
+          {section.entries && <div className="brand-collection-intro">
+            {section.entries.map(entry => <article key={entry.title}>
+              <h3>{entry.title}</h3>
+              <p>{entry.text}</p>
+              <ul className="brand-about-links">
+                {entry.links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
+              </ul>
+            </article>)}
+          </div>}
           <p>{section.text}</p>
           {section.links && <ul className="brand-about-links">
             {section.links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
@@ -64,7 +76,7 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
       )}
       {!!profile?.resources.length && (
         <section className="brand-about-section" aria-labelledby="brand-resources-title">
-          <h2 id="brand-resources-title">Фильм, проекты и каталоги</h2>
+          <h2 id="brand-resources-title">{profile.resourcesTitle ?? "Фильм, проекты и каталоги"}</h2>
           <div className="brand-resources">
             {profile.resources.map(resource => (
               <a key={resource.href} href={resource.href} target="_blank" rel="noreferrer">

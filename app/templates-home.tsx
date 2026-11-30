@@ -5,7 +5,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { categoryLabels, featuredTemplates, templateRegistry } from "@/lib/templates/registry";
 import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types";
+import type { DesignerCardData } from "@/lib/lumen-center-designers";
+import DesignerCard from "./designer-card";
 import TemplatePreviewMedia from "./template-preview-media";
+import "./designers/designers.css";
 
 const homeSections: Array<{ category: TemplateCategory; title: string }> = [
   { category: "home", title: "Для дома" },
@@ -89,7 +92,11 @@ function ProjectEnvironment({ onStartProject }: { onStartProject: () => void }) 
   );
 }
 
-export default function TemplatesHome({ accountControl, onStartProject }: { accountControl: ReactNode; onStartProject: () => void }) {
+export default function TemplatesHome({ accountControl, onStartProject, featuredDesigners }: {
+  accountControl: ReactNode;
+  onStartProject: () => void;
+  featuredDesigners: DesignerCardData[];
+}) {
   const [stackFeatured, setStackFeatured] = useState(false);
 
   useEffect(() => {
@@ -117,6 +124,7 @@ export default function TemplatesHome({ accountControl, onStartProject }: { acco
         <nav aria-label="Главная навигация">
           <Link href="/catalog" className="home-nav-catalog">Каталог</Link>
           <Link href="/catalog/brands">Все производители</Link>
+          {featuredDesigners.length > 0 && <Link href="/designers">Дизайнеры</Link>}
           <Link href="/templates">Шаблоны</Link>
           <button type="button" className="home-nav-start" onClick={onStartProject}>Начать проект</button>
           <a href="#как-это-работает">Как это работает</a>
@@ -127,6 +135,24 @@ export default function TemplatesHome({ accountControl, onStartProject }: { acco
 
       <Model3DHomepageHero />
       <ProjectEnvironment onStartProject={onStartProject} />
+
+      {featuredDesigners.length > 0 && (
+        <section className="rd-designers-home" id="designers" aria-labelledby="home-designers-title">
+          <div className="rd-designers-inner">
+            <div className="rd-designers-intro">
+              <div>
+                <p className="rd-designers-kicker">Люди за предметами</p>
+                <h2 id="home-designers-title">Дизайнеры Room Design</h2>
+                <p>Познакомьтесь с авторами предметов из каталога Room Design и посмотрите их работы.</p>
+              </div>
+              <Link className="rd-designers-cta" href="/designers">Все дизайнеры</Link>
+            </div>
+            <div className="rd-designers-grid">
+              {featuredDesigners.map(designer => <DesignerCard key={designer.href} designer={designer}/>)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="home-template-entry" id="templates" aria-labelledby="home-templates-title">
         <div className="home-template-entry-head">

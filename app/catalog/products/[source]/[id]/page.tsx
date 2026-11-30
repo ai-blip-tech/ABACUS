@@ -8,7 +8,7 @@ import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
 import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
 import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {lumenDesignerForProduct,lumenDesignerProfile} from "@/lib/lumen-center-designers";
-import {lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
+import {loadLumenCenterCatalog,lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
 import {publicBrandHref,publicBrandSlug,publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
 import {publicCollectionProducts} from "@/lib/public-product-collection";
@@ -29,7 +29,7 @@ function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
 }
 
 async function productData(source:string,id:string,variantId?:string){
- const {products}=await loadFurnitureCatalog();
+ const products=source==="lumen-center"?await loadLumenCenterCatalog():(await loadFurnitureCatalog()).products;
  const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
  if(!product)return null;
  const local=product.source==="lumen-center"?lumenProduct(product.sourceId):undefined;
@@ -54,6 +54,7 @@ export async function generateMetadata({params,searchParams}:PageProps):Promise<
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
+ if(source==="lumen-center" && Array.isArray(query.variant))notFound();
  const product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);
  if(!product)notFound();
  const {variant,local,selection,card,alias,customFinish}=product;
@@ -78,10 +79,24 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const manufacturerPhotos = (local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
  const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
  const designer = local && lumenDesignerProfile(lumenDesignerForProduct(local.id));
+ const documents = local?.documents;
+ const documentRows = [
+  { name: "Инструкции", label: "Инструкция по монтажу", href: documents?.manual, prominent: true },
+  { name: "Паспорт", label: "Технический паспорт производителя", href: documents?.datasheet },
+  { name: "3D и фотометрия", label: "Архив 3D и фотометрии производителя", href: documents?.model },
+  { name: "IES / LDT", label: "Фотометрические файлы IES/LDT", href: documents?.photometry },
+ ];
+ const compatibleProducts = local?.compatibleProducts?.flatMap(id => {
+  const item = lumenProduct(id);
+  return item ? [item] : [];
+ });
  const collection = publicCollectionProducts(card, product.catalog);
  const collectionHref = collection && collection.products.length > collectionShelfSize
   ? `${publicBrandHref(product.brand)}?${new URLSearchParams({collection:collection.key})}#brand-catalog` : undefined;
  const current = shelfProduct(card);
+ const descriptionTitle = local
+  ? local.component || local.type === "accessory" ? "О комплектующей" : "О светильнике"
+  : "Описание";
  const detailRows = [
   ["Бренд",product.brand],[customFinish?"Артикул базовой модели":"Артикул",product.article],["Тип",local?product.subtype:type?.name||product.subtype],
   ["Код фабрики",variant?.code],
@@ -105,6 +120,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local}/>
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
+    {local && !local.diagram && <p className="public-product-variant-note">Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных.</p>}
     <CatalogProductActions key={product.variants.current.href}
      product={{name:product.name,brand:product.brand,article:product.article,articleLabel:customFinish?"Артикул базовой модели":undefined,dimensions:product.variants.current.dimensions,
       finish:product.variants.current.finish,construction:"",price}}
@@ -115,9 +131,23 @@ export default async function ProductPage({params,searchParams}:PageProps){
       <ProductModelRequest key={product.variants.current.href} product={{name:product.name,article:customConfiguration?(variant?.code||product.article):product.article,source:product.source,id:product.sourceId,variant:selectedCatalogVariant}}/>
      </dd></div>
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-     {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-designer-link" href={designer.href}>{designer.name}</Link></dd></div>}
+     {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
+     {documentRows.map(({name,label,href,prominent})=>href && <div key={name}>
+      <dt>{name}</dt>
+      <dd><a className={prominent?"public-product-spec-link public-product-spec-link--instruction":"public-product-spec-link"} href={href} target="_blank" rel="noreferrer">{label}</a></dd>
+     </div>)}
     </dl>
-    {!customConfiguration&&product.description&&<div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
+    {!customConfiguration&&product.description&&<div className="public-product-description">
+     <h2>{descriptionTitle}</h2>
+     <p>{product.description}</p>
+     {local?.descriptionNote && <p>{local.descriptionNote}</p>}
+    </div>}
+    {!!compatibleProducts?.length && <section className="public-product-documents" aria-labelledby="lumen-compatible-products">
+     <h2 id="lumen-compatible-products">Совместимые позиции</h2>
+     <ul>{compatibleProducts.map(item => <li key={item.id}>
+      <Link href={publicProductHref({source:"lumen-center",sourceId:item.id})}>{item.model}</Link>
+     </li>)}</ul>
+    </section>}
    </article>
   </section>
   {collection && <CatalogProductShelf id="product-collection" title={`Другие модели коллекции ${collection.name}`}

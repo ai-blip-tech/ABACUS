@@ -15,7 +15,7 @@ async function page(path, ...expected) {
   return html;
 }
 
-await page("/", 'href="/catalog/brands"', "Все производители");
+await page("/", 'href="/catalog/brands"', "Все производители", 'href="/designers"');
 await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const fugaPath = "/catalog/brands/fuga";
 const fuga = await page(fugaPath, "Мебельная фабрика", "С 1991 года", "О фабрике", "Только в наличии");
@@ -87,11 +87,23 @@ assert.equal(new URL(oldNightstand.headers.get("location"), base).searchParams.g
 const lumenBrand = "/catalog/brands/lumen-center";
 const lumen = await page(lumenBrand, "Lumen Center", "Торшеры", "Настольные светильники", "Показать ещё");
 assert.equal(cardIds(lumen).length, 9);
-await page(`${lumenBrand}?tab=about`, "Санто-Стефано-Тичино", "Дизайнеры и коллекции");
+await page(`${lumenBrand}?tab=about`, "Санто-Стефано-Тичино", "Коллекции Lumen Center", "Каталоги и документы");
 const washingtonPath = "/catalog/products/lumen-center/washington";
 const washington = await page(washingtonPath, "WASH102L", "510 × 390 × 390 мм", "900 лм", "Жан-Мишель Вильмотт", "О фабрике", "Есть у поставщика", "Запросить");
 assert.ok(retailPrice(washington, "Lumen Center") > 0);
+assert.match(washington, /<h2>О светильнике<\/h2><p>В 1983 году французский архитектор Жан-Мишель Вильмотт/);
+await page("/catalog/products/lumen-center/bell", "<h2>О комплектующей</h2>", "TORBE105P");
+const astolfo = await page("/catalog/products/lumen-center/astolfo", "Инструкция по монтажу", "ASTOLFO-1.pdf");
+assert.match(astolfo, /<dt>Дизайнер<\/dt><dd><a[^>]*>[^<]+<\/a><\/dd><\/div><div><dt>Инструкции<\/dt><dd><a[^>]*href="[^"]*ASTOLFO-1\.pdf"[^>]*>Инструкция по монтажу<\/a>/);
+const diane = await page("/catalog/products/lumen-center/diane", "DIA102");
+for (const product of [astolfo, diane]) {
+  assert.ok(!product.includes("Общий каталог производителя") && !product.includes("Документы производителя"));
+}
+assert.ok(!diane.includes("<dt>Инструкции</dt>"));
 await page("/catalog/brands/lumen-center/designers/jean-michel-wilmotte", "Жан-Мишель Вильмотт", washingtonPath);
+const designers = await page("/designers", "Дизайнеры Room Design", "Жан-Мишель Вильмотт");
+assert.ok(!designers.includes('href="/catalog/brands/lumen-center/designers/lci-lab"'));
+await page("/designers?q=Wilmotte", "Жан-Мишель Вильмотт");
 await page("/catalog/products/lumen-center/chiocciola-09", "Другие модели коллекции");
 await page("/sitemap.xml", `https://roomdesign.com.ru${lumenBrand}`, `https://roomdesign.com.ru${washingtonPath}`);
 

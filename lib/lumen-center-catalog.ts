@@ -21,6 +21,13 @@ export type LumenSelection = {
   specs: { name: string; value: string }[];
 };
 
+export type LumenDocuments = {
+  datasheet?: string;
+  manual?: string;
+  model?: string;
+  photometry?: string;
+};
+
 export type LumenProduct = {
   id: string;
   model: string;
@@ -30,8 +37,12 @@ export type LumenProduct = {
   photos: string[];
   diagram?: boolean;
   description: string;
+  descriptionNote?: string;
+  component?: boolean;
   official: string;
   modelArchive?: string;
+  documents?: LumenDocuments;
+  compatibleProducts?: string[];
   variants: LumenSelection[];
 };
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogFactoryBaseSelection, catalogFactoryVariant, publicProductVariants } from "../lib/public-product-variants.ts";
+import { catalogFactoryBaseSelection, catalogFactoryVariant, lumenProductVariants, publicProductVariants } from "../lib/public-product-variants.ts";
+import lumenProducts from "../lib/lumen-center-products.ts";
 import { rublesWithCurrencyMarkup } from "../lib/catalog-currency.ts";
 import { fugaCatalogMember, mergeFugaCatalogCards } from "../lib/fuga-catalog-groups.ts";
 
@@ -92,4 +93,41 @@ test("MEST shares a product page while its published finishes retain the exact a
   assert.match(variants.allFinishes.find(option => option.finish === "Дерево").href, /21808\?variant=FKDMS01-wood$/);
   assert.equal(publicProductVariants(marble, products, undefined, "FKDMS01-wood").current.dimensions, "520 × 480 × 550 мм");
   assert.equal(publicProductVariants(marble, products, undefined, "FKDMS02-wood").current.dimensions, "620 × 480 × 550 мм");
+});
+
+test("Lumen Center selectors preserve the other axes and expose disconnected combinations by exact SKU", () => {
+  const item = lumenProducts.find(item => item.id === "outline");
+  const base = product(item.id, item.variants[0].sku, "", null, { source: "lumen-center", brand: "Lumen Center" });
+  const options = lumenProductVariants(base, item, "OUT172103");
+  const whiteOnly = options.lights.find(option => option.article === "OUT172103W");
+  const gold = options.finishes.find(option => option.finish === "Золото шампань · чёрный");
+  assert.match(options.current.light, /белый \+ красный/);
+  assert.equal(whiteOnly.finish, options.current.finish);
+  assert.equal(whiteOnly.dimensions, options.current.dimensions);
+  assert.ok(!whiteOnly.disabled);
+  assert.ok(gold.disabled);
+  assert.ok(options.configurations.some(option => option.article === "OUT177103W"));
+  const specs = (sku) => item.variants.find(variant => variant.sku === sku).specs;
+  assert.ok(specs("OUT172103").some(row => row.value === "Белый 12 Вт + красный 1 Вт"));
+  assert.ok(specs("OUT172103W").some(row => row.value === "Белый 12 Вт"));
+});
+
+test("each enabled Lumen Center option changes only its own attribute", () => {
+  for (const item of lumenProducts) {
+    const base = product(item.id, item.variants[0].sku, "", null, { source: "lumen-center", brand: "Lumen Center" });
+    for (const variant of item.variants) {
+      const options = lumenProductVariants(base, item, variant.sku);
+      assert.equal(options.current.article, variant.sku);
+      assert.equal(options.configurations.length, item.variants.length);
+      for (const [facet, otherAttributes] of [
+        ["allFinishes", ["dimensions", "light"]],
+        ["sizes", ["finishKey", "light"]],
+        ["lights", ["dimensions", "finishKey"]],
+      ]) {
+        for (const option of options[facet].filter(option => !option.disabled)) {
+          for (const attribute of otherAttributes) assert.equal(option[attribute], options.current[attribute], variant.sku);
+        }
+      }
+    }
+  }
 });

@@ -1,3 +1,8 @@
+.lumen-designer-backlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
 .lumen-designer-profile {
   display: grid;
   grid-template-columns: minmax(220px, 360px) minmax(0, 630px);

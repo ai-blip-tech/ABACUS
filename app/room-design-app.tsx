@@ -20,6 +20,7 @@ import PlanningStagePreview from "./planning-plan/stage-preview";
 import MaterialsConceptStageThumbnail from "./materials-concept/stage-thumbnail";
 import {rotationFromDrag} from "@/lib/planogram-interaction";
 import type { ItUiAction, ItUiTarget, RoomDesignContext } from "@/lib/it/types";
+import type { DesignerCardData } from "@/lib/lumen-center-designers";
 import dynamic from "next/dynamic";
 const TemplatesHome=dynamic(()=>import("./templates-home"));
 import { normalizePlanReferenceImages } from "@/lib/plan-render";
@@ -127,7 +128,7 @@ const applyProposalEdits = (items: PlanItem[], edits: FurnitureEdit[]) => edits.
 const DEFAULT_PROJECT_PROMPT = "Создайте тёплую скандинавскую гостиную с натуральным дубом, нейтральным текстилем и мягким освещением.";
 const DEFAULT_PRESERVED_PARTS = ["Архитектуру", "Окна", "Пол", "Потолок"];
 
-export default function RoomDesignApp({initialView="home",initialProjectId=""}:{initialView?:AppView;initialProjectId?:string}) {
+export default function RoomDesignApp({initialView="home",initialProjectId="",featuredDesigners=[]}:{initialView?:AppView;initialProjectId?:string;featuredDesigners?:DesignerCardData[]}) {
   const [view, setView] = useState<AppView>(initialView);
   const [user, setUser] = useState<SignedInUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
@@ -891,7 +892,7 @@ export default function RoomDesignApp({initialView="home",initialProjectId=""}:{
     return () => window.removeEventListener("roomdesign:it-action", handleSitewideItAction);
   });
   if (view === "home") return <>
-    <TemplatesHome accountControl={user ? <AccountDropdown user={user}/> : <><button className="home-login" type="button" onClick={() => openAuth("login")}>Войти</button><button type="button" onClick={() => openAuth("register")}>Зарегистрироваться</button></>} onStartProject={continueToProject}/>
+    <TemplatesHome accountControl={user ? <AccountDropdown user={user}/> : <><button className="home-login" type="button" onClick={() => openAuth("login")}>Войти</button><button type="button" onClick={() => openAuth("register")}>Зарегистрироваться</button></>} onStartProject={continueToProject} featuredDesigners={featuredDesigners}/>
     {authOpen && <AuthModal mode={authMode} onMode={setAuthMode} onClose={()=>setAuthOpen(false)} onSignedIn={(nextUser)=>{setUser(nextUser);setAuthOpen(false);navigate("account");}}/>}
   </>;
   if (view === "account") return <>

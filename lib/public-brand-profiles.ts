@@ -1,7 +1,12 @@
 type BrandImage = { src: string; alt: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
 type BrandResource = { title: string; description: string; href: string; image?: BrandImage };
-type BrandArticleSection = { title: string; text: string; links?: { label: string; href: string }[] };
+type BrandArticleSection = {
+  title: string;
+  text: string;
+  links?: { label: string; href: string }[];
+  entries?: { title: string; text: string; links: { label: string; href: string }[] }[];
+};
 
 export type PublicBrandProfile = {
   officialUrl: string;
@@ -16,6 +21,8 @@ export type PublicBrandProfile = {
   aboutText: string;
   factsSource?: string;
   aboutSections?: BrandArticleSection[];
+  timeline?: { year: string; text: string }[];
+  resourcesTitle?: string;
   aboutImage: BrandImage;
   facts: { value: string; label: string }[];
   gallery: BrandGalleryPhoto[];
@@ -48,7 +55,12 @@ const profiles: Record<string, PublicBrandProfile> = {
       description: "Торшеры, бра, настольные, подвесные, потолочные и уличные светильники Lumen Center. Выберите размер и отделку, чтобы узнать цену и оставить заявку.",
     },
     aboutHeadline: "Lumen Center Italia",
-    aboutText: "Lumen Center начал работу во Франции в 1976 году под художественным руководством Жиля Дерена. В 1992 году компания перешла к итальянским владельцам. Сегодня фабрика выпускает светильники в Санто-Стефано-Тичино, рядом с Миланом.",
+    aboutText: "Lumen Center начал работу во Франции под художественным руководством Жиля Дерена. Сегодня фабрика выпускает светильники в Санто-Стефано-Тичино, провинция Милан.",
+    timeline: [
+      { year: "1976", text: "Фабрика основана во Франции." },
+      { year: "1992", text: "Компанию приобрёл предприниматель из Милана." },
+      { year: "2025", text: "Фабрика представила настенный WASHINGTON, серию FRAME и систему I Torniti." },
+    ],
     factsSource: "https://lumencenteritalia.com/en/history/",
     aboutImage: { src: `${lumenAssets}/brand/history-torchere.webp`, alt: "Настенный светильник TORCHÉRE из истории Lumen Center" },
     facts: [
@@ -58,17 +70,29 @@ const profiles: Record<string, PublicBrandProfile> = {
     ],
     aboutSections: [
       {
-        title: "Дизайнеры и коллекции",
-        text: "Жиль Дерен создал торшер MCP в 1979 году, и модель вошла в постоянную коллекцию Музея декоративного искусства Монреаля. Для Lumen Center также работали Жан-Мишель Вильмотт, Паоло Каппелло и студия VillaTosca.",
-        links: [
-          { label: "Торшер MCP", href: "/catalog/products/lumen-center/mcp" },
-          { label: "Настольная лампа WASHINGTON", href: "/catalog/products/lumen-center/washington" },
-          { label: "Дизайнеры Lumen Center", href: "https://lumencenteritalia.com/en/designers/" },
+        title: "Коллекции Lumen Center",
+        text: "При выборе светильника проверьте способ установки, размеры, цветовую температуру и управление. Для моделей со сменной лампой характеристики света зависят от лампы. Если для установки нужны отдельные детали, они указаны в карточке. Для уточнения комплектации и условий нажмите «Заказать».",
+        entries: [
+          { title: "MCP", text: "Торшер Жиля Дерена 1979 года с непрямым светом. По данным Lumen Center, модель вошла в музейную коллекцию декоративного искусства Монреаля.", links: [
+            { label: "Торшер MCP", href: "/catalog/products/lumen-center/mcp" },
+          ] },
+          { title: "WASHINGTON", text: "Жан-Мишель Вильмотт спроектировал настольную WASHINGTON в 1983 году для французского посольства в Вашингтоне. В 2025 году фабрика представила настенную версию.", links: [
+            { label: "WASHINGTON", href: "/catalog/products/lumen-center/washington" },
+            { label: "WASHINGTON WALL", href: "/catalog/products/lumen-center/washington-wall" },
+          ] },
+          { title: "SWAN", text: "Коллекция Карло Форколини включает настольный светильник, настенную модель и торшер. Управление и параметры света различаются.", links: [
+            { label: "SWAN TABLE", href: "/catalog/products/lumen-center/swan-table" },
+            { label: "SWAN WALL", href: "/catalog/products/lumen-center/swan-wall" },
+            { label: "SWAN FLOOR", href: "/catalog/products/lumen-center/swan-floor" },
+          ] },
+          { title: "ZERO S–M–L", text: "В подвесной серии Паоло Каппелло можно выбрать размер, отделку и исполнение с нужным способом управления. Проверяйте совместимость диммера по артикулу.", links: [
+            { label: "Подвесные ZERO S–M–L", href: "/catalog/products/lumen-center/zero-s-m-l" },
+          ] },
         ],
       },
       {
         title: "Свет для интерьеров и выставок",
-        text: "Фабрика участвовала в оформлении отеля Royal Pines в японской Ураве, освещении зоны японского павильона на Expo 2015 и экспозиции Пинакотеки Амброзиана в Милане.",
+        text: "По данным Lumen Center, фабрика участвовала в оформлении отеля Royal Pines в японской Ураве, освещении зоны японского павильона на Expo 2015 и экспозиции Пинакотеки Амброзиана в Милане.",
       },
     ],
     gallery: [
@@ -76,10 +100,10 @@ const profiles: Record<string, PublicBrandProfile> = {
       { src: `${lumenAssets}/brand/history-torchere.webp`, alt: "Lumen Center TORCHÉRE в интерьере", title: "TORCHÉRE", caption: "Настенная модель Жиля Дерена." },
       { src: `${lumenAssets}/brand/history-seaflower.webp`, alt: "Торшер Lumen Center SEAFLOWER 09", title: "SEAFLOWER 09", caption: "Модель из коллекции фабрики." },
     ],
+    resourcesTitle: "Каталоги и документы",
     resources: [
-      { title: "История фабрики", description: "Основатели, дизайнеры и проекты Lumen Center.", href: "https://lumencenteritalia.com/en/history/" },
       { title: "Общий каталог", description: "Коллекции и технические характеристики светильников.", href: "https://lumencenteritalia.com/en/general-catalogue/" },
-      { title: "Дизайнеры", description: "Авторы моделей Lumen Center.", href: "https://lumencenteritalia.com/en/designers/" },
+      { title: "Новинки 2025", description: "FRAME, I Torniti, SWAN и другие модели фабрики.", href: "https://lumencenteritalia.com/en/novelties-2025/" },
     ],
   },
   fuga: {

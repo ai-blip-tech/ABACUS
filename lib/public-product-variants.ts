@@ -65,6 +65,10 @@ function configuration(product: FurnitureCatalogProduct, member?: VariantMember)
 }
 
 type Configuration = ReturnType<typeof configuration>;
+type LumenConfiguration = Configuration & { article: string; disabled?: boolean };
+export type CatalogProductVariants = ReturnType<typeof publicProductVariants> & {
+  configurations?: LumenConfiguration[];
+};
 
 type CatalogProductIdentity = Pick<FurnitureCatalogProduct, "brand" | "article" | "sourceId"> & { source: string };
 
@@ -190,10 +194,11 @@ export function publicProductVariants(
   };
 }
 
-export function lumenProductVariants(product: FurnitureCatalogProduct, item: LumenProduct, sku: string): ReturnType<typeof publicProductVariants> {
+export function lumenProductVariants(product: FurnitureCatalogProduct, item: LumenProduct, sku: string): CatalogProductVariants {
   const base = configuration(product);
-  const options = item.variants.map(variant => ({
+  const options: LumenConfiguration[] = item.variants.map(variant => ({
     ...base,
+    article: variant.sku,
     href: variant.sku === product.article ? base.href : `${base.href}?variant=${encodeURIComponent(variant.sku)}`,
     finish: variant.finish,
     dimensions: variant.size,
@@ -202,13 +207,19 @@ export function lumenProductVariants(product: FurnitureCatalogProduct, item: Lum
   }));
   const current = options[item.variants.findIndex(variant => variant.sku === sku)] ?? options[0];
   const ordered = [current, ...options.filter(option => option !== current)];
-  const finishes = choices(ordered, "finishKey", "dimensions", "light");
+  const axisOptions = (axis: "finishKey" | "dimensions" | "light", ...fixed: ("finishKey" | "dimensions" | "light")[]) => {
+    const matching = new Map(choices(ordered.filter(option => fixed.every(key => option[key] === current[key])), axis)
+      .map(option => [option[axis], option]));
+    return choices(ordered, axis).map(option => matching.get(option[axis]) ?? { ...option, disabled: true });
+  };
+  const finishes = axisOptions("finishKey", "dimensions", "light");
   return {
     current,
     collections: [current],
     finishes,
     allFinishes: finishes,
-    sizes: choices(ordered, "dimensions", "finishKey", "light"),
-    lights: choices(ordered, "light", "dimensions", "finishKey"),
+    sizes: axisOptions("dimensions", "finishKey", "light"),
+    lights: axisOptions("light", "dimensions", "finishKey"),
+    configurations: options,
   };
 }

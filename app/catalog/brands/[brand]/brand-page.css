@@ -160,6 +160,12 @@
 .brand-about-section { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--brand-line); }
 .brand-about-editorial > p { max-width: 72ch; }
 .brand-about-links { display: flex; flex-wrap: wrap; gap: 8px 19px; padding: 0; margin: 16px 0 0; list-style: none; font-size: 12px; }
+.brand-timeline { display: grid; gap: 9px; padding: 0; margin: 20px 0 0; list-style: none; font-size: 13px; line-height: 1.5; }
+.brand-timeline strong { margin-right: 6px; color: var(--brand-accent); }
+.brand-collection-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin: 22px 0; }
+.brand-collection-intro article { min-width: 0; padding: 16px; border: 1px solid var(--brand-line); }
+.brand-collection-intro h3 { margin: 0; }
+.brand-collection-intro .brand-about-links { margin-top: 10px; }
 .brand-editorial-grid,
 .brand-resources { display: grid; margin-top: 19px; gap: 24px; }
 .brand-editorial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

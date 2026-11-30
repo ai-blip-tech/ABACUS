@@ -192,3 +192,15 @@ export function lumenDesignerProfile(slug: string) {
     image: profile.image ?? { src: `${portraits}/${slug}.webp`, alt: profile.name },
   };
 }
+
+export function lumenDesignerCards(slugs = Object.keys(profiles)) {
+  return slugs.flatMap(slug => {
+    if (slug === "lumen-center" || slug === "lci-lab") return [];
+    const profile = lumenDesignerProfile(slug);
+    if (!profile) return [];
+    const { name, originalName, role, image, href } = profile;
+    return [{ name, originalName, role, image, href, brand: "Lumen Center" }];
+  });
+}
+
+export type DesignerCardData = ReturnType<typeof lumenDesignerCards>[number];
