@@ -1,3 +1,5 @@
+import {hasFixedCabinetFronts} from './cabinet-front-finishes.mjs';
+
 export const MAX_CABINET_WIDTH_MM = 2600;
 export const CABINET_SIZE_CONFLICT = 'Объединять можно только модули одинаковой высоты и глубины.';
 export const CABINET_BASE_HEIGHT_MM = 35;
@@ -85,8 +87,8 @@ export function slabCut(configuration, catalog) {
  if (widthMm > MAX_CABINET_WIDTH_MM) throw Error('Максимальная общая ширина комодов — 260 см.');
  if (widthMm <= 0) throw Error('Добавьте хотя бы один комод.');
  const heightMm=cabinetDimensionsMm(configuration,catalog).heightMm;
- const transparentOnly=configuration.modules.every(module=>catalog.models.find(item=>item.id===module.model)?.fixedFront==='transparent-glass');
- if(configuration.frontType==='glass'||transparentOnly)return {widthMm,heightMm,slabWidthMm:widthMm,slabHeightMm:heightMm,xMm:0,yMm:0};
+ const fixedFrontsOnly=configuration.modules.every(module=>hasFixedCabinetFronts(catalog.models.find(item=>item.id===module.model)));
+ if(configuration.frontType==='glass'||fixedFrontsOnly)return {widthMm,heightMm,slabWidthMm:widthMm,slabHeightMm:heightMm,xMm:0,yMm:0};
  const sample=catalog.samples.find(item=>item.id===(configuration.front||configuration.modules[0].front));
  if(!sample?.slabWidthMm||!sample?.slabHeightMm)throw Error('Для этого декора не подтверждён размер слэба.');
  const slabWidthMm=sample.slabWidthMm,slabHeightMm=sample.slabHeightMm;

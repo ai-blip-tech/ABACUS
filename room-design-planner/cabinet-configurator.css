@@ -376,6 +376,20 @@
   display: none;
 }
 
+.rd-cabinet-order-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 6px;
+}
+
+.rd-cabinet-order-note {
+  max-width: 34ch;
+  font-size: inherit;
+  line-height: 1.3;
+}
+
 .rd-cabinet-editor button.rd-cabinet-order {
   display: inline-flex;
   align-items: center;
@@ -632,7 +646,7 @@
     color: var(--cabinet-ruby);
   }
 
-  .rd-cabinet-editor .rd-cabinet-view-footer > button.rd-cabinet-order:enabled:hover,
+  .rd-cabinet-editor .rd-cabinet-view-footer button.rd-cabinet-order:enabled:hover,
   .rd-cabinet-editor .rd-cabinet-bar > button:last-child:enabled:hover {
     border-color: var(--cabinet-ruby-hover);
     background-color: var(--cabinet-ruby-hover);

@@ -158,6 +158,9 @@ jobs:
             release_dir="../ABACUS-release-${release_sha}-$(date +%Y%m%d%H%M%S)"
             rollback_dir=""
             candidate_pid=""
+            cabinet_previous_revision=""
+            cabinet_revision=""
+            cabinet_library_switched=0
             echo "PRODUCTION_SHA_CANDIDATE=${release_sha}"
             test ! -e "$release_dir"
             mkdir "$release_dir"
@@ -168,6 +171,12 @@ jobs:
                 wait "$candidate_pid" 2>/dev/null || true
                 candidate_pid=""
               fi
+            }
+
+            select_cabinet_revision() {
+              pointer="$(mktemp "$cabinet_library/versions/.current-XXXXXX")"
+              printf '%s\n' "$1" > "$pointer"
+              mv -f "$pointer" "$cabinet_library/versions/current"
             }
 
             cleanup_release_dir() {
@@ -191,6 +200,9 @@ jobs:
               trap - ERR INT TERM
               cleanup_candidate
               cd "$live_dir"
+              if [ "$cabinet_library_switched" = "1" ]; then
+                select_cabinet_revision "$cabinet_previous_revision"
+              fi
               if [ -n "$env_backup" ] && [ -f "$env_backup" ]; then
                 cp "$env_backup" "$env_file"
                 echo "PRODUCTION_ENV_RESTORED=${env_backup}"
@@ -347,8 +359,13 @@ jobs:
             if [ ! -s "$cabinet_library/versions/current" ]; then
               ROOM_DESIGN_DATA_DIR="$data_dir" node .next/room-design-planner-tools/import-cabinet-supplier.mjs
             fi
-            mkdir -p isolated-smoke-data/storage
-            ln -s "$cabinet_library" isolated-smoke-data/storage/cabinet-library
+            cabinet_previous_revision="$(cat "$cabinet_library/versions/current")"
+            cabinet_revision="$(ROOM_DESIGN_DATA_DIR="$data_dir" node .next/room-design-planner-tools/import-cabinet-supplier.mjs --stage-sonorous-update)"
+            printf '%s\n' "$cabinet_revision" | grep -Eq '^[a-f0-9]{64}$'
+            candidate_cabinet_versions="isolated-smoke-data/storage/cabinet-library/versions"
+            mkdir -p "$candidate_cabinet_versions"
+            ln -s "$cabinet_library/versions/$cabinet_revision" "$candidate_cabinet_versions/$cabinet_revision"
+            printf '%s\n' "$cabinet_revision" > "$candidate_cabinet_versions/current"
 
             candidate_port=3901
             ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-smoke-data" PORT="$candidate_port" ./node_modules/.bin/next start >candidate.log 2>&1 &
@@ -361,7 +378,7 @@ jobs:
             MEASURE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/partition-plan-local-smoke.mjs
             PLANNING_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/planning-plan-local-smoke.mjs
             curl --fail --silent --show-error "http://127.0.0.1:${candidate_port}/planning-plan" >/dev/null
-            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 ROOM_DESIGN_CABINET_REVISION="$cabinet_revision" node scripts/room-design-planner-http-smoke.mjs "http://127.0.0.1:${candidate_port}"
             FLOOR_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/floor-covering-release-smoke.mjs
             WALL_RELEASE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/wall-decoration-preview-smoke.mjs
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
@@ -377,6 +394,11 @@ jobs:
             test ! -e "$rollback_dir"
             mv .next "$rollback_dir"
             mv "$candidate_dir" .next
+            if [ "$cabinet_revision" != "$cabinet_previous_revision" ]; then
+              test "$(cat "$cabinet_library/versions/current")" = "$cabinet_previous_revision"
+              cabinet_library_switched=1
+              select_cabinet_revision "$cabinet_revision"
+            fi
 
             pm2 restart roomdesign --update-env
             curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/api/health >/dev/null
@@ -401,9 +423,9 @@ jobs:
             curl --fail --silent --show-error http://127.0.0.1:3000/floor-layout/print >/dev/null
             test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/projects/release-auth-check/floor-2)" = "401"
             test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/floor-parquet/WoodFloor032/Color)" = "401"
-            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs http://127.0.0.1:3000
+            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 ROOM_DESIGN_CABINET_REVISION="$cabinet_revision" node scripts/room-design-planner-http-smoke.mjs http://127.0.0.1:3000
 
-            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 node scripts/room-design-planner-http-smoke.mjs https://roomdesign.com.ru
+            ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 ROOM_DESIGN_CABINET_REVISION="$cabinet_revision" node scripts/room-design-planner-http-smoke.mjs https://roomdesign.com.ru
             node scripts/public-catalog-release-smoke.mjs https://roomdesign.com.ru
 
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"

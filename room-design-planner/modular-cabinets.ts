@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 import {cabinetWidthMm,cabinetDimensionsMm,normalizeCabinetConfig,isStandaloneCabinet,slabCut,slabUV,cabinetLegPositions,CABINET_BASE_HEIGHT_MM,CABINET_GLASS_THICKNESS_MM,CABINET_DOOR_GAP_MM} from './cabinet-layout.mjs';
 import cabinetFrontRegions from './cabinet-front-regions.mjs';
-import {cabinetFrontFinish,ceramicCabinetPriceGroup,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
+import {cabinetFrontFinish,ceramicCabinetPriceGroup,hasFixedCabinetFronts,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 import {cabinetMetalFinishes,cabinetMetalFinishId} from './cabinet-metal-finishes.mjs';
 export {normalizeCabinetConfig,cabinetWidthMm} from './cabinet-layout.mjs';
 
@@ -14,7 +14,7 @@ export type {GlassPart,CabinetModule,CabinetConfig} from '../lib/planning-plan/m
 import type {GlassPart,CabinetModule,CabinetConfig} from '../lib/planning-plan/modular-cabinet';
 export type CabinetSample={id:string;label:string;image:string;kind:'ceramic'|'glass'|'metal';priceGroup?:number;decor?:string;color?:string;slabWidthMm?:number;slabHeightMm?:number};
 export type CabinetLeg={id:string;label:string;widthMm:number;heightMm:number;depthMm:number;asset?:string;kind?:'frame'|'feet'};
-type CabinetModel={id:string;widthMm:number;heightMm:number;depthMm:number;thumbnail?:string;asset?:string;available3D?:boolean;categories?:string[];fixedFront?:'transparent-glass';body?:Array<number|null>;fronts?:Array<Array<number|null>>};
+type CabinetModel={id:string;widthMm:number;heightMm:number;depthMm:number;thumbnail?:string;asset?:string;available3D?:boolean;categories?:string[];perforatedSoundbarDoor?:boolean;fixedFront?:'transparent-glass';body?:Array<number|null>;fronts?:Array<Array<number|null>>};
 export type CabinetCatalog={metalFinishes?:CabinetSample[];baseAsset?:string;legs?:CabinetLeg[];supports?:{id:string;label:string;heightMm:number;kind:'base'|'feet'|'frame'|'wall';thumbnail:string}[];models:CabinetModel[];samples:CabinetSample[]};
 type SupplierManifest = {
  revision:string;
@@ -176,7 +176,7 @@ export async function assembleCabinets(configuration:CabinetConfig,catalog:Cabin
  const baseHeight=leg?(spike?.heightMm||leg.heightMm)/1000:config.base!.enabled?CABINET_BASE_HEIGHT_MM/1000:0;
  const glassFront=config.frontType==='glass';
  const standalone=isStandaloneCabinet(catalog.models.find(item=>item.id===config.modules[0].model));
- const fixedOnly=config.modules.every(module=>catalog.models.find(item=>item.id===module.model)?.fixedFront==='transparent-glass');
+ const fixedOnly=config.modules.every(module=>hasFixedCabinetFronts(catalog.models.find(item=>item.id===module.model)));
  const decoratedFrontMaterial=fixedOnly?null:await surface(
   catalog.samples.find(sample=>sample.id===(glassFront?config.frontGlass!.sample:config.front)),
   glassFront?config.frontGlass!.finish:'matte',
@@ -197,7 +197,7 @@ export async function assembleCabinets(configuration:CabinetConfig,catalog:Cabin
   ));
   const frontMaterial=specification.fixedFront==='transparent-glass'
    ?transparentFrontMaterial()
-   :decoratedFrontMaterial!;
+   :decoratedFrontMaterial||bodyMaterial;
   const regions=specification.fixedFront?[]:(cabinetFrontRegions as Record<string,number[][][]>)[module.model]||[];
   const panels=await Promise.all(regions.map(async(regions,index)=>{
    if(isFixedCabinetFront(specification,index))return {index,regions,material:['120101','120121'].includes(module.model)?transparentFrontMaterial():new MeshPhysicalMaterial({color:'#353535',roughness:.72})};

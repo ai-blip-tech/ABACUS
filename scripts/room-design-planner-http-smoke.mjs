@@ -34,6 +34,14 @@ if (process.env.ROOM_DESIGN_CHECK_CABINET_LIBRARY === '1') {
   assert.equal(current.headers.get('cache-control'), 'no-store');
   const manifest = await current.json();
   assert.match(manifest.revision, /^[a-f0-9]{64}$/);
+  if(process.env.ROOM_DESIGN_CABINET_REVISION) {
+    assert.equal(manifest.revision,process.env.ROOM_DESIGN_CABINET_REVISION);
+    const soundbarCabinet = manifest.models.find(item => item.id === '16041PB' && item.kind === 'module');
+    assert.ok(soundbarCabinet, 'Missing the released Sonorous soundbar cabinet');
+    const glb = await fetch(library + manifest.revision + '/' + soundbarCabinet.asset);
+    assert.equal(glb.status, 200);
+    assert.equal(Buffer.from(await glb.arrayBuffer()).subarray(0,4).toString(), 'glTF');
+  }
   const defaultCabinet = manifest.models.find(item => item.id === '5041' && item.kind === 'module');
   assert.ok(defaultCabinet, 'Missing the default cabinet');
   const glb = await fetch(library + manifest.revision + '/' + defaultCabinet.asset);

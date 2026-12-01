@@ -12,7 +12,7 @@ import {Box3, Color, Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace
 import {CABINET_PRODUCT,CABINET_GEOMETRY_VERSION,cabinetCatalog,assembleCabinets,newCabinet,cabinetBounds,cabinetURL,normalizeCabinetConfig,cabinetWidthMm,type CabinetConfig,type CabinetCatalog,type GlassPart} from './modular-cabinets';
 import type {CabinetFrontFinish} from '../lib/planning-plan/modular-cabinet';
 import {CABINET_SIZE_CONFLICT,MAX_CABINET_WIDTH_MM,cabinetCategoryLabels,cabinetCombinationConflict,cabinetInCategory,isStandaloneCabinet,slabCut} from './cabinet-layout.mjs';
-import {cabinetFrontFinish,glassCabinetArticle,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
+import {cabinetFrontFinish,glassCabinetArticle,hasFixedCabinetFronts,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 import {cabinetMetalFinishId} from './cabinet-metal-finishes.mjs';
 import {cabinetRetailPrice,cabinetSupportPrice} from './cabinet-pricing.mjs';
 import {CabinetDimensions} from './cabinet-dimensions';
@@ -103,6 +103,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const [cabinetPanel,setCabinetPanel]=useState<CabinetPanel>('modules');
  const cabinetPanelContent=useRef<HTMLDivElement>(null);
  const sizeWarningId=useId();
+ const soundbarDoorNoteId=useId();
  const emptyCabinet=cabinet&&!configuration.modules.length;
  const [partialFront,setPartialFront]=useState(false);
  const [frontIndex,setFrontIndex]=useState<number|null>(null);
@@ -227,7 +228,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   }catch(reason){setError((reason as Error).message);return false;}
  }
  function chooseFrontFinish(finish:CabinetFrontFinish){
-  if(fixedTransparentFront||waitingForFront)return;
+  if(fixedFront||waitingForFront)return;
   if(partialFront&&frontIndex!==null&&activeCabinet){
    if(finish.type==='ceramic'&&cabinetData){
     try{slabCut({...configuration,frontType:'ceramic',front:finish.sample},cabinetData);}
@@ -276,9 +277,9 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const activeModel=cabinetData?.models.find(item=>item.id===activeCabinet?.model);
  const firstModel=cabinetData?.models.find(item=>item.id===configuration.modules[0]?.model);
  const waitingForFront=partialFront&&frontIndex===null;
- const fixedTransparentFront=partialFront
+ const fixedFront=partialFront
   ?activeModel&&frontIndex!==null&&isFixedCabinetFront(activeModel,frontIndex)
-  :!!cabinetData&&configuration.modules.every(module=>cabinetData.models.find(item=>item.id===module.model)?.fixedFront==='transparent-glass');
+  :!!cabinetData&&configuration.modules.every(module=>hasFixedCabinetFronts(cabinetData.models.find(item=>item.id===module.model)));
  const currentFront=activeCabinet?cabinetFrontFinish(configuration,activeCabinet,partialFront?(frontIndex??-1):-1):undefined;
  const canReplaceFront=parts.some(({mesh})=>{
   const {cabinetModule,cabinetFront}=mesh.userData;
@@ -374,7 +375,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
 
  function applySample(sampleId:string) {
   if(cabinet){
-   if(pending||assembling||cabinetPart==='front'&&(fixedTransparentFront||waitingForFront))return;
+   if(pending||assembling||cabinetPart==='front'&&(fixedFront||waitingForFront))return;
    if(cabinetPart==='front'){
     chooseFrontFinish({type:frontIsGlass?'glass':'ceramic',sample:sampleId,finish:frontIsGlass?currentFront?.finish||'gloss':undefined});
    }else changeGlass({sample:sampleId});
@@ -528,7 +529,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const frontIsGlass=currentFront?.type==='glass';
  const frontGlassSelected=cabinetPart==='front'&&frontIsGlass;
  const visibleSamples=emptyCabinet?[]:cabinet?samples.filter(sample=>{
-  if(cabinetPart==='front')return !fixedTransparentFront&&!waitingForFront&&sample.kind===(frontIsGlass?'glass':'ceramic');
+  if(cabinetPart==='front')return !fixedFront&&!waitingForFront&&sample.kind===(frontIsGlass?'glass':'ceramic');
   return sample.kind==='glass';
  }):samples;
  const catalogueModels=cabinetData?.models.filter(item=>cabinetInCategory(item,category))||[];
@@ -537,14 +538,15 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const widths=[...new Set(catalogueModels.filter(item=>item.heightMm===catalogHeight&&item.depthMm===catalogDepth).map(item=>item.widthMm))].sort((a,b)=>a-b);
  const shownModels=catalogueModels.filter(item=>item.heightMm===catalogHeight&&item.depthMm===catalogDepth&&(catalogWidth==='all'||item.widthMm===Number(catalogWidth))).sort((a,b)=>Number(a.available3D===false)-Number(b.available3D===false)||a.widthMm-b.widthMm||a.id.localeCompare(b.id,undefined,{numeric:true}));
  const width=cabinetData&&!emptyCabinet?cabinetWidthMm(configuration,cabinetData):0;
- const ceramicFrontChosen=cabinet&&cabinetPart==='front'&&!frontIsGlass&&!fixedTransparentFront&&!waitingForFront&&!emptyCabinet;
+ const ceramicFrontChosen=cabinet&&cabinetPart==='front'&&!frontIsGlass&&!fixedFront&&!waitingForFront&&!emptyCabinet;
  const ceramicGroups=[2,3,4].map(group=>({group,samples:visibleSamples.filter(sample=>sample.priceGroup===group)}));
  const price=cabinetData&&!emptyCabinet&&cabinetRetailPrice(configuration,cabinetData);
+ const hasSoundbarDoor=configuration.modules.some(module=>cabinetData?.models.find(item=>item.id===module.model)?.perforatedSoundbarDoor);
  const rublePrice=price&&'priceInCents' in price?cabinetRubles(price.priceInCents,euroRate):undefined;
  const replacing=!emptyCabinet&&(moduleAction==='replace'||standalone||browsingStandalone);
  const catalogCards=cabinetPanel==='modules'?shownModels.map(item=>{
   const replacedWidth=replacing?(activeModel?.widthMm||0):0;
-  const tooWide=width-replacedWidth+item.widthMm>Math.min(MAX_CABINET_WIDTH_MM,configuration.frontType==='glass'||standalone||browsingStandalone||item.fixedFront?MAX_CABINET_WIDTH_MM:cabinetData?.samples.find(sample=>sample.id===configuration.front)?.slabWidthMm||MAX_CABINET_WIDTH_MM);
+  const tooWide=width-replacedWidth+item.widthMm>Math.min(MAX_CABINET_WIDTH_MM,configuration.frontType==='glass'||standalone||browsingStandalone||hasFixedCabinetFronts(item)?MAX_CABINET_WIDTH_MM:cabinetData?.samples.find(sample=>sample.id===configuration.front)?.slabWidthMm||MAX_CABINET_WIDTH_MM);
   let conflict;
   for(const module of configuration.modules){
    if(replacing&&module.id===activeModule)continue;
@@ -765,8 +767,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     {cabinetPart==='front'&&partialFront&&<p className="rd-cabinet-front-target" role="status">
      {waitingForFront?'Нажмите на фасад ящика или дверцы в 3D.':'Модуль '+(configuration.modules.findIndex(module=>module.id===activeModule)+1)+', фасад '+(frontIndex!+1)}
     </p>}
-    {cabinetPart==='front'&&fixedTransparentFront&&<p className="rd-cabinet-fixed-front">{activeModel?.fixedFront?'Прозрачное стекло · заводской фасад':'Заводской фасад'}</p>}
-    {cabinetPart==='front'&&!fixedTransparentFront&&!waitingForFront&&<div className="rd-cabinet-front-material">
+    {cabinetPart==='front'&&fixedFront&&<p className="rd-cabinet-fixed-front">{activeModel?.fixedFront?'Прозрачное стекло · заводской фасад':'Заводской фасад'}</p>}
+    {cabinetPart==='front'&&!fixedFront&&!waitingForFront&&<div className="rd-cabinet-front-material">
      <button type="button" aria-pressed={!frontIsGlass} onClick={()=>chooseFrontType('ceramic')}>Керамогранит</button>
      <button type="button" aria-pressed={frontIsGlass} onClick={()=>chooseFrontType('glass')}>Стекло</button>
      {frontGlassSelected&&<><button type="button" aria-pressed={currentFront?.finish==='gloss'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'gloss'})}>Глянцевое</button><button type="button" aria-pressed={currentFront?.finish==='matte'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'matte'})}>Матовое</button></>}
@@ -844,7 +846,10 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     <OrbitControls ref={dimensionControls} makeDefault target={[0,aspect[1]/max/2,0]} minDistance={.65} maxDistance={5}/>
    </Canvas>}
    {cabinet&&<footer className="rd-cabinet-view-footer">
-    {price&&<button type="button" className="rd-cabinet-order" disabled={openingOrder||assembling||!photoReady} onClick={()=>void openOrder()}>{openingOrder?'Открываем…':'Заказать'}</button>}
+    {price&&<div className="rd-cabinet-order-actions">
+     {hasSoundbarDoor&&<small id={soundbarDoorNoteId} className="rd-cabinet-order-note">Перфорированная дверца для саундбара. Отделка дверцы фиксирована.</small>}
+     <button type="button" className="rd-cabinet-order" aria-describedby={hasSoundbarDoor?soundbarDoorNoteId:undefined} disabled={openingOrder||assembling||!photoReady} onClick={()=>void openOrder()}>{openingOrder?'Открываем…':'Заказать'}</button>
+    </div>}
     {price&&<output aria-live="polite" className="rd-cabinet-price">
      {'priceInCents' in price?<>
       <small>{price.estimated?'Предварительная цена':'Стоимость композиции'}</small>

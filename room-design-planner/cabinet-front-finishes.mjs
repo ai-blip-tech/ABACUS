@@ -8,6 +8,10 @@ export function isFixedCabinetFront(model,index) {
  return model.fixedFront==='transparent-glass'||model.fronts?.[index]?.every(price=>price===null)===true;
 }
 
+export function hasFixedCabinetFronts(model) {
+ return model?.fixedFront==='transparent-glass'||!!model?.fronts?.length&&model.fronts.every((_,index)=>isFixedCabinetFront(model,index));
+}
+
 // The Sonorous glass palette (printed page 104) adds C to the matte article.
 export function glassCabinetArticle(color,finish) {
  return finish==='matte'?color+'C':color;
