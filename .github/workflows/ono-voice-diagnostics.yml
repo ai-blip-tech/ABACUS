@@ -1,4 +1,4 @@
-name: Verify Room Design password email sender
+name: Verify Room Design password email transport
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 5
     environment: production-backup
     steps:
-      - name: Read only the sender address
+      - name: Check sender and SMTP authentication without sending mail
         uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
         with:
           host: ${{ secrets.DEPLOY_HOST }}
@@ -28,22 +28,36 @@ jobs:
           script: |
             set -eu
             cd "$HOME/ABACUS"
-            test "$(git rev-parse HEAD)" = "b847ac5b0191f2c53b1b4607c0ce79db8f43bd09"
+            test "$(git rev-parse HEAD)" = "18c982a9a1ba69a5210df9fa06821059f2a27df5"
             test "$(curl -sS -I -o /dev/null --max-time 10 -w '%{http_code}' http://127.0.0.1:3000/api/cabinet-order)" = "204"
             pid="$(pm2 pid roomdesign)"
             node - "$pid" <<'NODE'
             const { readFileSync } = require("node:fs");
-            const key = "ROOM_DESIGN_ORDER_FROM";
+            const senderKey = "ROOM_DESIGN_ORDER_FROM";
+            const smtpKey = "ROOM_DESIGN_ORDER_SMTP_URL";
             const pid = process.argv[2].trim();
             if (!/^[1-9][0-9]*$/.test(pid)) process.exit(1);
             const initialEnvironment = readFileSync(`/proc/${pid}/environ`, "utf8").split("\0");
-            const inherited = initialEnvironment.find(entry => entry.startsWith(key + "="));
-            if (inherited === undefined) {
-              delete process.env[key];
-              require("@next/env").loadEnvConfig(process.cwd(), false, { info() {}, error() {} });
+            for (const key of [senderKey, smtpKey]) {
+              const inherited = initialEnvironment.find(entry => entry.startsWith(key + "="));
+              if (inherited === undefined) delete process.env[key];
+              else process.env[key] = inherited.slice(key.length + 1);
             }
-            const config = inherited === undefined ? process.env[key] : inherited.slice(key.length + 1);
+            require("@next/env").loadEnvConfig(process.cwd(), false, { info() {}, error() {} });
+            const config = process.env[senderKey];
             const address = (config || "").match(/<([^<>]+)>/)?.[1] || config || "";
             if (!/^[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(address.trim())) process.exit(2);
             console.log("CONFIGURED_FROM_ADDRESS=" + address.trim());
+            const smtpUrl = process.env[smtpKey];
+            if (!smtpUrl) process.exit(3);
+            const client = require("nodemailer").createTransport({
+              url: smtpUrl, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000,
+            });
+            client.verify().then(() => {
+              console.log("SMTP_AUTHENTICATION=PASSED");
+            }).catch(error => {
+              const code = String(error.code || "");
+              console.log("SMTP_AUTHENTICATION=FAILED " + (/^[A-Z0-9_]{1,30}$/.test(code) ? code : "UNKNOWN"));
+              process.exitCode = 4;
+            }).finally(() => client.close());
             NODE
