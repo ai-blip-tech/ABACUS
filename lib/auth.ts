@@ -37,6 +37,7 @@ const randomValue = () => b64(crypto.getRandomValues(new Uint8Array(32)));
 const sha256 = async (value: string) => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))));
 const PASSWORD_ALGORITHM = "pbkdf2-sha256";
 const PASSWORD_ITERATIONS = 600_000;
+export const passwordResetLifetimeMinutes = 30;
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
@@ -94,6 +95,10 @@ export function ensureStore() {
       database.prepare("CREATE TABLE IF NOT EXISTS tenant_memberships (tenant_id TEXT NOT NULL, user_id TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'member', created_at TEXT NOT NULL, PRIMARY KEY (tenant_id, user_id), FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
       database.prepare("CREATE TABLE IF NOT EXISTS ai_jobs (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, user_id TEXT NOT NULL, kind TEXT NOT NULL, created_at TEXT NOT NULL, FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
       database.prepare("CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT, token_hash TEXT NOT NULL UNIQUE, expires_at TEXT NOT NULL, created_at TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
+      database.prepare("CREATE TABLE IF NOT EXISTS password_reset_tokens (user_id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, credential_salt TEXT NOT NULL, expires_at INTEGER NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
+      database.prepare("CREATE TABLE IF NOT EXISTS password_reset_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL)"),
+      database.prepare("CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_expiry ON password_reset_tokens(expires_at)"),
+      database.prepare("CREATE INDEX IF NOT EXISTS idx_password_reset_limits_expiry ON password_reset_limits(expires_at)"),
       database.prepare("CREATE TABLE IF NOT EXISTS generations (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT, operation TEXT NOT NULL, prompt TEXT, output_key TEXT NOT NULL, content_type TEXT NOT NULL, bytes INTEGER NOT NULL DEFAULT 0, input_tokens INTEGER, output_tokens INTEGER, total_tokens INTEGER, created_at TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
       database.prepare("CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT, name TEXT NOT NULL, project_type TEXT NOT NULL DEFAULT 'Квартира', description TEXT, state_json TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"),
       database.prepare("CREATE TABLE IF NOT EXISTS storage_cleanup_runs (id TEXT PRIMARY KEY, cutoff_at TEXT NOT NULL, dry_run INTEGER NOT NULL, scanned INTEGER NOT NULL DEFAULT 0, eligible INTEGER NOT NULL DEFAULT 0, deleted INTEGER NOT NULL DEFAULT 0, missing INTEGER NOT NULL DEFAULT 0, failed INTEGER NOT NULL DEFAULT 0, freed_bytes INTEGER NOT NULL DEFAULT 0, errors_json TEXT, started_at TEXT NOT NULL, completed_at TEXT NOT NULL)"),
@@ -216,7 +221,7 @@ export async function register(request: Request, email: string, password: string
   return user;
 }
 
-export async function login(request: Request, email: string, password: string) {
+export async function verifyPasswordLogin(request: Request, email: string, password: string) {
   const requestTenant = await tenantForRequest(request);
   const user = await d1().prepare("SELECT users.id, users.email, users.global_role AS role, users.first_name AS firstName, users.last_name AS lastName, users.phone, users.company_role AS companyRole, users.password_hash, users.password_salt, users.password_algorithm, users.password_iterations, NULL AS tenantRole FROM users JOIN auth_identities ON auth_identities.user_id = users.id AND auth_identities.provider = 'password' WHERE users.email = ?").bind(normalizeEmail(email)).first<AuthIdentityRow>();
   if (!user) throw new Error("Неверный email или пароль.");
@@ -224,12 +229,72 @@ export async function login(request: Request, email: string, password: string) {
   await d1().prepare("UPDATE users SET last_login_at = ? WHERE id = ?").bind(new Date().toISOString(), user.id).run();
   if (user.role === "admin") {
     const workspaceTenant = await d1().prepare("SELECT tenants.id, tenants.slug, tenants.name FROM projects JOIN tenants ON tenants.id = projects.tenant_id WHERE projects.user_id = ? AND tenants.status = 'active' ORDER BY projects.updated_at DESC LIMIT 1").bind(user.id).first<TenantContext>();
-    if (workspaceTenant) return userRecord(user, workspaceTenant)!;
-    return userRecord(user, requestTenant)!;
+    return { user: userRecord(user, workspaceTenant || requestTenant)!, verifiedHash: user.password_hash! };
   }
   const membership = await activeMembershipForUser(user.id);
   if (!membership) throw new Error("Аккаунту не назначена организация. Обратитесь к администратору Room Design.");
-  return userRecord({ ...user, tenantRole: membership.tenantRole }, membership)!;
+  return { user: userRecord({ ...user, tenantRole: membership.tenantRole }, membership)!, verifiedHash: user.password_hash! };
+}
+
+export async function login(request: Request, email: string, password: string) {
+  return (await verifyPasswordLogin(request, email, password)).user;
+}
+
+export async function issuePasswordReset(email: string, clientAddress: string) {
+  await ensureStore();
+  const addressKey = await sha256("address:" + clientAddress);
+  const emailKey = await sha256("email:" + email);
+  const token = randomValue();
+  const tokenHash = await sha256(token);
+  return database.transaction(db => {
+    const now = Date.now();
+    db.prepare("DELETE FROM password_reset_limits WHERE expires_at <= ?").run(now);
+    db.prepare("DELETE FROM password_reset_tokens WHERE expires_at <= ?").run(now);
+    const limit = db.prepare(`
+      INSERT INTO password_reset_limits (key, count, expires_at) VALUES (?, 1, ?)
+      ON CONFLICT(key) DO UPDATE SET count = count + 1 WHERE count < ?
+    `);
+    if (!limit.run(addressKey, now + 15 * 60_000, 30).changes) return null;
+    if (!limit.run(emailKey, now + 90_000, 1).changes) return null;
+    const account = db.prepare(`
+      SELECT users.id, users.email, users.password_salt
+      FROM users JOIN auth_identities ON auth_identities.user_id = users.id AND auth_identities.provider = 'password'
+      WHERE users.email = ? AND users.password_algorithm = ?
+    `).get(email, PASSWORD_ALGORITHM) as { id: string; email: string; password_salt: string } | undefined;
+    if (!account) return null;
+    db.prepare(`
+      INSERT INTO password_reset_tokens (user_id, token_hash, credential_salt, expires_at) VALUES (?, ?, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET token_hash = excluded.token_hash,
+        credential_salt = excluded.credential_salt, expires_at = excluded.expires_at
+    `).run(account.id, tokenHash, account.password_salt, now + passwordResetLifetimeMinutes * 60_000);
+    return { email: account.email, token, tokenHash };
+  });
+}
+
+export async function discardPasswordReset(tokenHash: string) {
+  await d1().prepare("DELETE FROM password_reset_tokens WHERE token_hash = ?").bind(tokenHash).run();
+}
+
+const activePasswordReset = `
+  SELECT users.id, users.email
+  FROM password_reset_tokens JOIN users ON users.id = password_reset_tokens.user_id
+  WHERE token_hash = ? AND expires_at > ? AND credential_salt = users.password_salt
+`;
+
+export async function resetPassword(token: string, password: string) {
+  await ensureStore();
+  const tokenHash = await sha256(token);
+  if (!await d1().prepare(activePasswordReset).bind(tokenHash, Date.now()).first()) return null;
+  const next = await passwordHash(password);
+  return database.transaction(db => {
+    const account = db.prepare(activePasswordReset).get(tokenHash, Date.now()) as { id: string; email: string } | undefined;
+    if (!account) return null;
+    db.prepare("UPDATE users SET password_hash = ?, password_salt = ?, password_algorithm = ?, password_iterations = ? WHERE id = ?")
+      .run(next.hash, next.salt, next.algorithm, next.iterations, account.id);
+    db.prepare("DELETE FROM password_reset_tokens WHERE user_id = ?").run(account.id);
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").run(account.id);
+    return account;
+  });
 }
 
 export async function updateProfile(user: AppUser, profile: RegistrationProfile) {
@@ -253,15 +318,27 @@ export async function changePassword(user: AppUser, currentPassword: string, new
   if (stored.password_algorithm !== PASSWORD_ALGORITHM || !Number.isInteger(stored.password_iterations) || stored.password_iterations < 100_000) throw new Error("Формат пароля не поддерживается.");
   if (!await passwordMatches(currentPassword, { hash: stored.password_hash, salt: stored.password_salt, algorithm: stored.password_algorithm, iterations: stored.password_iterations })) throw new Error("Текущий пароль указан неверно.");
   const next = await passwordHash(newPassword);
-  await d1().prepare("UPDATE users SET password_hash = ?, password_salt = ?, password_algorithm = ?, password_iterations = ? WHERE id = ?").bind(next.hash, next.salt, next.algorithm, next.iterations, user.id).run();
+  const update = await d1().prepare("UPDATE users SET password_hash = ?, password_salt = ?, password_algorithm = ?, password_iterations = ? WHERE id = ? AND password_hash = ?")
+    .bind(next.hash, next.salt, next.algorithm, next.iterations, user.id, stored.password_hash).run();
+  if (!update.meta.changes) throw new Error("Пароль уже изменился. Войдите снова.");
 }
 
-export async function createSession(user: AppUser) {
+export async function createSession(user: AppUser, verifiedHash?: string) {
   await ensureStore();
   const token = randomValue();
   const now = new Date();
   const expires = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
-  await d1().prepare("INSERT INTO sessions (id, user_id, tenant_id, token_hash, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), user.id, user.tenantId, await sha256(token), expires.toISOString(), now.toISOString()).run();
+  const values = [crypto.randomUUID(), user.id, user.tenantId, await sha256(token), expires.toISOString(), now.toISOString()];
+  if (verifiedHash) {
+    const write = await d1().prepare(`
+      INSERT INTO sessions (id, user_id, tenant_id, token_hash, expires_at, created_at)
+      SELECT ?, ?, ?, ?, ?, ? FROM users WHERE id = ? AND password_hash = ?
+    `).bind(...values, user.id, verifiedHash).run();
+    if (!write.meta.changes) throw new Error("Пароль изменился. Войдите с новым паролем.");
+  } else {
+    await d1().prepare("INSERT INTO sessions (id, user_id, tenant_id, token_hash, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(...values).run();
+  }
   return token;
 }
 

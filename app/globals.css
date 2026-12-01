@@ -316,3 +316,20 @@ body{background:var(--paper);color:#1e1e1e;font-family:-apple-system,BlinkMacSys
   text-align: center;
 }
 .room-measure input:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+.password-recovery-screen {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px 16px;
+  background: #f6f1eb;
+}
+.password-recovery-card h1 {
+  margin: 12px 0;
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+.password-recovery-card .auth-switch,
+.auth-recovery-link { width: fit-content; }
+.password-recovery-card input { min-width: 0; }

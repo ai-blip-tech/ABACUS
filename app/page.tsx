@@ -7,5 +7,7 @@ export default async function Home({searchParams}:{searchParams:Promise<EntrySea
  const featuredDesigners = lumenCatalogEnabled()
   ? lumenDesignerCards(["gilles-derain", "jacques-adnet", "paolo-cappello"])
   : [];
- return <RoomDesignApp {...appEntry(await searchParams)} featuredDesigners={featuredDesigners}/>;
+ const query = await searchParams;
+ const entry = appEntry(query);
+ return <RoomDesignApp {...entry} featuredDesigners={featuredDesigners} openLogin={entry.initialView === "home" && query.auth === "login"}/>;
 }

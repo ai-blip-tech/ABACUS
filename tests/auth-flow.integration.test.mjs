@@ -157,3 +157,46 @@ test("direct Room Design registration creates a Room Design membership", async (
   assert.equal(membership.tenant_id, "tenant_roomdesign");
   assert.equal(membership.role, "member");
 });
+
+test("reset links are one-time and revoke existing sessions and in-flight password login", async () => {
+  const email = "password-reset@example.test";
+  const site = requestAt("roomdesign.com.ru");
+  const oldPassword = "test-only-old-password";
+  const nextPassword = "test-only-new-password";
+  const user = await auth.register(site, email, oldPassword, { firstName: "Recovery" });
+  const oldSession = await auth.createSession(user);
+  const pendingLogin = await auth.verifyPasswordLogin(site, email, oldPassword);
+  const reset = await auth.issuePasswordReset(email, "192.0.2.1");
+  assert.ok(reset);
+  assert.equal(await auth.issuePasswordReset(email, "192.0.2.2"), null);
+  assert.equal(await auth.issuePasswordReset("unknown@example.test", "192.0.2.1"), null);
+  assert.equal(await auth.currentUser(requestAt("roomdesign.com.ru", oldSession)).then(value => value?.id), user.id);
+
+  const results = await Promise.all([
+    auth.resetPassword(reset.token, nextPassword),
+    auth.resetPassword(reset.token, nextPassword),
+  ]);
+  assert.equal(results.filter(Boolean).length, 1);
+  assert.equal(results.find(Boolean).id, user.id);
+  assert.equal(await auth.resetPassword(reset.token, oldPassword), null);
+  assert.equal(await auth.currentUser(requestAt("roomdesign.com.ru", oldSession)), null);
+  await assert.rejects(() => auth.createSession(pendingLogin.user, pendingLogin.verifiedHash), /Пароль изменился/);
+  await assert.rejects(() => auth.login(site, email, oldPassword), /Неверный email или пароль/);
+  assert.equal((await auth.login(site, email, nextPassword)).id, user.id);
+});
+
+test("expired links and links issued before a manual password change cannot reset an account", async () => {
+  const site = requestAt("roomdesign.com.ru");
+  const password = "test-only-initial-password";
+  const replacement = "test-only-replacement-password";
+  const expired = await auth.register(site, "expired-reset@example.test", password, { firstName: "Expired" });
+  const outdated = await auth.register(site, "outdated-reset@example.test", password, { firstName: "Outdated" });
+  const expiredLink = await auth.issuePasswordReset(expired.email, "192.0.2.3");
+  const outdatedLink = await auth.issuePasswordReset(outdated.email, "192.0.2.3");
+  await database.prepare("UPDATE password_reset_tokens SET expires_at = ? WHERE user_id = ?").bind(Date.now() - 1000, expired.id).run();
+  await auth.changePassword(outdated, password, replacement);
+  assert.equal(await auth.resetPassword(expiredLink.token, replacement), null);
+  assert.equal(await auth.resetPassword(outdatedLink.token, password), null);
+  assert.equal((await auth.login(site, expired.email, password)).id, expired.id);
+  assert.equal((await auth.login(site, outdated.email, replacement)).id, outdated.id);
+});
