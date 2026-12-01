@@ -76,12 +76,13 @@ export function CabinetFavorites({items,rate,busy,onRemove}:{
    {items.length>0?<ul ref={list}>
     {items.map((item,index)=>{
      const rubles=cabinetRubles(cabinetEuroCents(item.price,item.priceInCents),rate);
+     const article=item.table?.factoryCode||item.table?.article||item.table?.support?.article||item.modules.map(module=>module.article).join(' + ');
      return <li key={item.fingerprint}>
      <FavoritePhoto photo={item.photos.front}/>
      <div className="rd-cabinet-favorites-item">
       <strong>{item.name}</strong>
-      <span>{item.modules.map(module=>module.article).join(' + ')}</span>
-      <b>{rubles||item.price}</b>
+      {article&&<span>{article}</span>}
+      {item.price&&<b>{rubles||item.price}</b>}
       {rubles&&<span>{item.price}</span>}
      </div>
      <button type="button" className="rd-cabinet-favorites-remove" aria-disabled={busy}

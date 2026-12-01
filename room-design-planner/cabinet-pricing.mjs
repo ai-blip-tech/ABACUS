@@ -20,10 +20,19 @@ export function cabinetSupportPrice(id,widthMm,models) {
  return supportPrices[id]?.[ranges.findIndex(([min,max])=>widthMm>=min&&widthMm<=max)]??null;
 }
 
-function priceGroup(samples,selection) {
- const sample = samples.find(item=>item.id===selection?.sample);
+/** @param {{kind?: string, priceGroup?: number} | undefined} sample @param {string | undefined} finish */
+export function cabinetFinishPriceGroup(sample,finish) {
  if (!sample) return null;
- return sample.kind==='glass'?(selection.finish==='matte'?2:1):sample.priceGroup??null;
+ return sample.kind==='glass'?(finish==='matte'?2:1):sample.priceGroup??null;
+}
+
+function priceGroup(samples,selection) {
+ return cabinetFinishPriceGroup(samples.find(item=>item.id===selection?.sample),selection?.finish);
+}
+
+/** @param {number} purchasePriceInCents */
+export function furnitureRetailCents(purchasePriceInCents) {
+ return Math.round(purchasePriceInCents*RETAIL_MULTIPLIER);
 }
 
 export function cabinetRetailPrice(configuration,catalog) {
@@ -58,6 +67,6 @@ export function cabinetRetailPrice(configuration,catalog) {
  const support = cabinetSupportPrice(supportId,widthMm,models);
  if (support==null) return {reason:'В прайсе нет цены для этой опоры на выбранную ширину'};
  const discountedUnitsInCents = units * (models.length>=2?95:100);
- const priceInCents = Math.round((discountedUnitsInCents+support*100)*RETAIL_MULTIPLIER);
+ const priceInCents = furnitureRetailCents(discountedUnitsInCents+support*100);
  return estimated?{priceInCents,estimated:true}:{priceInCents};
 }

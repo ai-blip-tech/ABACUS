@@ -1,0 +1,117 @@
+.rd-table-editor .rd-cabinet-category .rd-cabinet-select {
+  min-width: 155px;
+}
+
+.rd-table-editor .rd-cabinet-tabs {
+  grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1.4fr) minmax(max-content, 1fr);
+}
+
+.rd-table-model-list {
+  display: grid;
+  gap: 8px;
+}
+
+.rd-table-editor .rd-table-model-list button {
+  display: grid;
+  align-items: center;
+  min-height: 45px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.rd-table-size {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 11px 12px 9px;
+  border: 1px solid var(--cabinet-rule);
+  border-radius: 12px;
+}
+
+.rd-table-size-label,
+.rd-table-size-limits {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rd-table-size-label strong {
+  color: var(--cabinet-ruby);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-table-size input {
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  accent-color: var(--cabinet-ruby);
+  cursor: pointer;
+}
+
+.rd-table-size-limits {
+  color: var(--cabinet-muted);
+  font-size: 11px;
+}
+
+.rd-table-shapes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.rd-table-editor .rd-table-shapes button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px 5px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.rd-table-shapes canvas {
+  display: block;
+  width: 77px;
+  max-width: 100%;
+  height: auto;
+}
+
+.rd-table-material-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rd-table-editor :is(.rd-table-material-types, .rd-table-model-list) button[aria-pressed='true'] {
+  background: var(--cabinet-ruby);
+  color: white;
+}
+
+.rd-table-model-status {
+  display: grid;
+  place-items: center;
+  color: var(--cabinet-muted);
+}
+
+@media (max-width: 690px) {
+  .rd-table-editor .rd-cabinet-category .rd-cabinet-select {
+    min-width: 0;
+  }
+
+  .rd-table-editor .rd-cabinet-bar {
+    gap: 6px;
+  }
+
+  .rd-table-editor .rd-cabinet-bar .rd-cabinet-wordmark {
+    display: none;
+  }
+
+  .rd-table-editor .rd-cabinet-category {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}

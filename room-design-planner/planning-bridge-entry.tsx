@@ -8,6 +8,9 @@ import {Group} from 'three';
 import {registerTileProduct,tileProducts} from './tile-products.mjs';
 const catalogModelJobs=new Map<string,{resolve:(x:any)=>void;reject:(e:Error)=>void;timer:any}>();
 import {FurnitureSurfaceMenu,StandaloneCabinetConfigurator} from './furniture-surface-editor.tsx';
+import {isCabinetConfiguratorKind} from '../lib/planning-plan/cabinet-configurator-kinds';
+import {isTableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
+import {TableConfigurator} from './table-configurator';
 import {WallRegionIndicator} from './wall-region-indicator.tsx';
 import {FloorSurfaces} from './floor-surfaces.tsx';
 import {CameraCapture} from './camera-capture.tsx';
@@ -188,4 +191,4 @@ createRoot(document.getElementById('root')!,{
   console.error('Room Design 3D runtime error',error);
   send({type:'pascal:error',error:'Не удалось отобразить сцену в 3D.'});
  },
-}).render(cabinetKind==='dresser'||cabinetKind==='tv_stand'?<StandaloneCabinetConfigurator kind={cabinetKind}/>:<App/>);
+}).render(isCabinetConfiguratorKind(cabinetKind)?<StandaloneCabinetConfigurator kind={cabinetKind}/>:isTableConfiguratorKind(cabinetKind)?<TableConfigurator kind={cabinetKind}/>:<App/>);

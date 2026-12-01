@@ -3,7 +3,7 @@ import {useThree} from '@react-three/fiber';
 import {OrthographicCamera} from 'three';
 import type {CabinetSpecification} from './cabinet-specification';
 
-type CaptureCabinet = (dimensions: [number, number, number]) => Promise<CabinetSpecification['photos']>;
+export type CaptureCabinet = (dimensions: [number, number, number], sceneScale?:number) => Promise<CabinetSpecification['photos']>;
 
 function snapshot(source: HTMLCanvasElement): Promise<Blob> {
   const frame = document.createElement('canvas');
@@ -11,7 +11,7 @@ function snapshot(source: HTMLCanvasElement): Promise<Blob> {
   frame.width = Math.max(1, Math.round(source.width * scale));
   frame.height = Math.max(1, Math.round(source.height * scale));
   const pixels = frame.getContext('2d', {willReadFrequently: true});
-  if (!pixels) throw Error('Не удалось снять 3D-изображение комода.');
+  if (!pixels) throw Error('Не удалось снять 3D-изображение.');
   pixels.drawImage(source, 0, 0, frame.width, frame.height);
   const alpha = pixels.getImageData(0, 0, frame.width, frame.height).data;
   let left = frame.width, top = frame.height, right = -1, bottom = -1;
@@ -24,7 +24,7 @@ function snapshot(source: HTMLCanvasElement): Promise<Blob> {
       bottom = Math.max(bottom, y);
     }
   }
-  if (right < left || bottom < top) throw Error('В 3D-кадре не видно комода. Верните его в кадр.');
+  if (right < left || bottom < top) throw Error('В 3D-кадре не видно изделия. Верните его в кадр.');
   const width = right - left + 1, height = bottom - top + 1;
   const margin = Math.round(Math.max(width, height) * .09);
   const photo = document.createElement('canvas');
@@ -36,18 +36,17 @@ function snapshot(source: HTMLCanvasElement): Promise<Blob> {
   context.drawImage(frame, left, top, width, height, margin, margin, width, height);
   return new Promise((resolve, reject) => photo.toBlob(image => {
     if (image) resolve(image);
-    else reject(Error('Не удалось сохранить 3D-изображение комода.'));
+    else reject(Error('Не удалось сохранить 3D-изображение.'));
   },'image/jpeg',.9));
 }
 
 export function CabinetPhoto({capture,onReady}: {capture: RefObject<CaptureCabinet | null>; onReady: (ready:boolean) => void}) {
   const {gl, scene, camera, invalidate} = useThree();
   useEffect(() => {
-    capture.current = async dimensions => {
+    capture.current = async (dimensions, sceneScale=1/Math.max(...dimensions)) => {
       const canvas = gl.domElement;
       if (!canvas.width || !canvas.height) throw Error('Дождитесь загрузки 3D-модели.');
-      const scale = Math.max(...dimensions);
-      const [width, height] = dimensions.map(value => value / scale);
+      const [width, height] = dimensions.map(value => value * sceneScale);
       const aspect = canvas.width / canvas.height;
       const halfHeight = Math.max(height, width / aspect) * .58;
       const halfWidth = halfHeight * aspect;

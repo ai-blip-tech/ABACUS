@@ -7,14 +7,6 @@ export const CABINET_BASE_COLOR = '#45464a';
 export const CABINET_GLASS_THICKNESS_MM = 4;
 export const CABINET_DOOR_GAP_MM = 2;
 
-export const cabinetCategoryLabels = {
- sideboards:'Комоды',
- tv:'ТВ-тумбы',
- wall:'Настенные шкафы',
- 'transparent-wall':'Прозрачные настенные шкафы',
- bars:'Бары',
-};
-
 export function cabinetInCategory(model,category) {
  const sideboard=model.categories?.includes('sideboards')||model.categories?.includes('drawers');
  return model.categories?.includes(category)||(sideboard&&(category==='sideboards'||category==='tv'&&model.heightMm===390));

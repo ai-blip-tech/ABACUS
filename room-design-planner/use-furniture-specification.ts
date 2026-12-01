@@ -1,0 +1,78 @@
+import {useEffect,useRef,useState} from 'react';
+import type {CabinetEuroRate} from './cabinet-currency';
+import {cabinetCatalog,type CabinetCatalog} from './modular-cabinets';
+import {openCabinetProposal} from './cabinet-proposal-window';
+import {loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
+
+export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void){
+ const [items,setItems]=useState<CabinetSpecification[]|null>(null);
+ const [operation,setOperation]=useState<'save'|'remove'|'print'|null>(null);
+ const channel=useRef<BroadcastChannel|null>(null);
+ const revision=useRef(0);
+ useEffect(()=>{
+  setItems(null);
+  if(!scope)return;
+  let active=true;
+  const refresh=async()=>{
+   const request=++revision.current;
+   try{
+    const updated=await loadCabinetSpecification(scope);
+    if(active&&request===revision.current)setItems(updated);
+   }catch{
+    if(active&&request===revision.current)onError('Не удалось открыть избранное и спецификацию.');
+   }
+  };
+  const updates=typeof BroadcastChannel==='undefined'?null:new BroadcastChannel('room-design-cabinet-specification');
+  channel.current=updates;
+  if(updates)updates.onmessage=event=>{if(event.data===scope)void refresh();};
+  void refresh();
+  return()=>{active=false;updates?.close();channel.current=null;};
+ },[scope,onError]);
+
+ async function add(prepare:()=>Promise<CabinetSpecification>){
+  if(!scope||!items||operation)return;
+  setOperation('save');
+  onError('');
+  try{
+   await saveCabinetSpecification(await prepare());
+   channel.current?.postMessage(scope);
+   const request=++revision.current;
+   const updated=await loadCabinetSpecification(scope);
+   if(request===revision.current)setItems(updated);
+  }catch(cause){
+   onError(cause instanceof Error?cause.message:'Не удалось сохранить товар в спецификации.');
+  }finally{setOperation(null);}
+ }
+ async function remove(item:CabinetSpecification){
+  if(operation)return;
+  setOperation('remove');
+  try{
+   await removeCabinetSpecification(item.scope,item.fingerprint);
+   channel.current?.postMessage(item.scope);
+   const request=++revision.current;
+   const updated=await loadCabinetSpecification(item.scope);
+   if(request===revision.current)setItems(updated);
+  }finally{setOperation(null);}
+ }
+ async function toggle(item:CabinetSpecification|undefined,prepare:()=>Promise<CabinetSpecification>){
+  if(!item){await add(prepare);return;}
+  onError('');
+  try{await remove(item);}
+  catch{onError('Не удалось удалить товар из избранного. Попробуйте ещё раз.');}
+ }
+ async function print(){
+  if(!items?.length||operation)return;
+  onError('');
+  setOperation('print');
+  try{
+   await openCabinetProposal(async()=>{
+    const legacy=items.some(item=>item.modules.some(module=>!module.finishes));
+    const finishes=legacy?(catalog||await cabinetCatalog().catch(()=>null)):null;
+    return {items:finishes?items.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):items,rate};
+   });
+  }catch(cause){
+   onError(cause instanceof Error?cause.message:'Не удалось открыть предпросмотр PowerPoint.');
+  }finally{setOperation(null);}
+ }
+ return {items,operation,busy:operation!==null,toggle,remove,print};
+}

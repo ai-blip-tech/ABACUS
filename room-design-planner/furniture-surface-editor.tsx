@@ -11,7 +11,9 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {Box3, Color, Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3} from 'three';
 import {CABINET_PRODUCT,CABINET_GEOMETRY_VERSION,cabinetCatalog,assembleCabinets,newCabinet,cabinetBounds,cabinetURL,normalizeCabinetConfig,cabinetWidthMm,type CabinetConfig,type CabinetCatalog,type GlassPart} from './modular-cabinets';
 import type {CabinetFrontFinish} from '../lib/planning-plan/modular-cabinet';
-import {CABINET_SIZE_CONFLICT,MAX_CABINET_WIDTH_MM,cabinetCategoryLabels,cabinetCombinationConflict,cabinetInCategory,isStandaloneCabinet,slabCut} from './cabinet-layout.mjs';
+import {isTableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
+import {cabinetConfiguratorKinds,cabinetConfiguratorOptions,furnitureConfiguratorOptions,type CabinetConfiguratorKind,type CabinetConfiguratorCategory} from '../lib/planning-plan/cabinet-configurator-kinds';
+import {CABINET_SIZE_CONFLICT,MAX_CABINET_WIDTH_MM,cabinetCombinationConflict,cabinetInCategory,isStandaloneCabinet,slabCut} from './cabinet-layout.mjs';
 import {cabinetFrontFinish,glassCabinetArticle,hasFixedCabinetFronts,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 import {cabinetMetalFinishId} from './cabinet-metal-finishes.mjs';
 import {cabinetRetailPrice,cabinetSupportPrice} from './cabinet-pricing.mjs';
@@ -19,11 +21,13 @@ import {CabinetDimensions} from './cabinet-dimensions';
 import {CabinetCompositionModule} from './cabinet-composition-module';
 import {CabinetOrder} from './cabinet-order';
 import type {CabinetOrderProduct} from '../lib/cabinet-order';
-import {cabinetEuro,cabinetRateLabel,cabinetRubles,useCabinetEuroRate} from './cabinet-currency';
-import {openCabinetProposal} from './cabinet-proposal-window';
+import {cabinetEuro,cabinetRubles,useCabinetEuroRate} from './cabinet-currency';
+import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CabinetFavorites} from './cabinet-favorites';
 import {CabinetPhoto} from './cabinet-photo';
-import {cabinetFingerprint,cabinetSpecificationFinishes,loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
+import {cabinetFingerprint,cabinetSpecificationFinishes,catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
+import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
+import {useFurnitureSpecification} from './use-furniture-specification';
 import {CabinetSelect} from './cabinet-select';
 import {furnitureSurfaces,updateFurnitureSurfaces} from './furniture-surface-geometry.mjs';
 import './cabinet-configurator.css';
@@ -38,7 +42,7 @@ type CatalogRequest = (productId:string, options:{surfaceEditing:true})=>Promise
 const catalogId = (node:any) => node?.metadata?.catalogProductId || node?.metadata?.roomDesignFurniture?.catalog?.id;
 
 type CabinetCreation={kind:'dresser'|'tv_stand';pose:FurnitureViewPose};
-type StandaloneCabinet={category:'sideboards'|'tv';draft?:CabinetConfig;save:(configuration:CabinetConfig)=>void};
+type StandaloneCabinet={category:CabinetConfiguratorCategory;draft?:CabinetConfig;save:(configuration:CabinetConfig)=>void};
 type FurniturePlacement=(item:FurnitureItem,pose:FurnitureViewPose)=>{item:FurnitureItem;plan:MeasureDoc};
 
 export function FurnitureSurfaceMenu({requestCatalog,onOpenChange,resolvePlacement,specificationScope}:{requestCatalog:CatalogRequest;onOpenChange:(active:boolean)=>void;resolvePlacement:FurniturePlacement;specificationScope:string}) {
@@ -72,7 +76,7 @@ export function FurnitureSurfaceMenu({requestCatalog,onOpenChange,resolvePlaceme
  </>;
 }
 
-export function StandaloneCabinetConfigurator({kind}:{kind:'dresser'|'tv_stand'}) {
+export function StandaloneCabinetConfigurator({kind}:{kind:CabinetConfiguratorKind}) {
  const storageKey='roomdesign:catalog-cabinet:'+kind;
  const [draft]=useState<CabinetConfig|undefined>(()=>{
   try{
@@ -83,9 +87,9 @@ export function StandaloneCabinetConfigurator({kind}:{kind:'dresser'|'tv_stand'}
    return configuration.modules.length?normalizeCabinetConfig(configuration):configuration;
   }catch{return;}
  });
- return <FurnitureSurfaceEditor id="catalog-cabinet" specificationScope="catalog"
-  catalogSession={{category:kind==='tv_stand'?'tv':'sideboards',draft,save:configuration=>localStorage.setItem(storageKey,JSON.stringify(configuration))}}
-  onClose={()=>window.top?.location.assign('/catalog?type='+kind)}/>;
+ return <FurnitureSurfaceEditor id="catalog-cabinet" specificationScope={catalogSpecificationScope}
+  catalogSession={{category:cabinetConfiguratorKinds[kind].category,draft,save:configuration=>localStorage.setItem(storageKey,JSON.stringify(configuration))}}
+  onClose={()=>window.top?.location.assign(kind==='dresser'||kind==='tv_stand'?'/catalog?type='+kind:'/catalog')}/>;
 }
 
 function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,requestCatalog,onClose,specificationScope}:{id:string;creation?:CabinetCreation;catalogSession?:StandaloneCabinet;resolvePlacement?:FurniturePlacement;requestCatalog?:CatalogRequest;onClose:()=>void;specificationScope:string}) {
@@ -103,7 +107,6 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const [cabinetPanel,setCabinetPanel]=useState<CabinetPanel>('modules');
  const cabinetPanelContent=useRef<HTMLDivElement>(null);
  const sizeWarningId=useId();
- const soundbarDoorNoteId=useId();
  const emptyCabinet=cabinet&&!configuration.modules.length;
  const [partialFront,setPartialFront]=useState(false);
  const [frontIndex,setFrontIndex]=useState<number|null>(null);
@@ -125,26 +128,14 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const [savedDraft,setSavedDraft]=useState(false);
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
  const [openingOrder,setOpeningOrder]=useState(false);
- const [specification,setSpecification]=useState<CabinetSpecification[]|null>(null);
- const [savingSpecification,setSavingSpecification]=useState(false);
- const [removingSpecification,setRemovingSpecification]=useState(false);
  const [photoReady,setPhotoReady]=useState(false);
- const [preparingSpecification,setPreparingSpecification]=useState(false);
- const specificationBusy=savingSpecification||removingSpecification||preparingSpecification;
+ const specification=useFurnitureSpecification(cabinet?specificationScope:undefined,euroRate,cabinetData,setError);
  const capturePhoto=useRef<((dimensions:[number,number,number])=>Promise<CabinetSpecification['photos']>)|null>(null);
  const materials=useRef(new Map<string,MeshStandardMaterial>());
  const highlight=useRef(new MeshStandardMaterial({color:'#ede1dc',emissive:'#82364b',emissiveIntensity:.3}));
 
  useEffect(()=>{const element=dialog.current;element?.showModal();return()=>element?.close();},[]);
  useEffect(()=>{cabinetPanelContent.current?.scrollTo(0,0);},[cabinetPanel]);
- useEffect(()=>{
-  if(!cabinet)return;
-  let active=true;
-  loadCabinetSpecification(specificationScope).then(items=>{if(active)setSpecification(items);}).catch(()=>{
-   if(active)setError('Не удалось открыть избранное и спецификацию.');
-  });
-  return()=>{active=false;};
- },[cabinet,specificationScope]);
  useEffect(()=>{
   let active=true;
   async function load() {
@@ -276,6 +267,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const activeCabinet=configuration.modules.find(module=>module.id===activeModule);
  const activeModel=cabinetData?.models.find(item=>item.id===activeCabinet?.model);
  const firstModel=cabinetData?.models.find(item=>item.id===configuration.modules[0]?.model);
+ const compositionTitle=category==='tv'&&firstModel&&cabinetInCategory(firstModel,'tv')
+  ?'ТВ-тумба':cabinetTitles[firstModel?.categories?.[0]||''];
  const waitingForFront=partialFront&&frontIndex===null;
  const fixedFront=partialFront
   ?activeModel&&frontIndex!==null&&isFixedCabinetFront(activeModel,frontIndex)
@@ -347,6 +340,10 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   }
  }
  function browseCategory(next:string){
+  if(catalogSession&&isTableConfiguratorKind(next)){
+   window.top?.location.assign('/catalog/configurator/'+next);
+   return;
+  }
   const candidates=cabinetData?.models.filter(item=>cabinetInCategory(item,next))||[];
   const first=candidates.find(item=>item.available3D)||candidates[0];
   openCabinetPanel('modules');
@@ -563,10 +560,9 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const supportId=supportKind==='legs'?configuration.support?.legId:supportKind==='base'?'BS':supportKind;
  const supportLabel=cabinetData?.supports?.find(support=>support.id===supportId)?.label;
  const fingerprint=cabinet&&!emptyCabinet?cabinetFingerprint(configuration):'';
- const favoriteItem=specification?.find(item=>item.fingerprint===fingerprint);
- const isFavorite=!!favoriteItem;
+ const favoriteItem=specification.items?.find(item=>item.fingerprint===fingerprint);
  const noCategoryModels=catalogSession&&cabinetData&&!catalogueModels.some(item=>item.available3D);
- const cabinetStatus=pending?'Сохраняем композицию…':savingSpecification?'Добавляем в спецификацию…':preparingSpecification?'Готовим PowerPoint…':assembling?'Обновляем 3D-модель…':savedDraft?'Черновик сохранён в этом браузере.':noCategoryModels?'Для этого типа товара пока нет 3D-моделей. Можно посмотреть модули.':'';
+ const cabinetStatus=pending?'Сохраняем композицию…':specification.operation==='save'?'Добавляем в спецификацию…':specification.operation==='print'?'Готовим PowerPoint…':assembling?'Обновляем 3D-модель…':savedDraft?'Черновик сохранён в этом браузере.':noCategoryModels?'Для этого типа товара пока нет 3D-моделей. Можно посмотреть модули.':'';
  async function openOrder(){
   if(openingOrder||assembling||!model||!capturePhoto.current||!cabinetData||!firstModel||!price)return;
   setOpeningOrder(true);
@@ -579,7 +575,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
    setSelected(null);
    const {view}=await capturePhoto.current(dimensions);
    setOrder({photo:view,product:{
-    name:cabinetTitles[firstModel.categories?.[0]||'']||(createKind==='tv_stand'||catalogSession?.category==='tv'?'ТВ-тумба':'Модульный комод'),
+    name:compositionTitle||'Модульный комод',
     dimensions:[dimensions[0],dimensions[2],dimensions[1]].map(value=>Math.round(value*1000).toLocaleString('ru-RU')).join(' × ')+' мм',
     finish:[...new Set(finishes)].join(' / ')||'Заводская отделка',
     construction:'Модули '+configuration.modules.map(module=>module.model).join(' и ')+(supportLabel?' · опора '+supportLabel:''),
@@ -591,11 +587,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
    setOpeningOrder(false);
   }
  }
- async function addToSpecification(){
-  if(!specification||isFavorite||specificationBusy||pending||assembling||!model||!capturePhoto.current||!cabinetData||!firstModel||!price)return;
-  setSavingSpecification(true);
-  setError('');
-  try{
+ async function prepareSpecification():Promise<CabinetSpecification>{
+   if(pending||assembling||!model||!capturePhoto.current||!cabinetData||!firstModel||!price)throw Error('Дождитесь загрузки 3D-модели.');
    const dimensions=cabinetBounds(model).dimensions;
    const finishes=cabinetSpecificationFinishes(configuration,cabinetData);
    const modules=configuration.modules.map((module,index)=>{
@@ -606,52 +599,13 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
    updateFurnitureSurfaces(parts,{},null,null);
    setSelected(null);
    const photos=await capturePhoto.current(dimensions);
-   await saveCabinetSpecification({
-    scope:specificationScope,fingerprint,createdAt:Date.now(),name:cabinetTitles[firstModel.categories?.[0]||'']||'Комод',
+   return {
+    scope:specificationScope,fingerprint,createdAt:Date.now(),name:compositionTitle||'Комод',
     size:{width,height:Math.round(dimensions[1]*1000),depth:Math.round(dimensions[2]*1000)},modules,support:supportLabel,photos,
     price:'priceInCents' in price?cabinetEuro.format(price.priceInCents!/100):'Цена по запросу',
     priceInCents:'priceInCents' in price?price.priceInCents:undefined,
     priceNote:'priceInCents' in price?(price.estimated?'Предварительная цена':undefined):price.reason,
-   });
-   setSpecification(await loadCabinetSpecification(specificationScope));
-  }catch(cause){
-   setError((cause as Error).message||'Не удалось сохранить комод в спецификации.');
-  }finally{
-   setSavingSpecification(false);
-  }
- }
- async function removeFromSpecification(item:CabinetSpecification){
-  if(specificationBusy)return;
-  setRemovingSpecification(true);
-  try{
-   await removeCabinetSpecification(item.scope,item.fingerprint);
-   setSpecification(items=>items?.filter(entry=>entry.scope!==item.scope||entry.fingerprint!==item.fingerprint)??null);
-  }finally{
-   setRemovingSpecification(false);
-  }
- }
- async function toggleSpecificationFavorite(){
-  if(!favoriteItem){await addToSpecification();return;}
-  setError('');
-  try{await removeFromSpecification(favoriteItem);}
-  catch{setError('Не удалось удалить товар из избранного. Попробуйте ещё раз.');}
- }
- async function previewSpecification(){
-  if(!specification?.length||specificationBusy)return;
-  setError('');
-  setPreparingSpecification(true);
-  try{
-   await openCabinetProposal(async()=>{
-    const legacy=specification.some(item=>item.modules.some(module=>!module.finishes));
-    const catalog=legacy?(cabinetData||await cabinetCatalog().catch(()=>null)):null;
-    const items=catalog?specification.map(item=>restoreCabinetSpecificationFinishes(item,catalog)):specification;
-    return {items,rate:euroRate};
-   });
-  }catch(cause){
-   setError((cause as Error).message||'Не удалось открыть предпросмотр PowerPoint.');
-  }finally{
-   setPreparingSpecification(false);
-  }
+   };
  }
  function renderSample(sample:Sample){
   const missingSlab=ceramicFrontChosen&&(!sample.slabWidthMm||!sample.slabHeightMm);
@@ -688,10 +642,10 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   <header className={cabinet?'rd-cabinet-bar':undefined}>
    {cabinet&&<><span className="rd-cabinet-wordmark">ROOM DESIGN</span><h2>Конфигуратор мебели</h2></>}
    <button type="button" disabled={pending} onClick={onClose}>{catalogSession?'Назад в каталог':'Назад к плану'}</button>
-   {cabinet&&<CabinetFavorites items={specification} rate={euroRate} busy={specificationBusy} onRemove={removeFromSpecification}/>}
+   {cabinet&&<CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>}
    {cabinet?<div className="rd-cabinet-category"><span>Тип товара</span><CabinetSelect label="Тип товара" value={category}
-    onChange={browseCategory} options={Object.entries(cabinetCategoryLabels).map(([value,label])=>({value,label}))}/></div>:<h2>{node?.name||'TETRA'}</h2>}
-   {cabinet&&<button type="button" className="rd-cabinet-print" aria-label="Открыть предпросмотр PowerPoint" title={specification?.length?'Открыть PowerPoint в новой вкладке':'Добавьте товар в спецификацию'} disabled={!specification?.length||specificationBusy} onClick={()=>void previewSpecification()}>▤</button>}
+    onChange={browseCategory} options={catalogSession?furnitureConfiguratorOptions:cabinetConfiguratorOptions}/></div>:<h2>{node?.name||'TETRA'}</h2>}
+   {cabinet&&<FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>}
    <button type="button" disabled={pending||assembling||(emptyCabinet?!!creation||!!noCategoryModels:!model)} onClick={()=>void confirm()}>{emptyCabinet&&!creation&&!catalogSession?'Удалить изделие':cabinet?'Сохранить':'ОК'}</button>
   </header>
   <div className={cabinet?'rd-cabinet-workspace':'rd-furniture-texture-workspace'}>
@@ -826,18 +780,11 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   </aside>
   <div className={'rd-furniture-texture-viewport'+(cabinet?' rd-cabinet-viewport':'')}>
    {cabinet&&
-    <div className="rd-cabinet-view-tools">
-     <button type="button" className="rd-cabinet-ruler" aria-label={showDimensions?'Скрыть размеры комода':'Показать размеры комода'} title={showDimensions?'Скрыть размеры':'Показать размеры'} aria-pressed={showDimensions} disabled={!model} onClick={toggleDimensions}>
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2"/></svg>
-     </button>
-     <div className="rd-cabinet-specification-tools">
-      <button type="button" className="rd-cabinet-favorite" aria-label={isFavorite?'Удалить комод из избранного и спецификации':'Добавить комод в избранное и спецификацию'} title={isFavorite?'Удалить из избранного и спецификации':'Добавить в избранное и спецификацию'} aria-pressed={isFavorite} disabled={!specification||pending||specificationBusy||(!isFavorite&&(!photoReady||assembling))} onClick={()=>void toggleSpecificationFavorite()}>
-       <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" strokeWidth="1.5" strokeLinejoin="round"><path d="M12 21 3.8 13a5.3 5.3 0 0 1 7.5-7.5l.7.7.7-.7a5.3 5.3 0 0 1 7.5 7.5Z"/></svg>
-      </button>
-      {!!specification?.length&&<span className="rd-cabinet-specification-count" role="status" aria-label={`Товаров в спецификации: ${specification.length}`}>{specification.length}</span>}
-     </div>
-     {showDimensions&&firstModel&&<p>Ширина {width/10} см · Корпус {firstModel.heightMm/10} см · Глубина {firstModel.depthMm/10} см</p>}
-    </div>}
+    <FurnitureViewTools product="комод" showDimensions={showDimensions} canMeasure={!!model} onMeasure={toggleDimensions}
+     selected={!!favoriteItem} canFavorite={!!specification.items&&!pending&&!specification.busy&&(!!favoriteItem||!!model&&photoReady&&!assembling)}
+     onFavorite={()=>void specification.toggle(favoriteItem,prepareSpecification)} count={specification.items?.length||0}>
+     {firstModel&&<p>Ширина {width/10} см · Корпус {firstModel.heightMm/10} см · Глубина {firstModel.depthMm/10} см</p>}
+    </FurnitureViewTools>}
    {model&&<Canvas camera={{position:[1.65,1.18,1.9],fov:33}} dpr={[1,1.5]} onPointerMissed={()=>setSelected(null)}>
     {!cabinet&&<color attach="background" args={['white']}/>}<ambientLight intensity={1.9}/><directionalLight position={[3,4,2]} intensity={2}/>
     {cabinet&&<Environment resolution={128}><Lightformer intensity={2} position={[0,3,1]} rotation={[Math.PI/2,0,0]} scale={[4,3,1]}/><Lightformer intensity={1.2} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[2,3,1]}/></Environment>}
@@ -845,21 +792,9 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     {cabinet&&<CabinetPhoto capture={capturePhoto} onReady={setPhotoReady}/>}
     <OrbitControls ref={dimensionControls} makeDefault target={[0,aspect[1]/max/2,0]} minDistance={.65} maxDistance={5}/>
    </Canvas>}
-   {cabinet&&<footer className="rd-cabinet-view-footer">
-    {price&&<div className="rd-cabinet-order-actions">
-     {hasSoundbarDoor&&<small id={soundbarDoorNoteId} className="rd-cabinet-order-note">Перфорированная дверца для саундбара. Отделка дверцы фиксирована.</small>}
-     <button type="button" className="rd-cabinet-order" aria-describedby={hasSoundbarDoor?soundbarDoorNoteId:undefined} disabled={openingOrder||assembling||!photoReady} onClick={()=>void openOrder()}>{openingOrder?'Открываем…':'Заказать'}</button>
-    </div>}
-    {price&&<output aria-live="polite" className="rd-cabinet-price">
-     {'priceInCents' in price?<>
-      <small>{price.estimated?'Предварительная цена':'Стоимость композиции'}</small>
-      <strong>{rublePrice||cabinetEuro.format(price.priceInCents!/100)}</strong>
-      {rublePrice?<small>{cabinetEuro.format(price.priceInCents!/100)} · {cabinetRateLabel(euroRate)}</small>
-       :euroRate&&<small>{cabinetRateLabel(euroRate)}</small>}
-      {price.estimated&&<small>Корпус рассчитан по более дорогой группе отделки</small>}
-     </>:<><strong className="rd-cabinet-price-on-request">Цена по запросу</strong><small>{price.reason}</small></>}
-    </output>}
-   </footer>}
+   {cabinet&&<CabinetPriceFooter price={price} rate={euroRate} opening={openingOrder} disabled={assembling||!photoReady}
+    onOrder={()=>void openOrder()} note={hasSoundbarDoor&&'Перфорированная дверца для саундбара. Отделка дверцы фиксирована.'}
+    estimateNote="Корпус рассчитан по более дорогой группе отделки"/>}
   </div>
   </div>
   {order&&<CabinetOrder product={order.product} photo={order.photo} onClose={()=>setOrder(null)}/>}

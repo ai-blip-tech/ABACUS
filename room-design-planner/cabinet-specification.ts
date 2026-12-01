@@ -4,6 +4,8 @@ import {cabinetFrontFinish,glassCabinetArticle,isFixedCabinetFront} from './cabi
 type Finish = {material: string; article?: string};
 type ModuleFinish = Finish & {surface: string};
 
+export const catalogSpecificationScope='catalog';
+
 export type CabinetSpecification = {
   scope: string;
   fingerprint: string;
@@ -12,6 +14,13 @@ export type CabinetSpecification = {
   size: {width: number; height: number; depth: number};
   modules: {article: string; type: string; size: CabinetSpecification['size']; finishes?: ModuleFinish[]}[];
   support?: string;
+  table?: {
+    article?: string;
+    shape?: {code:string;label:string};
+    support?: {name:string;article:string};
+    factoryCode?: string;
+    finishes: ModuleFinish[];
+  };
   price: string;
   priceInCents?: number;
   priceNote?: string;
@@ -77,7 +86,7 @@ export function cabinetSpecificationFinishes(config: CabinetConfig,catalog: Cabi
 }
 
 export function restoreCabinetSpecificationFinishes(item: CabinetSpecification,catalog: CabinetCatalog): CabinetSpecification {
-  if (item.modules.every(module=>module.finishes)) return item;
+  if (item.table||item.modules.every(module=>module.finishes)) return item;
   try {
     const config: CabinetConfig = JSON.parse(item.fingerprint);
     if (config.modules.length!==item.modules.length||

@@ -100,7 +100,7 @@ function photoData(blob:Blob):Promise<string>{
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
   reader.onload=()=>resolve(String(reader.result));
-  reader.onerror=()=>reject(Error('Не удалось прочитать снимок комода.'));
+  reader.onerror=()=>reject(Error('Не удалось прочитать снимок изделия.'));
   reader.readAsDataURL(blob);
  });
 }
@@ -149,15 +149,29 @@ async function addCabinetSlide(pptx:PptxGenJS,item:CabinetSpecification,index:nu
   slide.addImage(image.data,.55+(4.14-width)/2,y+(h-height)/2,width,height,caption);
   slide.addText(caption,.55,y+h+.035,4.14,.18,{color:MUTED,fontSize:8});
  }
- slide.addText('Стоимость композиции',.55,7.06,4,.23,{fontSize:9,color:MUTED});
- const cents=cabinetEuroCents(item.price,item.priceInCents);
- const rubles=cabinetRubles(cents,rate);
- const currencyNote=rubles?item.price+' · '+cabinetRateLabel(rate):cents!==undefined?cabinetRateLabel(rate):undefined;
- const notes=[currencyNote,item.priceNote].filter(Boolean).join('\n');
- slide.addText(rubles||item.price,.55,7.34,4,.4,{fontSize:21,bold:true,color:'28583E'});
- if(notes)slide.addText(notes,.55,7.77,4.14,.34,{fontSize:8,color:MUTED});
+ if(item.price){
+  slide.addText('Стоимость композиции',.55,7.06,4,.23,{fontSize:9,color:MUTED});
+  const cents=cabinetEuroCents(item.price,item.priceInCents);
+  const rubles=cabinetRubles(cents,rate);
+  const currencyNote=rubles?item.price+' · '+cabinetRateLabel(rate):cents!==undefined?cabinetRateLabel(rate):undefined;
+  const notes=[currencyNote,item.priceNote].filter(Boolean).join('\n');
+  slide.addText(rubles||item.price,.55,7.34,4,.4,{fontSize:21,bold:true,color:'28583E'});
+  if(notes)slide.addText(notes,.55,7.77,4.14,.34,{fontSize:8,color:MUTED});
+ }
 
- slide.addText('Состав и отделка модулей',5,.91,6.14,.32,{fontFace:'Georgia',fontSize:18});
+ slide.addText(item.table?'Состав и отделка':'Состав и отделка модулей',5,.91,6.14,.32,{fontFace:'Georgia',fontSize:18});
+ if(item.table){
+  const {article,factoryCode,shape,support,finishes}=item.table;
+  const details=[
+   article&&'Артикул модели · '+article,
+   factoryCode&&'Код комплектации Sonorous · '+factoryCode,
+   shape&&'Форма столешницы · '+shape.code+' · '+shape.label,
+   support&&'Артикул опоры · '+support.article+' · '+support.name,
+  ].filter((detail):detail is string=>!!detail);
+  details.forEach((detail,line)=>slide.addText(detail,5,1.42+line*.34,6.14,.27,{bold:true,color:RUBY,fontSize:11}));
+  slide.addTable(finishRows(finishes),5,1.52+details.length*.34,6.14,.31,10);
+  return slide.preview;
+ }
  const split=item.modules.length>2?Math.ceil(item.modules.length/2):item.modules.length;
  const columns=[item.modules.slice(0,split),item.modules.slice(split)].filter(column=>column.length);
  const columnWidth=columns.length===1?6.14:2.98;
@@ -173,17 +187,19 @@ async function addCabinetSlide(pptx:PptxGenJS,item:CabinetSpecification,index:nu
    const finishes=module.finishes?.length
     ?module.finishes
     :[{surface:'—',material:'Данные недоступны',article:undefined}];
-   const rows:PptxGenJS.TableRow[]=[
-    [{text:'Поверхность',options:{bold:true,fill:{color:IVORY}}},
-     {text:'Отделка',options:{bold:true,fill:{color:IVORY}}},
-     {text:'Артикул',options:{bold:true,fill:{color:IVORY}}}],
-    ...finishes.map(finish=>[{text:finish.surface},{text:finish.material},{text:finish.article||'—'}]),
-   ];
+   const rows=finishRows(finishes);
    slide.addTable(rows,x,y+.43,columnWidth,rowHeight,fontSize);
    y+=.54+rows.length*rowHeight;
   }
  }
  return slide.preview;
+}
+
+function finishRows(finishes:NonNullable<CabinetSpecification['modules'][number]['finishes']>):PptxGenJS.TableRow[]{
+ return [
+  ['Поверхность','Отделка','Артикул'].map(text=>({text,options:{bold:true,fill:{color:IVORY}}})),
+  ...finishes.map(finish=>[{text:finish.surface},{text:finish.material},{text:finish.article||'—'}]),
+ ];
 }
 
 export async function createCabinetSpecification(items:CabinetSpecification[],rate:CabinetEuroRate|null){
