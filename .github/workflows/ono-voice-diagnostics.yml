@@ -50,14 +50,28 @@ jobs:
             console.log("CONFIGURED_FROM_ADDRESS=" + address.trim());
             const smtpUrl = process.env[smtpKey];
             if (!smtpUrl) process.exit(3);
-            const client = require("nodemailer").createTransport({
-              url: smtpUrl, requireTLS: true, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000,
-            });
-            client.verify().then(() => {
-              console.log("SMTP_AUTHENTICATION=PASSED");
-            }).catch(error => {
-              const code = String(error.code || "");
-              console.log("SMTP_AUTHENTICATION=FAILED " + (/^[A-Z0-9_]{1,30}$/.test(code) ? code : "UNKNOWN"));
-              process.exitCode = 4;
-            }).finally(() => client.close());
+            const { spawnSync } = require("node:child_process");
+            const result = spawnSync("python3", ["-c", `
+            import os, smtplib, ssl, sys
+            from urllib.parse import unquote, urlsplit
+            try:
+                config = urlsplit(os.environ["ROOM_DESIGN_ORDER_SMTP_URL"])
+                port = config.port or (465 if config.scheme == "smtps" else 587)
+                implicit_tls = config.scheme == "smtps" or port == 465
+                security = ssl.create_default_context()
+                if implicit_tls:
+                    client = smtplib.SMTP_SSL(config.hostname, port, timeout=10, context=security)
+                else:
+                    client = smtplib.SMTP(config.hostname, port, timeout=10)
+                with client:
+                    if not implicit_tls:
+                        client.starttls(context=security)
+                    if config.username:
+                        client.login(unquote(config.username), unquote(config.password or ""))
+                    print("SMTP_AUTHENTICATION=PASSED")
+            except Exception as error:
+                print("SMTP_AUTHENTICATION=FAILED", type(error).__name__, getattr(error, "smtp_code", ""))
+                sys.exit(4)
+            `], { stdio: ["ignore", "inherit", "ignore"], timeout: 25000 });
+            process.exitCode = result.status ?? 5;
             NODE
