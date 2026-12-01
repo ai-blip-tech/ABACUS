@@ -1,60 +1,49 @@
-name: Diagnose Ono production voice
+name: Verify Room Design password email sender
 
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: "Type DIAGNOSE_ONO_VOICE"
+        description: Confirm read-only sender check
         required: true
         type: string
 
 permissions:
   contents: read
 
-concurrency:
-  group: roomdesign-production-diagnostics
-  cancel-in-progress: false
-
 jobs:
-  diagnose:
-    name: Read-only voice diagnostics
+  sender:
+    if: inputs.confirmation == 'VERIFY_ROOM_DESIGN_SENDER'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: production-backup
     steps:
-      - name: Validate manual confirmation
-        shell: bash
-        env:
-          CONFIRMATION: ${{ inputs.confirmation }}
-        run: test "$CONFIRMATION" = "DIAGNOSE_ONO_VOICE"
-
-      - name: Inspect voice provider failures without changing production
-        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
+      - name: Read only the sender address
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          command_timeout: 3m
+          command_timeout: 2m
           script: |
             set -eu
             cd "$HOME/ABACUS"
-            test -f .env
-            test -d data
-            test -f data/room-design.sqlite
-
-            echo "PRODUCTION_SHA=$(git rev-parse HEAD)"
-            echo "SITE_HEALTH=$(curl --fail --silent --show-error http://127.0.0.1:3000/api/health >/dev/null && echo ok)"
-            if grep -q '^OPENAI_TRANSCRIBE_MODEL=' .env; then
-              sed -n 's/^OPENAI_TRANSCRIBE_MODEL=/TRANSCRIBE_MODEL=/p' .env
-            else
-              echo "TRANSCRIBE_MODEL=gpt-4o-mini-transcribe (application default)"
-            fi
-            grep -q '^OPENAI_API_KEY=.' .env && echo "OPENAI_API_KEY_PRESENT=yes" || echo "OPENAI_API_KEY_PRESENT=no"
-
-            echo "VOICE_FAILURE_LOGS_BEGIN"
-            pm2 logs roomdesign --nostream --lines 1000 2>&1 \
-              | grep -E '\[It\] Audio transcription failed|status:|code:|type:|param:|message:' \
-              | tail -n 80 \
-              | sed -E 's/(sk-[A-Za-z0-9_-]{8})[A-Za-z0-9_-]*/\1[REDACTED]/g' || true
-            echo "VOICE_FAILURE_LOGS_END"
-            echo "PRODUCTION_MODIFIED=no"
+            test "$(git rev-parse HEAD)" = "b847ac5b0191f2c53b1b4607c0ce79db8f43bd09"
+            test "$(curl -sS -I -o /dev/null --max-time 10 -w '%{http_code}' http://127.0.0.1:3000/api/cabinet-order)" = "204"
+            pid="$(pm2 pid roomdesign)"
+            node - "$pid" <<'NODE'
+            const { readFileSync } = require("node:fs");
+            const key = "ROOM_DESIGN_ORDER_FROM";
+            const pid = process.argv[2].trim();
+            if (!/^[1-9][0-9]*$/.test(pid)) process.exit(1);
+            const initialEnvironment = readFileSync(`/proc/${pid}/environ`, "utf8").split("\0");
+            const inherited = initialEnvironment.find(entry => entry.startsWith(key + "="));
+            if (inherited === undefined) {
+              delete process.env[key];
+              require("@next/env").loadEnvConfig(process.cwd(), false, { info() {}, error() {} });
+            }
+            const config = inherited === undefined ? process.env[key] : inherited.slice(key.length + 1);
+            const address = (config || "").match(/<([^<>]+)>/)?.[1] || config || "";
+            if (!/^[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(address.trim())) process.exit(2);
+            console.log("CONFIGURED_FROM_ADDRESS=" + address.trim());
+            NODE
