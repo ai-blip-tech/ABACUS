@@ -34,6 +34,7 @@ type NaturedesignProduct = {
   dimensionLabel?: string;
 };
 
+const listPriceMultiplier = 0.55 * 1.4 * 1.76;
 const products = publicProducts as NaturedesignProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 let priceFile: Promise<Record<string, unknown>> | undefined;
@@ -56,7 +57,7 @@ function readPrices(): Promise<Record<string, unknown>> {
 
 function priceInRubles(cents: unknown, rate: number | undefined) {
   return typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
-    ? rublesWithCurrencyMarkup(cents, rate, 2) : 0;
+    ? rublesWithCurrencyMarkup(cents, rate, listPriceMultiplier) : 0;
 }
 
 function furnitureProduct(item: NaturedesignProduct, variant: NaturedesignVariant, price: number): FurnitureCatalogProduct {

@@ -6,6 +6,7 @@ import { laudarteCatalogEnabled, type LaudarteProduct } from "./laudarte-catalog
 import { lightingFurnitureProduct } from "./lumen-center-catalog.ts";
 import publicProducts from "./laudarte-products.json" with { type: "json" };
 
+const listPriceMultiplier = 0.6 * 1.4 * 1.76;
 const products = publicProducts as LaudarteProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 let privatePrices: Promise<Record<string, unknown>> | undefined;
@@ -27,7 +28,7 @@ function readPrices() {
 
 function priceInRubles(cents: unknown, rate?: number) {
   return typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
-    ? rublesWithCurrencyMarkup(cents, rate, 2) : 0;
+    ? rublesWithCurrencyMarkup(cents, rate, listPriceMultiplier) : 0;
 }
 
 export function laudarteProduct(id: string) {

@@ -5,6 +5,7 @@ import { lumenFurnitureProduct, lumenCatalogEnabled, type LumenProduct } from ".
 import { lumenDesignerForProduct } from "./lumen-center-designers.ts";
 import publicProducts from "./lumen-center-products.ts";
 
+const listPriceMultiplier = 0.6 * 1.4 * 1.76;
 const products = publicProducts as LumenProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 const priceData = process.env.ROOM_DESIGN_LUMEN_CENTER_PRICES;
@@ -13,7 +14,7 @@ const prices: Record<string, unknown> = priceData ? JSON.parse(Buffer.from(price
 function listingRubles(sku: string, rublesPerEuro: number | undefined) {
   const cents = prices[sku];
   if (typeof cents !== "number" || !Number.isSafeInteger(cents) || cents <= 0 || !rublesPerEuro) return 0;
-  return rublesWithCurrencyMarkup(cents, rublesPerEuro, 2);
+  return rublesWithCurrencyMarkup(cents, rublesPerEuro, listPriceMultiplier);
 }
 
 export function lumenProduct(id: string) {
