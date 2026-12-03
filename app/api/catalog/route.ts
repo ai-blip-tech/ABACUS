@@ -114,7 +114,8 @@ export async function GET(request: Request) {
       const finishes = laudarteFinishes(item, search.get("finishes") ?? "");
       const image = finishes.image || variant.image || base.image;
       const quote = finishes.query ? undefined : await (unitedAlabaster ? unitedAlabasterRetailQuote : laudarteRetailQuote)(variant.sku);
-      selectedProducts = [{ ...base, article: variant.article ?? variant.sku, image, images: [...new Set([image, ...base.images])],
+      const mainPhotos = unitedAlabaster && variant.image ? base.images.filter(photo => photo !== base.image) : base.images;
+      selectedProducts = [{ ...base, article: variant.article ?? variant.sku, image, images: [...new Set([image, ...mainPhotos])],
         price: quote?.rubles ?? 0, color: [variant.finish, finishes.label].filter(Boolean).join(" · "),
         widthMm: variant.dimensionsMm ? variant.dimensionsMm.width : base.widthMm,
         depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,

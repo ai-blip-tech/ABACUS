@@ -49,7 +49,10 @@ async function productData(source:string,id:string,variantId?:string){
  if(local){
   const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
   if(!selection)return null;
-  return {...product,article:selection.article??selection.sku,naturedesign:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  const cover = unitedAlabaster && selection.image
+   ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
+   : {};
+  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;

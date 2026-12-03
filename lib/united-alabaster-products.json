@@ -123,9 +123,9 @@
     "model": "Capsa",
     "type": "pendant",
     "collection": "Capsa",
-    "image": "/catalog-brand-photos/united-alabaster/capsa/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/capsa/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/capsa/main.webp"
+      "/catalog-brand-photos/united-alabaster/capsa/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/14c03606db.webp",
@@ -336,9 +336,9 @@
     "model": "Signature",
     "type": "ceiling",
     "collection": "Signature",
-    "image": "/catalog-brand-photos/united-alabaster/signature/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/signature/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/signature/main.webp"
+      "/catalog-brand-photos/united-alabaster/signature/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/b143a250f9.webp",
@@ -853,12 +853,11 @@
     "model": "Marina",
     "type": "pendant",
     "collection": "Marina",
-    "image": "/catalog-brand-photos/united-alabaster/marina/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/marina/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/marina/main.webp"
+      "/catalog-brand-photos/united-alabaster/marina/main-factory.webp"
     ],
     "photos": [
-      "/catalog-brand-photos/united-alabaster/interiors/0cbf4c6ff2.webp",
       "/catalog-brand-photos/united-alabaster/interiors/6c48618a79.webp"
     ],
     "description": "Marina у Карлоса Сальвадора возвращает к ясному средиземноморскому дню в Кадакесе. Разные оттенки белого в алебастре напоминают свет, который распадается на блики у самой воды.",
@@ -967,9 +966,9 @@
     "model": "Bruma",
     "type": "pendant",
     "collection": "Bruma",
-    "image": "/catalog-brand-photos/united-alabaster/bruma/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/bruma/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/bruma/main.webp"
+      "/catalog-brand-photos/united-alabaster/bruma/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/6ad7f5e18b.webp"
@@ -1080,12 +1079,11 @@
     "model": "Cala",
     "type": "pendant",
     "collection": "Cala",
-    "image": "/catalog-brand-photos/united-alabaster/cala/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/cala/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/cala/main.webp"
+      "/catalog-brand-photos/united-alabaster/cala/main-factory.webp"
     ],
     "photos": [
-      "/catalog-brand-photos/united-alabaster/interiors/bc400ab0d3.webp",
       "/catalog-brand-photos/united-alabaster/interiors/6ad7f5e18b.webp"
     ],
     "description": "Самый небольшой из подвесов Cadaqués напоминает камень, обточенный морем. Карлос Сальвадор собрал в Cala впечатление от тихой бухты на закате: плотная форма и мягкий свет по её краям.",
@@ -1882,9 +1880,9 @@
     "model": "Rain Balls 12",
     "type": "pendant",
     "collection": "Rain Balls",
-    "image": "/catalog-brand-photos/united-alabaster/rain-balls-12/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/rain-balls-12/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/rain-balls-12/main.webp"
+      "/catalog-brand-photos/united-alabaster/rain-balls-12/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/0b06181e48.webp"
@@ -2205,9 +2203,9 @@
     "model": "Moon 3",
     "type": "pendant",
     "collection": "Moon",
-    "image": "/catalog-brand-photos/united-alabaster/moon-3/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/moon-3/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/moon-3/main.webp"
+      "/catalog-brand-photos/united-alabaster/moon-3/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/082735c4dd.webp"
@@ -2717,9 +2715,9 @@
     "model": "Copper 3",
     "type": "pendant",
     "collection": "Copper",
-    "image": "/catalog-brand-photos/united-alabaster/copper-3/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/copper-3/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/copper-3/main.webp"
+      "/catalog-brand-photos/united-alabaster/copper-3/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/abd85354cf.webp",
@@ -2774,7 +2772,8 @@
             "name": "Вес",
             "value": "10 кг"
           }
-        ]
+        ],
+        "image": "/catalog-brand-photos/united-alabaster/copper-3/main.webp"
       }
     ],
     "finishGroups": [
@@ -3157,9 +3156,9 @@
     "model": "Oval",
     "type": "pendant",
     "collection": "Oval",
-    "image": "/catalog-brand-photos/united-alabaster/oval/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/oval/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/oval/main.webp"
+      "/catalog-brand-photos/united-alabaster/oval/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/be7afb6e56.webp"
@@ -3213,7 +3212,8 @@
             "name": "Вес",
             "value": "15 кг"
           }
-        ]
+        ],
+        "image": "/catalog-brand-photos/united-alabaster/oval/main.webp"
       }
     ],
     "finishGroups": [
@@ -3268,9 +3268,9 @@
     "model": "Tubular Bells",
     "type": "pendant",
     "collection": "Tubular Bells",
-    "image": "/catalog-brand-photos/united-alabaster/tubular-bells/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/tubular-bells/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/tubular-bells/main.webp"
+      "/catalog-brand-photos/united-alabaster/tubular-bells/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/afe33ba5bb.webp"
@@ -3324,7 +3324,8 @@
             "name": "Вес",
             "value": "19 кг"
           }
-        ]
+        ],
+        "image": "/catalog-brand-photos/united-alabaster/tubular-bells/main.webp"
       }
     ],
     "finishGroups": [
@@ -3532,13 +3533,11 @@
     "model": "Capsa WS",
     "type": "wall",
     "collection": "Capsa",
-    "image": "/catalog-brand-photos/united-alabaster/capsa-ws/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/capsa-ws/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/capsa-ws/main.webp"
+      "/catalog-brand-photos/united-alabaster/capsa-ws/main-factory.webp"
     ],
-    "photos": [
-      "/catalog-brand-photos/united-alabaster/interiors/3a198c82be.webp"
-    ],
+    "photos": [],
     "description": "В настенной Capsa WS мрамор остаётся плотным и спокойным, пока над ним светится слой алебастра. Карлос Сальвадор строит бра на этой разнице: один камень удерживает композицию, другой раскрывает свет.",
     "official": "https://www.unitedalabaster.com/en/capsa-ws-lamp/",
     "variants": [
@@ -4091,13 +4090,11 @@
     "model": "AD GEO",
     "type": "wall",
     "collection": "AD GEO",
-    "image": "/catalog-brand-photos/united-alabaster/ad-geo/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/ad-geo/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/ad-geo/main.webp"
+      "/catalog-brand-photos/united-alabaster/ad-geo/main-factory.webp"
     ],
-    "photos": [
-      "/catalog-brand-photos/united-alabaster/interiors/0040c72e25.webp"
-    ],
+    "photos": [],
     "description": "У AD Geo вертикальная геометрия подчёркивает слои алебастра. На просвет их ритм становится заметнее декоративных деталей, и светильник воспринимается как небольшой архитектурный фрагмент.",
     "official": "https://www.unitedalabaster.com/en/ad-geo-lamp/",
     "variants": [
@@ -4569,9 +4566,9 @@
     "model": "Wireless Cala",
     "type": "table",
     "collection": "Cala",
-    "image": "/catalog-brand-photos/united-alabaster/wireless-cala/main.webp",
+    "image": "/catalog-brand-photos/united-alabaster/wireless-cala/main-factory.webp",
     "mainPhotos": [
-      "/catalog-brand-photos/united-alabaster/wireless-cala/main.webp"
+      "/catalog-brand-photos/united-alabaster/wireless-cala/main-factory.webp"
     ],
     "photos": [
       "/catalog-brand-photos/united-alabaster/interiors/f103e7958c.webp",
