@@ -382,18 +382,20 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 }
 .public-product-shelf-model { margin: 8px 4px 4px; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 .public-product-shelf-list small { margin: auto 4px 0; color: #6d675f; font-size: 11px; overflow-wrap: anywhere; }
-.public-product-photos { padding: 15px clamp(20px, 6vw, 100px) 46px; }
+.public-product-media { min-width: 0; }
+.public-product-photos { padding: 26px 0 0; scroll-margin-top: 24px; }
 .public-product-photos h2,
 .public-product-factory-about h2 {
   font: 400 clamp(30px, 4vw, 46px)/1 var(--font-cormorant-garamond), serif;
   margin: 0 0 12px;
 }
+.public-product-photos h2 { font-size: clamp(26px, 3vw, 34px); }
 .public-product-photos p { color: #6d675f; margin: 0 0 18px; font-size: 13px; }
 .public-product-photos a { color: #8f1b30; }
 .public-product-factory-about { padding-bottom: 46px; }
 .public-product-factory-about p { max-width: 70ch; margin: 0 0 16px; color: #625d55; line-height: 1.65; }
 .public-product-factory-about a { color: #8f1b30; font-size: 13px; text-underline-offset: 3px; }
-.public-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.public-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .public-photo-grid img {
   display: block;
   width: 100%;
@@ -401,14 +403,6 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   object-fit: contain;
   background: #fffdf9;
 }
-@media (max-width: 560px) {
-  .public-photo-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-.public-product-media { min-width: 0; }
-.public-product-photos--in-media { padding: 26px 0 0; scroll-margin-top: 24px; }
-.public-product-photos--in-media h2 { font-size: clamp(26px, 3vw, 34px); }
-.public-product-photos--in-media .public-photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) {
-  .public-product-photos--in-media .public-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

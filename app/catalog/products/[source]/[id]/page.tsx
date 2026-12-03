@@ -100,15 +100,6 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
  const manufacturer = fugaProductGallery(product);
  const manufacturerPhotos = (naturedesign?.item.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
- const factoryPhotosInMedia = process.env.NODE_ENV === "development" && naturedesign?.item.id === "clover" && manufacturerPhotos.length > 0;
- const photoSlider = <ProductPhotoSlider key={photos[0]??product.id} name={product.name} photos={photos}/>;
- const factoryPhotos = manufacturerPhotos.length > 0 && <section
-  id={factoryPhotosInMedia ? "factory-photos" : undefined}
-  className={factoryPhotosInMedia ? "public-product-photos public-product-photos--in-media" : "public-product-photos"}>
-  <h2>{`Фотографии от ${product.brand}`}</h2>
-  <p>{naturedesign ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
-  <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
- </section>;
  const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
  const designer = publicCatalogDesigner(card);
  const documents = local?.documents;
@@ -148,7 +139,14 @@ export default async function ProductPage({params,searchParams}:PageProps){
     <Link href={from}><span aria-hidden="true">← </span>{`Вернуться в каталог ${product.brand}`}</Link>
   </nav>
   <section className="public-product-detail">
-   {factoryPhotosInMedia ? <div className="public-product-media">{photoSlider}{factoryPhotos}</div> : photoSlider}
+   <div className="public-product-media">
+    <ProductPhotoSlider key={photos[0]??product.id} name={product.name} photos={photos}/>
+    {manufacturerPhotos.length > 0 && <section id="factory-photos" className="public-product-photos">
+     <h2>{`Фотографии от ${product.brand}`}</h2>
+     <p>{naturedesign ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
+     <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
+    </section>}
+   </div>
    <article>
     <small>{product.brand}</small>
     <h1>{product.name}</h1>
@@ -196,7 +194,6 @@ export default async function ProductPage({params,searchParams}:PageProps){
   {collection && <CatalogProductShelf id="product-collection" title={`Другие модели коллекции ${collection.name}`}
    products={collection.products.slice(0,collectionShelfSize).map(shelfProduct)} moreHref={collectionHref}/>}
   <RecentlyViewedProducts current={current}/>
-  {!factoryPhotosInMedia && factoryPhotos}
   {brandProfile && <section className="public-product-factory-about" aria-labelledby="product-factory-about-title">
    <h2 id="product-factory-about-title">{`О фабрике ${product.brand}`}</h2>
    <p>{brandProfile.aboutText}</p>
