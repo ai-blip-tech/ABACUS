@@ -6,7 +6,7 @@ import { lightingFurnitureProduct } from "./lumen-center-catalog.ts";
 import { unitedAlabasterCatalogEnabled, type UnitedAlabasterProduct } from "./united-alabaster-catalog.ts";
 import publicProducts from "./united-alabaster-products.json" with { type: "json" };
 
-const listPriceMultiplier = 0.7 * 1.4 * 1.5;
+const listPriceMultiplier = 0.7 * 1.4 * 1.76;
 const products = publicProducts as UnitedAlabasterProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 let priceFile: Promise<Record<string, unknown>> | undefined;

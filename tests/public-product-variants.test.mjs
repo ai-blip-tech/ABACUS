@@ -49,6 +49,11 @@ test("variant links select a real combination and prefer to keep the other selec
   assert.equal(variants.collections.find(option => option.collection === "Fjord").href, "/catalog/products/norrmobler/5");
 });
 
+test("currency conversion retains all four decimal places of the United Alabaster multiplier", () => {
+  const discountAndMarkup = 0.7 * 1.4 * 1.76;
+  assert.equal(rublesWithCurrencyMarkup(399500, 89.9289, discountAndMarkup), 650645);
+});
+
 test("FUGA factory prices use the exact SKU and recalculate for size and finish", () => {
   const grando = product("27191", "FUG00177", "", 2200, { depthMm: 1100, material: "" });
   const wood = catalogFactoryVariant(grando, "FMSGR02-wood");
