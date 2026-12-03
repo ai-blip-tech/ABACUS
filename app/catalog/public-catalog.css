@@ -404,3 +404,11 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 560px) {
   .public-photo-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.public-product-media { min-width: 0; }
+.public-product-photos--in-media { padding: 26px 0 0; scroll-margin-top: 24px; }
+.public-product-photos--in-media h2 { font-size: clamp(26px, 3vw, 34px); }
+.public-product-photos--in-media .public-photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .public-product-photos--in-media .public-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
