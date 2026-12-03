@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { loadNaturedesignCatalog } from "./naturedesign-source";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog";
 import { matchesCatalogType } from "./catalog-filter";
 import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
@@ -23,7 +24,7 @@ const typeLabels: Record<string, string> = {
   coffee_table: "Журнальные столы", desk_table: "Письменные и туалетные столы",
   console: "Консоли", shoe_rack: "Обувницы", bed: "Кровати", rug: "Ковры",
   light: "Светильники", cabinet: "Шкафы", dresser: "Комоды", nightstand: "Прикроватные тумбы",
-  tv_stand: "ТВ-тумбы", shelving: "Стеллажи", shelf: "Полки",
+  tv_stand: "ТВ-тумбы", shelving: "Стеллажи", shelf: "Полки", bar_stool: "Барные стулья", bench: "Скамьи",
 };
 const tableTypes = ["dining_table", "coffee_table", "desk_table"];
 
@@ -46,6 +47,7 @@ export type BrandChunk = {
 };
 
 const brandData = cache(async (slug: string) => {
+  if (slug === "naturedesign") return loadNaturedesignCatalog();
   const { products } = await loadFurnitureCatalog();
   return applyFugaCatalogPrices(publicBrandProducts(products, slug));
 });
@@ -98,7 +100,7 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     name: product.name,
     image: product.image,
     available: product.available,
-    hideStock: product.source === "united-alabaster" || undefined,
+    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || undefined,
     type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,

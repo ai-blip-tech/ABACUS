@@ -11,6 +11,7 @@ import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor 
 import { applyFugaCatalogPrices } from "@/lib/fuga-catalog-price";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
+import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
@@ -46,8 +47,10 @@ export async function GET(request: Request) {
   const sort = search.get("sort") ?? (covering?"price_asc":"");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
-  const directId = ids.size === 1 ? /^(laudarte|united-alabaster):([a-z0-9-]+)$/.exec([...ids][0]) : null;
-  const loadDirectProduct = directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
+  const directId = ids.size === 1 ? /^(laudarte|united-alabaster|naturedesign):([a-z0-9-]+)$/.exec([...ids][0]) : null;
+  const loadDirectProduct = directId?.[1] === "naturedesign"
+    ? async (id: string) => (await loadNaturedesignSelection(id, search.get("variant") ?? undefined))?.product ?? null
+    : directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
 
   try {
     const { products:sourceProducts, unavailableSources } = await (directId && scope !== "surfaces"
@@ -117,7 +120,10 @@ export async function GET(request: Request) {
         depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,
         heightMm: variant.dimensionsMm ? variant.dimensionsMm.height : base.heightMm, parameters: variant.specs }];
     }
-    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "united-alabaster" ? "united_alabaster_price_list" : product.source === "laudarte" ? "laudarte_price_list" : product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
+    if (directId?.[1] === "naturedesign" && (!sourceProducts.length || search.has("finishes"))) {
+      return Response.json({ error: "Эта комплектация недоступна." }, { status: 404 });
+    }
+    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "naturedesign" ? "naturedesign_price_list" : product.source === "united-alabaster" ? "united_alabaster_price_list" : product.source === "laudarte" ? "laudarte_price_list" : product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
     return Response.json({
       products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, total: matched.length, page, limit, subtypes, ...navigation,
       brands: (scope === "furniture" ? FURNITURE_CATALOG_SOURCES : [...FURNITURE_CATALOG_SOURCES, {id:"gomoon",name:"GoMoon"}]).map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),

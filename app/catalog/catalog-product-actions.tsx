@@ -12,7 +12,7 @@ export default function CatalogProductActions({ product, catalog }: {
 }) {
   const [ordering, setOrdering] = useState(false);
   const query = new URLSearchParams({ studioMode: "image", [CATALOG_TRY_ON_QUERY_PARAMETER]: catalog.studioId });
-  if (catalog.source === "laudarte" || catalog.source === "united-alabaster") {
+  if (catalog.source === "laudarte" || catalog.source === "united-alabaster" || catalog.source === "naturedesign") {
     if (catalog.variant) query.set("tryVariant", catalog.variant);
     if (catalog.finishes) query.set("tryFinishes", catalog.finishes);
   }

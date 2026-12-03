@@ -5,3 +5,12 @@ export function naturedesignEnabled() {
     ? process.env.ROOM_DESIGN_NATUREDESIGN_ENABLED === "1"
     : process.env.NODE_ENV === "development" && process.env.ROOM_DESIGN_NATUREDESIGN_PREVIEW === "1";
 }
+
+export function naturedesignCatalogEnabled() {
+  return naturedesignEnabled() && process.env.NODE_ENV === "development"
+    && process.env.ROOM_DESIGN_NATUREDESIGN_CATALOG_PREVIEW === "1";
+}
+
+export function isNaturedesignCatalogImage(path: string) {
+  return /^\/brands\/naturedesign\/products\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(path);
+}

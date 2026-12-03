@@ -195,17 +195,26 @@ export function publicProductVariants(
 }
 
 export function lumenProductVariants(product: FurnitureCatalogProduct, item: LumenProduct, sku: string): CatalogProductVariants {
+  return catalogMatrixVariants(product, item.variants.map(variant => ({
+    id: variant.sku, article: variant.article ?? variant.sku,
+    finish: variant.finish, size: variant.size, light: variant.light,
+  })), sku);
+}
+
+export function catalogMatrixVariants(product: FurnitureCatalogProduct, variants: readonly {
+  id: string; article?: string; finish: string; size: string; light?: string;
+}[], selectedId: string): CatalogProductVariants {
   const base = configuration(product);
-  const options: LumenConfiguration[] = item.variants.map(variant => ({
+  const options: LumenConfiguration[] = variants.map(variant => ({
     ...base,
-    article: variant.article ?? variant.sku,
-    href: variant.sku === item.variants[0].sku ? base.href : `${base.href}?variant=${encodeURIComponent(variant.sku)}`,
+    article: variant.article ?? "",
+    href: variant.id === variants[0].id ? base.href : `${base.href}?variant=${encodeURIComponent(variant.id)}`,
     finish: variant.finish,
     dimensions: variant.size,
-    light: variant.light,
+    light: variant.light ?? "",
     finishKey: variant.finish,
   }));
-  const current = options[item.variants.findIndex(variant => variant.sku === sku)] ?? options[0];
+  const current = options[variants.findIndex(variant => variant.id === selectedId)] ?? options[0];
   const ordered = [current, ...options.filter(option => option !== current)];
   const axisOptions = (axis: "finishKey" | "dimensions" | "light", ...fixed: ("finishKey" | "dimensions" | "light")[]) => {
     const matching = new Map(choices(ordered.filter(option => fixed.every(key => option[key] === current[key])), axis)

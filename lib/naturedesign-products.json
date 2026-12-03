@@ -1,0 +1,1310 @@
+[
+  {
+    "id": "clover",
+    "name": "Обеденный стол Clover",
+    "type": "Обеденный стол",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/tables/clover",
+    "description": "Округлые опоры Clover напоминают листья клевера. Мраморная столешница подчёркивает массивность основания, а цветное литое стекло меняет восприятие стола при разном освещении.",
+    "image": "/brands/naturedesign/products/clover/cover.webp",
+    "mainPhotos": [
+      "/brands/naturedesign/products/clover/main-round.webp"
+    ],
+    "photos": [
+      "/brands/naturedesign/products/clover/interior-1.webp",
+      "/brands/naturedesign/products/clover/interior-2.webp",
+      "/brands/naturedesign/products/clover/interior-3.webp",
+      "/brands/naturedesign/products/clover/interior-4.webp"
+    ],
+    "technical": "/brands/naturedesign/products/clover/technical.pdf",
+    "variants": [
+      {
+        "id": "2400-travertino",
+        "dimensions": [
+          2400,
+          1200,
+          750
+        ],
+        "size": "2400 × 1200 × 750 мм",
+        "finish": "Мрамор Travertino · Глянцевый лак Ivory",
+        "specs": [
+          {
+            "name": "Форма",
+            "value": "Продолговатая"
+          },
+          {
+            "name": "Столешница",
+            "value": "Мрамор Travertino"
+          },
+          {
+            "name": "Отделка основания",
+            "value": "Глянцевый лак Ivory"
+          }
+        ]
+      },
+      {
+        "id": "2400-sienna",
+        "dimensions": [
+          2400,
+          1200,
+          750
+        ],
+        "size": "2400 × 1200 × 750 мм",
+        "finish": "Лакированное литое стекло Sienna · Глянцевый лак Sienna",
+        "specs": [
+          {
+            "name": "Форма",
+            "value": "Продолговатая"
+          },
+          {
+            "name": "Столешница",
+            "value": "Лакированное литое стекло Sienna"
+          },
+          {
+            "name": "Отделка основания",
+            "value": "Глянцевый лак Sienna"
+          }
+        ]
+      },
+      {
+        "id": "3000-travertino",
+        "dimensions": [
+          3000,
+          1200,
+          750
+        ],
+        "size": "3000 × 1200 × 750 мм",
+        "finish": "Мрамор Travertino · Глянцевый лак Ivory",
+        "specs": [
+          {
+            "name": "Форма",
+            "value": "Продолговатая"
+          },
+          {
+            "name": "Столешница",
+            "value": "Мрамор Travertino"
+          },
+          {
+            "name": "Отделка основания",
+            "value": "Глянцевый лак Ivory"
+          }
+        ]
+      },
+      {
+        "id": "3000-sienna",
+        "dimensions": [
+          3000,
+          1200,
+          750
+        ],
+        "size": "3000 × 1200 × 750 мм",
+        "finish": "Лакированное литое стекло Sienna · Глянцевый лак Sienna",
+        "specs": [
+          {
+            "name": "Форма",
+            "value": "Продолговатая"
+          },
+          {
+            "name": "Столешница",
+            "value": "Лакированное литое стекло Sienna"
+          },
+          {
+            "name": "Отделка основания",
+            "value": "Глянцевый лак Sienna"
+          }
+        ]
+      },
+      {
+        "id": "1400-sienna",
+        "dimensions": [
+          1400,
+          1400,
+          750
+        ],
+        "size": "1400 × 1400 × 750 мм",
+        "finish": "Лакированное литое стекло Sienna · Глянцевый лак Sienna",
+        "specs": [
+          {
+            "name": "Форма",
+            "value": "Круглая"
+          },
+          {
+            "name": "Столешница",
+            "value": "Лакированное литое стекло Sienna"
+          },
+          {
+            "name": "Отделка основания",
+            "value": "Глянцевый лак Sienna"
+          }
+        ],
+        "image": "/brands/naturedesign/products/clover/main-round.webp"
+      },
+      {
+        "id": "individual",
+        "dimensions": [
+          null,
+          null,
+          null
+        ],
+        "size": "Индивидуальный размер",
+        "finish": "Отделка уточняется",
+        "specs": [
+          {
+            "name": "Комплектация",
+            "value": "Геометрия и отделки по согласованию"
+          }
+        ]
+      }
+    ],
+    "designer": "gino-carollo",
+    "dimensionLabel": "Размеры (Д × Ш × В)"
+  },
+  {
+    "id": "bay-stool",
+    "name": "Барный стул Bay Stool",
+    "type": "Барный стул",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/seatings/bay-stool",
+    "description": "Мягкая спинка Bay отделена от сиденья и оставляет силуэт открытым. Металлическое и деревянное основания по-разному выглядят у барной стойки или кухонного острова.",
+    "image": "/brands/naturedesign/products/bay-stool/cover.webp",
+    "mainPhotos": [
+      "/brands/naturedesign/products/bay-stool/main-wood.webp"
+    ],
+    "photos": [
+      "/brands/naturedesign/products/bay-stool/interior-1.webp"
+    ],
+    "technical": "/brands/naturedesign/products/bay-stool/technical.pdf",
+    "variants": [
+      {
+        "id": "metal-950-knotty",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Металл Black · Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "metal-950-oden",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Металл Black · Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "metal-950-leather",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Металл Black · Кожа",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "wood-950-knotty",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Ясень Noce · Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      },
+      {
+        "id": "wood-950-oden",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Ясень Noce · Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      },
+      {
+        "id": "wood-950-leather",
+        "dimensions": [
+          480,
+          530,
+          950
+        ],
+        "size": "480 × 530 × 950 мм",
+        "finish": "Ясень Noce · Кожа",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "670 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      },
+      {
+        "id": "metal-1050-knotty",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Металл Black · Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "metal-1050-oden",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Металл Black · Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "metal-1050-leather",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Металл Black · Кожа",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Металл Black"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/cover.webp"
+      },
+      {
+        "id": "wood-1050-knotty",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Ясень Noce · Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      },
+      {
+        "id": "wood-1050-oden",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Ясень Noce · Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      },
+      {
+        "id": "wood-1050-leather",
+        "dimensions": [
+          480,
+          530,
+          1050
+        ],
+        "size": "480 × 530 × 1050 мм",
+        "finish": "Ясень Noce · Кожа",
+        "specs": [
+          {
+            "name": "Основание",
+            "value": "Ясень Noce"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "770 мм"
+          }
+        ],
+        "image": "/brands/naturedesign/products/bay-stool/main-wood.webp"
+      }
+    ],
+    "designer": "gino-carollo",
+    "note": "Размеры сверены по чертежам прайса 2026. На технической странице Home 2 показаны отдельные версии."
+  },
+  {
+    "id": "litha-bench",
+    "name": "Скамья Litha Bench",
+    "type": "Скамья",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/sideboards/litha-bench",
+    "description": "Скамья Litha Bench напоминает низкую консоль благодаря горизонтальной полке и закрытой секции. В исполнении с мягкой вставкой деревянная поверхность переходит в сиденье.",
+    "image": "/brands/naturedesign/products/litha-bench/cover.webp",
+    "mainPhotos": [],
+    "photos": [
+      "/brands/naturedesign/products/litha-bench/interior-1.webp",
+      "/brands/naturedesign/products/litha-bench/interior-2.webp",
+      "/brands/naturedesign/products/litha-bench/interior-3.webp"
+    ],
+    "technical": "/brands/naturedesign/products/litha-bench/technical.pdf",
+    "variants": [
+      {
+        "id": "leather",
+        "dimensions": [
+          2000,
+          550,
+          480
+        ],
+        "size": "2000 × 550 × 480 мм",
+        "finish": "Кожа",
+        "specs": [
+          {
+            "name": "Верх и корпус",
+            "value": "Ясень"
+          },
+          {
+            "name": "Сиденье",
+            "value": "Кожа"
+          }
+        ]
+      },
+      {
+        "id": "nubuck",
+        "dimensions": [
+          2000,
+          550,
+          480
+        ],
+        "size": "2000 × 550 × 480 мм",
+        "finish": "Нубук",
+        "specs": [
+          {
+            "name": "Верх и корпус",
+            "value": "Ясень"
+          },
+          {
+            "name": "Сиденье",
+            "value": "Нубук"
+          }
+        ]
+      },
+      {
+        "id": "ash",
+        "dimensions": [
+          2000,
+          550,
+          480
+        ],
+        "size": "2000 × 550 × 480 мм",
+        "finish": "Ясень",
+        "specs": [
+          {
+            "name": "Верх и корпус",
+            "value": "Ясень"
+          },
+          {
+            "name": "Сиденье",
+            "value": "Ясень"
+          }
+        ]
+      },
+      {
+        "id": "stonewood",
+        "dimensions": [
+          2000,
+          550,
+          480
+        ],
+        "size": "2000 × 550 × 480 мм",
+        "finish": "Верх Stonewood · уточняется",
+        "specs": [
+          {
+            "name": "Верх",
+            "value": "Stonewood"
+          },
+          {
+            "name": "Корпус",
+            "value": "Дерево"
+          },
+          {
+            "name": "Сиденье",
+            "value": "Кожа или нубук по согласованию"
+          }
+        ]
+      }
+    ],
+    "credit": "Studio28"
+  },
+  {
+    "id": "stem",
+    "name": "Модульный стеллаж Stem",
+    "type": "Стеллаж",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/bookcases/stem",
+    "description": "Тонкие стойки Stem оставляют открытым вид на стену. Конфигурацию выстраивают из полок, закрытых секций и, в подходящей схеме, панели для телевизора.",
+    "image": "/brands/naturedesign/products/stem/cover.webp",
+    "mainPhotos": [
+      "/brands/naturedesign/products/stem/main-round.webp"
+    ],
+    "photos": [
+      "/brands/naturedesign/products/stem/interior-1.webp",
+      "/brands/naturedesign/products/stem/interior-2.webp",
+      "/brands/naturedesign/products/stem/interior-3.webp",
+      "/brands/naturedesign/products/stem/interior-4.webp"
+    ],
+    "technical": "/brands/naturedesign/products/stem/technical.pdf",
+    "variants": [
+      {
+        "id": "s1r",
+        "dimensions": [
+          940,
+          360,
+          null
+        ],
+        "size": "940 × 360 × 2800 или 2950 мм",
+        "finish": "S1R · Потолочный монтаж",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "S1R"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Потолочный"
+          },
+          {
+            "name": "Состав схемы",
+            "value": "1 скруглённый модуль"
+          },
+          {
+            "name": "Материалы полок",
+            "value": "Отделки по согласованию"
+          }
+        ],
+        "image": "/brands/naturedesign/products/stem/main-round.webp"
+      },
+      {
+        "id": "s2r",
+        "dimensions": [
+          1760,
+          460,
+          null
+        ],
+        "size": "1760 × 460 × 2800 или 2950 мм",
+        "finish": "S2R · Потолочный монтаж",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "S2R"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Потолочный"
+          },
+          {
+            "name": "Состав схемы",
+            "value": "2 скруглённых модуля"
+          },
+          {
+            "name": "Материалы полок",
+            "value": "Отделки по согласованию"
+          }
+        ]
+      },
+      {
+        "id": "s3r",
+        "dimensions": [
+          2480,
+          700,
+          null
+        ],
+        "size": "2480 × 700 × 2800 или 2950 мм",
+        "finish": "S3R · Потолочный монтаж",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "S3R"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Потолочный"
+          },
+          {
+            "name": "Состав схемы",
+            "value": "3 скруглённых модуля"
+          },
+          {
+            "name": "Материалы полок",
+            "value": "Отделки по согласованию"
+          }
+        ]
+      },
+      {
+        "id": "ptvr",
+        "dimensions": [
+          4860,
+          1020,
+          null
+        ],
+        "size": "4860 × 1020 × 2800 или 2950 мм",
+        "finish": "PTVR · Настенный монтаж",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "PTVR"
+          },
+          {
+            "name": "Монтаж",
+            "value": "Настенный"
+          },
+          {
+            "name": "Состав схемы",
+            "value": "Секция с креплением для ТВ"
+          },
+          {
+            "name": "Материалы полок",
+            "value": "Отделки по согласованию"
+          }
+        ]
+      }
+    ],
+    "designer": "gino-carollo",
+    "note": "Цена сборки и высота уточняются по месту монтажа. В прайсе указаны цены отдельных элементов."
+  },
+  {
+    "id": "convivium",
+    "name": "Модульный диван Convivium",
+    "type": "Диван",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/sofas-and-armchairs/convivium",
+    "description": "Convivium собирается из отдельных элементов, и линия дивана меняется вместе с композицией. Округлые секции помогают устроить гостиную вокруг разговора, а не вокруг одного прямого ряда сидений.",
+    "image": "/brands/naturedesign/products/convivium/cover.webp",
+    "mainPhotos": [],
+    "photos": [
+      "/brands/naturedesign/products/convivium/interior-1.webp",
+      "/brands/naturedesign/products/convivium/interior-2.webp",
+      "/brands/naturedesign/products/convivium/interior-3.webp"
+    ],
+    "technical": "/brands/naturedesign/products/convivium/technical.pdf",
+    "variants": [
+      {
+        "id": "l208-a-knotty",
+        "dimensions": [
+          2080,
+          1140,
+          780
+        ],
+        "size": "L208/A · 2080 × 1140 × 780 мм",
+        "finish": "Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/A"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Симметричная схема"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "l208-a-oden",
+        "dimensions": [
+          2080,
+          1140,
+          780
+        ],
+        "size": "L208/A · 2080 × 1140 × 780 мм",
+        "finish": "Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/A"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Симметричная схема"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "l208-b-knotty",
+        "dimensions": [
+          2080,
+          1500,
+          780
+        ],
+        "size": "L208/B · 2080 × 1500 × 780 мм",
+        "finish": "Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/B"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Удлинённая секция справа на виде спереди"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "l208-b-oden",
+        "dimensions": [
+          2080,
+          1500,
+          780
+        ],
+        "size": "L208/B · 2080 × 1500 × 780 мм",
+        "finish": "Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/B"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Удлинённая секция справа на виде спереди"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "l208-c-knotty",
+        "dimensions": [
+          2080,
+          1500,
+          780
+        ],
+        "size": "L208/C · 2080 × 1500 × 780 мм",
+        "finish": "Ткань Knotty · класс I",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/C"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Удлинённая секция слева на виде спереди"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Knotty · класс I"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "l208-c-oden",
+        "dimensions": [
+          2080,
+          1500,
+          780
+        ],
+        "size": "L208/C · 2080 × 1500 × 780 мм",
+        "finish": "Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Код схемы фабрики",
+            "value": "L208/C"
+          },
+          {
+            "name": "Состав",
+            "value": "Диван из двух посадочных секций"
+          },
+          {
+            "name": "Ориентация",
+            "value": "Удлинённая секция слева на виде спереди"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Высота сиденья",
+            "value": "450 мм"
+          }
+        ]
+      },
+      {
+        "id": "individual",
+        "dimensions": [
+          null,
+          null,
+          null
+        ],
+        "size": "Индивидуальная сборка",
+        "finish": "Отделка уточняется",
+        "specs": [
+          {
+            "name": "Состав",
+            "value": "Схема и габариты уточняются"
+          }
+        ]
+      }
+    ],
+    "designer": "gino-carollo",
+    "note": "Габариты относятся к выбранной схеме L208. Столики, кресла и другие предметы на интерьерных фото в комплект не входят."
+  },
+  {
+    "id": "lily",
+    "name": "Кровать Lily",
+    "type": "Кровать",
+    "collection": "Home",
+    "url": "https://naturedesign.com/en/products/beds/lily",
+    "description": "Мягкое изголовье Lily загибается по краям, обрамляя спальное место. Деревянные опоры видны сбоку и приподнимают обитый каркас над полом.",
+    "image": "/brands/naturedesign/products/lily/cover.webp",
+    "mainPhotos": [
+      "/brands/naturedesign/products/lily/main-large.webp"
+    ],
+    "photos": [
+      "/brands/naturedesign/products/lily/interior-1.webp",
+      "/brands/naturedesign/products/lily/interior-2.webp",
+      "/brands/naturedesign/products/lily/interior-3.webp",
+      "/brands/naturedesign/products/lily/interior-4.webp"
+    ],
+    "technical": "/brands/naturedesign/products/lily/technical.pdf",
+    "variants": [
+      {
+        "id": "1800-janis",
+        "dimensions": [
+          2380,
+          2510,
+          1000
+        ],
+        "size": "2380 × 2510 × 1000 мм",
+        "finish": "Ткань Janis · класс I",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "1800 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Janis · класс I"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/cover.webp"
+      },
+      {
+        "id": "1800-oden",
+        "dimensions": [
+          2380,
+          2510,
+          1000
+        ],
+        "size": "2380 × 2510 × 1000 мм",
+        "finish": "Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "1800 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/cover.webp"
+      },
+      {
+        "id": "1800-leather",
+        "dimensions": [
+          2380,
+          2510,
+          1000
+        ],
+        "size": "2380 × 2510 × 1000 мм",
+        "finish": "Кожа",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "1800 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/cover.webp"
+      },
+      {
+        "id": "2000-janis",
+        "dimensions": [
+          2580,
+          2510,
+          1000
+        ],
+        "size": "2580 × 2510 × 1000 мм",
+        "finish": "Ткань Janis · класс I",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "2000 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Janis · класс I"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/main-large.webp"
+      },
+      {
+        "id": "2000-oden",
+        "dimensions": [
+          2580,
+          2510,
+          1000
+        ],
+        "size": "2580 × 2510 × 1000 мм",
+        "finish": "Ткань Oden · класс II",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "2000 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Ткань Oden · класс II"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/main-large.webp"
+      },
+      {
+        "id": "2000-leather",
+        "dimensions": [
+          2580,
+          2510,
+          1000
+        ],
+        "size": "2580 × 2510 × 1000 мм",
+        "finish": "Кожа",
+        "specs": [
+          {
+            "name": "Спальное место",
+            "value": "2000 × 2000 мм"
+          },
+          {
+            "name": "Обивка",
+            "value": "Кожа"
+          },
+          {
+            "name": "Основание каркаса",
+            "value": "Ясень"
+          },
+          {
+            "name": "Решётка под матрас",
+            "value": "Не входит, заказывается отдельно"
+          }
+        ],
+        "image": "/brands/naturedesign/products/lily/main-large.webp"
+      }
+    ],
+    "designer": "gino-carollo"
+  },
+  {
+    "id": "fontana",
+    "name": "Обеденный стол Fontana",
+    "type": "Обеденный стол",
+    "collection": "Origin",
+    "url": "https://naturedesign.com/en/products/tables/fontana",
+    "description": "Столешница Fontana лежит на прозрачной опоре из литого стекла. Свет проходит сквозь основание, и тяжёлая деревянная плоскость кажется почти подвешенной. В исполнении Secolare главным рисунком становится сама старинная древесина.",
+    "image": "/brands/naturedesign/products/fontana/cover.webp",
+    "mainPhotos": [],
+    "photos": [
+      "/brands/naturedesign/products/fontana/interior-1.webp",
+      "/brands/naturedesign/products/fontana/interior-2.webp",
+      "/brands/naturedesign/products/fontana/interior-3.webp",
+      "/brands/naturedesign/products/fontana/interior-4.webp"
+    ],
+    "technical": "/brands/naturedesign/products/fontana/technical.pdf",
+    "variants": [
+      {
+        "id": "2500-secolare",
+        "dimensions": [
+          2500,
+          1100,
+          750
+        ],
+        "size": "2500 × 1100 × 750 мм",
+        "finish": "Secolare Natural",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Secolare Natural"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "2500-ash",
+        "dimensions": [
+          2500,
+          1100,
+          750
+        ],
+        "size": "2500 × 1100 × 750 мм",
+        "finish": "Ясень Black",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Ясень Black"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "3000-secolare",
+        "dimensions": [
+          3000,
+          1100,
+          750
+        ],
+        "size": "3000 × 1100 × 750 мм",
+        "finish": "Secolare Natural",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Secolare Natural"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "3000-ash",
+        "dimensions": [
+          3000,
+          1100,
+          750
+        ],
+        "size": "3000 × 1100 × 750 мм",
+        "finish": "Ясень Black",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Ясень Black"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "3500-secolare",
+        "dimensions": [
+          3500,
+          1100,
+          750
+        ],
+        "size": "3500 × 1100 × 750 мм",
+        "finish": "Secolare Natural",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Secolare Natural"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "3500-ash",
+        "dimensions": [
+          3500,
+          1100,
+          750
+        ],
+        "size": "3500 × 1100 × 750 мм",
+        "finish": "Ясень Black",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Ясень Black"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          }
+        ]
+      },
+      {
+        "id": "individual",
+        "dimensions": [
+          null,
+          null,
+          null
+        ],
+        "size": "Индивидуальный размер",
+        "finish": "Отделка уточняется",
+        "specs": [
+          {
+            "name": "Столешница",
+            "value": "Secolare Natural"
+          },
+          {
+            "name": "Основание",
+            "value": "Прозрачное литое стекло Extra-Clear"
+          },
+          {
+            "name": "Комплектация",
+            "value": "Нужна сверка габаритов"
+          }
+        ]
+      }
+    ],
+    "designer": "gino-carollo",
+    "dimensionLabel": "Размеры (Д × Ш × В)"
+  }
+]

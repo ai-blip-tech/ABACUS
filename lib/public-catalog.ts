@@ -19,7 +19,11 @@ export function publicBrandSlug(name:string){
 export const publicBrandHref=(brand:string)=>`/catalog/brands/${encodeURIComponent(publicBrandSlug(brand))}`;
 export const publicProductHref=(product:Pick<FurnitureCatalogProduct,"source"|"sourceId">)=>`/catalog/products/${product.source}/${encodeURIComponent(product.sourceId)}`;
 
-export const publicFurnitureCategories=furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type));
+export const publicFurnitureCategories=[
+    ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type)),
+    {type:"bar_stool",name:"Барный стул",icon:"stool"},
+    {type:"bench",name:"Скамья",icon:"stool"},
+ ] as const;
 
 export function publicProductType(product:FurnitureCatalogProduct){
  return publicFurnitureCategories.find(({type})=>matchesCatalogType(product,type,product._trail||""))||null;

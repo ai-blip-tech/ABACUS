@@ -22,7 +22,9 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
   if(type==='sanitary')return /(?:^|[^а-я])(унитаз|раковин|умывальник|смесител|биде|ванн[аыу]|душев|санфаянс|сантехник)/.test(text);
   if (type === "sofa") return /диван|модул|кушет/.test(text);
   if (type === "armchair") return /кресл/.test(text);
-  if (type === "chair") return /стул/.test(text);
+  if (type === "bar_stool") return product.source === "naturedesign" && /барн.{0,12}стул/.test(text);
+  if (type === "bench") return product.source === "naturedesign" && /скамь/.test(text);
+  if (type === "chair") return /стул/.test(text) && !(product.source === "naturedesign" && /барн.{0,12}стул/.test(text));
   if (type === "ottoman") return /пуф|банкетк|оттоманк/.test(text);
   if (type === "dining_table") return /обеденн/.test(text);
   if (type === "coffee_table") return belongsToTableCategory(categoryText) && /журнальн|приставн/.test(text);

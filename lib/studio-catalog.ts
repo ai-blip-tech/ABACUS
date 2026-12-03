@@ -4,6 +4,7 @@ import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-
 import { loadLightingCatalog, type LightingProduct, type LightingProductType } from "./lighting-catalog.ts";
 import { isLumenCatalogImage } from "./lumen-center-catalog.ts";
 import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog.ts";
+import { isNaturedesignCatalogImage, naturedesignCatalogEnabled } from "./naturedesign.ts";
 import { isLaudarteCatalogImage } from "./laudarte-catalog.ts";
 
 export type StudioCatalogProduct = Omit<FurnitureCatalogProduct,"source"> & {source:FurnitureCatalogProduct["source"]|"gomoon"};
@@ -11,7 +12,8 @@ export const lightingSubtypeLabels:Record<LightingProductType,string> = {track:"
 
 export function catalogProductHasPhoto(product:{image:string}) {
   if (isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
-    || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))) return true;
+    || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))
+    || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(product.image))) return true;
   try {const url=new URL(product.image.trim());return url.protocol==="https:"||url.protocol==="http:";}
   catch {return false;}
 }

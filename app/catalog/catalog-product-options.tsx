@@ -11,6 +11,8 @@ type Props = {
   upholstered: boolean;
   lighting?: boolean;
   namedConfigurations?: boolean;
+  dimensionLabel?: string;
+  configurationOnly?: boolean;
   finishGroups?: LaudarteFinishGroup[];
   finishes?: string;
 };
@@ -61,7 +63,7 @@ function FinishSwatch({ image, label }: { image: string; label: string }) {
   );
 }
 
-export default function CatalogProductOptions({ variants, from, upholstered, lighting, namedConfigurations, finishGroups, finishes = "" }: Props) {
+export default function CatalogProductOptions({ variants, from, upholstered, lighting, namedConfigurations, dimensionLabel, configurationOnly, finishGroups, finishes = "" }: Props) {
   const router = useRouter();
   const { current, allFinishes, sizes, lights, configurations } = variants;
   const navigate = (target: string, selected: string) => {
@@ -74,6 +76,15 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
   const onSelect = (target: string) => navigate(target, finishes);
   const selected = new URLSearchParams(finishes);
 
+  if (configurationOnly && configurations?.length) {
+    return <section className="public-product-options" aria-label="Комплектация">
+      <OptionRow label="Схема" value={current.href} onSelect={onSelect}
+        choices={configurations.map(option => ({ href: option.href, label: option.finish }))}/>
+      <OptionRow label={dimensionLabel ?? "Размеры (Ш × Г × В)"} value={current.href} onSelect={onSelect}
+        choices={[{ href: current.href, label: current.dimensions }]} wrapValue/>
+    </section>;
+  }
+
   return (
     <section className="public-product-options" aria-label="Комплектация">
       {(!lighting || allFinishes.some(option => option.finish)) && <OptionRow label={namedConfigurations ? "Исполнение" : upholstered ? "Обивка" : "Отделка"} value={current.href} onSelect={onSelect}
@@ -82,7 +93,7 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
           label: [option.collection, option.finish].filter(Boolean).join(" · ") || "Уточняется",
           disabled: "disabled" in option && option.disabled === true,
         }))}/>}
-      {(!lighting || sizes.some(option => option.dimensions)) && <OptionRow label={lighting ? "Размер" : "Размеры (Ш × Г × В)"} value={current.href} onSelect={onSelect} wrapValue={lighting}
+      {(!lighting || sizes.some(option => option.dimensions)) && <OptionRow label={dimensionLabel ?? (lighting ? "Размер" : "Размеры (Ш × Г × В)")} value={current.href} onSelect={onSelect} wrapValue={lighting}
         choices={sizes.map(option => ({ href: option.href, label: option.dimensions || (lighting ? "Уточняется" : "Уточняются"),
           disabled: "disabled" in option && option.disabled === true }))}/>}
       {lights.some(option => option.light) && <OptionRow label="Свет" value={current.href} onSelect={onSelect}
