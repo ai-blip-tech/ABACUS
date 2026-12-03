@@ -15,6 +15,14 @@ async function page(path, ...expected) {
   return html;
 }
 
+function assertFactoryPhotosBelowSlider(html, path) {
+  const slider = html.indexOf('class="public-product-slider"');
+  const galleries = [...html.matchAll(/<section id="factory-photos" class="public-product-photos">/g)];
+  assert.equal(galleries.length, 1, path);
+  const details = html.indexOf("<article>", slider);
+  assert.ok(slider >= 0 && slider < galleries[0].index && galleries[0].index < details, path);
+}
+
 await page("/", 'href="/catalog/brands"', "Все производители", 'href="/designers"');
 await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const fugaPath = "/catalog/brands/fuga";
@@ -50,6 +58,7 @@ const mikelPath = "/catalog/products/norrmobler/23198";
 const mikel = await page(mikelPath, "FUG00016", "Фотографии от FUGA", "Открыть фото фабрики 1 на весь экран",
   "Открыть фото 1 на весь экран", "Примерить в интерьере", "Заказать", "Запросить");
 assert.ok(!mikel.includes("Открыть этот артикул у партнёра"), mikelPath);
+assertFactoryPhotosBelowSlider(mikel, mikelPath);
 await page("/catalog/products/norrmobler/29335", "FUG00279", "Есть у поставщика");
 await page("/catalog/products/norrmobler/22052", "FUG00032", "Кресло полностью изготовлено вручную.");
 
@@ -92,6 +101,8 @@ const washingtonPath = "/catalog/products/lumen-center/washington";
 const washington = await page(washingtonPath, "WASH102L", "510 × 390 × 390 мм", "900 лм", "Жан-Мишель Вильмотт", "О фабрике", "Есть у поставщика", "Запросить");
 assert.ok(retailPrice(washington, "Lumen Center") > 0);
 assert.match(washington, /<h2>О светильнике<\/h2><p>В 1983 году французский архитектор Жан-Мишель Вильмотт/);
+const torcherePath = "/catalog/products/lumen-center/torchere";
+assertFactoryPhotosBelowSlider(await page(torcherePath), torcherePath);
 await page("/catalog/products/lumen-center/bell", "<h2>О комплектующей</h2>", "TORBE105P");
 const astolfo = await page("/catalog/products/lumen-center/astolfo", "Инструкция по монтажу", "ASTOLFO-1.pdf");
 assert.match(astolfo, /<dt>Дизайнер<\/dt><dd><a[^>]*>[^<]+<\/a><\/dd><\/div><div><dt>Инструкции<\/dt><dd><a[^>]*href="[^"]*ASTOLFO-1\.pdf"[^>]*>Инструкция по монтажу<\/a>/);
@@ -120,6 +131,7 @@ const memoryPath = "/catalog/products/laudarte/memory";
 const memoryLargeSku = "memory-memory-d-60";
 const memory = await page(memoryPath, "Ø 450", "1220 лм", "Есть у поставщика", "Запросить",
   "Технический паспорт производителя", "Бриан Расмуссен", "Примерить в интерьере");
+assertFactoryPhotosBelowSlider(memory, memoryPath);
 const memoryLarge = await page(`${memoryPath}?variant=${memoryLargeSku}`, "Ø 600", "1550 лм", `tryVariant=${memoryLargeSku}`);
 assert.ok(retailPrice(memoryLarge, "Laudarte") > retailPrice(memory, "Laudarte"));
 const memorySelection = await request(`/api/catalog?scope=furniture&ids=laudarte%3Amemory&variant=${memoryLargeSku}`);
@@ -151,6 +163,9 @@ assert.equal(cardIds(await page(unitedBrand, "United Alabaster", "Показат
 await page(`${unitedBrand}?tab=about`, "Фабрика света", "Свет, который рисует камень", "С 1969 года",
   "Panels · проект на заказ", "Wavy Desk · проект на заказ", "Solaris · обзор коллекции");
 await page(`${unitedBrand}?type=light-wall`, "<strong>13</strong> из 58");
+const capsaPath = unitedProduct + "capsa";
+const capsa = await page(capsaPath, "<p>В Capsa особенно интересно то, что обычно скрывают");
+assertFactoryPhotosBelowSlider(capsa, capsaPath);
 const glans = await page(`${unitedProduct}wireless-glans`, "50-7030", "Заказать", "Примерить в интерьере", "Запросить");
 assert.ok(retailPrice(glans, "United Alabaster") > 0);
 const roller = await page(`${unitedProduct}roller-vertical?variant=20-8675%2F90&finishes=ceiling-base%3Dmatt-black-ral-9005`,
@@ -213,6 +228,9 @@ const lucatello = `${naturedesign}/designers/andrea-lucatello`;
 await page(lucatello, "Андреа Лукателло", natureProduct + "x", natureProduct + "gemini");
 assert.equal(cardIds(await page(naturedesign, "113", "Показать ещё")).length, 9);
 assert.equal(cardIds(await page(`${naturedesign}?page=13`)).length, 5);
+const cloverPath = natureProduct + "clover";
+const clover = await page(cloverPath, "<p>В Clover Джино Каролло переносит рисунок");
+assertFactoryPhotosBelowSlider(clover, cloverPath);
 const stem = await page(natureProduct + "stem", "STVB", "Крепление ТВ", "Фотографии от Naturedesign",
   "/brands/naturedesign/products/stem/technical.pdf");
 const stemTileResponse = await request(`${naturedesign}/items?q=Stem`);
