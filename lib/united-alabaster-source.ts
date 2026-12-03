@@ -6,6 +6,7 @@ import { lightingFurnitureProduct } from "./lumen-center-catalog.ts";
 import { unitedAlabasterCatalogEnabled, type UnitedAlabasterProduct } from "./united-alabaster-catalog.ts";
 import publicProducts from "./united-alabaster-products.json" with { type: "json" };
 
+const listPriceMultiplier = 0.7 * 1.4 * 1.5;
 const products = publicProducts as UnitedAlabasterProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 let priceFile: Promise<Record<string, unknown>> | undefined;
@@ -36,7 +37,7 @@ function readPrices(): Promise<Record<string, unknown>> {
 
 function priceInRubles(cents: unknown, rate?: number) {
   return typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
-    ? rublesWithCurrencyMarkup(cents, rate, 2) : 0;
+    ? rublesWithCurrencyMarkup(cents, rate, listPriceMultiplier) : 0;
 }
 
 export async function unitedAlabasterRetailQuote(sku: string) {
