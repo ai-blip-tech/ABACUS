@@ -23,6 +23,7 @@ type NaturedesignProduct = {
   collection: string;
   url: string;
   description: string;
+  editorialDescription?: string;
   image: string;
   mainPhotos: string[];
   photos: string[];

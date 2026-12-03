@@ -2,6 +2,7 @@ import type { LaudarteFinishGroup } from "./laudarte-catalog.ts";
 import type { LumenProduct } from "./lumen-center-catalog.ts";
 
 export type UnitedAlabasterProduct = LumenProduct & {
+  editorialDescription?: string;
   finishGroups?: LaudarteFinishGroup[];
   technicalDrawing?: string;
   photoNote?: string;

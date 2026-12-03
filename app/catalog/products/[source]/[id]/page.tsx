@@ -122,6 +122,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const descriptionTitle = local
   ? local.component || local.type === "accessory" ? "О комплектующей" : "О светильнике"
   : "Описание";
+ const editorialDescription = naturedesign?.item.editorialDescription ?? unitedAlabaster?.editorialDescription;
  const detailRows = [
   ["Бренд",product.brand],[articleLabel,product.article],["Тип",local||naturedesign?product.subtype:type?.name||product.subtype],
   ["Коллекция",naturedesign?.item.collection],
@@ -172,6 +173,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {!customConfiguration&&product.description&&<div className="public-product-description">
      <h2>{descriptionTitle}</h2>
      <p>{product.description}</p>
+     {editorialDescription && <p>{editorialDescription}</p>}
      {local?.descriptionNote && <p>{local.descriptionNote}</p>}
     </div>}
     {!!compatibleProducts?.length && <section className="public-product-documents" aria-labelledby="lumen-compatible-products">
