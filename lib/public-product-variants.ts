@@ -198,8 +198,8 @@ export function lumenProductVariants(product: FurnitureCatalogProduct, item: Lum
   const base = configuration(product);
   const options: LumenConfiguration[] = item.variants.map(variant => ({
     ...base,
-    article: variant.sku,
-    href: variant.sku === product.article ? base.href : `${base.href}?variant=${encodeURIComponent(variant.sku)}`,
+    article: variant.article ?? variant.sku,
+    href: variant.sku === item.variants[0].sku ? base.href : `${base.href}?variant=${encodeURIComponent(variant.sku)}`,
     finish: variant.finish,
     dimensions: variant.size,
     light: variant.light,

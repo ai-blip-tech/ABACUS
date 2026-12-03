@@ -11,7 +11,7 @@ function OrderSection({title,hint,children}:{title:string;hint:string;children:R
 
 type OrderProps = {product: CabinetOrderProduct; onClose: () => void} & (
  {photo: Blob; catalog?: never} |
- {photo?: never; catalog: {source: string; id: string; variant?: string; image: string}}
+ {photo?: never; catalog: {source: string; id: string; variant?: string; finishes?: string; image: string}}
 );
 
 export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
@@ -59,6 +59,7 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
    fields.set('catalogSource',catalog.source);
    fields.set('catalogId',catalog.id);
    if(catalog.variant)fields.set('catalogVariant',catalog.variant);
+   if(catalog.finishes)fields.set('catalogFinishes',catalog.finishes);
   }else{
    fields.set('productName',product.name);
    for(const key of ['dimensions','finish','construction','price'] as const)fields.set(key,product[key]);

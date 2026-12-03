@@ -1,3 +1,10 @@
+import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
+import laudarteAstraOval from "@/assets/brands/laudarte/astra-oval.webp";
+import laudarteArta from "@/assets/brands/laudarte/arta.webp";
+import laudarteArtaDetail from "@/assets/brands/laudarte/arta-detail.webp";
+import laudarteMimosa from "@/assets/brands/laudarte/mimosa.webp";
+import laudarteUlmus from "@/assets/brands/laudarte/ulmus.webp";
+
 type BrandImage = { src: string; alt: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
 type BrandResource = { title: string; description: string; href: string; image?: BrandImage };
@@ -5,13 +12,15 @@ type BrandArticleSection = {
   title: string;
   text: string;
   links?: { label: string; href: string }[];
+  products?: { label: string; id: string }[];
   entries?: { title: string; text: string; links: { label: string; href: string }[] }[];
 };
 
 export type PublicBrandProfile = {
+  displayName?: string;
   officialUrl: string;
   manufacturer: string;
-  origin: [country: string, established: string];
+  origin: [country: string, note: string];
   intro: string;
   hero: BrandImage & { caption: string };
   featuredSourceIds: string[];
@@ -37,11 +46,72 @@ const publicBrandLogos: Record<string, string> = {
   "seyvaa-paris": "/catalog-brands/seyvaa.svg",
   mobliberica: "/catalog-brands/mobliberica.webp",
   "lumen-center": "/catalog-brands/lumen-center.png",
+  laudarte: laudarteLogo.src,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
 const lumenAssets = "/catalog-brand-photos/lumen-center";
+const laudarteSite = "https://www.laudarteitalia.com";
+const laudarteProjects = `${laudarteSite}/en/bespoke-lighting-solutions/`;
+const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  laudarte: {
+    displayName: "Laudarte",
+    officialUrl: `${laudarteSite}/en/`,
+    manufacturer: "Фабрика света",
+    origin: ["Италия", "С 1992 года"],
+    intro: "Итальянские светильники ручной работы из литой бронзы, мрамора и хрусталя. Коллекции Heritage и Masters, свет на заказ для частных и общественных интерьеров.",
+    hero: {
+      src: laudarteAstraOval.src,
+      alt: "Хрустальная люстра Laudarte Astra Oval на чёрном фоне",
+      caption: "Astra Oval · хрусталь",
+    },
+    featuredSourceIds: ["memory", "arta", "lumiere", "rock", "roseaux", "candy", "ulmus", "modulaire"].map(id => `laudarte:${id}`),
+    catalogIntro: "Выберите светильник из коллекций Heritage и Masters. Доступные размеры, отделки и технические данные указаны в карточках.",
+    metadata: {
+      title: "Laudarte: итальянский дизайнерский свет | Room Design",
+      description: "Laudarte: итальянские светильники, литая бронза, хрусталь и свет на заказ. История фабрики, коллекции Heritage и Masters и проекты бренда",
+    },
+    aboutHeadline: "Laudarte: итальянский свет, который меняет характер комнаты",
+    aboutText: "В первых светильниках Laudarte легко узнать итальянское барокко XVIII века: спиральные линии, рельеф литого металла и золото, которое по-разному выглядит при дневном и вечернем свете. Миланская семья Фьоруччи, увлечённая модой и дизайном, положила начало этой истории. Сегодня светильники Laudarte по-прежнему делают в Италии.",
+    factsSource: laudarteHistory,
+    aboutImage: {
+      src: laudarteArtaDetail.src,
+      alt: "Крупный план мраморного корпуса и позолоченных деталей настольной лампы Laudarte Arta",
+    },
+    facts: [
+      { value: "Италия", label: "страна производства" },
+      { value: "Ручная работа", label: "изготовление светильников" },
+      { value: "На заказ", label: "свет для частных и общественных интерьеров" },
+    ],
+    aboutSections: [
+      {
+        title: "За что здесь платят",
+        text: "У настольной Arta мрамор соседствует с позолоченной бронзой, отлитой по выплавляемой модели: так в металле сохраняются мелкие детали рельефа. В Mimosa свет проходит через матовый гравированный хрусталь и становится мягче. У Astra Oval, наоборот, он распадается на блики в каскаде хрустальных подвесок. Здесь цена связана не только с материалами, но и с работой, которая придаёт им форму и определяет, каким будет свет. Для частных интерьеров и общественных пространств фабрика также разрабатывает светильники на заказ.",
+        products: [{ label: "Arta", id: "arta" }, { label: "Mimosa", id: "mimosa" }, { label: "Astra Oval", id: "astra-oval" }],
+      },
+      {
+        title: "История одного проекта",
+        text: "В вестибюле отеля King George в Афинах, по данным Laudarte, использовали мозаичные лампы Ulmus. Это один из ранних образов фабрики, вдохновлённых барокко. В декоративном свете такого рода важен не только сам предмет: лампа задаёт тон пространству, в которое гость только что вошёл.",
+        products: [{ label: "Ulmus", id: "ulmus" }],
+        links: [
+          { label: "King George в проектах фабрики", href: laudarteProjects },
+        ],
+      },
+    ],
+    gallery: [
+      { src: laudarteArta.src, alt: "Настольная лампа Laudarte Arta с мраморным корпусом и светлым абажуром", title: "Arta", caption: "Мрамор и позолоченная литая бронза. Фото фабрики." },
+      { src: laudarteMimosa.src, alt: "Купол потолочного светильника Laudarte Mimosa с матовым гравированным хрусталём", title: "Mimosa", caption: "Матовый гравированный хрусталь. Фото фабрики." },
+      { src: laudarteUlmus.src, alt: "Настольная лампа Laudarte Ulmus с мозаичным основанием на фоне красной драпировки", title: "Ulmus", caption: "Мозаичная лампа в съёмке официального каталога. Фото фабрики." },
+    ],
+    resourcesTitle: "Каталоги и документы",
+    resources: [
+      { title: "История и материалы", description: "История Laudarte и материалы, с которыми работает фабрика.", href: laudarteHistory },
+      { title: "Heritage", description: "Коллекция света в итальянской декоративной традиции.", href: `${laudarteSite}/en/collection/heritage-collection/` },
+      { title: "Masters", description: "Авторские светильники коллекции Masters.", href: `${laudarteSite}/en/collection/masters-collection/` },
+      { title: "Каталоги и отделки", description: "Официальные каталоги, образцы отделок и презентации фабрики.", href: `${laudarteSite}/downloads/` },
+    ],
+  },
   "lumen-center": {
     officialUrl: "https://lumencenteritalia.com/en/",
     manufacturer: "Фабрика света",

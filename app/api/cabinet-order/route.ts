@@ -7,6 +7,8 @@ import { catalogFactoryPriceEur, fugaRetailQuote } from "@/lib/fuga-catalog-pric
 import { fugaCatalogGroup, fugaCatalogMember } from "@/lib/fuga-catalog-groups";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "@/lib/furniture-catalog";
 import { lumenProduct, lumenRetailQuote } from "@/lib/lumen-center-source";
+import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
+import { laudarteFinishes } from "@/lib/laudarte-catalog";
 import { publicProductByRoute, publicProductHref } from "@/lib/public-catalog";
 import { catalogFactoryBaseSelection, catalogFactoryVariant } from "@/lib/public-product-variants";
 
@@ -77,6 +79,7 @@ export async function POST(request: Request) {
   const catalogSource = field("catalogSource", 24);
   const catalogId = field("catalogId", 128);
   const catalogVariant = field("catalogVariant", 96);
+  const catalogFinishes = field("catalogFinishes", 2000);
   const isModelRequest = field("intent", 24) === CATALOG_MODEL_REQUEST_INTENT;
   if (!name || !isCabinetOrderPhone(phone)) {
     return Response.json({ error: "Укажите имя и корректный номер телефона." }, { status: 400 });
@@ -86,14 +89,18 @@ export async function POST(request: Request) {
   }
   let catalogProduct: FurnitureCatalogProduct | null = null;
   if (isModelRequest || catalogSource || catalogId) {
-    if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center") || !catalogId) {
+    if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
     }
     try {
-      const { products, unavailableSources } = await loadFurnitureCatalog();
-      if (unavailableSources.includes(catalogSource)) throw new Error("Source unavailable");
-      catalogProduct = publicProductByRoute(products, catalogSource, catalogId);
-      if (catalogProduct && catalogVariant) catalogProduct = fugaCatalogMember(products, catalogProduct, catalogVariant) ?? catalogProduct;
+      if (catalogSource === "laudarte") {
+        catalogProduct = await loadLaudarteCatalogProduct(catalogId);
+      } else {
+        const { products, unavailableSources } = await loadFurnitureCatalog();
+        if (unavailableSources.includes(catalogSource)) throw new Error("Source unavailable");
+        catalogProduct = publicProductByRoute(products, catalogSource, catalogId);
+        if (catalogProduct && catalogVariant) catalogProduct = fugaCatalogMember(products, catalogProduct, catalogVariant) ?? catalogProduct;
+      }
     } catch {
       return Response.json({ error: "Каталог временно недоступен. Попробуйте позже." }, { status: 503 });
     }
@@ -101,8 +108,13 @@ export async function POST(request: Request) {
   } else if (!product || !field("construction", 400)) {
     return Response.json({ error: "Вернитесь в конфигуратор и выберите товар." }, { status: 400 });
   }
-  const local = catalogProduct?.source === "lumen-center" ? lumenProduct(catalogProduct.sourceId) : undefined;
-  const selection = local?.variants.find(option => option.sku === (catalogVariant || catalogProduct?.article));
+  const laudarte = catalogProduct?.source === "laudarte" ? laudarteProduct(catalogProduct.sourceId) : undefined;
+  const local = catalogProduct?.source === "lumen-center" ? lumenProduct(catalogProduct.sourceId) : laudarte;
+  const finishes = laudarte ? laudarteFinishes(laudarte, catalogFinishes) : undefined;
+  if (catalogFinishes && (!finishes?.query || [...new URLSearchParams(catalogFinishes)].length !== finishes.selected.length)) {
+    return Response.json({ error: "Обновите карточку и выберите отделки снова." }, { status: 400 });
+  }
+  const selection = local?.variants.find(option => option.sku === (catalogVariant || local.variants[0].sku));
   const variant = !local && catalogVariant && catalogProduct
     ? catalogFactoryVariant(catalogProduct, catalogVariant) : undefined;
   if (catalogVariant && !variant && !selection) {
@@ -122,28 +134,34 @@ export async function POST(request: Request) {
   }
 
   const questions = cabinetOrderTopics.filter(topic => form.getAll("topics").includes(topic));
-  const dimensions = catalogProduct && [catalogProduct.widthMm, catalogProduct.depthMm, catalogProduct.heightMm];
+  const dimensions = !selection && catalogProduct
+    ? [catalogProduct.widthMm, catalogProduct.depthMm, catalogProduct.heightMm]
+    : undefined;
   const priceEur = isModelRequest || !catalogProduct ? undefined
     : catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(catalogProduct));
-  const quote = selection && !isModelRequest ? await lumenRetailQuote(selection.sku)
+  const quote = selection && !isModelRequest && !finishes?.query ? await (laudarte ? laudarteRetailQuote : lumenRetailQuote)(selection.sku)
     : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
-  const catalogPrice = variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
+  const catalogPrice = isModelRequest || finishes?.query ? undefined
+    : variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
   const selectedId = selection?.sku ?? variant?.id;
   const grouped = catalogProduct && fugaCatalogGroup(catalogProduct);
   const published = grouped?.find(member => member.article === catalogProduct?.article && member.variant === selectedId);
   const customFinish = Boolean(grouped && selectedId && !published);
   const card = grouped && catalogProduct ? { source: catalogProduct.source, sourceId: grouped[0].sourceId } : catalogProduct;
+  const cardParams = new URLSearchParams();
+  if (selectedId) cardParams.set("variant", selectedId);
+  if (finishes?.query) cardParams.set("finishes", finishes.query);
   const productRows = catalogProduct ? [
-    ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], [customFinish ? "Артикул базовой модели" : "Артикул", selection?.sku ?? catalogProduct.article],
+    ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], [customFinish ? "Артикул базовой модели" : "Артикул", selection?.article ?? selection?.sku ?? catalogProduct.article],
     ["Код фабрики", variant?.code],
     ["Ш × Г × В", variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : "")],
     ["Отделка по прайсу", variant?.finish],
-    ["Размер", selection?.size], ["Отделка", selection?.finish], ["Свет", selection?.light],
+    ["Размер", selection?.size], [laudarte ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
     ["Материал", variant || selection ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
     ["Стоимость", catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : ""],
     ["Курс ЦБ от", quote?.effectiveDate],
-    ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(card ?? catalogProduct)}${selectedId ? `?variant=${encodeURIComponent(selectedId)}` : ""}`],
-    ["Карточка партнёра", catalogProduct.url], ["Фото", catalogProduct.image],
+    ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(card ?? catalogProduct)}${cardParams.size ? `?${cardParams}` : ""}`],
+    ["Карточка партнёра", catalogProduct.url], ["Фото", finishes?.image ?? selection?.image ?? catalogProduct.image],
   ] : [
     ["Товар", product],
     ["Ш × Г × В", field("dimensions", 100)], ["Отделка", field("finish", 2500)],

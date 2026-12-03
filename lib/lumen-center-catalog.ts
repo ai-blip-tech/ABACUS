@@ -1,6 +1,6 @@
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 
-export type LumenProductType = "pendant" | "wall" | "ceiling" | "wall-ceiling" | "table" | "floor" | "outdoor" | "accessory";
+export type LumenProductType = "pendant" | "wall" | "ceiling" | "wall-ceiling" | "table" | "floor" | "outdoor" | "accessory" | "spot" | "picture";
 
 export const lumenProductTypes: Record<LumenProductType, { label: string; name: string }> = {
   pendant: { label: "Подвесные светильники", name: "Подвесной светильник" },
@@ -11,10 +11,15 @@ export const lumenProductTypes: Record<LumenProductType, { label: string; name: 
   floor: { label: "Торшеры", name: "Торшер" },
   outdoor: { label: "Уличные светильники", name: "Уличный светильник" },
   accessory: { label: "Комплектующие", name: "Комплектующая" },
+  spot: { label: "Точечные светильники", name: "Точечный светильник" },
+  picture: { label: "Подсветка картин", name: "Светильник для картин" },
 };
 
 export type LumenSelection = {
   sku: string;
+  article?: string;
+  image?: string;
+  dimensionsMm?: { width: number | null; depth: number | null; height: number | null };
   finish: string;
   size: string;
   light: string;
@@ -34,6 +39,7 @@ export type LumenProduct = {
   type: LumenProductType;
   collection?: string;
   image: string;
+  mainPhotos?: string[];
   photos: string[];
   diagram?: boolean;
   description: string;
@@ -41,6 +47,8 @@ export type LumenProduct = {
   component?: boolean;
   official: string;
   modelArchive?: string;
+  supplierHasModel?: boolean;
+  designerProfile?: string;
   documents?: LumenDocuments;
   compatibleProducts?: string[];
   variants: LumenSelection[];
@@ -56,18 +64,23 @@ export function isLumenCatalogImage(source: string) {
 }
 
 export function lumenFurnitureProduct(item: LumenProduct, price: number): FurnitureCatalogProduct {
+  return lightingFurnitureProduct(item, price, "lumen-center", "Lumen Center");
+}
+
+export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "lumen-center" | "laudarte", brand: string): FurnitureCatalogProduct {
   const base = item.variants[0];
+  const dims = base.dimensionsMm;
   return {
-    id: `lumen-center:${item.id}`,
-    source: "lumen-center",
+    id: `${source}:${item.id}`,
+    source,
     sourceId: item.id,
-    hasModel3D: Boolean(item.modelArchive),
-    brand: "Lumen Center",
+    hasModel3D: item.supplierHasModel ?? Boolean(item.modelArchive),
+    brand,
     collection: item.collection,
     name: `${lumenProductTypes[item.type].name} ${item.model}`,
-    article: base.sku,
+    article: base.article ?? base.sku,
     image: item.image,
-    images: [item.image],
+    images: item.mainPhotos ?? [item.image],
     url: item.official,
     price,
     oldPrice: 0,
@@ -75,11 +88,11 @@ export function lumenFurnitureProduct(item: LumenProduct, price: number): Furnit
     category: "Освещение",
     subtype: lumenProductTypes[item.type].label,
     color: base.finish,
-    material: "",
-    widthMm: null,
-    depthMm: null,
-    heightMm: null,
+    material: source === "laudarte" ? base.specs.find(spec => spec.name === "Материал")?.value ?? "" : "",
+    widthMm: dims?.width ?? null,
+    depthMm: dims?.depth ?? null,
+    heightMm: dims?.height ?? null,
     description: item.description,
-    parameters: base.specs,
+    parameters: item.designerProfile ? [...base.specs, { name: "Профиль дизайнера", value: item.designerProfile }] : base.specs,
   };
 }

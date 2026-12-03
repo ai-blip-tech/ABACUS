@@ -33,11 +33,12 @@ jobs:
           ROOM_DESIGN_MEASURE_AI_SERVICE_TIER: ${{ secrets.MEASURE_AI_SERVICE_TIER }}
           ROOM_DESIGN_FUGA_PRICE_DATA: ${{ secrets.ROOM_DESIGN_FUGA_PRICE_DATA }}
           ROOM_DESIGN_LUMEN_CENTER_PRICES: ${{ secrets.ROOM_DESIGN_LUMEN_CENTER_PRICES }}
+          ROOM_DESIGN_LAUDARTE_PRICES: ${{ secrets.ROOM_DESIGN_LAUDARTE_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES
+          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES
           command_timeout: 18m
           script: |
             set -eu
@@ -281,6 +282,16 @@ jobs:
                     raise ValueError
             except ValueError:
                 raise SystemExit("Missing or invalid private Lumen Center price data") from None
+            laudarte_price_data = os.environ.get("ROOM_DESIGN_LAUDARTE_PRICES", "").strip()
+            try:
+                laudarte_prices = json.loads(base64.b64decode(laudarte_price_data, validate=True))
+                if not isinstance(laudarte_prices, dict) or not laudarte_prices or any(
+                    not re.fullmatch(r"[a-z0-9-]{1,96}", sku) or type(price) is not int or price <= 0
+                    for sku, price in laudarte_prices.items()
+                ):
+                    raise ValueError
+            except ValueError:
+                raise SystemExit("Missing or invalid private Laudarte price data") from None
             updates = {
                 "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
                 "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -288,6 +299,8 @@ jobs:
                 "ROOM_DESIGN_FUGA_PRICE_DATA": fuga_price_data,
                 "ROOM_DESIGN_LUMEN_CENTER_ENABLED": "1",
                 "ROOM_DESIGN_LUMEN_CENTER_PRICES": lumen_price_data,
+                "ROOM_DESIGN_LAUDARTE_ENABLED": "1",
+                "ROOM_DESIGN_LAUDARTE_PRICES": laudarte_price_data,
                 "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
                 "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
                 "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",

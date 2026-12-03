@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBrandCatalog, sortOptions, type BrandSearch } from "@/lib/public-brand-catalog";
 import { publicBrandLogo, type PublicBrandProfile } from "@/lib/public-brand-profiles";
+import { laudarteProduct } from "@/lib/laudarte-source";
+import { publicProductHref } from "@/lib/public-catalog";
 import BrandFilters from "./brand-filters";
 import BrandGallery from "./brand-gallery";
 import BrandProductList from "./brand-product-list";
@@ -50,24 +52,31 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
         </div>
         {profile && <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />}
       </div>
-      {profile?.aboutSections?.map((section, index) => (
-        <section key={section.title} className="brand-about-section brand-about-editorial" aria-labelledby={`brand-editorial-${index}`}>
-          <h2 id={`brand-editorial-${index}`}>{section.title}</h2>
-          {section.entries && <div className="brand-collection-intro">
-            {section.entries.map(entry => <article key={entry.title}>
-              <h3>{entry.title}</h3>
-              <p>{entry.text}</p>
-              <ul className="brand-about-links">
-                {entry.links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
-              </ul>
-            </article>)}
-          </div>}
-          <p>{section.text}</p>
-          {section.links && <ul className="brand-about-links">
-            {section.links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
-          </ul>}
-        </section>
-      ))}
+      {profile?.aboutSections?.map((section, index) => {
+        const products = section.products?.filter(product => laudarteProduct(product.id)) ?? [];
+        const links = [
+          ...products.map(product => ({ label: product.label, href: publicProductHref({ source: "laudarte", sourceId: product.id }) })),
+          ...(section.links ?? []),
+        ];
+        return (
+          <section key={section.title} className="brand-about-section brand-about-editorial" aria-labelledby={`brand-editorial-${index}`}>
+            <h2 id={`brand-editorial-${index}`}>{section.title}</h2>
+            {section.entries && <div className="brand-collection-intro">
+              {section.entries.map(entry => <article key={entry.title}>
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+                <ul className="brand-about-links">
+                  {entry.links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
+                </ul>
+              </article>)}
+            </div>}
+            <p>{section.text}</p>
+            {links.length > 0 && <ul className="brand-about-links">
+              {links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
+            </ul>}
+          </section>
+        );
+      })}
       {!!profile?.gallery.length && (
         <section className="brand-about-section" aria-labelledby="brand-gallery-title">
           <h2 id="brand-gallery-title">Как работает фабрика</h2>

@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
+import { isLaudarteCatalogImage, laudarteCatalogEnabled } from "@/lib/laudarte-catalog";
 
 type TechnicalSharpPipeline = {
   metadata: () => Promise<{ width?: number; height?: number }>;
@@ -452,9 +453,11 @@ async function generateResponse(request: Request) {
     if (dimensions && (!dimensions.width || !dimensions.height)) throw new Error(`Некорректное изображение: ${label}.`);
     return dimensions;
   };
+  const isLocalCatalogImage = (source: string) => (lumenCatalogEnabled() && isLumenCatalogImage(source))
+    || (laudarteCatalogEnabled() && isLaudarteCatalogImage(source));
   const furnitureImageSourceToBlob = async (source: string, signal?: AbortSignal) => {
     if (source.startsWith("data:")) return dataUrlToBlob(source);
-    if (lumenCatalogEnabled() && isLumenCatalogImage(source)) {
+    if (isLocalCatalogImage(source)) {
       const bytes = await readFile(join(process.cwd(), "public", source));
       return new Blob([new Uint8Array(bytes)], { type: "image/webp" });
     }
@@ -586,7 +589,7 @@ async function generateResponse(request: Request) {
         if (!body.referenceImage) throw new Error(operation === "material" ? "Загрузите референс материала." : "Загрузите референс предмета.");
         if (body.furnitureReference && [body.furnitureReference.widthMm, body.furnitureReference.depthMm, body.furnitureReference.heightMm].some((value) => !Number.isFinite(value) || Number(value) <= 0)) throw new Error("Укажите ширину, глубину и высоту пользовательского референса.");
         if (body.referenceImage.startsWith("data:")) await validatedEditImage(body.referenceImage, operation === "material" ? "референс материала" : "референс предмета");
-        else if (lumenCatalogEnabled() && isLumenCatalogImage(body.referenceImage)) await imageSourceToBlob(body.referenceImage);
+        else if (isLocalCatalogImage(body.referenceImage)) await imageSourceToBlob(body.referenceImage);
         else {
           const url = new URL(body.referenceImage);
           if (url.protocol !== "https:" || !supportedCatalogHost(url.hostname)) throw new Error("Источник референса материала не поддерживается.");

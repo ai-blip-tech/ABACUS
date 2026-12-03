@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
-import { lumenDesignerCards } from "@/lib/lumen-center-designers";
+import { publicDesignerCards } from "@/lib/public-designers";
 import DesignerCard from "../designer-card";
 import "./designers.css";
 
@@ -17,11 +15,10 @@ function searchText(value: string) {
 }
 
 export default async function DesignersPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  if (!lumenCatalogEnabled()) notFound();
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const search = searchText(query);
-  const designers = lumenDesignerCards()
+  const designers = publicDesignerCards()
     .filter(({ name, originalName }) => searchText(`${name} ${originalName ?? ""}`).includes(search))
     .sort((first, second) => first.name.localeCompare(second.name, "ru"));
 

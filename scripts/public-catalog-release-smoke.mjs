@@ -111,5 +111,38 @@ const lumenPhoto = await request("/catalog-brand-photos/lumen-center/swan-wall/m
 assert.equal(lumenPhoto.status, 200, "Lumen Center product image");
 assert.match(lumenPhoto.headers.get("content-type") || "", /^image\/webp/i);
 
+const laudarteBrand = "/catalog/brands/laudarte";
+const laudarte = await page(laudarteBrand, "Laudarte", "С 1992 года", "Подвесные светильники", "Показать ещё");
+assert.equal(cardIds(laudarte).length, 9);
+await page("/catalog/brands", `href="${laudarteBrand}"`);
+await page(`${laudarteBrand}?tab=about`, "За что здесь платят", 'href="/catalog/products/laudarte/arta"');
+const memoryPath = "/catalog/products/laudarte/memory";
+const memoryLargeSku = "memory-memory-d-60";
+const memory = await page(memoryPath, "Ø 450", "1220 лм", "Есть у поставщика", "Запросить",
+  "Технический паспорт производителя", "Бриан Расмуссен", "Примерить в интерьере");
+const memoryLarge = await page(`${memoryPath}?variant=${memoryLargeSku}`, "Ø 600", "1550 лм", `tryVariant=${memoryLargeSku}`);
+assert.ok(retailPrice(memoryLarge, "Laudarte") > retailPrice(memory, "Laudarte"));
+const memorySelection = await request(`/api/catalog?scope=furniture&ids=laudarte%3Amemory&variant=${memoryLargeSku}`);
+assert.equal(memorySelection.status, 200);
+const [memorySelected] = (await memorySelection.json()).products;
+assert.equal(memorySelected.price, retailPrice(memoryLarge, "Laudarte"));
+assert.equal(memorySelected.widthMm, 600);
+const rasmussenPath = "/catalog/brands/lumen-center/designers/brian-rasmussen";
+await page(rasmussenPath, "Бриан Расмуссен", 'href="https://www.laudarteitalia.com/en/product/memory/"', memoryPath,
+  "/catalog/products/lumen-center/tob-line", "/catalog/products/lumen-center/tob-stripes", "/catalog/products/lumen-center/tob-twist");
+await page("/designers", "Ольга Подольская", "Франко Марабелли",
+  "Джованни Мария Малерба ди Буска", "Mingotti e Giordano Architetti");
+const olgaPath = `${laudarteBrand}/designers/olga-podolskaya`;
+await page(olgaPath, "Ольга Подольская", "/catalog/products/laudarte/lumiere", "/catalog/products/laudarte/candy");
+await page("/catalog/products/laudarte/lumiere", olgaPath, "Ольга Подольская");
+await page("/catalog/products/laudarte/draconis-ii?finishes=metal%3D24k-gold",
+  "Фабричные отделки", "Увеличить образец", "24K Gold", "Цена по запросу");
+assert.ok(retailPrice(await page("/catalog/products/laudarte/oberon-lilac", "Oberon Lilac"), "Laudarte") > 0);
+assert.equal((await request("/catalog/products/laudarte/oberon")).status, 404, "Oberon duplicate");
+await page("/sitemap.xml", `https://roomdesign.com.ru${laudarteBrand}`, `https://roomdesign.com.ru${memoryPath}`);
+const memoryPhoto = await request("/catalog-brand-photos/laudarte/memory/main.webp", { method: "HEAD" });
+assert.equal(memoryPhoto.status, 200, "Laudarte product image");
+assert.match(memoryPhoto.headers.get("content-type") || "", /^image\/webp/i);
+
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");
 console.log("PUBLIC_CATALOG_RELEASE_SMOKE=PASSED");

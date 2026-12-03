@@ -10,6 +10,8 @@ import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
 import { applyFugaCatalogPrices } from "@/lib/fuga-catalog-price";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
+import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
+import { laudarteFinishes } from "@/lib/laudarte-catalog";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 
 export async function GET(request: Request) {
@@ -43,9 +45,12 @@ export async function GET(request: Request) {
   const sort = search.get("sort") ?? (covering?"price_asc":"");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
+  const laudarteId = ids.size === 1 ? /^laudarte:([a-z0-9-]+)$/.exec([...ids][0])?.[1] : undefined;
 
   try {
-    const { products:sourceProducts, unavailableSources } = await (scope === "furniture"
+    const { products:sourceProducts, unavailableSources } = await (laudarteId && scope !== "surfaces"
+      ? loadLaudarteCatalogProduct(laudarteId).then(product => ({ products: product ? [product] : [], unavailableSources: [] }))
+      : scope === "furniture"
       ? loadFurnitureCatalog()
       : (scope === "surfaces" || (type === "porcelain" && !query && !ids.size))
         ? loadSurfaceCatalog().then(products => ({ products, unavailableSources: [] }))
@@ -94,8 +99,22 @@ export async function GET(request: Request) {
     if(covering&&!hasSurfaceFilter)matched=prioritizeRecent(matched,(search.get("recent")||"").split(",").filter(Boolean));
     const subtypes = navigation.categorySubtypes[type] || [];
     const start = (page - 1) * limit;
-    const selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);
-    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
+    let selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);
+    if (ids.size === 1 && selectedProducts[0]?.source === "laudarte" && (search.has("variant") || search.has("finishes"))) {
+      const base = selectedProducts[0];
+      const item = laudarteProduct(base.sourceId);
+      const variant = item?.variants.find(option => option.sku === (search.get("variant") ?? item.variants[0].sku));
+      if (!item || !variant) return Response.json({ error: "Эта комплектация недоступна." }, { status: 404 });
+      const finishes = laudarteFinishes(item, search.get("finishes") ?? "");
+      const image = finishes.image || variant.image || base.image;
+      const quote = finishes.query ? undefined : await laudarteRetailQuote(variant.sku);
+      selectedProducts = [{ ...base, article: variant.article ?? variant.sku, image, images: [...new Set([image, ...base.images])],
+        price: quote?.rubles ?? 0, color: [variant.finish, finishes.label].filter(Boolean).join(" · "),
+        widthMm: variant.dimensionsMm ? variant.dimensionsMm.width : base.widthMm,
+        depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,
+        heightMm: variant.dimensionsMm ? variant.dimensionsMm.height : base.heightMm, parameters: variant.specs }];
+    }
+    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "laudarte" ? "laudarte_price_list" : product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
     return Response.json({
       products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, total: matched.length, page, limit, subtypes, ...navigation,
       brands: (scope === "furniture" ? FURNITURE_CATALOG_SOURCES : [...FURNITURE_CATALOG_SOURCES, {id:"gomoon",name:"GoMoon"}]).map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),

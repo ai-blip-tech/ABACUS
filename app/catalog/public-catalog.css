@@ -174,6 +174,42 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 .public-product-option select:focus-visible { outline: 2px solid #97142d; outline-offset: 2px; }
 .public-product-sku-options { padding: 10px 0 0; }
 .public-product-sku-options summary { cursor: pointer; color: #8f1b30; font-size: 13px; }
+.public-product-finish-group { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.public-product-finish-group .public-product-option { min-width: 0; }
+.public-product-finish-swatch {
+  position: relative;
+  flex: none;
+  margin-inline-start: auto;
+}
+.public-product-finish-swatch button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.public-product-finish-swatch button:focus-visible { outline: 2px solid #97142d; outline-offset: 3px; }
+.public-product-finish-swatch button img { display: block; object-fit: cover; border-radius: inherit; }
+.public-product-finish-preview {
+  position: absolute;
+  z-index: 4;
+  inline-size: 160px;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+  padding-block-end: 6px;
+}
+.public-product-finish-preview img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  padding: 4px;
+  border: 1px solid #d8d0c5;
+  border-radius: 9px;
+  background: #fffdf9;
+  box-shadow: 0 6px 22px #25201930;
+  object-fit: contain;
+}
 .public-product-detail article .public-product-sku-options p { margin: 8px 0; color: #625d53; font-size: 12px; }
 .public-product-documents h2 { margin: 18px 0 8px; font: 400 28px/1.15 var(--font-cormorant-garamond), serif; }
 .public-product-documents ul { display: flex; flex-wrap: wrap; gap: 7px 18px; padding: 0; list-style: none; }

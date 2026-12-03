@@ -75,7 +75,8 @@
   text-decoration: none;
 }
 
-.rd-designer-card img {
+.rd-designer-card img,
+.rd-designer-placeholder {
   display: block;
   width: 100%;
   height: auto;
@@ -84,7 +85,7 @@
   background: #eeeae6;
 }
 
-.rd-designer-card img.rd-designer-portrait { filter: grayscale(1); }
+.rd-designer-card img:is(.rd-designer-portrait, [data-monochrome]) { filter: grayscale(1); }
 .rd-designer-card img.rd-designer-visual { object-fit: contain; }
 
 .rd-designer-card :is(h2, h3) {

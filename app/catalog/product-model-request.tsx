@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { CATALOG_MODEL_REQUEST_INTENT } from "@/lib/cabinet-order";
 
 export default function ProductModelRequest({ product }: {
-  product: { name: string; article: string; source: string; id: string; variant?: string };
+  product: { name: string; article: string; source: string; id: string; variant?: string; finishes?: string };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -20,6 +20,7 @@ export default function ProductModelRequest({ product }: {
     fields.set("catalogSource", product.source);
     fields.set("catalogId", product.id);
     if (product.variant) fields.set("catalogVariant", product.variant);
+    if (product.finishes) fields.set("catalogFinishes", product.finishes);
     setSending(true);
     setError("");
     try {
