@@ -185,6 +185,20 @@ await page(`${unitedProduct}balloon`, "Цена и заявка относятс
 for (const route of ["triangular-tube?variant=20-8999%2F6", "rain-balls-9", "copper-6", "panels", "wavy-desk", "solaris"]) {
   assert.equal((await request(unitedProduct + route)).status, 404, route);
 }
+const refreshedCovers = [
+  ["capsa", "20-8595"], ["signature", "20-8785"], ["marina", "20-8850"], ["bruma", "20-8860"],
+  ["cala", "20-8855"], ["rain-balls-12", "20-8620/12"], ["moon-3", "20-8646/3"], ["copper-3", "20-8773/3"],
+  ["oval", "20-8975/3"], ["tubular-bells", "20-8900/3"], ["capsa-ws", "10-8595"], ["ad-geo", "10-9671"],
+  ["wireless-cala", "50-8850"],
+];
+for (const [id, sku] of refreshedCovers) {
+  const cover = `/catalog-brand-photos/united-alabaster/${id}/main-factory.webp`;
+  await page(unitedProduct + id, sku, `src="${cover}"`);
+  const asset = await request(cover, { method: "HEAD" });
+  assert.equal(asset.status, 200, cover);
+  assert.match(asset.headers.get("content-type") || "", /^image\/webp/i);
+}
+await page(`${unitedProduct}glans-12`, "20-8970/12", "/catalog-brand-photos/united-alabaster/glans-12/main.webp");
 console.log("UNITED_ALABASTER_RELEASE_SMOKE=PASSED");
 
 const naturedesign = "/catalog/brands/naturedesign";
@@ -192,9 +206,22 @@ const carollo = `${naturedesign}/designers/gino-carollo`;
 await page("/catalog/brands", `href="${naturedesign}"`);
 await page(`${naturedesign}?tab=about`, "С 1963 года", "Материалы и проекты фабрики", "Ethereal Light", "Образцы отделок Origin");
 await page("/designers?q=Gino%20Carollo", carollo, "Джино Каролло");
-const carolloHtml = await page(carollo, "Gino Carollo", "Портрет Джино Каролло", "data-monochrome", "https://www.ginocarollo.it/en/studio");
-assert.ok(!carolloHtml.includes("Работы в каталоге Room Design"));
-await page("/sitemap.xml", `<loc>https://roomdesign.com.ru${naturedesign}</loc>`);
+const natureProduct = "/catalog/products/naturedesign/";
+await page(carollo, "Gino Carollo", "Портрет Джино Каролло", "data-monochrome", "Работы в каталоге Room Design",
+  "https://www.ginocarollo.it/en/studio", natureProduct + "clover");
+const lucatello = `${naturedesign}/designers/andrea-lucatello`;
+await page(lucatello, "Андреа Лукателло", natureProduct + "x", natureProduct + "gemini");
+assert.equal(cardIds(await page(naturedesign, "113", "Показать ещё")).length, 9);
+assert.equal(cardIds(await page(`${naturedesign}?page=13`)).length, 5);
+const stem = await page(natureProduct + "stem", "STVB", "Крепление ТВ", "Фотографии от Naturedesign",
+  "/brands/naturedesign/products/stem/technical.pdf");
+const stemTileResponse = await request(`${naturedesign}/items?q=Stem`);
+assert.equal(stemTileResponse.status, 200);
+const [stemTile] = (await stemTileResponse.json()).products;
+assert.equal(stemTile.href, natureProduct + "stem");
+assert.equal(Number(stemTile.price.replace(/\D/g, "")), retailPrice(stem, "Naturedesign"));
+await page(natureProduct + "stem?variant=s1r", "S1R", "Цена по запросу");
+await page("/sitemap.xml", `<loc>https://roomdesign.com.ru${naturedesign}</loc>`, `https://roomdesign.com.ru${natureProduct}stem`);
 console.log("NATUREDESIGN_RELEASE_SMOKE=PASSED");
 
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");

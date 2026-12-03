@@ -44,9 +44,13 @@ export function naturedesignProduct(id: string) {
 }
 
 function readPrices(): Promise<Record<string, unknown>> {
-  const path = process.env.ROOM_DESIGN_NATUREDESIGN_PRICE_FILE;
-  if (!naturedesignCatalogEnabled() || !path) return Promise.resolve({});
-  return priceFile ??= readFile(path, "utf8").then(text => {
+  if (!naturedesignCatalogEnabled()) return Promise.resolve({});
+  const secret = process.env.ROOM_DESIGN_NATUREDESIGN_PRICES;
+  const path = process.env.NODE_ENV === "development" ? process.env.ROOM_DESIGN_NATUREDESIGN_PRICE_FILE : undefined;
+  const input = () => secret
+    ? Promise.resolve(Buffer.from(secret, "base64").toString("utf8"))
+    : path ? readFile(path, "utf8") : Promise.resolve("{}");
+  return priceFile ??= input().then(text => {
     const data: unknown = JSON.parse(text);
     return data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : {};
   }).catch(() => {

@@ -7,8 +7,10 @@ export function naturedesignEnabled() {
 }
 
 export function naturedesignCatalogEnabled() {
-  return naturedesignEnabled() && process.env.NODE_ENV === "development"
-    && process.env.ROOM_DESIGN_NATUREDESIGN_CATALOG_PREVIEW === "1";
+  if (!naturedesignEnabled()) return false;
+  return process.env.NODE_ENV === "production"
+    ? process.env.ROOM_DESIGN_NATUREDESIGN_CATALOG_ENABLED === "1"
+    : process.env.ROOM_DESIGN_NATUREDESIGN_CATALOG_PREVIEW === "1";
 }
 
 export function isNaturedesignCatalogImage(path: string) {
