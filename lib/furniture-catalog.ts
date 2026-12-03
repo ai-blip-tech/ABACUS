@@ -10,7 +10,7 @@ type Category = { id: string; parentId: string; name: string };
 export type FurnitureCatalogProduct = {
   hasModel3D?: boolean; model3dUrl?: string; id: string; sourceId: string; source: FurnitureCatalogSource; name: string; article: string;
   image: string; images: string[]; url: string; price: number; oldPrice: number; available: boolean;
-  category: string; subtype: string; color: string; material: string; brand: string; manufacturer?: string; collection?: string;
+  category: string; subtype: string; catalogType?: string; color: string; material: string; brand: string; manufacturer?: string; collection?: string;
   widthMm: number | null; depthMm: number | null; heightMm: number | null; description: string;
   parameters: Array<{ name: string; value: string }>; _trail?: string; _updatedAt?: string;
 };

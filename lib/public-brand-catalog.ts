@@ -25,6 +25,8 @@ const typeLabels: Record<string, string> = {
   console: "Консоли", shoe_rack: "Обувницы", bed: "Кровати", rug: "Ковры",
   light: "Светильники", cabinet: "Шкафы", dresser: "Комоды", nightstand: "Прикроватные тумбы",
   tv_stand: "ТВ-тумбы", shelving: "Стеллажи", shelf: "Полки", bar_stool: "Барные стулья", bench: "Скамьи",
+  daybed: "Кушетки", mirror: "Зеркала", screen: "Ширмы", wall_storage: "Настенные секции",
+  living_system: "Модульные системы", kitchen_accessory: "Аксессуары для кухни", pet_bed: "Лежанки для собак", vase: "Вазы",
 };
 const tableTypes = ["dining_table", "coffee_table", "desk_table"];
 
@@ -101,7 +103,7 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     image: product.image,
     available: product.available,
     hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || undefined,
-    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" ? product.subtype : publicProductType(product)?.name || "",
+    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,
     price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",

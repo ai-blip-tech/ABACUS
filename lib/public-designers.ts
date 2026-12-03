@@ -11,7 +11,7 @@ import { lumenDesignerCards, lumenDesignerForProduct, lumenDesignerProfile, type
 import { lumenProductsByDesigner } from "./lumen-center-source.ts";
 import { unitedAlabasterHasDesignWorks } from "./united-alabaster-source.ts";
 import { publicBrandSlug, publicProductHref } from "./public-catalog.ts";
-import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign.ts";
+import { naturedesignCatalogEnabled, naturedesignEnabled, naturedesignWebsite } from "./naturedesign.ts";
 
 export type PublicDesignerCard = Omit<DesignerCardData, "image" | "originalName">
   & Partial<Pick<DesignerCardData, "originalName">>
@@ -39,6 +39,18 @@ const carolloProfile: PublicDesignerProfile = {
   image: { src: ginoCarollo.src, alt: "Портрет Джино Каролло", caption: "Фото Gino Carollo Studio", monochrome: true },
   factories: [naturedesignFactory],
   more: { label: "Биография студии", href: "https://www.ginocarollo.it/en/studio" },
+};
+
+const lucatelloSlug = "andrea-lucatello";
+const lucatelloProfile: PublicDesignerProfile = {
+  name: "Андреа Лукателло",
+  originalName: "Andrea Lucatello",
+  role: "Предметный дизайнер",
+  bio: "Андреа Лукателло проектирует мебель и предметы интерьера. Дерево остаётся одним из его основных материалов: интерес к нему вырос из семейной традиции. Для Naturedesign он разработал стол X и стеллаж Gemini.",
+  brand: naturedesignFactory.name,
+  href: `/catalog/brands/naturedesign/designers/${lucatelloSlug}`,
+  factories: [naturedesignFactory],
+  more: { label: "Сайт студии", href: "https://www.andrealucatello.com/" },
 };
 
 const designerByFactoryProductUrl = new Map([
@@ -141,6 +153,7 @@ const unitedAlabasterDesigners = {
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
   if (brand === "naturedesign" && slug === carolloSlug && naturedesignEnabled()) return carolloProfile;
+  if (brand === "naturedesign" && slug === lucatelloSlug && naturedesignCatalogEnabled()) return lucatelloProfile;
   if (brand === "laudarte" && Object.hasOwn(laudarteDesigners, slug)) {
     return laudarteDesignerProfile(slug);
   }
@@ -169,6 +182,7 @@ export function publicDesignerCards(): PublicDesignerCard[] {
     }),
     ...Object.keys(laudarteDesigners).map(laudarteDesignerProfile),
     ...(naturedesignEnabled() ? [carolloProfile] : []),
+    ...(naturedesignCatalogEnabled() ? [lucatelloProfile] : []),
     ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),
   ];
 }

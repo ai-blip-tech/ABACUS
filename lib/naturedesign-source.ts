@@ -19,6 +19,7 @@ type NaturedesignProduct = {
   id: string;
   name: string;
   type: string;
+  catalogType?: string;
   collection: string;
   url: string;
   description: string;
@@ -69,7 +70,7 @@ function furnitureProduct(item: NaturedesignProduct, variant: NaturedesignVarian
     id: `naturedesign:${item.id}`, source: "naturedesign", sourceId: item.id, brand: "Naturedesign",
     collection: item.collection, name: item.name, article: "", image,
     images: [...new Set([image, item.image, ...item.mainPhotos])], url: item.url,
-    price, oldPrice: 0, available: false, category: item.type, subtype: item.type,
+    price, oldPrice: 0, available: false, category: item.type, subtype: item.type, catalogType: item.catalogType,
     color: "", material: variant.finish, widthMm, depthMm, heightMm, description: item.description, parameters,
   };
 }

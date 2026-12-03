@@ -23,6 +23,14 @@ export const publicFurnitureCategories=[
     ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type)),
     {type:"bar_stool",name:"Барный стул",icon:"stool"},
     {type:"bench",name:"Скамья",icon:"stool"},
+    {type:"daybed",name:"Кушетка",icon:"sofa"},
+    {type:"mirror",name:"Зеркало",icon:"decor"},
+    {type:"screen",name:"Ширма",icon:"decor"},
+    {type:"wall_storage",name:"Настенная секция",icon:"cabinet"},
+    {type:"living_system",name:"Модульная система",icon:"cabinet"},
+    {type:"kitchen_accessory",name:"Аксессуар для кухни",icon:"decor"},
+    {type:"pet_bed",name:"Лежанка для собаки",icon:"decor"},
+    {type:"vase",name:"Ваза",icon:"decor"},
  ] as const;
 
 export function publicProductType(product:FurnitureCatalogProduct){

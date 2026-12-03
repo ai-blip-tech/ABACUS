@@ -3,6 +3,7 @@ export type CatalogFilterProduct = {
   name: string;
   category: string;
   subtype: string;
+  catalogType?: string;
 };
 
 const normalizeCatalogText = (value = "") => value
@@ -16,6 +17,10 @@ const belongsToTableCategory = (categoryText: string) => /(?:^|[\s/])стол(?:
 export const matchesCatalogType = (product: CatalogFilterProduct, type: string, categoryTrail: string) => {
   if (type === "technical_light") return product.source === "gomoon";
   if (product.source === "gomoon") return false;
+  if (product.source === "naturedesign" && product.catalogType) {
+    return type === product.catalogType || (type === "table"
+      && ["dining_table", "coffee_table", "desk_table"].includes(product.catalogType));
+  }
   const text = normalizeCatalogText(`${product.name} ${product.subtype} ${product.category} ${categoryTrail}`);
   const categoryText = normalizeCatalogText(`${product.category} ${categoryTrail}`);
   if(type==='porcelain')return /керамогранит|керамическ.{0,10}плит|плитка|мозаика/.test(text);
