@@ -1,7 +1,11 @@
 import type { LaudarteFinishGroup } from "./laudarte-catalog.ts";
 import type { LumenProduct } from "./lumen-center-catalog.ts";
 
-export type UnitedAlabasterProduct = LumenProduct & { finishGroups?: LaudarteFinishGroup[] };
+export type UnitedAlabasterProduct = LumenProduct & {
+  finishGroups?: LaudarteFinishGroup[];
+  technicalDrawing?: string;
+  photoNote?: string;
+};
 
 export function unitedAlabasterCatalogEnabled() {
   return process.env.NODE_ENV === "production"

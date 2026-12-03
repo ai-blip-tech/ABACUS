@@ -39,7 +39,8 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
         <div className="brand-about-text">
           <p className="brand-kicker">О фабрике · {name}</p>
           <h2 id="brand-about-title">{profile?.aboutHeadline ?? `О производителе ${name}`}</h2>
-          {profile && <p>{profile.aboutText}</p>}
+          {profile && (typeof profile.aboutText === "string" ? [profile.aboutText] : profile.aboutText)
+            .map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           {profile?.timeline && <ol className="brand-timeline">
             {profile.timeline.map(({ year, text }) => <li key={year}><strong>{year}</strong> {text}</li>)}
           </ol>}
@@ -89,7 +90,8 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
           <div className="brand-resources">
             {profile.resources.map(resource => (
               <a key={resource.href} href={resource.href} target="_blank" rel="noreferrer">
-                {resource.image && <img src={resource.image.src} alt={resource.image.alt} loading="lazy" />}
+                {resource.image && <img src={resource.image.src} alt={resource.image.alt} loading="lazy"
+                  style={resource.image.fit ? { objectFit: resource.image.fit } : undefined} />}
                 <div><h3>{resource.title} <span aria-hidden="true">↗</span></h3><p>{resource.description}</p></div>
               </a>
             ))}
@@ -126,7 +128,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
               {logo ? <div className="brand-identity-logo"><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
               {profile && (
                 <div className="brand-identity-copy">
-                  <h1 id="brand-title" className={titleInLogo ? "sr-only" : undefined}>
+                  <h1 id="brand-title" className={titleInLogo && !profile.manufacturer ? "sr-only" : undefined}>
                     {profile.manufacturer ? <>{profile.manufacturer}<span className="sr-only"> {name}</span></> : name}
                   </h1>
                   <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>

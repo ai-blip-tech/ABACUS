@@ -9,12 +9,19 @@ import unitedAlabasterHero from "@/assets/brands/united-alabaster/halo-hero.webp
 import unitedAlabasterDetail from "@/assets/brands/united-alabaster/halo-detail.webp";
 import unitedAlabasterWorkshop from "@/assets/brands/united-alabaster/workshop-sarral.webp";
 import unitedAlabasterInterior from "@/assets/brands/united-alabaster/halo-interior.webp";
+import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
+import naturedesignClover from "@/assets/brands/naturedesign/clover.webp";
+import naturedesignFontana from "@/assets/brands/naturedesign/fontana.webp";
+import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign";
 import { publicBrandSlug } from "./public-catalog";
 import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog";
+import unitedAlabasterPanels from "@/assets/brands/united-alabaster/projects/panels.webp";
+import unitedAlabasterWavyDesk from "@/assets/brands/united-alabaster/projects/wavy-desk.webp";
+import unitedAlabasterSolaris from "@/assets/brands/united-alabaster/projects/solaris.webp";
 
 type BrandImage = { src: string; alt: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
-type BrandResource = { title: string; description: string; href: string; image?: BrandImage };
+type BrandResource = { title: string; description: string; href: string; image?: BrandImage & { fit?: "contain" } };
 type BrandArticleSection = {
   title: string;
   text: string;
@@ -36,7 +43,7 @@ export type PublicBrandProfile = {
   catalogIntro?: string;
   metadata?: { title: string; description: string };
   aboutHeadline: string;
-  aboutText: string;
+  aboutText: string | readonly string[];
   factsSource?: string;
   aboutSections?: BrandArticleSection[];
   timeline?: { year: string; text: string }[];
@@ -57,6 +64,7 @@ const publicBrandLogos: Record<string, string> = {
   "lumen-center": "/catalog-brands/lumen-center.png",
   laudarte: laudarteLogo.src,
   "united-alabaster": unitedAlabasterLogo.src,
+  naturedesign: naturedesignLogo.src,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -67,8 +75,67 @@ const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
 const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  naturedesign: {
+    displayName: "Naturedesign",
+    manufacturer: "Мебельная фабрика",
+    listWithoutProducts: true,
+    officialUrl: naturedesignWebsite,
+    origin: ["Италия", "С 1963 года"],
+    intro: "Мебель из Череа. Дерево, стекло, мрамор и металл в коллекциях для дома и общественных пространств.",
+    hero: { src: naturedesignClover.src, alt: "Обеденный стол Clover в интерьере Naturedesign", caption: "Clover" },
+    featuredSourceIds: [],
+    metadata: {
+      title: "Naturedesign — итальянская мебель из Череа | Room Design",
+      description: "Naturedesign — итальянская мебельная фабрика с 1963 года. Стол Fontana из старинной древесины и литого стекла, стол Clover и коллекция Convivium.",
+    },
+    aboutHeadline: "Naturedesign. Мебель из Череа",
+    aboutText: [
+      "История Naturedesign начинается в 1963 году в Череа, в итальянской провинции Верона. Три поколения мастеров работали здесь с деревом. Один из самых выразительных примеров этой работы, стол Fontana, соединяет столешницу из старинной древесины Secolare с прозрачным литым стеклом. Основание почти исчезает из виду, и внимание остаётся на рисунке дерева.",
+      "С 2021 года художественным направлением Naturedesign руководит Джино Каролло. В коллекции Home дерево соседствует с мрамором, стеклом и металлом, а природные мотивы читаются в силуэтах. Округлые опоры стола Clover напоминают клевер, а диван Convivium задуман как модульная система: её можно собрать для семейной гостиной или пространства, где встречаются люди.",
+    ],
+    aboutImage: { src: naturedesignFontana.src, alt: "Тёмная деревянная столешница и прозрачное литое стекло основания стола Fontana" },
+    facts: [
+      { value: "Италия", label: "страна производства" },
+      { value: "1963", label: "год основания" },
+    ],
+    gallery: [],
+    resourcesTitle: "Материалы и проекты фабрики",
+    resources: [
+      {
+        title: "Ethereal Light на Salone del Mobile",
+        description: "Фоторепортаж с миланской выставки 2026 года о том, как свет раскрывает фактуру дерева, стекла и камня.",
+        href: `${naturedesignWebsite}/salone-del-mobile-2026`,
+      },
+      {
+        title: "Шоурум Naturedesign в Милане",
+        description: "Открытие нового пространства фабрики на Viale Francesco Crispi во время Fuorisalone 2025.",
+        href: "https://breradesignweek.it/2025/en/event/1989/flagship-store-inauguration/",
+      },
+      {
+        title: "Convivium в интерьере",
+        description: "Примеры расстановки диванов, кресел и скамей. В одном из интерьеров модульную систему дополняет стол Clover.",
+        href: `${naturedesignWebsite}/products/sofas-and-armchairs/convivium`,
+      },
+      {
+        title: "Каталог Naturedesign 2026",
+        description: "Интерьеры, размеры и чертежи Clover, Clay, Convivium, Aura и других моделей коллекции.",
+        href: "https://naturedesign.com/uploads/Cataloghi/Naturedesign_Collection-2026_04.05.26.pdf?v=1777899462",
+      },
+      {
+        title: "Откуда берётся древесина Secolare",
+        description: "Фабрика рассказывает, как использует старинное дерево, восстановленное из архитектурных конструкций.",
+        href: "https://naturedesign.com/uploads/Cataloghi/Naturedesign-Origin.pdf?v=1774112449#page=5",
+      },
+      {
+        title: "Образцы отделок Origin",
+        description: "Натуральная и чёрная древесина Secolare, оттенки ясеня и американского ореха, металл и покрытия Luxor.",
+        href: "https://naturedesign.com/uploads/Cataloghi/Naturedesign-Origin.pdf?v=1774112449#page=91",
+      },
+    ],
+  },
   "united-alabaster": {
     displayName: "United Alabaster",
+    manufacturer: "Фабрика света",
     titleInLogo: true,
     listWithoutProducts: true,
     officialUrl: `${unitedAlabasterSite}/en/`,
@@ -113,12 +180,34 @@ const profiles: Record<string, PublicBrandProfile> = {
     ],
     resourcesTitle: "Материалы и проекты фабрики",
     resources: [
+      ...(unitedAlabasterCatalogEnabled() ? [
+        {
+          title: "Panels · проект на заказ",
+          description: "Светящиеся панели из алебастра для архитектурных проектов.",
+          href: `${unitedAlabasterSite}/en/panels/`,
+          image: { src: unitedAlabasterPanels.src, alt: "Светящиеся алебастровые панели в жилом интерьере", fit: "contain" as const },
+        },
+        {
+          title: "Wavy Desk · проект на заказ",
+          description: "Стойка с подсветкой алебастрового фасада. На сайте фабрики проект называется Weavy Reception Desk.",
+          href: `${unitedAlabasterSite}/en/weavy-reception-desk/`,
+          image: { src: unitedAlabasterWavyDesk.src, alt: "Стойка Wavy Desk с подсветкой и деревянной столешницей", fit: "contain" as const },
+        },
+      ] : []),
       { title: "Производство", description: "От отбора камня в карьере до ручной обработки в мастерской.", href: unitedAlabasterProduction },
       { title: "О камне из Хельсы", description: "Руководитель разработок Эктор Хиль рассказывает о прожилках и свойствах алебастра.", href: `${unitedAlabasterSite}/en/united-alabaster-inside-entrevista-hector-gil/` },
       { title: "О работе над Loft", description: "Как цельный блок алебастра становится длинным подвесом.", href: `${unitedAlabasterSite}/loft/` },
       { title: "История Copper", description: "Как фабрика вернула в работу формы для деталей морских буёв.", href: `${unitedAlabasterSite}/en/copper/` },
       { title: "Villa Kyoto", description: "Композиция из пяти колец Halo в частной резиденции в Москве.", href: `${unitedAlabasterSite}/villa-kyoto-moscu-united-alabaster/` },
       { title: "Проект в Барселоне", description: "Алебастр в жилых интерьерах на примере Mandarin Oriental Residences.", href: `${unitedAlabasterSite}/en/luz-arquitectura-proyectos-residenciales-exclusivos/` },
+      ...(unitedAlabasterCatalogEnabled() ? [
+        {
+          title: "Solaris · обзор коллекции",
+          description: "Столик со светящейся алебастровой сферой и стеклянной столешницей. Размер и исполнение на фото требуют сверки.",
+          href: `${unitedAlabasterSite}/en/solaris/`,
+          image: { src: unitedAlabasterSolaris.src, alt: "Столик Solaris со стеклянной столешницей в интерьере", fit: "contain" as const },
+        },
+      ] : []),
     ],
   },
   laudarte: {
@@ -344,6 +433,7 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === "naturedesign" && !naturedesignEnabled()) return undefined;
   if (slug === "united-alabaster" && process.env.NODE_ENV === "production" && !unitedAlabasterCatalogEnabled()) return undefined;
   return profiles[slug];
 }

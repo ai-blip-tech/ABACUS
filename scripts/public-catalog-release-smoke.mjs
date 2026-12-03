@@ -148,8 +148,9 @@ const unitedBrand = "/catalog/brands/united-alabaster";
 const unitedProduct = "/catalog/products/united-alabaster/";
 await page("/catalog/brands", `href="${unitedBrand}"`);
 assert.equal(cardIds(await page(unitedBrand, "United Alabaster", "Показать ещё")).length, 9);
-await page(`${unitedBrand}?tab=about`, "Свет, который рисует камень", "С 1969 года");
-await page(`${unitedBrand}?type=light-wall`, "<strong>13</strong> из 51");
+await page(`${unitedBrand}?tab=about`, "Фабрика света", "Свет, который рисует камень", "С 1969 года",
+  "Panels · проект на заказ", "Wavy Desk · проект на заказ", "Solaris · обзор коллекции");
+await page(`${unitedBrand}?type=light-wall`, "<strong>13</strong> из 58");
 const glans = await page(`${unitedProduct}wireless-glans`, "50-7030", "Заказать", "Примерить в интерьере", "Запросить");
 assert.ok(retailPrice(glans, "United Alabaster") > 0);
 const roller = await page(`${unitedProduct}roller-vertical?variant=20-8675%2F90&finishes=ceiling-base%3Dmatt-black-ral-9005`,
@@ -163,7 +164,38 @@ await page(`${unitedProduct}capsa-ws`, carlos, "Карлос Сальвадор"
 await page(carlos, `${unitedProduct}capsa-ws`);
 assert.equal((await request(`${unitedProduct}polygonal-desk`)).status, 404, "United Alabaster project item");
 await page("/sitemap.xml", `https://roomdesign.com.ru${unitedBrand}`, `https://roomdesign.com.ru${unitedProduct}wireless-glans`);
+const newUnitedLights = [
+  ["triangular-tube", "20-8999/3"],
+  ["balloon", "20-8643"],
+  ["meteorite-12", "20-8725/12"],
+  ["glans-3", "20-8970/3"],
+  ["glans-6", "20-8970/6"],
+  ["oval-12", "20-8975/12"],
+  ["tubular-bells-12", "20-8900/12"],
+];
+for (const [id, sku] of newUnitedLights) {
+  const photoPath = `/catalog-brand-photos/united-alabaster/${id}/main.webp`;
+  const productHtml = await page(`${unitedProduct}${id}`, sku, photoPath);
+  assert.ok(retailPrice(productHtml, id) > 0);
+  const asset = await request(photoPath, { method: "HEAD" });
+  assert.equal(asset.status, 200, photoPath);
+  assert.match(asset.headers.get("content-type") || "", /^image\/webp/i);
+}
+await page(`${unitedProduct}balloon`, "Цена и заявка относятся к одному светильнику.");
+for (const route of ["triangular-tube?variant=20-8999%2F6", "rain-balls-9", "copper-6", "panels", "wavy-desk", "solaris"]) {
+  assert.equal((await request(unitedProduct + route)).status, 404, route);
+}
 console.log("UNITED_ALABASTER_RELEASE_SMOKE=PASSED");
+
+const naturedesign = "/catalog/brands/naturedesign";
+const carollo = `${naturedesign}/designers/gino-carollo`;
+await page("/catalog/brands", `href="${naturedesign}"`);
+await page(`${naturedesign}?tab=about`, "С 1963 года", "Материалы и проекты фабрики", "Ethereal Light", "Образцы отделок Origin");
+await page("/designers?q=Gino%20Carollo", carollo, "Джино Каролло");
+const carolloHtml = await page(carollo, "Gino Carollo", "Портрет Джино Каролло", "data-monochrome", "https://www.ginocarollo.it/en/studio");
+assert.ok(!carolloHtml.includes("Работы в каталоге Room Design"));
+await page("/sitemap.xml", `<loc>https://roomdesign.com.ru${naturedesign}</loc>`);
+console.log("NATUREDESIGN_RELEASE_SMOKE=PASSED");
 
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");
 console.log("PUBLIC_CATALOG_RELEASE_SMOKE=PASSED");

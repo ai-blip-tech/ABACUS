@@ -1,3 +1,4 @@
+import ginoCarollo from "@/assets/brands/naturedesign/designers/gino-carollo.webp";
 import carlosSalvador from "@/assets/brands/united-alabaster/designers/carlos-salvador.webp";
 import byblascoTeam from "@/assets/brands/united-alabaster/designers/byblasco-team.webp";
 import francoMarabelli from "@/assets/brands/laudarte/designers/franco-marabelli.webp";
@@ -10,6 +11,7 @@ import { lumenDesignerCards, lumenDesignerForProduct, lumenDesignerProfile, type
 import { lumenProductsByDesigner } from "./lumen-center-source.ts";
 import { unitedAlabasterHasDesignWorks } from "./united-alabaster-source.ts";
 import { publicBrandSlug, publicProductHref } from "./public-catalog.ts";
+import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign.ts";
 
 export type PublicDesignerCard = Omit<DesignerCardData, "image" | "originalName">
   & Partial<Pick<DesignerCardData, "originalName">>
@@ -24,9 +26,32 @@ const laudarteFactory = { name: "Laudarte", source: "https://www.laudarteitalia.
 const memoryUrl = "https://www.laudarteitalia.com/en/product/memory";
 const rasmussenHref = "/catalog/brands/lumen-center/designers/brian-rasmussen";
 const additionalFactories = new Map([[rasmussenHref, [{ ...laudarteFactory, source: `${memoryUrl}/` }]]]);
+const naturedesignFactory = { name: "Naturedesign", source: `${naturedesignWebsite}/catalogues` };
+const carolloSlug = "gino-carollo";
+const carolloHref = `/catalog/brands/naturedesign/designers/${carolloSlug}`;
+const carolloProfile: PublicDesignerProfile = {
+  name: "Джино Каролло",
+  originalName: "Gino Carollo",
+  role: "Предметный дизайнер",
+  bio: "Джино Каролло работает в предметном дизайне с 1990 года. В 1999 году он открыл собственную студию, где занимается мебелью, интерьерами и выставочными пространствами. Для Naturedesign он разработал, в частности, стол Clover и концепцию модульной коллекции Convivium. В этих работах хорошо виден его подход: округлый силуэт задаёт характер предмета, а материал и пропорции меняют то, как он воспринимается в комнате.",
+  brand: naturedesignFactory.name,
+  href: carolloHref,
+  image: { src: ginoCarollo.src, alt: "Портрет Джино Каролло", caption: "Фото Gino Carollo Studio", monochrome: true },
+  factories: [naturedesignFactory],
+  more: { label: "Биография студии", href: "https://www.ginocarollo.it/en/studio" },
+};
+
 const designerByFactoryProductUrl = new Map([
   [memoryUrl, rasmussenHref],
   [`${memoryUrl}-2`, rasmussenHref],
+  [`${naturedesignWebsite}/products/tables/clover`, carolloHref],
+  [`${naturedesignWebsite}/products/tables/clay-table`, carolloHref],
+  [`${naturedesignWebsite}/products/seatings/blossom-armchair`, carolloHref],
+  [`${naturedesignWebsite}/products/seatings/blossom-twist`, carolloHref],
+  [`${naturedesignWebsite}/products/seatings/blend`, carolloHref],
+  [`${naturedesignWebsite}/products/sofas-and-armchairs/convivium`, carolloHref],
+  [`${naturedesignWebsite}/products/sideboards/aura`, carolloHref],
+  [`${naturedesignWebsite}/products/tables/fontana`, carolloHref],
 ]);
 
 const laudarteDesigners: Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">> = {
@@ -115,6 +140,7 @@ const unitedAlabasterDesigners = {
 } satisfies Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">>;
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+  if (brand === "naturedesign" && slug === carolloSlug && naturedesignEnabled()) return carolloProfile;
   if (brand === "laudarte" && Object.hasOwn(laudarteDesigners, slug)) {
     return laudarteDesignerProfile(slug);
   }
@@ -142,6 +168,7 @@ export function publicDesignerCards(): PublicDesignerCard[] {
       return factories ? { ...card, brand: [card.brand, ...factories.map(factory => factory.name)].join(", ") } : card;
     }),
     ...Object.keys(laudarteDesigners).map(laudarteDesignerProfile),
+    ...(naturedesignEnabled() ? [carolloProfile] : []),
     ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),
   ];
 }

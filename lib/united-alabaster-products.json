@@ -5152,5 +5152,584 @@
       }
     ],
     "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "triangular-tube",
+    "model": "Triangular Tube",
+    "type": "pendant",
+    "collection": "Triangular Tube",
+    "image": "/catalog-brand-photos/united-alabaster/triangular-tube/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/triangular-tube/main.webp"
+    ],
+    "photos": [],
+    "description": "Грани вытянутых алебастровых элементов вычерчивают в воздухе строгие линии. На их рёбрах свет становится собраннее, а натуральный рисунок камня смягчает эту почти чертёжную геометрию.",
+    "official": "https://www.unitedalabaster.com/en/triangular-tube-lamparas-suspension-united-alabaster/",
+    "variants": [
+      {
+        "sku": "20-8999/3",
+        "finish": "3 трубки",
+        "size": "3 трубки · 90 × 700 мм каждая",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 × 12 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Размер одного плафона",
+            "value": "90 × 700 мм"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Круглое, Ø 400 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "8 кг"
+          }
+        ]
+      }
+    ],
+    "technicalDrawing": "/catalog-brand-photos/united-alabaster/triangular-tube/diagram.webp",
+    "photoNote": "На фото три плафона. Потолочное основание показано на схеме производителя."
+  },
+  {
+    "id": "balloon",
+    "model": "Balloon",
+    "type": "pendant",
+    "collection": "Balloon",
+    "image": "/catalog-brand-photos/united-alabaster/balloon/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/balloon/main.webp"
+    ],
+    "photos": [],
+    "description": "К утренним полётам над Каппадокией отсылает сам силуэт Balloon. Верх светильника даёт мягкое свечение, а открытая часть направляет свет точнее, как разница между освещённым небом и пятном света на земле.",
+    "official": "https://www.unitedalabaster.com/en/balloon/",
+    "variants": [
+      {
+        "sku": "20-8643",
+        "finish": "",
+        "size": "Ø 300 × 480 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "12 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "1"
+          },
+          {
+            "name": "Цоколь",
+            "value": "E27"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      }
+    ],
+    "photoNote": "Два светильника в интерьере. Цена и заявка относятся к одному светильнику."
+  },
+  {
+    "id": "meteorite-12",
+    "model": "Meteorite 12",
+    "type": "pendant",
+    "collection": "Meteorite",
+    "image": "/catalog-brand-photos/united-alabaster/meteorite-12/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/meteorite-12/main.webp"
+    ],
+    "photos": [],
+    "description": "В версии на двенадцать подвесов повторяется один гранёный силуэт. Алебастр делает каждый элемент неповторимым: на одних гранях виден тонкий рисунок, на других свет ложится почти сплошным пятном.",
+    "official": "https://www.unitedalabaster.com/en/meteorite/",
+    "variants": [
+      {
+        "sku": "20-8725/12",
+        "finish": "12 плафонов",
+        "size": "12 плафонов · Ø 200 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "12 × 3,5 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "12"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Квадратное, 900 × 900 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "36 кг"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glans-3",
+    "model": "Glans 3",
+    "type": "pendant",
+    "collection": "Glans",
+    "image": "/catalog-brand-photos/united-alabaster/glans-3/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/glans-3/main.webp"
+    ],
+    "photos": [],
+    "description": "Жёлудь подсказал Жоану Казаньесу форму Glans. В тройном подвесе три округлых плафона образуют камерную группу: металлические верхушки держат рисунок, а высвеченные прожилки нарушают его симметрию.",
+    "official": "https://www.unitedalabaster.com/en/glans/",
+    "variants": [
+      {
+        "sku": "20-8970/3",
+        "finish": "3 плафона",
+        "size": "3 плафона · Ø 125 × 190 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 × 3 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Круглое, Ø 340 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "5 кг"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brushed-brass",
+            "label": "Brushed Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-brass.webp"
+          },
+          {
+            "id": "brushed-bronze",
+            "label": "Brushed Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-bronze.webp"
+          },
+          {
+            "id": "brushed-copper",
+            "label": "Brushed Copper",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-copper.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glans-6",
+    "model": "Glans 6",
+    "type": "pendant",
+    "collection": "Glans",
+    "image": "/catalog-brand-photos/united-alabaster/glans-6/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/glans-6/main.webp"
+    ],
+    "photos": [],
+    "description": "Шесть плафонов Glans напоминают небольшую ветвь, хотя в светильнике нет буквального природного орнамента. Образ рождается из контура жёлудя и из того, как свет ложится на камень.",
+    "official": "https://www.unitedalabaster.com/en/glans/",
+    "variants": [
+      {
+        "sku": "20-8970/6",
+        "finish": "6 плафонов",
+        "size": "6 плафонов · Ø 125 × 190 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "6 × 3 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "6"
+          },
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Круглое, Ø 600 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brushed-brass",
+            "label": "Brushed Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-brass.webp"
+          },
+          {
+            "id": "brushed-bronze",
+            "label": "Brushed Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-bronze.webp"
+          },
+          {
+            "id": "brushed-copper",
+            "label": "Brushed Copper",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-copper.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "technicalDrawing": "https://www.unitedalabaster.com/wp-content/uploads/2025/02/UnitedAlabaster-TechnicalDrawing-Glans-6-1.png",
+    "photoNote": "На фото шесть плафонов. Потолочное основание показано на схеме производителя."
+  },
+  {
+    "id": "oval-12",
+    "model": "Oval 12",
+    "type": "pendant",
+    "collection": "Oval",
+    "image": "/catalog-brand-photos/united-alabaster/oval-12/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/oval-12/main.webp"
+    ],
+    "photos": [],
+    "description": "Двенадцать мягких овалов складываются в композицию, которая воспринимается по-разному с разных уровней. В каждом плафоне одна и та же форма обретает свой рисунок света.",
+    "official": "https://www.unitedalabaster.com/en/oval/",
+    "variants": [
+      {
+        "sku": "20-8975/12",
+        "finish": "12 плафонов",
+        "size": "12 плафонов",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "12 × 3 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "12"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Квадратное, 900 × 900 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "28 кг"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brass",
+            "label": "Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tubular-bells-12",
+    "model": "Tubular Bells 12",
+    "type": "pendant",
+    "collection": "Tubular Bells",
+    "image": "/catalog-brand-photos/united-alabaster/tubular-bells-12/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/tubular-bells-12/main.webp"
+    ],
+    "photos": [],
+    "description": "Двенадцать трубок Tubular Bells создают длинный круговой рисунок, который раскрывается при движении вдоль лестницы. Свет подчёркивает не только длину подвесов, но и прожилки каждого цилиндра.",
+    "official": "https://www.unitedalabaster.com/en/tubular-bells/",
+    "variants": [
+      {
+        "sku": "20-8900/12",
+        "finish": "12 плафонов · круглая база",
+        "size": "12 плафонов · Ø 78 × 390 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "12 × 5 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "12"
+          },
+          {
+            "name": "Потолочное основание",
+            "value": "Круглое, Ø 600 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "38 кг"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brass",
+            "label": "Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "black-and-white-textile",
+            "label": "Black and white textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-and-white-textile.webp"
+          }
+        ]
+      }
+    ],
+    "technicalDrawing": "/catalog-brand-photos/united-alabaster/tubular-bells-12/diagram.webp"
   }
 ]

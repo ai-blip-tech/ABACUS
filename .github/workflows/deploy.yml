@@ -319,6 +319,7 @@ jobs:
                 "ROOM_DESIGN_LUMEN_CENTER_PRICES": lumen_price_data,
                 "ROOM_DESIGN_LAUDARTE_ENABLED": "1",
                 "ROOM_DESIGN_LAUDARTE_PRICES": laudarte_price_data,
+                "ROOM_DESIGN_NATUREDESIGN_ENABLED": "1",
                 "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
                 "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
                 "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",

@@ -93,6 +93,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const documentRows = [
   { name: "Инструкции", label: "Инструкция по монтажу", href: documents?.manual, prominent: true },
   { name: "Паспорт", label: unitedAlabaster && documents?.datasheet ? "Технический PDF семейства Moon" : "Технический паспорт производителя", href: selection?.datasheet ?? documents?.datasheet },
+  { name: "Чертёж", label: "Схема производителя", href: unitedAlabaster?.technicalDrawing },
   { name: "3D и фотометрия", label: "Архив 3D и фотометрии производителя", href: documents?.model },
   { name: "IES / LDT", label: "Фотометрические файлы IES/LDT", href: documents?.photometry },
  ];
@@ -132,7 +133,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
     {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
-    {local && !local.diagram && <p className="public-product-variant-note">Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных.</p>}
+    {local && !local.diagram && <p className="public-product-variant-note">{unitedAlabaster?.photoNote ?? "Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных."}</p>}
     <CatalogProductActions key={product.variants.current.href+(finishes?.query??"")}
      product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:product.variants.current.dimensions,
       finish:[product.variants.current.finish,finishes?.label].filter(Boolean).join(" · "),construction:"",price}}
