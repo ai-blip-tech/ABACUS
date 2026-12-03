@@ -4,6 +4,13 @@ import laudarteArta from "@/assets/brands/laudarte/arta.webp";
 import laudarteArtaDetail from "@/assets/brands/laudarte/arta-detail.webp";
 import laudarteMimosa from "@/assets/brands/laudarte/mimosa.webp";
 import laudarteUlmus from "@/assets/brands/laudarte/ulmus.webp";
+import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
+import unitedAlabasterHero from "@/assets/brands/united-alabaster/halo-hero.webp";
+import unitedAlabasterDetail from "@/assets/brands/united-alabaster/halo-detail.webp";
+import unitedAlabasterWorkshop from "@/assets/brands/united-alabaster/workshop-sarral.webp";
+import unitedAlabasterInterior from "@/assets/brands/united-alabaster/halo-interior.webp";
+import { publicBrandSlug } from "./public-catalog";
+import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog";
 
 type BrandImage = { src: string; alt: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
@@ -18,8 +25,10 @@ type BrandArticleSection = {
 
 export type PublicBrandProfile = {
   displayName?: string;
+  listWithoutProducts?: boolean;
   officialUrl: string;
-  manufacturer: string;
+  manufacturer?: string;
+  titleInLogo?: boolean;
   origin: [country: string, note: string];
   intro: string;
   hero: BrandImage & { caption: string };
@@ -47,6 +56,7 @@ const publicBrandLogos: Record<string, string> = {
   mobliberica: "/catalog-brands/mobliberica.webp",
   "lumen-center": "/catalog-brands/lumen-center.png",
   laudarte: laudarteLogo.src,
+  "united-alabaster": unitedAlabasterLogo.src,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -54,7 +64,63 @@ const lumenAssets = "/catalog-brand-photos/lumen-center";
 const laudarteSite = "https://www.laudarteitalia.com";
 const laudarteProjects = `${laudarteSite}/en/bespoke-lighting-solutions/`;
 const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
+const unitedAlabasterSite = "https://www.unitedalabaster.com";
+const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  "united-alabaster": {
+    displayName: "United Alabaster",
+    titleInLogo: true,
+    listWithoutProducts: true,
+    officialUrl: `${unitedAlabasterSite}/en/`,
+    origin: ["Испания", "С 1969 года"],
+    intro: "Семейная фабрика из Сарраля. Подвесы, бра, настольные и напольные светильники из природного алебастра, а также свет для архитектурных проектов.",
+    hero: {
+      src: unitedAlabasterHero.src,
+      alt: "Два светящихся алебастровых кольца Halo над гостиной",
+      caption: "Halo · природный алебастр",
+    },
+    featuredSourceIds: [],
+    metadata: {
+      title: "United Alabaster: дизайнерские светильники из алебастра | Room Design",
+      description: "United Alabaster — испанская фабрика с 1969 года. Подвесы, бра и дизайнерские светильники из природного алебастра",
+    },
+    aboutHeadline: "United Alabaster. Свет, который рисует камень",
+    aboutText: "United Alabaster работает с алебастром с 1969 года. Семейная фабрика появилась в Саррале, в испанской провинции Таррагона. Камень добывают в собственных карьерах в Арагоне, а в мастерской в Саррале отобранные блоки режут и обрабатывают. В белом алебастре из Хельсы особенно выразительны прожилки: когда светильник включается, становятся видны и тонкие линии, и более плотные участки камня. Форма двух плафонов может быть одинаковой, а рисунок света у каждого будет свой.",
+    factsSource: unitedAlabasterProduction,
+    aboutImage: {
+      src: unitedAlabasterDetail.src,
+      alt: "Прожилки алебастра на включённом кольце Halo крупным планом",
+    },
+    facts: [
+      { value: "Испания", label: "страна производства" },
+      { value: "1969", label: "год основания" },
+      { value: "Сарраль", label: "мастерская фабрики" },
+    ],
+    aboutSections: [
+      {
+        title: "Отбор камня и работа с формой",
+        text: "Ценность этих светильников начинается с отбора камня. Для длинного подвеса Loft нужен цельный блок, из которого можно вырезать непрерывную линию. В коллекции Copper Жоан Казаньес соединил алебастр с металлическими деталями, для которых заново использовали старые формы, когда-то служившие для изготовления морских буёв. А в московской Villa Kyoto пять колец Halo собрали в одну композицию: над гостиной они выглядят как скульптура, которую можно рассматривать и при дневном свете.",
+      },
+      {
+        title: "Свет для архитектуры",
+        text: "Фабрика выпускает подвесы, бра, настольные и напольные светильники, а для архитектурных проектов делает светящиеся панели и композиции на заказ. В барселонских Mandarin Oriental Residences, например, использован специально изготовленный SuperLoft.",
+      },
+    ],
+    gallery: [
+      { src: unitedAlabasterDetail.src, alt: "Включённое кольцо Halo с прожилками в камне", title: "Алебастр на свету", caption: "Крупный план кольца Halo из каталога United Alabaster." },
+      { src: unitedAlabasterWorkshop.src, alt: "Мастер обрабатывает алебастр ручным инструментом", title: "Мастерская в Саррале", caption: "Обработка камня. Фото из каталога United Alabaster." },
+      { src: unitedAlabasterInterior.src, alt: "Алебастровые кольца Halo в интерьере с арками", title: "Halo в интерьере", caption: "Пример композиции из двух колец в каталоге United Alabaster." },
+    ],
+    resourcesTitle: "Материалы и проекты фабрики",
+    resources: [
+      { title: "Производство", description: "От отбора камня в карьере до ручной обработки в мастерской.", href: unitedAlabasterProduction },
+      { title: "О камне из Хельсы", description: "Руководитель разработок Эктор Хиль рассказывает о прожилках и свойствах алебастра.", href: `${unitedAlabasterSite}/en/united-alabaster-inside-entrevista-hector-gil/` },
+      { title: "О работе над Loft", description: "Как цельный блок алебастра становится длинным подвесом.", href: `${unitedAlabasterSite}/loft/` },
+      { title: "История Copper", description: "Как фабрика вернула в работу формы для деталей морских буёв.", href: `${unitedAlabasterSite}/en/copper/` },
+      { title: "Villa Kyoto", description: "Композиция из пяти колец Halo в частной резиденции в Москве.", href: `${unitedAlabasterSite}/villa-kyoto-moscu-united-alabaster/` },
+      { title: "Проект в Барселоне", description: "Алебастр в жилых интерьерах на примере Mandarin Oriental Residences.", href: `${unitedAlabasterSite}/en/luz-arquitectura-proyectos-residenciales-exclusivos/` },
+    ],
+  },
   laudarte: {
     displayName: "Laudarte",
     officialUrl: `${laudarteSite}/en/`,
@@ -278,5 +344,16 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === "united-alabaster" && process.env.NODE_ENV === "production" && !unitedAlabasterCatalogEnabled()) return undefined;
   return profiles[slug];
+}
+
+export function publicBrandDirectory(products: readonly { brand: string }[]) {
+  const brands = new Map<string, string>();
+  for (const slug of Object.keys(profiles)) {
+    const profile = publicBrandProfile(slug);
+    if (profile?.listWithoutProducts && profile.displayName) brands.set(slug, profile.displayName);
+  }
+  for (const { brand } of products) brands.set(publicBrandSlug(brand), brand);
+  return brands;
 }

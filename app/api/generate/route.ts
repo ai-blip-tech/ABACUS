@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
+import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "@/lib/united-alabaster-catalog";
 import { isLaudarteCatalogImage, laudarteCatalogEnabled } from "@/lib/laudarte-catalog";
 
 type TechnicalSharpPipeline = {
@@ -454,7 +455,8 @@ async function generateResponse(request: Request) {
     return dimensions;
   };
   const isLocalCatalogImage = (source: string) => (lumenCatalogEnabled() && isLumenCatalogImage(source))
-    || (laudarteCatalogEnabled() && isLaudarteCatalogImage(source));
+    || (laudarteCatalogEnabled() && isLaudarteCatalogImage(source))
+    || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(source));
   const furnitureImageSourceToBlob = async (source: string, signal?: AbortSignal) => {
     if (source.startsWith("data:")) return dataUrlToBlob(source);
     if (isLocalCatalogImage(source)) {

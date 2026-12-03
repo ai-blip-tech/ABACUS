@@ -106,6 +106,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   if (!catalog) notFound();
   const { name, base, profile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
   const logo = publicBrandLogo(brand);
+  const titleInLogo = Boolean(logo && profile?.titleInLogo);
 
   return (
     <main className="public-catalog-shell brand-page">
@@ -121,11 +122,13 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         </nav>
         <section className={profile ? "brand-hero brand-hero--profile" : "brand-hero"} aria-labelledby="brand-title">
           <div className="brand-hero-text">
-            <div className="brand-identity">
+            <div className={titleInLogo ? "brand-identity brand-identity--logo-title" : "brand-identity"}>
               {logo ? <div className="brand-identity-logo"><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
               {profile && (
                 <div className="brand-identity-copy">
-                  <h1 id="brand-title">{profile.manufacturer}<span className="sr-only"> {name}</span></h1>
+                  <h1 id="brand-title" className={titleInLogo ? "sr-only" : undefined}>
+                    {profile.manufacturer ? <>{profile.manufacturer}<span className="sr-only"> {name}</span></> : name}
+                  </h1>
                   <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>
                 </div>
               )}

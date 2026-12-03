@@ -9,6 +9,7 @@ import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
 import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {loadLumenCenterCatalog,lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
 import {loadLaudarteCatalog,laudarteProduct,laudarteRetailQuote} from "@/lib/laudarte-source";
+import {loadUnitedAlabasterCatalog,unitedAlabasterProduct,unitedAlabasterRetailQuote} from "@/lib/united-alabaster-source";
 import {laudarteFinishes} from "@/lib/laudarte-catalog";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
 import {publicCatalogDesigner} from "@/lib/public-designers";
@@ -31,15 +32,16 @@ function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
 }
 
 async function productData(source:string,id:string,variantId?:string){
- const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():(await loadFurnitureCatalog()).products;
+ const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
  const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
  if(!product)return null;
  const laudarte=product.source==="laudarte"?laudarteProduct(product.sourceId):undefined;
- const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte;
+ const unitedAlabaster=product.source==="united-alabaster"?unitedAlabasterProduct(product.sourceId):undefined;
+ const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte??unitedAlabaster;
  if(local){
   const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
   if(!selection)return null;
-  return {...product,article:selection.article??selection.sku,laudarte,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  return {...product,article:selection.article??selection.sku,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;
@@ -50,18 +52,19 @@ async function productData(source:string,id:string,variantId?:string){
  const published=variant&&fugaCatalogMember(products,card,variant.id);
  const selected=published||card;
  const customFinish=Boolean(variant&&!published&&fugaCatalogGroup(card));
- return {...selected,name:card.name,variant,laudarte:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
+ return {...selected,name:card.name,variant,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
   description:fugaEditorialDescription(selected,products),variants:publicProductVariants(card,products,undefined,variant?.id)};
 }
 export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},openGraph:{title:product.name,images:[product.image],url:canonical}};}
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
- if((source==="lumen-center" || source==="laudarte") && Array.isArray(query.variant))notFound();
+ if((source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
  const product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);
  if(!product)notFound();
- const {variant,laudarte,local,selection,card,alias,customFinish}=product;
- const finishes=laudarte ? laudarteFinishes(laudarte,typeof query.finishes==="string"?query.finishes:"") : undefined;
+ const {variant,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
+ const configurable=laudarte??unitedAlabaster;
+ const finishes=configurable ? laudarteFinishes(configurable,typeof query.finishes==="string"?query.finishes:"") : undefined;
  const type=publicProductType(product),from=safeCatalogReturn(typeof query.from==="string"?query.from:undefined,product.brand);
  if(alias){
   const target=product.variants.current.href;
@@ -75,9 +78,11 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const hasModel = catalogHasModel3D(product);
  const modelStatus = hasModel ? "Есть у поставщика" : "Не указано поставщиком";
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
- const quote = selection ? await (laudarte ? laudarteRetailQuote : lumenRetailQuote)(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+ const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
+ const quote = selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
  const priceRub = local || variant || priceEur !== undefined ? quote?.rubles ?? 0 : product.price;
  const configuredPrice = finishes?.query ? 0 : priceRub;
+ const articleLabel = customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
  const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : "Цена по запросу";
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
  const manufacturer = fugaProductGallery(product);
@@ -87,7 +92,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const documents = local?.documents;
  const documentRows = [
   { name: "Инструкции", label: "Инструкция по монтажу", href: documents?.manual, prominent: true },
-  { name: "Паспорт", label: "Технический паспорт производителя", href: documents?.datasheet },
+  { name: "Паспорт", label: unitedAlabaster && documents?.datasheet ? "Технический PDF семейства Moon" : "Технический паспорт производителя", href: selection?.datasheet ?? documents?.datasheet },
   { name: "3D и фотометрия", label: "Архив 3D и фотометрии производителя", href: documents?.model },
   { name: "IES / LDT", label: "Фотометрические файлы IES/LDT", href: documents?.photometry },
  ];
@@ -103,13 +108,13 @@ export default async function ProductPage({params,searchParams}:PageProps){
   ? local.component || local.type === "accessory" ? "О комплектующей" : "О светильнике"
   : "Описание";
  const detailRows = [
-  ["Бренд",product.brand],[customFinish?"Артикул базовой модели":"Артикул",product.article],["Тип",local?product.subtype:type?.name||product.subtype],
+  ["Бренд",product.brand],[articleLabel,product.article],["Тип",local?product.subtype:type?.name||product.subtype],
   ["Серия",laudarte?.series],
   ["Код фабрики",variant?.code],
-  ["Материалы",customConfiguration||laudarte?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
+  ["Материалы",customConfiguration||configurable?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
   ...(selection?.specs.map(({name,value})=>[name,value])??[]),
  ].filter(([,value]) => Boolean(value));
- const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
+ const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!unitedAlabaster&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
   <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav></header>
   <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
@@ -120,15 +125,16 @@ export default async function ProductPage({params,searchParams}:PageProps){
    <article>
     <small>{product.brand}</small>
     <h1>{product.name}</h1>
-    {product.article && <p>{customFinish?"Артикул базовой модели":"Артикул"}: <b>{product.article}</b></p>}
+    {product.article && <p>{articleLabel}: <b>{product.article}</b></p>}
     <strong>{price}</strong>
-    <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>
-    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!laudarte} finishGroups={laudarte?.finishGroups} finishes={finishes?.query}/>
+    {!unitedAlabaster && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
+    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!configurable} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
+    {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
     {local && !local.diagram && <p className="public-product-variant-note">Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных.</p>}
     <CatalogProductActions key={product.variants.current.href+(finishes?.query??"")}
-     product={{name:product.name,brand:product.brand,article:product.article,articleLabel:customFinish?"Артикул базовой модели":undefined,dimensions:product.variants.current.dimensions,
+     product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:product.variants.current.dimensions,
       finish:[product.variants.current.finish,finishes?.label].filter(Boolean).join(" · "),construction:"",price}}
      catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query,image:photos[0]??product.image,studioId:product.id}}/>
     <dl>

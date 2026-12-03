@@ -1,0 +1,5156 @@
+[
+  {
+    "id": "signe",
+    "model": "Signe",
+    "type": "ceiling",
+    "collection": "Signe",
+    "image": "/catalog-brand-photos/united-alabaster/signe/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/signe/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/837545772b.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/8a2d10f7c2.webp"
+    ],
+    "description": "Французское signe означает «знак». Здесь это один штрих в воздухе: через чуть изогнутую линию алебастра проступают прожилки, которые на выключенном светильнике почти не заметны.",
+    "official": "https://www.unitedalabaster.com/en/signe-lamp/",
+    "variants": [
+      {
+        "sku": "20-8783",
+        "finish": "",
+        "size": "1850 × 110 × 210 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Питание от сети",
+            "value": "120 или 230 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "45 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "18 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "beige-leather",
+            "label": "Beige leather",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/beige-leather.webp"
+          },
+          {
+            "id": "black-leather",
+            "label": "Black leather",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-leather.webp"
+          },
+          {
+            "id": "brown-leather",
+            "label": "Brown leather",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brown-leather.webp"
+          }
+        ]
+      },
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "capsa",
+    "model": "Capsa",
+    "type": "pendant",
+    "collection": "Capsa",
+    "image": "/catalog-brand-photos/united-alabaster/capsa/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/capsa/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/14c03606db.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/cf78c18095.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/c645cc32cb.webp"
+    ],
+    "description": "В Capsa Карлос Сальвадор соединяет два камня с разными характерами. Мрамор придаёт композиции вес, а свет, проходящий через алебастр, обнаруживает тонкие переходы, которых не видно снаружи.",
+    "official": "https://www.unitedalabaster.com/en/capsa-lamp/",
+    "variants": [
+      {
+        "sku": "20-8595",
+        "finish": "",
+        "size": "1000 × 160 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Материал основания",
+            "value": "Мрамор"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "black-marquina-marble",
+            "label": "Black Marquina Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-marquina-marble.webp"
+          },
+          {
+            "id": "white-travertine-marble",
+            "label": "White Travertine Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white-travertine-marble.webp"
+          }
+        ]
+      },
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/carlos-salvador",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "kleo",
+    "model": "Kleo",
+    "type": "ceiling",
+    "collection": "Kleo",
+    "image": "/catalog-brand-photos/united-alabaster/kleo/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/kleo/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/f44baebd27.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/664bc55d54.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/25b6119847.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/391cf854c1.webp"
+    ],
+    "description": "У Kleo строгая геометрия оставляет на первом плане рисунок природного камня. Пока светильник выключен, взгляд считывает его форму; когда свет загорается, становится интереснее сама поверхность.",
+    "official": "https://www.unitedalabaster.com/en/kleo-lamp/",
+    "variants": [
+      {
+        "sku": "20-8955",
+        "finish": "",
+        "size": "1462 × 1000 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Питание от сети",
+            "value": "120 или 230 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "30 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "19 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "signature",
+    "model": "Signature",
+    "type": "ceiling",
+    "collection": "Signature",
+    "image": "/catalog-brand-photos/united-alabaster/signature/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/signature/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/b143a250f9.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/ac93206bdd.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/d3d0f5bdab.webp"
+    ],
+    "description": "Кажется, будто линия подвеса меняет направление прямо на глазах. Выраженный изгиб Signature показывает, что алебастр может выглядеть лёгким, сохраняя плотность и рисунок камня.",
+    "official": "https://www.unitedalabaster.com/en/signature-lamp/",
+    "variants": [
+      {
+        "sku": "20-8785",
+        "finish": "",
+        "size": "1850 × 110 × 210 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "45 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "18 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "halo",
+    "model": "Halo",
+    "type": "pendant",
+    "collection": "Halo",
+    "image": "/catalog-brand-photos/united-alabaster/halo/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/halo/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/e7b7c21c38.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/a82b6445eb.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/ce0df78ae6.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/788eaad888.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/2f86ff0fb4.webp"
+    ],
+    "description": "В кольце Halo крепление почти исчезает из виду: фабрика провела питание внутри несущих тросов. В московской Villa Kyoto из пяти колец собрали отдельную композицию; её масштаб хорошо показывает, как одиночная форма превращается в световую скульптуру.",
+    "official": "https://www.unitedalabaster.com/en/halo/",
+    "variants": [
+      {
+        "sku": "20-8920/SET",
+        "finish": "Комплект из двух колец",
+        "size": "Ø 620 и Ø 770 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "25 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8920/49",
+        "finish": "",
+        "size": "Ø 490 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8920/64",
+        "finish": "",
+        "size": "Ø 620 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8920/76",
+        "finish": "",
+        "size": "Ø 770 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "13 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8920/100",
+        "finish": "",
+        "size": "Ø 1000 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "19 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "up-down-small",
+    "model": "Up & Down Small",
+    "type": "pendant",
+    "collection": "Up & Down",
+    "image": "/catalog-brand-photos/united-alabaster/up-down-small/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/up-down-small/main.webp"
+    ],
+    "photos": [],
+    "description": "В компактной версии Up & Down разница между сферами особенно заметна. У каждой собственный рисунок, и при включении свет словно поднимается по ступеням из камня.",
+    "official": "https://www.unitedalabaster.com/en/updown/",
+    "variants": [
+      {
+        "sku": "20-8642/UP24",
+        "finish": "",
+        "size": "4 плафона · Ø 240, 150, 120 и 100 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8642/UP28",
+        "finish": "",
+        "size": "4 плафона · Ø 280, 200, 150 и 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "15 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "roller-vertical",
+    "model": "Roller Vertical",
+    "type": "pendant",
+    "collection": "Roller",
+    "image": "/catalog-brand-photos/united-alabaster/roller-vertical/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/roller-vertical/main.webp",
+      "/catalog-brand-photos/united-alabaster/roller-vertical/finish-2.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/c2867ab950.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/e8c6923e8a.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/8eb076d588.webp"
+    ],
+    "description": "Ребристая колонна Roller Vertical выросла из образа старых промышленных стеклянных стержней. В алебастре привычный технический профиль становится мягче: свет идёт вдоль бороздок и подчёркивает вертикаль.",
+    "official": "https://www.unitedalabaster.com/en/roller-vertical/",
+    "variants": [
+      {
+        "sku": "20-8675/60",
+        "finish": "",
+        "size": "600 × Ø 90 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8675/90",
+        "finish": "",
+        "size": "900 × Ø 90 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "6 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp",
+            "productImage": "/catalog-brand-photos/united-alabaster/roller-vertical/main.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp",
+            "productImage": "/catalog-brand-photos/united-alabaster/roller-vertical/finish-2.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "marina",
+    "model": "Marina",
+    "type": "pendant",
+    "collection": "Marina",
+    "image": "/catalog-brand-photos/united-alabaster/marina/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/marina/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/0cbf4c6ff2.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/6c48618a79.webp"
+    ],
+    "description": "Marina у Карлоса Сальвадора возвращает к ясному средиземноморскому дню в Кадакесе. Разные оттенки белого в алебастре напоминают свет, который распадается на блики у самой воды.",
+    "official": "https://www.unitedalabaster.com/en/cadaques/",
+    "variants": [
+      {
+        "sku": "20-8850",
+        "finish": "",
+        "size": "Ø 460 × 260 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "17 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "8 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bruma",
+    "model": "Bruma",
+    "type": "pendant",
+    "collection": "Bruma",
+    "image": "/catalog-brand-photos/united-alabaster/bruma/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/bruma/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/6ad7f5e18b.webp"
+    ],
+    "description": "Bruma по-испански значит «дымка». В этом подвесе Карлос Сальвадор передал утро у Кадакеса, когда через туман уже виден свет, но очертания берега ещё расплываются.",
+    "official": "https://www.unitedalabaster.com/en/cadaques/",
+    "variants": [
+      {
+        "sku": "20-8860",
+        "finish": "",
+        "size": "Ø 230 × 400 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "17 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "8 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cala",
+    "model": "Cala",
+    "type": "pendant",
+    "collection": "Cala",
+    "image": "/catalog-brand-photos/united-alabaster/cala/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/cala/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/bc400ab0d3.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/6ad7f5e18b.webp"
+    ],
+    "description": "Самый небольшой из подвесов Cadaqués напоминает камень, обточенный морем. Карлос Сальвадор собрал в Cala впечатление от тихой бухты на закате: плотная форма и мягкий свет по её краям.",
+    "official": "https://www.unitedalabaster.com/en/cadaques/",
+    "variants": [
+      {
+        "sku": "20-8855",
+        "finish": "",
+        "size": "Ø 220 × 200 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "17 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "sand-brown",
+            "label": "Sand brown",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/sand-brown.webp"
+          },
+          {
+            "id": "pale-pistachio",
+            "label": "Pale pistachio",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/pale-pistachio.webp"
+          },
+          {
+            "id": "parrot-green",
+            "label": "Parrot green",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/parrot-green.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roller",
+    "model": "Roller",
+    "type": "pendant",
+    "collection": "Roller",
+    "image": "/catalog-brand-photos/united-alabaster/roller/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/roller/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/6941464b00.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/ffbdcdf690.webp"
+    ],
+    "description": "Жоан Казаньес взял знакомый профиль промышленных стеклянных стержней и перевёл его в алебастр. В горизонтальном Roller свет идёт через бороздки, и строгая линия над столом набирает глубину.",
+    "official": "https://www.unitedalabaster.com/en/roller/",
+    "variants": [
+      {
+        "sku": "20-8670/100",
+        "finish": "",
+        "size": "1000 × 100 × 85 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8670/120",
+        "finish": "",
+        "size": "1200 × 100 × 85 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "super-loft",
+    "model": "SuperLoft",
+    "type": "pendant",
+    "collection": "SuperLoft",
+    "image": "/catalog-brand-photos/united-alabaster/super-loft/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/super-loft/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/09557d0690.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/af9def3693.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/03df44cd08.webp"
+    ],
+    "description": "United Alabaster и ByBlasco задумали SuperLoft для рабочего пространства. Длинная линия камня придаёт свету архитектурный масштаб; специальная версия стала частью интерьера Mandarin Oriental Residences в Барселоне.",
+    "official": "https://www.unitedalabaster.com/en/superloft/",
+    "variants": [
+      {
+        "sku": "20-8781",
+        "finish": "",
+        "size": "2100 × 110 × 150 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "45 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "20 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/byblasco",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "tube",
+    "model": "Tube",
+    "type": "pendant",
+    "collection": "Tube",
+    "image": "/catalog-brand-photos/united-alabaster/tube/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/tube/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/9b234679e3.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/a64548058a.webp"
+    ],
+    "description": "Tube построен на одной длинной форме: цельный трубчатый рассеиватель и металлические завершения. Когда он загорается, рисунок алебастра читается с разных сторон, словно перед нами подсвеченный срез породы.",
+    "official": "https://www.unitedalabaster.com/en/tube/",
+    "variants": [
+      {
+        "sku": "20-8941/8",
+        "finish": "",
+        "size": "1000 × Ø 80 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "24 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "8 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8948/8",
+        "finish": "",
+        "size": "1200 × Ø 80 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "24 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8940/12",
+        "finish": "",
+        "size": "800 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "24 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8941/12",
+        "finish": "",
+        "size": "1000 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "24 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8948/12",
+        "finish": "",
+        "size": "1200 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "24 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "aire",
+    "model": "Aire",
+    "type": "pendant",
+    "collection": "Aire",
+    "image": "/catalog-brand-photos/united-alabaster/aire/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/aire/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/04c09e71ef.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/d8be506f16.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/303f9f7304.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/5df66cfaa9.webp"
+    ],
+    "description": "В Aire Карлос Сальвадор придал камню изгиб листа, подхваченного ветром. Тонкая светящаяся кромка делает этот жест заметным, будто тяжёлая порода на секунду подчинилась движению воздуха.",
+    "official": "https://www.unitedalabaster.com/en/aire/",
+    "variants": [
+      {
+        "sku": "20-8932",
+        "finish": "",
+        "size": "400 × 400 × 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8931",
+        "finish": "",
+        "size": "650 × 650 × 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "14 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8933",
+        "finish": "",
+        "size": "900 × 570 × 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "18 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/carlos-salvador",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "halo-with-pipe",
+    "model": "Halo With Pipe",
+    "type": "ceiling",
+    "collection": "Halo",
+    "image": "/catalog-brand-photos/united-alabaster/halo-with-pipe/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/halo-with-pipe/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/d7052c4795.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/41c9a15485.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/d22245f160.webp"
+    ],
+    "description": "Halo With Pipe держится на коротких металлических тягах, и светящееся кольцо оказывается близко к потолку. При такой посадке сильнее заметна сама линия алебастра, будто её начертили на фоне потолка.",
+    "official": "https://www.unitedalabaster.com/en/halo-with-pipe/",
+    "variants": [
+      {
+        "sku": "20-8930/49",
+        "finish": "",
+        "size": "Ø 490 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ],
+        "datasheet": "https://www.unitedalabaster.com/wp-content/uploads/2025/08/UA_HaloWithPipe_49.pdf"
+      },
+      {
+        "sku": "20-8930/64",
+        "finish": "",
+        "size": "Ø 620 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8930/76",
+        "finish": "",
+        "size": "Версия 76 см",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "13 кг"
+          }
+        ],
+        "datasheet": "https://www.unitedalabaster.com/wp-content/uploads/2024/04/UA_HaloWithPipe_76.pdf"
+      },
+      {
+        "sku": "20-8930/100",
+        "finish": "",
+        "size": "Ø 1000 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "19 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "rain-balls-12",
+    "model": "Rain Balls 12",
+    "type": "pendant",
+    "collection": "Rain Balls",
+    "image": "/catalog-brand-photos/united-alabaster/rain-balls-12/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/rain-balls-12/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/0b06181e48.webp"
+    ],
+    "description": "В версии на двенадцать шаров свет расходится по площади, как капли на стекле. Между шарами остаются просветы, поэтому большая композиция сохраняет лёгкость даже в высоком помещении.",
+    "official": "https://www.unitedalabaster.com/en/rain-balls/",
+    "variants": [
+      {
+        "sku": "20-8620/12",
+        "finish": "",
+        "size": "12 × Ø 140 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "12"
+          },
+          {
+            "name": "Вес",
+            "value": "22 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "moon",
+    "model": "Moon",
+    "type": "pendant",
+    "collection": "Moon",
+    "image": "/catalog-brand-photos/united-alabaster/moon/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/moon/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/d2c3e10a40.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/6458743a67.webp"
+    ],
+    "description": "Формы и тени Луны подсказали фабрике этот подвес. Вместо изображения её поверхности работает сам алебастр: включённый шар проявляет облачные пятна и прожилки, каждый раз немного другие.",
+    "official": "https://www.unitedalabaster.com/en/moon-single/",
+    "variants": [
+      {
+        "sku": "20-8640/12",
+        "finish": "",
+        "size": "Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "1,10 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/15",
+        "finish": "",
+        "size": "Ø 150 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "1,40 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/18",
+        "finish": "",
+        "size": "Ø 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "1,90 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/20",
+        "finish": "",
+        "size": "Ø 200 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "2,30 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/24",
+        "finish": "",
+        "size": "Ø 240 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "3,80 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/28",
+        "finish": "",
+        "size": "Ø 280 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "5,60 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/32",
+        "finish": "",
+        "size": "Ø 320 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "7,80 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/36",
+        "finish": "",
+        "size": "Ø 360 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "10,90 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8640/50",
+        "finish": "",
+        "size": "Ø 500 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "35 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию.",
+    "documents": {
+      "datasheet": "https://www.unitedalabaster.com/wp-content/uploads/2021/05/UA_Moon.pdf"
+    }
+  },
+  {
+    "id": "moon-3",
+    "model": "Moon 3",
+    "type": "pendant",
+    "collection": "Moon",
+    "image": "/catalog-brand-photos/united-alabaster/moon-3/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/moon-3/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/082735c4dd.webp"
+    ],
+    "description": "Три шара Moon похожи на фрагменты одного ночного неба, но у каждого свой световой рисунок. На разной высоте белый алебастр то выступает вперёд, то растворяется в общем свечении.",
+    "official": "https://www.unitedalabaster.com/en/moon/",
+    "variants": [
+      {
+        "sku": "20-8646/3",
+        "finish": "",
+        "size": "3 плафона · Ø 280 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "4 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Вес",
+            "value": "22 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию.",
+    "documents": {
+      "datasheet": "https://www.unitedalabaster.com/wp-content/uploads/2021/05/UA_Moon.pdf"
+    }
+  },
+  {
+    "id": "moon-6",
+    "model": "Moon 6",
+    "type": "pendant",
+    "collection": "Moon",
+    "image": "/catalog-brand-photos/united-alabaster/moon-6/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/moon-6/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/2bd0bbac5b.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/1572b0419d.webp"
+    ],
+    "description": "В Moon 6 соединены шесть шаров разных диаметров. Издали они читаются как одна композиция, а вблизи внимание переходит от прозрачных облаков в одном камне к густым прожилкам в другом.",
+    "official": "https://www.unitedalabaster.com/en/moon/",
+    "variants": [
+      {
+        "sku": "20-8646/6",
+        "finish": "",
+        "size": "6 плафонов · Ø 240 и Ø 280 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "6"
+          },
+          {
+            "name": "Вес",
+            "value": "36 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "matt-white-ral-9010",
+            "label": "Matt white RAL 9010",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white-ral-9010.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию.",
+    "documents": {
+      "datasheet": "https://www.unitedalabaster.com/wp-content/uploads/2021/05/UA_Moon.pdf"
+    }
+  },
+  {
+    "id": "kavanagh",
+    "model": "Kavanagh",
+    "type": "pendant",
+    "collection": "Kavanagh",
+    "image": "/catalog-brand-photos/united-alabaster/kavanagh/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/kavanagh/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/2d3ddda4bb.webp"
+    ],
+    "description": "Ступенчатый силуэт Kavanagh отсылает к ар-деко 1930-х. Жоан Казаньес собрал свет из нескольких трубок так, чтобы он расходился в двух направлениях и выявлял архитектуру формы.",
+    "official": "https://www.unitedalabaster.com/en/kavanagh/",
+    "variants": [
+      {
+        "sku": "20-8947/50",
+        "finish": "",
+        "size": "Ø 125 × 500 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "3,5 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8947/70",
+        "finish": "",
+        "size": "Ø 125 × 700 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "6 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "nuvol",
+    "model": "Nuvol",
+    "type": "pendant",
+    "collection": "Nuvol",
+    "image": "/catalog-brand-photos/united-alabaster/nuvol/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/nuvol/main.webp"
+    ],
+    "photos": [],
+    "description": "В подвесном Nuvol тонкие вертикали удерживают горизонтальную форму из алебастра. Фабрика связывает её с облаками: плотность камня заметна только до тех пор, пока тот не начинает светиться.",
+    "official": "https://www.unitedalabaster.com/en/nuvol/",
+    "variants": [
+      {
+        "sku": "20-8777/1",
+        "finish": "1 плафон",
+        "size": "Ø 225 × 23 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8777/3",
+        "finish": "3 плафона",
+        "size": "Ø 225 × 23 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "6 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "meteorite-3",
+    "model": "Meteorite 3",
+    "type": "pendant",
+    "collection": "Meteorite",
+    "image": "/catalog-brand-photos/united-alabaster/meteorite-3/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/meteorite-3/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/87f632e51b.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/d5b1b19874.webp"
+    ],
+    "description": "Три алебастровых плафона Meteorite выглядят как камни, которым придали ювелирную огранку. Они различаются размером, и свет подчёркивает грани под разными углами.",
+    "official": "https://www.unitedalabaster.com/en/meteorite/",
+    "variants": [
+      {
+        "sku": "20-8725/3",
+        "finish": "",
+        "size": "3 плафона · Ø 200, 240 и 280 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3,5 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "ozark",
+    "model": "Ozark",
+    "type": "pendant",
+    "collection": "Ozark",
+    "image": "/catalog-brand-photos/united-alabaster/ozark/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/ozark/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/d3b90052d8.webp"
+    ],
+    "description": "Освещённый Ozark показывает камень изнутри. В полупрозрачной поверхности видна разница между плотными участками и теми, через которые свет проходит легко; рисунок становится частью формы.",
+    "official": "https://www.unitedalabaster.com/en/ozark/",
+    "variants": [
+      {
+        "sku": "20-9090",
+        "finish": "",
+        "size": "Ø 600 × 720 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "copper",
+    "model": "Copper",
+    "type": "pendant",
+    "collection": "Copper",
+    "image": "/catalog-brand-photos/united-alabaster/copper/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/copper/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/39e113caa1.webp"
+    ],
+    "description": "Для Copper Жоан Казаньес вернул в работу старые формы, которые использовали для металлических деталей морских буёв. В одиночном подвесе их округлый силуэт контрастирует с мягким светом алебастра.",
+    "official": "https://www.unitedalabaster.com/en/copper-single/",
+    "variants": [
+      {
+        "sku": "20-8770/18",
+        "finish": "",
+        "size": "Ø 180 × 165 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8770/23",
+        "finish": "",
+        "size": "Ø 230 × 165 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "5 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brushed-brass",
+            "label": "Brushed Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-brass.webp"
+          },
+          {
+            "id": "brushed-bronze",
+            "label": "Brushed Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-bronze.webp"
+          },
+          {
+            "id": "brushed-copper",
+            "label": "Brushed Copper",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-copper.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "copper-3",
+    "model": "Copper 3",
+    "type": "pendant",
+    "collection": "Copper",
+    "image": "/catalog-brand-photos/united-alabaster/copper-3/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/copper-3/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/abd85354cf.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/ab272f5ae0.webp"
+    ],
+    "description": "Три подвеса Copper позволяют увидеть работу с металлом с нескольких ракурсов. Округлые элементы, восходящие к формам для морских буёв, собирают композицию, а алебастр даёт ей мягкий свет.",
+    "official": "https://www.unitedalabaster.com/en/copper/",
+    "variants": [
+      {
+        "sku": "20-8773/3",
+        "finish": "3 плафона · 20-8773/3",
+        "size": "Ø 180 × 165 мм · 20-8773/3",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Вес",
+            "value": "11 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8775/3",
+        "finish": "3 плафона · 20-8775/3",
+        "size": "Ø 180 × 165 мм · 20-8775/3",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "3"
+          },
+          {
+            "name": "Вес",
+            "value": "10 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brushed-brass",
+            "label": "Brushed Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-brass.webp"
+          },
+          {
+            "id": "brushed-bronze",
+            "label": "Brushed Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-bronze.webp"
+          },
+          {
+            "id": "brushed-copper",
+            "label": "Brushed Copper",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-copper.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "glans-12",
+    "model": "Glans 12",
+    "type": "pendant",
+    "collection": "Glans",
+    "image": "/catalog-brand-photos/united-alabaster/glans-12/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/glans-12/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/dde4c3671d.webp"
+    ],
+    "description": "В крупной композиции Glans двенадцать алебастровых плафонов превращают один природный мотив в пространственный рисунок. Ровный ритм подвесов позволяет заметить, насколько разным бывает свечение каждого камня.",
+    "official": "https://www.unitedalabaster.com/en/glans/",
+    "variants": [
+      {
+        "sku": "20-8970/12",
+        "finish": "",
+        "size": "12 × Ø 125 × 190 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Число плафонов",
+            "value": "12"
+          },
+          {
+            "name": "Вес",
+            "value": "20 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brushed-brass",
+            "label": "Brushed Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-brass.webp"
+          },
+          {
+            "id": "brushed-bronze",
+            "label": "Brushed Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-bronze.webp"
+          },
+          {
+            "id": "brushed-copper",
+            "label": "Brushed Copper",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brushed-copper.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-brass",
+            "label": "Dark Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes"
+  },
+  {
+    "id": "loft",
+    "model": "Loft",
+    "type": "pendant",
+    "collection": "Loft",
+    "image": "/catalog-brand-photos/united-alabaster/loft/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/loft/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/9f0eca9e6d.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/0353c0e187.webp"
+    ],
+    "description": "Для Loft Жоан Казаньес выбрал цельный блок алебастра. Свет проходит вдоль камня непрерывно, и тонкие прожилки на длинном подвесе можно читать как линии на геологическом срезе.",
+    "official": "https://www.unitedalabaster.com/en/loft/",
+    "variants": [
+      {
+        "sku": "20-8780",
+        "finish": "",
+        "size": "820 × 100 × 140 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "14 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "ring",
+    "model": "Ring",
+    "type": "pendant",
+    "collection": "Ring",
+    "image": "/catalog-brand-photos/united-alabaster/ring/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/ring/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/58ec642621.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/ae97028a10.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/37ab32b7ab.webp"
+    ],
+    "description": "Свет у Ring идёт по всей окружности, поэтому у кольца нет одной главной стороны. В этой лаконичной форме Жоан Казаньес оставил место для того, что невозможно повторить от светильника к светильнику: рисунка камня.",
+    "official": "https://www.unitedalabaster.com/en/ring/",
+    "variants": [
+      {
+        "sku": "20-8910/49",
+        "finish": "",
+        "size": "Ø 490 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8910/64",
+        "finish": "",
+        "size": "Ø 620 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8910/76",
+        "finish": "",
+        "size": "Ø 770 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "13 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8910/100",
+        "finish": "",
+        "size": "Ø 1000 × 70 × 70 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Макс. длина подвеса",
+            "value": "2000 мм"
+          },
+          {
+            "name": "Вес",
+            "value": "19 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "oval",
+    "model": "Oval",
+    "type": "pendant",
+    "collection": "Oval",
+    "image": "/catalog-brand-photos/united-alabaster/oval/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/oval/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/be7afb6e56.webp"
+    ],
+    "description": "Овальные алебастровые плафоны Жоана Казаньеса почти лишены резких переходов. При включении форма не теряется, а становится глубже: свет проявляет плавные тональные переходы внутри камня.",
+    "official": "https://www.unitedalabaster.com/en/oval/",
+    "variants": [
+      {
+        "sku": "20-8975/3",
+        "finish": "3 плафона",
+        "size": "3 × Ø 280 × 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "6 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8975/6",
+        "finish": "6 плафонов",
+        "size": "6 × Ø 180 × 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "15 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brass",
+            "label": "Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "transparent",
+            "label": "Transparent"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "tubular-bells",
+    "model": "Tubular Bells",
+    "type": "pendant",
+    "collection": "Tubular Bells",
+    "image": "/catalog-brand-photos/united-alabaster/tubular-bells/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/tubular-bells/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/afe33ba5bb.webp"
+    ],
+    "description": "У Tubular Bells Жоан Казаньес расставил алебастровые трубки на разной высоте. Они образуют подобие занавеса: между светящимися вертикалями остаётся воздух, и подвес не выглядит тяжёлым.",
+    "official": "https://www.unitedalabaster.com/en/tubular-bells/",
+    "variants": [
+      {
+        "sku": "20-8900/3",
+        "finish": "3 плафона",
+        "size": "3 × Ø 78 × 390 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8900/6",
+        "finish": "6 плафонов",
+        "size": "6 × Ø 78 × 390 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "19 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "ceiling-base",
+        "label": "Потолочное основание",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "brass",
+            "label": "Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brass.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          },
+          {
+            "id": "black-textile",
+            "label": "Black textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-textile.webp"
+          },
+          {
+            "id": "black-and-white-textile",
+            "label": "Black and white textile",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-and-white-textile.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "raim",
+    "model": "Raïm",
+    "type": "pendant",
+    "collection": "Raïm",
+    "image": "/catalog-brand-photos/united-alabaster/raim/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/raim/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/231e1ad46c.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/5614a3ac39.webp"
+    ],
+    "description": "За названием Raïm стоит образ виноградной грозди, но фабрика вытянула его в строгую вертикаль. Небольшие светящиеся сферы собраны на одной оси и похожи на последовательность световых бусин.",
+    "official": "https://www.unitedalabaster.com/en/raim/",
+    "variants": [
+      {
+        "sku": "20-8790/2",
+        "finish": "2 плафона",
+        "size": "2 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8790/3",
+        "finish": "3 плафона",
+        "size": "3 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "5 кг"
+          }
+        ]
+      },
+      {
+        "sku": "20-8790/4",
+        "finish": "4 плафона",
+        "size": "4 × Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "bx2",
+    "model": "BX2",
+    "type": "wall",
+    "collection": "BX2",
+    "image": "/catalog-brand-photos/united-alabaster/bx2/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/bx2/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/b30b89d5df.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/9a7e0d7702.webp"
+    ],
+    "description": "Квадрат и полусфера в BX2 дают два разных прочтения света: он может проявить плоскость основания или пройти через светящийся купол. У простой геометрии оказывается больше глубины, чем кажется на выключенной фотографии.",
+    "official": "https://www.unitedalabaster.com/en/bx2-wall-lamp/",
+    "variants": [
+      {
+        "sku": "10-8042",
+        "finish": "",
+        "size": "420 × 420 × 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Питание от сети",
+            "value": "120 или 230 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "10 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "5,8 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "capsa-ws",
+    "model": "Capsa WS",
+    "type": "wall",
+    "collection": "Capsa",
+    "image": "/catalog-brand-photos/united-alabaster/capsa-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/capsa-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/3a198c82be.webp"
+    ],
+    "description": "В настенной Capsa WS мрамор остаётся плотным и спокойным, пока над ним светится слой алебастра. Карлос Сальвадор строит бра на этой разнице: один камень удерживает композицию, другой раскрывает свет.",
+    "official": "https://www.unitedalabaster.com/en/capsa-ws-lamp/",
+    "variants": [
+      {
+        "sku": "10-8595",
+        "finish": "",
+        "size": "160 × 50 × 540 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Питание от сети",
+            "value": "230 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "8 Вт"
+          },
+          {
+            "name": "Материал основания",
+            "value": "Мрамор"
+          },
+          {
+            "name": "Вес",
+            "value": "3,5 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "black-marquina-marble",
+            "label": "Black Marquina Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-marquina-marble.webp"
+          },
+          {
+            "id": "white-travertine-marble",
+            "label": "White Travertine Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/white-travertine-marble.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/carlos-salvador",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "roller-ws",
+    "model": "Roller WS",
+    "type": "wall",
+    "collection": "Roller",
+    "image": "/catalog-brand-photos/united-alabaster/roller-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/roller-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/43e1f81597.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/6d2a2ad83b.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/75f887a3aa.webp"
+    ],
+    "description": "Ребристый алебастровый цилиндр Roller WS продолжает промышленную тему Жоана Казаньеса уже на стене. Свет проходит через бороздки, и у тонкой полосы появляется заметный рельеф.",
+    "official": "https://www.unitedalabaster.com/en/roller-2/",
+    "variants": [
+      {
+        "sku": "10-8670/60",
+        "finish": "",
+        "size": "Ø 100 × 600 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-8670/90",
+        "finish": "",
+        "size": "Ø 100 × 900 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "5 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes"
+  },
+  {
+    "id": "slim-ws",
+    "model": "Slim WS",
+    "type": "wall",
+    "collection": "Slim WS",
+    "image": "/catalog-brand-photos/united-alabaster/slim-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/slim-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/df7ea4fc5b.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/2874b00ce3.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/eea6c4f7d3.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/803b8c9310.webp"
+    ],
+    "description": "Slim WS оставляет на стене узкий след света. Один светильник почти растворяется в архитектуре, а ряд таких бра создаёт ритм, в котором различимый рисунок камня не повторяется.",
+    "official": "https://www.unitedalabaster.com/en/slim-ws/",
+    "variants": [
+      {
+        "sku": "10-9540/32",
+        "finish": "",
+        "size": "Ø 60 × 320 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Вес",
+            "value": "1 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9540/64",
+        "finish": "",
+        "size": "Ø 60 × 640 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9540/96",
+        "finish": "",
+        "size": "Ø 60 × 960 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "brass",
+            "label": "Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brass.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "saturn-cycle-ws",
+    "model": "Saturn Cycle WS",
+    "type": "wall",
+    "collection": "Saturn Cycle WS",
+    "image": "/catalog-brand-photos/united-alabaster/saturn-cycle-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/saturn-cycle-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/7891565912.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/121592f3b8.webp"
+    ],
+    "description": "Полированный диск возвращает свет алебастровой сферы отражением. От центра расходится второй, менее очевидный рисунок, и плоский настенный светильник кажется глубже своего корпуса.",
+    "official": "https://www.unitedalabaster.com/en/saturn-cycle-copia/",
+    "variants": [
+      {
+        "sku": "10-9770-1",
+        "finish": "",
+        "size": "Ø 200 мм, сфера Ø 120 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "2,5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "gold",
+            "label": "Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/gold.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "signature-ws",
+    "model": "Signature WS",
+    "type": "wall",
+    "collection": "Signature",
+    "image": "/catalog-brand-photos/united-alabaster/signature-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/signature-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/ea5018ab1c.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/0dea872536.webp"
+    ],
+    "description": "Настенная Signature превращает алебастровую линию в часть поверхности стены. Вместо отдельного яркого пятна взгляд замечает растянутое свечение и переход от светлого края к плотному рисунку камня.",
+    "official": "https://www.unitedalabaster.com/en/signature-ws-lamp/",
+    "variants": [
+      {
+        "sku": "10-8785",
+        "finish": "",
+        "size": "150 × 110 × 1380 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "45 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "12 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-8785/90",
+        "finish": "",
+        "size": "150 × 110 × 900 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Индекс цветопередачи",
+            "value": "CRI 90"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Мощность",
+            "value": "45 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "9 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "square-slim",
+    "model": "Square Slim",
+    "type": "wall",
+    "collection": "Square Slim",
+    "image": "/catalog-brand-photos/united-alabaster/square-slim/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/square-slim/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/6692cb5e2a.webp"
+    ],
+    "description": "В Square Slim свет собран в строгий прямоугольник. Он подчёркивает заданную архитектурой линию, но рисунок алебастра делает её живой: у каждого бра свой перепад прозрачности.",
+    "official": "https://www.unitedalabaster.com/en/square-slim-lamp/",
+    "variants": [
+      {
+        "sku": "10-9090/32",
+        "finish": "",
+        "size": "80 × 80 × 320 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "1 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9090/64",
+        "finish": "",
+        "size": "80 × 80 × 640 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9090/96",
+        "finish": "",
+        "size": "80 × 80 × 960 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "ad-geo",
+    "model": "AD GEO",
+    "type": "wall",
+    "collection": "AD GEO",
+    "image": "/catalog-brand-photos/united-alabaster/ad-geo/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/ad-geo/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/0040c72e25.webp"
+    ],
+    "description": "У AD Geo вертикальная геометрия подчёркивает слои алебастра. На просвет их ритм становится заметнее декоративных деталей, и светильник воспринимается как небольшой архитектурный фрагмент.",
+    "official": "https://www.unitedalabaster.com/en/ad-geo-lamp/",
+    "variants": [
+      {
+        "sku": "10-9671",
+        "finish": "",
+        "size": "150 × 90 × 700 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Управление DALI",
+            "value": "Комплектация по запросу"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "kavanagh-ws",
+    "model": "Kavanagh WS",
+    "type": "wall",
+    "collection": "Kavanagh WS",
+    "image": "/catalog-brand-photos/united-alabaster/kavanagh-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/kavanagh-ws/main.webp"
+    ],
+    "photos": [],
+    "description": "В настенной версии Kavanagh Жоан Казаньес сохранил ступенчатую геометрию ар-деко. Свет расходится в обе стороны и добавляет рельефа стене, а не только самому светильнику.",
+    "official": "https://www.unitedalabaster.com/en/kavanaghws-lamp/",
+    "variants": [
+      {
+        "sku": "10-8947",
+        "finish": "",
+        "size": "Ø 120 × 60 × 530 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "nuvol-ws",
+    "model": "Nuvol WS",
+    "type": "wall",
+    "collection": "Nuvol WS",
+    "image": "/catalog-brand-photos/united-alabaster/nuvol-ws/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/nuvol-ws/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/a6a7c584ae.webp"
+    ],
+    "description": "Два алебастровых диска перекрываются, как облака. На пересечении оттенок меняется, и привычная плоскость бра приобретает глубину за счёт света, а не декоративных деталей.",
+    "official": "https://www.unitedalabaster.com/en/lampara-nuvol-ws-aplique-de-pared-united-alabaster/",
+    "variants": [
+      {
+        "sku": "10-8777",
+        "finish": "",
+        "size": "Ø 330 + Ø 230 × 540 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "6 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "gold",
+            "label": "Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/gold.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "mirror-disc",
+    "model": "Mirror Disc",
+    "type": "wall",
+    "collection": "Mirror Disc",
+    "image": "/catalog-brand-photos/united-alabaster/mirror-disc/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/mirror-disc/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/0cc95d6bbb.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/791b9fab56.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/52d494f5eb.webp"
+    ],
+    "description": "В Mirror Disc Жоан Казаньес сводит вместе волнистый алебастр и отражающие поверхности. Прямой и отражённый свет меняют картину при движении вдоль стены; в разных версиях это ощущение зависит от состава дисков.",
+    "official": "https://www.unitedalabaster.com/en/mirror-disc/",
+    "variants": [
+      {
+        "sku": "10-9570/48",
+        "finish": "",
+        "size": "Ø 480 × 55 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9570/64",
+        "finish": "",
+        "size": "Ø 640 × 55 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      },
+      {
+        "sku": "10-9570/80",
+        "finish": "",
+        "size": "Ø 800 × 55 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Вес",
+            "value": "13 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          },
+          {
+            "id": "mirror",
+            "label": "Mirror",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/mirror.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "ad-1930",
+    "model": "AD 1930",
+    "type": "wall",
+    "collection": "AD",
+    "image": "/catalog-brand-photos/united-alabaster/ad-1930/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/ad-1930/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/7687c07809.webp"
+    ],
+    "description": "AD 1930 держится на вытянутой пропорции, знакомой по ар-деко. Когда свет проходит через камень, полосы и прожилки заменяют орнамент: рисунок уже есть в материале.",
+    "official": "https://www.unitedalabaster.com/en/ad-1930/",
+    "variants": [
+      {
+        "sku": "10-9670",
+        "finish": "",
+        "size": "150 × 90 × 700 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "10 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "7 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "matt-black",
+            "label": "Matt Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black.webp"
+          },
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp"
+          },
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "boutton",
+    "model": "Boutton",
+    "type": "wall",
+    "collection": "Boutton",
+    "image": "/catalog-brand-photos/united-alabaster/boutton/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/boutton/main.webp"
+    ],
+    "photos": [],
+    "description": "Круглый Boutton напоминает крупную пуговицу: в середине виден металлический диск, вокруг него мягко светится алебастр. Жоан Казаньес сделал даже узел крепления частью рисунка.",
+    "official": "https://www.unitedalabaster.com/en/button/",
+    "variants": [
+      {
+        "sku": "10-8080",
+        "finish": "",
+        "size": "400 × 80 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "2700 или 3000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Питание от сети",
+            "value": "120 или 230 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "20 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "5 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "dark-bronze",
+            "label": "Dark Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/dark-bronze.webp"
+          },
+          {
+            "id": "matt-black-ral-9005",
+            "label": "Matt black RAL 9005",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-black-ral-9005.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "wireless-cala",
+    "model": "Wireless Cala",
+    "type": "table",
+    "collection": "Cala",
+    "image": "/catalog-brand-photos/united-alabaster/wireless-cala/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/wireless-cala/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/f103e7958c.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/58a881b9ea.webp"
+    ],
+    "description": "Карлос Сальвадор придал настольной Cala форму камня, обточенного водой. Её можно поставить двумя способами: меняется направление свечения, но остаётся ощущение тёплого света, запертого внутри породы.",
+    "official": "https://www.unitedalabaster.com/en/wirelesscala-lamp/",
+    "variants": [
+      {
+        "sku": "50-8850",
+        "finish": "",
+        "size": "Ø 220 × 200 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/carlos-salvador",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "roller-floor",
+    "model": "Roller Floor",
+    "type": "floor",
+    "collection": "Roller",
+    "image": "/catalog-brand-photos/united-alabaster/roller-floor/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/roller-floor/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/2db0062aef.webp"
+    ],
+    "description": "В напольном Roller промышленный мотив Жоана Казаньеса поднялся в вертикаль. Свет скользит вдоль рифлёного алебастра, и на его поверхности проступает рисунок, который гладкий цилиндр скрыл бы.",
+    "official": "https://www.unitedalabaster.com/en/roller-floor-lamp/",
+    "variants": [
+      {
+        "sku": "50-8670",
+        "finish": "",
+        "size": "Ø 350 × 1150 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "6000 К"
+          },
+          {
+            "name": "Диммирование",
+            "value": "1–10 В"
+          },
+          {
+            "name": "Мощность",
+            "value": "25 Вт"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-nickel",
+            "label": "Satin Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-nickel.webp"
+          },
+          {
+            "id": "satin-gold-brass",
+            "label": "Satin Gold/Brass",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold-brass.webp"
+          },
+          {
+            "id": "satin-bronze",
+            "label": "Satin Bronze",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-bronze.webp"
+          }
+        ]
+      },
+      {
+        "id": "cable",
+        "label": "Кабель",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black.webp"
+          }
+        ]
+      }
+    ],
+    "designerProfile": "/catalog/brands/united-alabaster/designers/joan-casanyes",
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "wireless-moon",
+    "model": "Wireless Moon",
+    "type": "table",
+    "collection": "Moon",
+    "image": "/catalog-brand-photos/united-alabaster/wireless-moon/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/wireless-moon/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/baf8a35103.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/4ca0900bcc.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/94a6c25915.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/63047f8296.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/fd33aa8dfe.webp"
+    ],
+    "description": "У Wireless Moon можно рассмотреть алебастр почти так же близко, как гладкий камень в руке. Фигуру дополняет собственное свечение, и прожилки напоминают сменяющие друг друга тени на лунной поверхности.",
+    "official": "https://www.unitedalabaster.com/en/moon-wireless/",
+    "variants": [
+      {
+        "sku": "50-7000/18",
+        "finish": "",
+        "size": "Ø 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Световой поток",
+            "value": "290 лм"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      },
+      {
+        "sku": "50-7000/24",
+        "finish": "",
+        "size": "Ø 240 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Световой поток",
+            "value": "290 лм"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "4 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "wireless-glans",
+    "model": "Wireless Glans",
+    "type": "table",
+    "collection": "Glans",
+    "image": "/catalog-brand-photos/united-alabaster/wireless-glans/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/wireless-glans/main.webp",
+      "/catalog-brand-photos/united-alabaster/wireless-glans/finish-2.webp",
+      "/catalog-brand-photos/united-alabaster/wireless-glans/finish-3.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/4cda91628d.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/79f890b9b3.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/bf50eb30b6.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/24e3b156ff.webp"
+    ],
+    "description": "В переносном Glans Жоан Казаньес сохранил очертание жёлудя, знакомое по подвесной серии. Металлическое кольцо задаёт чёткий контур, а через овальный алебастр свет проходит мягко, с заметным рисунком камня.",
+    "official": "https://www.unitedalabaster.com/en/wirelessglans/",
+    "variants": [
+      {
+        "sku": "50-7030",
+        "finish": "",
+        "size": "Ø 125 × 290 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Световой поток",
+            "value": "290 лм"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "2 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "satin-gold",
+            "label": "Satin Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/satin-gold.webp",
+            "productImage": "/catalog-brand-photos/united-alabaster/wireless-glans/finish-2.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp",
+            "productImage": "/catalog-brand-photos/united-alabaster/wireless-glans/main.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp",
+            "productImage": "/catalog-brand-photos/united-alabaster/wireless-glans/finish-3.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "wireless-oval",
+    "model": "Wireless Oval",
+    "type": "table",
+    "collection": "Oval",
+    "image": "/catalog-brand-photos/united-alabaster/wireless-oval/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/wireless-oval/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/dea23ea697.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/fec10fd5fd.webp"
+    ],
+    "description": "У Wireless Oval нет видимого шнура, который спорил бы с силуэтом. В компактном овале главным остаётся не техника, а свет, который постепенно переходит от тонких прозрачных прожилок к более плотному камню.",
+    "official": "https://www.unitedalabaster.com/en/oval-wireless/",
+    "variants": [
+      {
+        "sku": "50-7010/18",
+        "finish": "",
+        "size": "Ø 180 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Световой поток",
+            "value": "290 лм"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "1,5 кг"
+          }
+        ]
+      },
+      {
+        "sku": "50-7010/28",
+        "finish": "",
+        "size": "Ø 280 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Степень защиты",
+            "value": "IP44"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Световой поток",
+            "value": "290 лм"
+          },
+          {
+            "name": "Питание",
+            "value": "Встроенный аккумулятор, 5200 мА·ч"
+          },
+          {
+            "name": "Мощность",
+            "value": "3 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "3 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "matt-white",
+            "label": "Matt White",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/matt-white.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "reflex-table",
+    "model": "Reflex Table",
+    "type": "table",
+    "collection": "Reflex",
+    "image": "/catalog-brand-photos/united-alabaster/reflex-table/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/reflex-table/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/6d8b5fa6b9.webp"
+    ],
+    "description": "На столе Reflex можно увидеть и светящийся алебастр, и его отражение в металлическом диске. Тёмное основание из Marquina удерживает этот световой дуэт и подчёркивает прозрачность каменной формы.",
+    "official": "https://www.unitedalabaster.com/en/reflex/",
+    "variants": [
+      {
+        "sku": "50-9586",
+        "finish": "",
+        "size": "180 × 710 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3,5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "8 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "brown-sarral-alabaster",
+            "label": "Brown Sarral Alabaster",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brown-sarral-alabaster.webp"
+          },
+          {
+            "id": "black-marquina-marble",
+            "label": "Black Marquina Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-marquina-marble.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "gold",
+            "label": "Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/gold.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  },
+  {
+    "id": "reflex-floor",
+    "model": "Reflex Floor",
+    "type": "floor",
+    "collection": "Reflex",
+    "image": "/catalog-brand-photos/united-alabaster/reflex-floor/main.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/united-alabaster/reflex-floor/main.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/united-alabaster/interiors/6d8b5fa6b9.webp",
+      "/catalog-brand-photos/united-alabaster/interiors/bccac6f9d3.webp"
+    ],
+    "description": "В напольном Reflex светящийся овал поднят над тёмным каменным основанием. Металлический диск повторяет овал отражением, поэтому композиция меняется вместе с точкой, с которой на неё смотрят.",
+    "official": "https://www.unitedalabaster.com/en/reflex/",
+    "variants": [
+      {
+        "sku": "50-9585",
+        "finish": "",
+        "size": "280 × 1840 мм",
+        "light": "",
+        "specs": [
+          {
+            "name": "Материал",
+            "value": "Натуральный алебастр White Gelsa"
+          },
+          {
+            "name": "Цветовая температура",
+            "value": "3000 К"
+          },
+          {
+            "name": "Мощность",
+            "value": "3,5 Вт"
+          },
+          {
+            "name": "Вес",
+            "value": "15 кг"
+          }
+        ]
+      }
+    ],
+    "finishGroups": [
+      {
+        "id": "base",
+        "label": "Основание",
+        "options": [
+          {
+            "id": "brown-sarral-alabaster",
+            "label": "Brown Sarral Alabaster",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/brown-sarral-alabaster.webp"
+          },
+          {
+            "id": "black-marquina-marble",
+            "label": "Black Marquina Marble",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-marquina-marble.webp"
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "label": "Корпус",
+        "options": [
+          {
+            "id": "gold",
+            "label": "Gold",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/gold.webp"
+          },
+          {
+            "id": "black-nickel",
+            "label": "Black Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/black-nickel.webp"
+          },
+          {
+            "id": "nickel",
+            "label": "Nickel",
+            "image": "/catalog-brand-photos/united-alabaster/finishes/nickel.webp"
+          }
+        ]
+      }
+    ],
+    "descriptionNote": "Рисунок прожилок и прозрачность алебастра различаются от изделия к изделию."
+  }
+]

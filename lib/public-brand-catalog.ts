@@ -7,6 +7,7 @@ import { applyFugaCatalogPrices } from "./fuga-catalog-price";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups";
 import { lumenProductTypes } from "./lumen-center-catalog";
 import { lumenProduct } from "./lumen-center-source";
+import { unitedAlabasterProduct } from "./united-alabaster-source";
 import { laudarteProduct } from "./laudarte-source";
 import { publicProductCollection } from "./public-product-collection";
 
@@ -33,6 +34,7 @@ export type BrandCard = {
   name: string;
   image: string;
   available: boolean;
+  hideStock?: boolean;
   type: string;
   dimensions: string;
   article: string;
@@ -49,7 +51,7 @@ const brandData = cache(async (slug: string) => {
 });
 
 function brandTypes(items: FurnitureCatalogProduct[]) {
-  if (items[0]?.source === "lumen-center" || items[0]?.source === "laudarte") {
+  if (items[0]?.source === "lumen-center" || items[0]?.source === "laudarte" || items[0]?.source === "united-alabaster") {
     const available = new Set(items.map(item => item.subtype));
     return Object.entries(lumenProductTypes).filter(([, entry]) => available.has(entry.label))
       .map(([type, { label: name }]) => ({ type: `light-${type}`, name }))
@@ -66,7 +68,8 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
   return items.filter(product => {
     if (stock && !product.available) return false;
     const local = product.source === "lumen-center" ? lumenProduct(product.sourceId)
-      : product.source === "laudarte" ? laudarteProduct(product.sourceId) : undefined;
+      : product.source === "laudarte" ? laudarteProduct(product.sourceId)
+      : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined;
     if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || "")))) return false;
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? [])].join(" "));
     return terms.every(term => searchable.includes(term));
@@ -95,7 +98,8 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     name: product.name,
     image: product.image,
     available: product.available,
-    type: product.source === "lumen-center" || product.source === "laudarte" ? product.subtype : publicProductType(product)?.name || "",
+    hideStock: product.source === "united-alabaster" || undefined,
+    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,
     price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",

@@ -14,7 +14,7 @@ export function isLaudarteCatalogImage(source: string) {
   return /^\/catalog-brand-photos\/laudarte\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(source);
 }
 
-export function laudarteFinishes(product: LaudarteProduct, value: string) {
+export function laudarteFinishes(product: Pick<LaudarteProduct, "finishGroups">, value: string) {
   const selections = new Map(new URLSearchParams(value.slice(0, 2000)));
   const selected = (product.finishGroups ?? []).flatMap(group => {
     const option = group.options.find(item => item.id === selections.get(group.id));

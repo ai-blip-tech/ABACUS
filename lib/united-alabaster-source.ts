@@ -1,0 +1,58 @@
+import "server-only";
+import { readFile } from "node:fs/promises";
+import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
+import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
+import { lightingFurnitureProduct } from "./lumen-center-catalog.ts";
+import { unitedAlabasterCatalogEnabled, type UnitedAlabasterProduct } from "./united-alabaster-catalog.ts";
+import publicProducts from "./united-alabaster-products.json" with { type: "json" };
+
+const products = publicProducts as UnitedAlabasterProduct[];
+const byId = new Map(products.map(product => [product.id, product]));
+let priceFile: Promise<Record<string, unknown>> | undefined;
+
+export function unitedAlabasterProduct(id: string) {
+  return unitedAlabasterCatalogEnabled() ? byId.get(id) : undefined;
+}
+
+export function unitedAlabasterHasDesignWorks(href: string) {
+  return unitedAlabasterCatalogEnabled() && products.some(product => product.designerProfile === href);
+}
+
+function readPrices(): Promise<Record<string, unknown>> {
+  if (!unitedAlabasterCatalogEnabled()) return Promise.resolve({});
+  const secret = process.env.ROOM_DESIGN_UNITED_ALABASTER_PRICES;
+  const previewFile = process.env.NODE_ENV === "development" ? process.env.ROOM_DESIGN_UNITED_ALABASTER_PRICE_FILE : undefined;
+  const input = () => secret
+    ? Promise.resolve(Buffer.from(secret, "base64").toString("utf8"))
+    : previewFile ? readFile(previewFile, "utf8") : Promise.resolve("{}");
+  return priceFile ??= input().then(text => {
+    const data: unknown = JSON.parse(text);
+    return data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : {};
+  }).catch(() => {
+    priceFile = undefined;
+    return {};
+  });
+}
+
+function priceInRubles(cents: unknown, rate?: number) {
+  return typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
+    ? rublesWithCurrencyMarkup(cents, rate, 2) : 0;
+}
+
+export async function unitedAlabasterRetailQuote(sku: string) {
+  const [prices, { quote, stale }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
+  return { rubles: priceInRubles(prices[sku], quote?.rublesPerEuro), effectiveDate: quote?.effectiveDate, stale };
+}
+
+export async function loadUnitedAlabasterCatalog() {
+  if (!unitedAlabasterCatalogEnabled()) return [];
+  const [prices, { quote }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
+  return products.map(item => lightingFurnitureProduct(item, priceInRubles(prices[item.variants[0].sku], quote?.rublesPerEuro), "united-alabaster", "United Alabaster"));
+}
+
+export async function loadUnitedAlabasterCatalogProduct(id: string) {
+  const item = unitedAlabasterProduct(id);
+  if (!item) return null;
+  const { rubles } = await unitedAlabasterRetailQuote(item.variants[0].sku);
+  return lightingFurnitureProduct(item, rubles, "united-alabaster", "United Alabaster");
+}

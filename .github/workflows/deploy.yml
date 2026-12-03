@@ -34,11 +34,12 @@ jobs:
           ROOM_DESIGN_FUGA_PRICE_DATA: ${{ secrets.ROOM_DESIGN_FUGA_PRICE_DATA }}
           ROOM_DESIGN_LUMEN_CENTER_PRICES: ${{ secrets.ROOM_DESIGN_LUMEN_CENTER_PRICES }}
           ROOM_DESIGN_LAUDARTE_PRICES: ${{ secrets.ROOM_DESIGN_LAUDARTE_PRICES }}
+          ROOM_DESIGN_UNITED_ALABASTER_PRICES: ${{ secrets.ROOM_DESIGN_UNITED_ALABASTER_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES
+          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES
           command_timeout: 18m
           script: |
             set -eu
@@ -250,9 +251,9 @@ jobs:
             fi
             echo "27c48be5a5e155f0507a49270767ec28b221929621e1fe5ead5dcc485458e836  $converter_dir/dwg2dxf.bin" | sha256sum -c -
             git show "$release_sha:scripts/cad/dwg2dxf-linux-wrapper.sh" | cmp - "$converter_dir/dwg2dxf"
-            python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" <<'PY'
+            python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" "$release_sha" <<'PY'
             from pathlib import Path
-            import base64, json, os, re, sys
+            import base64, json, os, re, subprocess, sys
 
             path = Path(sys.argv[1])
             private_model = os.environ.get("ROOM_DESIGN_MEASURE_AI_MODEL", "").strip()
@@ -292,6 +293,23 @@ jobs:
                     raise ValueError
             except ValueError:
                 raise SystemExit("Missing or invalid private Laudarte price data") from None
+            united_alabaster_price_data = os.environ.get("ROOM_DESIGN_UNITED_ALABASTER_PRICES", "").strip()
+            try:
+                united_alabaster_prices = json.loads(base64.b64decode(united_alabaster_price_data, validate=True))
+                if not isinstance(united_alabaster_prices, dict) or not united_alabaster_prices or any(
+                    not re.fullmatch(r"[A-Za-z0-9/.-]{1,96}", sku) or type(price) is not int or price <= 0
+                    for sku, price in united_alabaster_prices.items()
+                ):
+                    raise ValueError
+            except ValueError:
+                raise SystemExit("Missing or invalid private United Alabaster price data") from None
+            united_alabaster_catalog = json.loads(subprocess.check_output([
+                "git", "show", f"{sys.argv[4]}:lib/united-alabaster-products.json"
+            ]))
+            united_alabaster_skus = {variant["sku"] for item in united_alabaster_catalog for variant in item["variants"]}
+            if set(united_alabaster_prices) != united_alabaster_skus:
+                raise SystemExit("United Alabaster private prices do not match catalog SKUs")
+            print("UNITED_ALABASTER_PRIVATE_PRICES=verified")
             updates = {
                 "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
                 "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -301,6 +319,8 @@ jobs:
                 "ROOM_DESIGN_LUMEN_CENTER_PRICES": lumen_price_data,
                 "ROOM_DESIGN_LAUDARTE_ENABLED": "1",
                 "ROOM_DESIGN_LAUDARTE_PRICES": laudarte_price_data,
+                "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
+                "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
                 "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
                 "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
                 "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",

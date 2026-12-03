@@ -3,13 +3,15 @@ import {loadSurfaceCatalog} from './surface-catalog.ts';
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog.ts";
 import { loadLightingCatalog, type LightingProduct, type LightingProductType } from "./lighting-catalog.ts";
 import { isLumenCatalogImage } from "./lumen-center-catalog.ts";
+import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog.ts";
 import { isLaudarteCatalogImage } from "./laudarte-catalog.ts";
 
 export type StudioCatalogProduct = Omit<FurnitureCatalogProduct,"source"> & {source:FurnitureCatalogProduct["source"]|"gomoon"};
 export const lightingSubtypeLabels:Record<LightingProductType,string> = {track:"Треки",track_fixture:"Трековые светильники",fixture:"Светильники",power:"Источники питания",accessory:"Комплектующие"};
 
 export function catalogProductHasPhoto(product:{image:string}) {
-  if (isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)) return true;
+  if (isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
+    || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))) return true;
   try {const url=new URL(product.image.trim());return url.protocol==="https:"||url.protocol==="http:";}
   catch {return false;}
 }

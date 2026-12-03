@@ -1,7 +1,8 @@
 import { loadLumenCenterCatalog } from "./lumen-center-source.ts";
+import { loadUnitedAlabasterCatalog } from "./united-alabaster-source.ts";
 import { loadLaudarteCatalog } from "./laudarte-source.ts";
 
-export type FurnitureCatalogSource = "norrmobler" | "leve-home" | "lumen-center" | "laudarte";
+export type FurnitureCatalogSource = "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster";
 
 type Category = { id: string; parentId: string; name: string };
 
@@ -98,12 +99,13 @@ async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[nu
 }
 
 export async function loadFurnitureCatalog() {
-  const [results, lumen, laudarte] = await Promise.all([
+  const [results, lumen, laudarte, unitedAlabaster] = await Promise.all([
     Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(loadFurnitureSource)),
     loadLumenCenterCatalog(),
     loadLaudarteCatalog(),
+    loadUnitedAlabasterCatalog(),
   ]);
-  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte];
+  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte, ...unitedAlabaster];
   if (!products.length) throw new Error("No furniture feeds are available");
   const unavailableSources: FurnitureCatalogSource[] = results.flatMap((result, index) => result.status === "rejected" ? [FURNITURE_CATALOG_SOURCES[index].id] : []);
   return { products, unavailableSources };

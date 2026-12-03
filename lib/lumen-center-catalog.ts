@@ -19,6 +19,7 @@ export type LumenSelection = {
   sku: string;
   article?: string;
   image?: string;
+  datasheet?: string;
   dimensionsMm?: { width: number | null; depth: number | null; height: number | null };
   finish: string;
   size: string;
@@ -67,7 +68,7 @@ export function lumenFurnitureProduct(item: LumenProduct, price: number): Furnit
   return lightingFurnitureProduct(item, price, "lumen-center", "Lumen Center");
 }
 
-export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "lumen-center" | "laudarte", brand: string): FurnitureCatalogProduct {
+export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "lumen-center" | "laudarte" | "united-alabaster", brand: string): FurnitureCatalogProduct {
   const base = item.variants[0];
   const dims = base.dimensionsMm;
   return {
@@ -88,7 +89,7 @@ export function lightingFurnitureProduct(item: LumenProduct, price: number, sour
     category: "Освещение",
     subtype: lumenProductTypes[item.type].label,
     color: base.finish,
-    material: source === "laudarte" ? base.specs.find(spec => spec.name === "Материал")?.value ?? "" : "",
+    material: source !== "lumen-center" ? base.specs.find(spec => spec.name === "Материал")?.value ?? "" : "",
     widthMm: dims?.width ?? null,
     depthMm: dims?.depth ?? null,
     heightMm: dims?.height ?? null,

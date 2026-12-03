@@ -144,5 +144,26 @@ const memoryPhoto = await request("/catalog-brand-photos/laudarte/memory/main.we
 assert.equal(memoryPhoto.status, 200, "Laudarte product image");
 assert.match(memoryPhoto.headers.get("content-type") || "", /^image\/webp/i);
 
+const unitedBrand = "/catalog/brands/united-alabaster";
+const unitedProduct = "/catalog/products/united-alabaster/";
+await page("/catalog/brands", `href="${unitedBrand}"`);
+assert.equal(cardIds(await page(unitedBrand, "United Alabaster", "Показать ещё")).length, 9);
+await page(`${unitedBrand}?tab=about`, "Свет, который рисует камень", "С 1969 года");
+await page(`${unitedBrand}?type=light-wall`, "<strong>13</strong> из 51");
+const glans = await page(`${unitedProduct}wireless-glans`, "50-7030", "Заказать", "Примерить в интерьере", "Запросить");
+assert.ok(retailPrice(glans, "United Alabaster") > 0);
+const roller = await page(`${unitedProduct}roller-vertical?variant=20-8675%2F90&finishes=ceiling-base%3Dmatt-black-ral-9005`,
+  "20-8675/90", "Matt black RAL 9005", "Цена выбранной отделки уточняется по заявке.", "finish-2.webp");
+assert.ok(roller.includes("Цена по запросу"));
+const halo = await page(`${unitedProduct}halo-with-pipe?variant=20-8930%2F76`, "20-8930/76", "UA_HaloWithPipe_76.pdf");
+assert.ok(retailPrice(halo, "United Alabaster") > 0);
+await page(`${unitedProduct}moon`, "UA_Moon.pdf");
+const carlos = `${unitedBrand}/designers/carlos-salvador`;
+await page(`${unitedProduct}capsa-ws`, carlos, "Карлос Сальвадор");
+await page(carlos, `${unitedProduct}capsa-ws`);
+assert.equal((await request(`${unitedProduct}polygonal-desk`)).status, 404, "United Alabaster project item");
+await page("/sitemap.xml", `https://roomdesign.com.ru${unitedBrand}`, `https://roomdesign.com.ru${unitedProduct}wireless-glans`);
+console.log("UNITED_ALABASTER_RELEASE_SMOKE=PASSED");
+
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");
 console.log("PUBLIC_CATALOG_RELEASE_SMOKE=PASSED");

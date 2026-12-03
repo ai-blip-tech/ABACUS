@@ -52,6 +52,9 @@
   height: 100%;
   transform: scale(1.112);
 }
+.brand-hero--profile .brand-identity--logo-title .brand-identity-logo img {
+  transform: translateY(-14.4%) scale(1.112);
+}
 .brand-identity-copy h1 {
   max-width: 7.5em;
   font: 400 clamp(17px, 2.65vw, 34px)/1.2 var(--font-manrope), Arial, sans-serif;
@@ -65,6 +68,7 @@
   letter-spacing: .035em;
   text-transform: uppercase;
 }
+.brand-identity-copy h1.sr-only + p { margin-top: 0; }
 .brand-identity-copy p span { display: block; }
 .brand-hero-text > p { max-width: 320px; margin-top: 18px; color: var(--brand-muted); font-size: 12px; line-height: 1.7; }
 .brand-hero-cta,

@@ -20,7 +20,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
       <Link className="brand-product-image" href={href} prefetch={false}>
         {product.image ? <img src={product.image} alt={product.name} loading="lazy" /> : <span>{product.name}</span>}
       </Link>
-      <p className={`brand-stock ${product.available ? "brand-in-stock" : ""}`}>{product.available ? "В наличии" : "Под заказ"}</p>
+      {!product.hideStock && <p className={`brand-stock ${product.available ? "brand-in-stock" : ""}`}>{product.available ? "В наличии" : "Под заказ"}</p>}
       {product.type && <p className="brand-product-category">{product.type}</p>}
       <h3><Link href={href} prefetch={false}>{product.name}</Link></h3>
       {product.dimensions && <p className="brand-product-dimensions">{product.dimensions}</p>}
