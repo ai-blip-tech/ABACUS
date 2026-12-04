@@ -20,8 +20,8 @@ import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-spe
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,useCabinetEuroRate} from './cabinet-currency';
 import {tableMetalMaterial} from './table-metal-finish';
-import {fixedDiningTable,fixedDiningTables,isSixMmTableCeramic,mushroomTable,oklahomaHeightMm,oklahomaVariants,
- tableRetailPrice,type FixedDiningModel,type TableModel} from './table-pricing';
+import {fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isFixedCoffeeModel,isSixMmTableCeramic,mushroomTable,
+ oklahomaHeightMm,oklahomaVariants,tableRetailPrice,type FixedCoffeeModel,type FixedDiningModel,type TableModel} from './table-pricing';
 import {tableSpecificationDetails} from './table-specification';
 import {fixedTableDepthMm,fixedTableShapes,tabletopOutline,type FixedTableShape} from './tabletop-shapes';
 import './table-configurator.css';
@@ -32,7 +32,10 @@ const tables={
   ...(Object.keys(fixedDiningTables) as FixedDiningModel[]).filter(id=>id!=='crescend')
    .map(id=>({id,name:fixedDiningTables[id].name+' Dining Table'})),
  ],
- coffee_table:[{id:'mushroom',name:'Mushroom Side Table'},{id:'oklahoma',name:'Oklahoma Coffee Table'},{id:'neo',name:'Neo Side Table'}],
+ coffee_table:[
+  {id:'mushroom',name:'Mushroom Side Table'},{id:'oklahoma',name:'Oklahoma Coffee Table'},{id:'neo',name:'Neo Side Table'},
+  ...(Object.keys(fixedCoffeeTables) as FixedCoffeeModel[]).map(id=>({id,name:fixedCoffeeTables[id].name})),
+ ],
 } satisfies Record<TableConfiguratorKind,{id:TableModel;name:string}[]>;
 const panels=[['models','Модели'],['top','Столешница'],['support','Опора']] as const;
 type Panel=typeof panels[number][0];
@@ -68,7 +71,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
  }catch{return fallback;}
 }
 
-const modelVersions:Partial<Record<TableModel,number>>={monaco:5,oklahoma:2,mushroom:2,neo:3};
+const modelVersions:Partial<Record<TableModel,number>>={monaco:5,oklahoma:3,mushroom:2,neo:3,boomerang:2,stripe:2,lama:2};
 
 function loadModel(id:TableModel,shape?:FixedTableShape) {
  const version=modelVersions[id];
@@ -278,10 +281,12 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const source=loadedModel?.asset===modelAsset?loadedModel.group:undefined;
  const sizeValue=diameterMm??widthMm;
  const sizeRange=dining?.width??monacoDiameter;
+ const coffee=isFixedCoffeeModel(draft.model)?fixedCoffeeTables[draft.model]:undefined;
  const bounds=useMemo(()=>source&&new Box3().setFromObject(source,true).getSize(new Vector3()),[source]);
  const dimensions:[number,number,number]|undefined=bounds&&[
-  sizeValue===undefined?bounds.x:sizeValue/1000,isMushroom?mushroomTable.heightMm/1000:isOklahoma?oklahomaHeightMm/1000:bounds.y,
-  diameterMm!==undefined?diameterMm/1000:dining?fixedTableDepthMm/1000:bounds.z,
+  sizeValue===undefined?(coffee?coffee.widthMm/1000:bounds.x):sizeValue/1000,
+  isMushroom?mushroomTable.heightMm/1000:isOklahoma?oklahomaHeightMm/1000:coffee?coffee.heightMm/1000:bounds.y,
+  diameterMm!==undefined?diameterMm/1000:dining?fixedTableDepthMm/1000:coffee?coffee.depthMm/1000:bounds.z,
  ];
  useEffect(()=>{
   const element=dialog.current;
@@ -406,6 +411,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
          onChange={value=>update({oklahomaDiameterMm:Number(value)})}/>
        </div>:isMushroom?<div className="rd-cabinet-finish-field">
         <span>Диаметр столешницы</span><strong>{mushroomTable.diameterMm} мм · {mushroomTable.article}</strong>
+       </div>:coffee?<div className="rd-cabinet-finish-field">
+        <span>Размер столешницы</span><strong>{coffee.widthMm} × {coffee.depthMm} мм · {coffee.article}</strong>
        </div>:sizeValue!==undefined&&<div className="rd-table-size">
         <div className="rd-table-size-label"><label htmlFor={sizeId}>{dining?'Ширина столешницы':'Диаметр столешницы'}</label><strong>{sizeValue} мм</strong></div>
         <input id={sizeId} type="range" min={sizeRange.min} max={sizeRange.max} step={sizeRange.step}

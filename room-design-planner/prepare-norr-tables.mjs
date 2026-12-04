@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import JSZip from 'jszip';
-import {Box3,BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshPhysicalMaterial,MeshStandardMaterial,Texture,Vector3} from 'three';
+import {Box3,BufferGeometry,Float32BufferAttribute,Group,Matrix4,Mesh,MeshPhysicalMaterial,MeshStandardMaterial,Texture,Vector3} from 'three';
 import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -24,6 +24,15 @@ const tables=[
  ['mushroom','Mushroom','base/base1.fbx','models/table.fbx'],
  ['oklahoma','Oklahoma','base/base1.fbx','models/table.fbx'],
  ['neo','Neo','base/base.fbx','models/neo.fbx'],
+ ['ct-set1-bmr-a','CT-SET1-BMR-A','base/base.fbx','model/model.fbx'],
+ ['ct-set1-bmr-b','CT-SET1-BMR-B','base/base.fbx','model/model.fbx'],
+ ['ct-set2-bmr-b','CT-SET2-BMR-B','base/base.fbx','model/model.fbx'],
+ ['ctr-120g','CTR-120G','base/base.fbx','models/models.fbx',true],
+ ['cts-65g','CTS-65G','base/base.fbx','model/model.fbx'],
+ ['cts-100g','CTS-100G','base/base.fbx','model/model.fbx'],
+ ['kl-42','KL-42','base/base.fbx','models/models.fbx'],
+ ['maxi-triple-a','MAXI TRIPLE-A','base/base.fbx','model/model.fbx',true],
+ ['maxi-triple-b','MAXI TRIPLE-B','base/base.fbx','models/model.fbx',true],
 ];
 // Shapes are matched to the factory silhouettes in the fixed-table price list.
 const sharedRectangle='Cover_gate/models/table.fbx';
@@ -32,6 +41,7 @@ const fixedTables=[
  ['arcus','Arcus','base/Arcus_base.fbx',{R:sharedRectangle,BR:'models/Arcus.fbx',SR:'models/3.fbx'}],
  ['boomerang','Boomerang','base/base1.fbx',{R:'models/1.fbx',BR:'models/boomerang_table.fbx',SR:'models/3.fbx',E:'models/4.fbx'}],
  ['cover-gate','Cover_gate','base/base.fbx',{R:'models/table.fbx'}],
+ ['lama','Lama','base/lama.fbx',{R:sharedRectangle,BR:'models/2.fbx',SR:'models/lama.fbx'}],
  ['pillar','pillar_aluminium','base/pillar.fbx',{R:'model/pillar.fbx'}],
  ['portal','portal_aluminium','base/base.fbx',{R:'table/table.fbx'}],
  ['pose','Pose','base/_base.fbx',{R:'models/Pose.fbx',BR:'models/2.fbx',SR:'models/3.fbx'}],
@@ -199,8 +209,16 @@ async function exportTable(id,directory,base,top,shape){
  console.log(`${asset}: ${bounds.toArray().map(value=>Math.round(value*1000)).join(' × ')} mm`);
 }
 
-for(const [id,directory,baseFile,topFile] of tables){
+for(const [id,directory,baseFile,topFile,quarterTurn] of tables){
  const [base,top]=await Promise.all([readPart(`${directory}/${baseFile}`),readPart(`${directory}/${topFile}`)]);
+ if(quarterTurn){
+  // Orient the supplied pair with the catalogue length along the configurator's X axis.
+  const rotation=new Matrix4().makeRotationY(Math.PI/2);
+  for(const part of [base,top]){
+   part.applyMatrix4(rotation);
+   part.updateMatrixWorld(true);
+  }
+ }
  await exportTable(id,directory,base,top);
 }
 for(const [id,directory,baseFile,variants] of fixedTables){

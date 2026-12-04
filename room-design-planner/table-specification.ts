@@ -2,7 +2,7 @@ import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
 import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
-import {mushroomTable,neoArticle,oklahomaVariants,tableSupports,type TableModel} from './table-pricing';
+import {fixedCoffeeTables,isFixedCoffeeModel,mushroomTable,neoArticle,oklahomaVariants,tableSupports,type TableModel} from './table-pricing';
 
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample,glassFinish:'gloss'|'matte',metal:CabinetSample,hasPrice:boolean):NonNullable<CabinetSpecification['table']>{
@@ -20,6 +20,11 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
   const article=model==='mushroom'?mushroomTable.article:oklahomaVariants.find(variant=>variant.diameterMm===size.width)?.article;
   const factoryCode=article&&decor?`${article}-${decor}-${metal.id}`:undefined;
   return {article,shape:{code:'C',label:'Circular'},factoryCode,finishes};
+ }
+ if(isFixedCoffeeModel(model)){
+  const {article,widthMm,depthMm}=fixedCoffeeTables[model];
+  const shape=widthMm===depthMm?{code:'S',label:'Square'}:{code:'R',label:'Rectangular'};
+  return {article,shape,finishes};
  }
  const {name:supportName,article}=tableSupports[model];
  const shape=model==='monaco'?{code:'C',label:'Circular'}:{
