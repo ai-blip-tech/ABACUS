@@ -3,9 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { EditorialCollectionSection } from "@/lib/editorial-catalog-collections";
 import type { EditorialCollectionCard, EditorialCollectionChunk } from "@/lib/editorial-catalog-source";
 
-function ProductGrid({ cards, heading }: { cards: EditorialCollectionCard[]; heading: string }) {
+type ProductGroup = Pick<EditorialCollectionSection, "id" | "heading">;
+
+function ProductGrid({ cards, heading, grouped = false }: {
+  cards: EditorialCollectionCard[];
+  heading: string;
+  grouped?: boolean;
+}) {
+  const CardHeading = grouped ? "h3" : "h2";
   return (
     <section className="public-product-grid editorial-collection-grid" aria-label={heading}>
       {cards.map(card => (
@@ -14,7 +22,7 @@ function ProductGrid({ cards, heading }: { cards: EditorialCollectionCard[]; hea
             <Image fill src={card.image} alt={card.name} sizes="(max-width: 440px) 90vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 22vw" />
           </Link>
           <small>{card.brand}</small>
-          <h2><Link href={card.href} prefetch={false}>{card.name}</Link></h2>
+          <CardHeading><Link href={card.href} prefetch={false}>{card.name}</Link></CardHeading>
           {card.size && <p>{card.size}</p>}
           {card.detail && <p>{card.detail}</p>}
           <div className="editorial-collection-actions">
@@ -29,10 +37,28 @@ function ProductGrid({ cards, heading }: { cards: EditorialCollectionCard[]; hea
   );
 }
 
-export default function CollectionProductList({ initial, previousHref, heading, children }: {
+function GroupedProducts({ cards, groups, showAnchors = true }: {
+  cards: EditorialCollectionCard[];
+  groups: ProductGroup[];
+  showAnchors?: boolean;
+}) {
+  return groups.map(({ id, heading }) => {
+    const items = cards.filter(card => card.sectionId === id);
+    return items.length ? (
+      <section key={id} id={showAnchors ? id : undefined} className="editorial-collection-product-group">
+        <h2>{heading}</h2>
+        <ProductGrid cards={items} heading={heading} grouped />
+      </section>
+    ) : null;
+  });
+}
+
+export default function CollectionProductList({ initial, previousHref, heading, groups, supplemental, children }: {
   initial: EditorialCollectionChunk;
   previousHref: string | null;
   heading: string;
+  groups: ProductGroup[];
+  supplemental: EditorialCollectionCard[];
   children: ReactNode;
 }) {
   const [appended, setAppended] = useState<EditorialCollectionChunk[]>([]);
@@ -80,9 +106,13 @@ export default function CollectionProductList({ initial, previousHref, heading, 
     .filter(card => !initialIds.has(card.id)).map(card => [card.id, card])).values());
   return (
     <>
-      <ProductGrid cards={initial.cards} heading={heading} />
+      {groups.length
+        ? <GroupedProducts cards={[...initial.cards, ...supplemental]} groups={groups} />
+        : <ProductGrid cards={initial.cards} heading={heading} />}
       {children}
-      {!!cards.length && <ProductGrid cards={cards} heading="Следующие модели" />}
+      {!!cards.length && (groups.length
+        ? <GroupedProducts cards={cards} groups={groups} showAnchors={false} />
+        : <ProductGrid cards={cards} heading="Следующие модели" />)}
       {(previousHref || nextHref) && (
         <nav className="editorial-collection-pages" aria-label="Страницы подборки">
           {previousHref && <a href={previousHref}>Предыдущие товары</a>}

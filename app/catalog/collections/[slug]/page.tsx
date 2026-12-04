@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { catalogCollectionHref, catalogCollectionModelCount, catalogCollectionOrigin, catalogCollectionSiteMode, catalogCollectionsHref, collectionPageNumber, collectionPageSize, editorialCatalogCollection } from "@/lib/editorial-catalog-collections";
-import { editorialCollectionChunk, loadEditorialCollection } from "@/lib/editorial-catalog-source";
+import { editorialCollectionChunk, loadEditorialCollection, type EditorialCollectionCard } from "@/lib/editorial-catalog-source";
 import CollectionProductList from "./collection-product-list";
 
 type CollectionPageProps = {
@@ -18,10 +18,20 @@ async function collectionPageData({ params, searchParams }: CollectionPageProps)
   const page = collectionPageNumber(search.page);
   if (!collection || !page || mode === "disabled") notFound();
   if (search.page === "1") permanentRedirect(catalogCollectionHref(slug));
-  const { cards, excluded } = await loadEditorialCollection(collection);
+  const { cards, supplementalCards, excluded } = await loadEditorialCollection(collection);
   const chunk = editorialCollectionChunk(slug, cards, page);
   if (!chunk) notFound();
-  return { collection, chunk, excluded, page, mode, total: cards.length } as const;
+  return { collection, chunk, supplementalCards, excluded, page, mode, total: cards.length } as const;
+}
+
+function itemList(name: string, cards: EditorialCollectionCard[], offset = 0) {
+  return {
+    "@type": "ItemList",
+    name,
+    itemListElement: cards.map(({ href, name: productName }, index) => ({
+      "@type": "ListItem", position: offset + index + 1, name: productName, url: catalogCollectionOrigin + href,
+    })),
+  };
 }
 
 export async function generateMetadata(props: CollectionPageProps): Promise<Metadata> {
@@ -35,10 +45,14 @@ export async function generateMetadata(props: CollectionPageProps): Promise<Meta
 }
 
 export default async function CollectionPage(props: CollectionPageProps) {
-  const { collection, chunk, excluded, page, mode, total } = await collectionPageData(props);
+  const { collection, chunk, supplementalCards, excluded, page, mode, total } = await collectionPageData(props);
   if (excluded.length) console.warn("Editorial catalog collection exclusions", collection.slug, excluded);
 
-  const related = editorialCatalogCollection(collection.related, mode);
+  const related = collection.related.flatMap(slug => editorialCatalogCollection(slug, mode) ?? []);
+  const sections = collection.sections ?? [];
+  const supplemental = page === 1 ? supplementalCards : [];
+  const groups = sections.map(({ id, heading }) => ({ id, heading }));
+  const visibleGroups = groups.filter(({ id }) => [...chunk.cards, ...supplemental].some(card => card.sectionId === id));
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -50,13 +64,11 @@ export default async function CollectionPage(props: CollectionPageProps) {
           { "@type": "ListItem", position: 3, name: collection.heading, item: catalogCollectionOrigin + catalogCollectionHref(collection.slug, page) },
         ],
       },
-      {
-        "@type": "ItemList",
-        name: collection.heading,
-        itemListElement: chunk.cards.map(({ href, name }, index) => ({
-          "@type": "ListItem", position: (page - 1) * collectionPageSize + index + 1, name, url: catalogCollectionOrigin + href,
-        })),
-      },
+      itemList(collection.heading, chunk.cards, (page - 1) * collectionPageSize),
+      ...sections.filter(group => group.supplemental).flatMap(({ heading, id }) => {
+        const cards = supplemental.filter(card => card.sectionId === id);
+        return cards.length ? [itemList(heading, cards)] : [];
+      }),
     ],
   };
 
@@ -81,10 +93,17 @@ export default async function CollectionPage(props: CollectionPageProps) {
       <div className="editorial-collection-summary">
         {collection.productHeading && <h2>{collection.productHeading}</h2>}
         <span>{catalogCollectionModelCount(total)}</span>
+        {visibleGroups.length > 1 && visibleGroups.map(({ id, heading }) => <a key={id} href={`#${id}`}>{heading}</a>)}
         <a href="#collection-guide">Как выбрать</a>
       </div>
+      {collection.curated && !!related.length && (
+        <nav className="editorial-collection-related" aria-label="Связанные подборки">
+          {related.map(topic => <Link key={topic.slug} href={catalogCollectionHref(topic.slug)} prefetch={false}>{topic.heading}</Link>)}
+        </nav>
+      )}
       <CollectionProductList key={catalogCollectionHref(collection.slug, page)} initial={chunk}
-        previousHref={page > 1 ? catalogCollectionHref(collection.slug, page - 1) : null} heading={collection.productHeading ?? collection.heading}>
+        previousHref={page > 1 ? catalogCollectionHref(collection.slug, page - 1) : null}
+        heading={collection.productHeading ?? collection.heading} groups={groups} supplemental={supplemental}>
         <section id="collection-guide" className="editorial-collection-guide" aria-labelledby="collection-guide-title">
           <h2 id="collection-guide-title">Как выбрать</h2>
           <div className="editorial-collection-answers">
@@ -98,7 +117,9 @@ export default async function CollectionPage(props: CollectionPageProps) {
           </div>
           <div className="editorial-collection-guide-links">
             {collection.guideLink && <Link href={collection.guideLink.href}>{collection.guideLink.label} <span aria-hidden="true">↗</span></Link>}
-            {related && <Link href={catalogCollectionHref(related.slug)}>{related.heading} <span aria-hidden="true">↗</span></Link>}
+            {!collection.curated && related.map(topic => (
+              <Link key={topic.slug} href={catalogCollectionHref(topic.slug)}>{topic.heading} <span aria-hidden="true">↗</span></Link>
+            ))}
           </div>
         </section>
       </CollectionProductList>

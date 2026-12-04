@@ -2,6 +2,15 @@ import type { FurnitureCatalogProduct } from "./furniture-catalog";
 
 export type EditorialCollectionSource = Extract<FurnitureCatalogProduct["source"], "lumen-center" | "laudarte" | "naturedesign">;
 type CollectionProductRef = { source: EditorialCollectionSource; sourceId: string };
+export type EditorialCollectionSection = {
+  id: string;
+  heading: string;
+  products: readonly CollectionProductRef[];
+  supplemental?: true;
+};
+type CollectionSelection =
+  | { featured: readonly CollectionProductRef[]; sections?: never }
+  | { featured?: never; sections: readonly EditorialCollectionSection[] };
 
 export type EditorialCatalogCollection = {
   slug: string;
@@ -11,17 +20,18 @@ export type EditorialCatalogCollection = {
   intro: string;
   assortment?: string;
   productHeading?: string;
-  group: "lighting" | "dining" | "seating" | "storage-bedroom";
+  group: "furniture" | "lighting" | "dining" | "seating" | "storage-bedroom";
   status: "draft" | "preview" | "published";
-  kind: "pendant" | "dining_table" | "sofa";
+  kind: "pendant" | "dining_table" | "sofa" | "furniture-overview" | "lighting-overview" | "dining-chair" | "wall";
   sources: readonly EditorialCollectionSource[];
-  featured: readonly CollectionProductRef[];
+  curated?: true;
   guide: readonly { question: string; answer: string; link?: { href: string; label: string } }[];
-  related: string;
+  related: readonly string[];
   guideLink?: { href: string; label: string };
-};
+} & CollectionSelection;
 
 export const catalogCollectionGroups = [
+  { id: "furniture", title: "Мебель" },
   { id: "lighting", title: "Свет" },
   { id: "dining", title: "Столы и стулья" },
   { id: "seating", title: "Диваны и кресла" },
@@ -56,6 +66,68 @@ export function catalogCollectionModelCount(count: number) {
 
 const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
+    slug: "italian-furniture",
+    group: "furniture",
+    status: "preview",
+    heading: "Итальянская мебель",
+    title: "Итальянская мебель | Room Design",
+    description: "Итальянская мебель Naturedesign для гостиной, спальни и хранения. Сравните габариты и материалы, примерьте модели и уточните условия заказа.",
+    intro: "Начните с комнаты и предмета, который задаёт расстановку: дивана, кровати или стеллажа. В обзоре собраны модели Naturedesign для гостиной, спальни и хранения. Обеденные группы можно сравнить в отдельных подборках.",
+    kind: "furniture-overview",
+    sources: ["naturedesign"],
+    curated: true,
+    sections: [
+      { id: "living-room", heading: "Гостиная", products: [
+        { source: "naturedesign", sourceId: "daku" },
+        { source: "naturedesign", sourceId: "pebble-lounge" },
+        { source: "naturedesign", sourceId: "lake" },
+        { source: "naturedesign", sourceId: "dolmen" },
+      ] },
+      { id: "bedroom", heading: "Спальня", products: [
+        { source: "naturedesign", sourceId: "lily" },
+      ] },
+      { id: "storage", heading: "Хранение и ТВ-зона", products: [
+        { source: "naturedesign", sourceId: "stem" },
+        { source: "naturedesign", sourceId: "line-box" },
+      ] },
+    ],
+    guide: [
+      { question: "С чего начать в гостиной?", answer: "Отметьте место дивана и проверьте проход вокруг него. Подберите столик по высоте сиденья, а буфет — по глубине с учётом открывания дверец." },
+      { question: "Что измерить для спальни и хранения?", answer: "У кровати сравните размер спального места с общим габаритом каркаса. Для стеллажа проверьте высоту помещения и способ крепления, указанный для выбранной схемы.",
+        link: { href: "/catalog/products/naturedesign/lily", label: "Размеры кровати Lily" } },
+      { question: "Как узнать цену и срок?", answer: "Выберите исполнение в карточке и нажмите «Заказать». Команда Room Design уточнит цену, доступность, срок и доставку в ваш город." },
+    ],
+    related: ["modern-premium-sofas", "italian-dining-tables", "italian-dining-chairs"],
+  },
+  {
+    slug: "italian-designer-lighting",
+    group: "lighting",
+    status: "preview",
+    heading: "Итальянский дизайнерский свет",
+    title: "Итальянский дизайнерский свет | Room Design",
+    description: "Свет Lumen Center и Laudarte для дома. Сравните подвесы, бра, потолочные, настольные и напольные светильники по монтажу и назначению.",
+    intro: "Свет в комнате меняется от сценария к сценарию: один светильник освещает стол, другой помогает читать или подсвечивает стену. Сравните пять типов светильников Lumen Center и Laudarte и примерьте подходящую модель в интерьере.",
+    kind: "lighting-overview",
+    sources: ["lumen-center", "laudarte"],
+    curated: true,
+    featured: [
+      { source: "laudarte", sourceId: "memory" },
+      { source: "lumen-center", sourceId: "zero-40-50-60-80" },
+      { source: "lumen-center", sourceId: "swan-wall" },
+      { source: "lumen-center", sourceId: "astolfo" },
+      { source: "lumen-center", sourceId: "washington" },
+      { source: "laudarte", sourceId: "candy" },
+    ],
+    guide: [
+      { question: "Что выбрать для общего света?", answer: "Для низкого потолка сначала проверьте высоту накладного светильника. Для подвеса над столом сравните диаметр и высоту крепления с размером столешницы." },
+      { question: "Как добавить свет для чтения?", answer: "Сверьте расположение розетки, выключателя и кресла. Сравните торшер Astolfo с настольным Washington и проверьте в карточке, как управляется выбранная версия.",
+        link: { href: "/catalog/products/lumen-center/astolfo", label: "Торшер Astolfo" } },
+      { question: "Как совместить несколько источников света?", answer: "Распределите общий и локальный свет по разным зонам. Перед заказом проверьте цветовую температуру, тип лампы и совместимость диммера для каждого исполнения." },
+    ],
+    related: ["italian-pendant-lights", "italian-wall-lights"],
+    guideLink: { href: "/templates/light-scenarios", label: "Сценарии освещения" },
+  },
+  {
     slug: "italian-pendant-lights",
     group: "lighting",
     status: "published",
@@ -79,7 +151,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
       { question: "Чем отличаются хрусталь и муранское стекло?", answer: "У Memory хрустальные капли подвешены на разной высоте. У Crux цветы и подвески сделаны из муранского стекла. Откройте интерьерные фото обеих моделей, чтобы сравнить, как они смотрятся при включённом свете.",
         link: { href: "/catalog/products/laudarte/crux", label: "Crux из муранского стекла" } },
     ],
-    related: "italian-dining-tables",
+    related: ["italian-dining-tables", "italian-designer-lighting"],
     guideLink: { href: "/templates/light-scenarios", label: "Сценарии освещения" },
   },
   {
@@ -108,7 +180,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
       { question: "Как подобрать стулья и материал столешницы?", answer: "Сверьте высоту подлокотников с просветом под столешницей и проверьте, где окажутся опоры. У Fontana столешница из дерева Secolare Natural, а у других моделей материал зависит от исполнения.",
         link: { href: "/catalog/products/naturedesign/fontana", label: "Стол Fontana" } },
     ],
-    related: "italian-pendant-lights",
+    related: ["italian-pendant-lights", "italian-dining-chairs"],
   },
   {
     slug: "modern-premium-sofas",
@@ -134,7 +206,80 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
       { question: "Чем отличаются Dune и Dune Wood?", answer: "У Dune Wood основание из дерева. Проверьте ширину двухместной версии и место для прохода. Параметры более крупной композиции уточняются отдельно." },
       { question: "Как выбрать обивку и узнать условия заказа?", answer: "Сравните доступные ткани в карточке конкретного исполнения. Если нужен другой материал или состав, через «Заказать» команда Room Design уточнит цену, доступность и срок." },
     ],
-    related: "italian-dining-tables",
+    related: ["italian-dining-tables", "italian-furniture"],
+  },
+  {
+    slug: "italian-dining-chairs",
+    group: "dining",
+    status: "preview",
+    heading: "Итальянские стулья для столовой",
+    title: "Итальянские стулья для столовой | Room Design",
+    description: "Обеденные стулья и кресла Naturedesign. Сравните высоту сиденья и обивку, подберите модели к столу или барной стойке.",
+    intro: "Стул для столовой выбирают вместе со столом: важно, как он задвигается и сколько места занимает вокруг. Сравните стулья и обеденные кресла Naturedesign по высоте сиденья и обивке. Модели для барной стойки собраны отдельно.",
+    kind: "dining-chair",
+    sources: ["naturedesign"],
+    curated: true,
+    sections: [
+      { id: "dining-seats", heading: "Обеденные стулья и кресла", products: [
+        { source: "naturedesign", sourceId: "bay" },
+        { source: "naturedesign", sourceId: "bay-armchair" },
+        { source: "naturedesign", sourceId: "manta" },
+        { source: "naturedesign", sourceId: "nest" },
+        { source: "naturedesign", sourceId: "pebble" },
+        { source: "naturedesign", sourceId: "origin" },
+        { source: "naturedesign", sourceId: "twig" },
+        { source: "naturedesign", sourceId: "pluma" },
+        { source: "naturedesign", sourceId: "trine" },
+        { source: "naturedesign", sourceId: "trine-armchair" },
+        { source: "naturedesign", sourceId: "blossom-armchair" },
+        { source: "naturedesign", sourceId: "blend" },
+      ] },
+      { id: "bar-seats", heading: "Барные стулья", supplemental: true, products: [
+        { source: "naturedesign", sourceId: "bay-stool" },
+        { source: "naturedesign", sourceId: "trine-stool" },
+      ] },
+    ],
+    guide: [
+      { question: "Как подобрать стулья к столу?", answer: "Измерьте просвет до столешницы и расстояние между её опорами. Сравните их с высотой сиденья и шириной стула. Для кресла с подлокотниками проверьте, можно ли задвинуть его под стол." },
+      { question: "Как сравнить обивку?", answer: "Смотрите материал выбранного исполнения. Например, у Manta есть версия в коже Tuscany Cognac, а у Bay можно сравнить несколько тканей.",
+        link: { href: "/catalog/products/naturedesign/manta", label: "Обивка стула Manta" } },
+      { question: "Как выбрать стул для барной стойки?", answer: "Сравните высоту сиденья с высотой стойки и оставьте место для ног. Высота сиденья зависит от исполнения: у Trine Stool есть варианты 650 и 750 мм.",
+        link: { href: "/catalog/products/naturedesign/trine-stool", label: "Исполнения Trine Stool" } },
+    ],
+    related: ["italian-dining-tables", "italian-furniture"],
+  },
+  {
+    slug: "italian-wall-lights",
+    group: "lighting",
+    status: "preview",
+    heading: "Итальянские бра",
+    title: "Итальянские бра | Room Design",
+    description: "Настенные светильники Lumen Center и Laudarte для спальни, гостиной и проходных зон. Сравните габариты, вылет от стены и управление.",
+    intro: "Бра может освещать страницу у кровати, подчёркивать фактуру стены или давать мягкий вечерний свет. Сравните настенные модели Lumen Center и Laudarte по размерам и способу управления.",
+    kind: "wall",
+    sources: ["lumen-center", "laudarte"],
+    curated: true,
+    featured: [
+      { source: "lumen-center", sourceId: "eagle" },
+      { source: "lumen-center", sourceId: "gilles-s-m-l" },
+      { source: "lumen-center", sourceId: "hinode" },
+      { source: "lumen-center", sourceId: "sake" },
+      { source: "lumen-center", sourceId: "swan-wall" },
+      { source: "lumen-center", sourceId: "washington-wall" },
+      { source: "laudarte", sourceId: "acrux" },
+      { source: "laudarte", sourceId: "albireo" },
+      { source: "laudarte", sourceId: "celeste" },
+      { source: "laudarte", sourceId: "draconis-ii" },
+      { source: "laudarte", sourceId: "era-turnable-bracket" },
+      { source: "laudarte", sourceId: "trillum" },
+    ],
+    guide: [
+      { question: "Как выбрать бра для спальни?", answer: "Для чтения важно направить свет на книгу и сохранить доступ к выключателю. Проверьте высоту монтажа из положения сидя и посмотрите, допускает ли выбранное исполнение регулировку." },
+      { question: "Что измерить перед монтажом?", answer: "Проверьте глубину корпуса или вылет от стены, особенно рядом с дверью и в проходе. Сверьте место вывода кабеля с монтажной схемой конкретного светильника.",
+        link: { href: "/catalog/products/lumen-center/washington-wall", label: "Характеристики Washington Wall" } },
+      { question: "Можно ли регулировать яркость?", answer: "У отдельных моделей Lumen Center указано управление TRIAC. Для бра со сменной лампой уточните тип цоколя, совместимость лампы и диммера по документации выбранной версии." },
+    ],
+    related: ["italian-designer-lighting", "italian-pendant-lights"],
   },
 ];
 
