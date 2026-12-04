@@ -71,7 +71,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
  }catch{return fallback;}
 }
 
-const modelVersions:Partial<Record<TableModel,number>>={monaco:5,oklahoma:3,mushroom:2,neo:3,boomerang:2,stripe:2,lama:2};
+const modelVersions:Partial<Record<TableModel,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:2,neo:3,boomerang:2,stripe:2,lama:2};
 
 function loadModel(id:TableModel,shape?:FixedTableShape) {
  const version=modelVersions[id];

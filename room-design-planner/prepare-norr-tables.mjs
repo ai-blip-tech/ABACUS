@@ -37,7 +37,7 @@ const tables=[
 // Shapes are matched to the factory silhouettes in the fixed-table price list.
 const sharedRectangle='Cover_gate/models/table.fbx';
 const fixedTables=[
- ['crescend','Crescend','base/base1.fbx',{R:'model/crescend1.fbx',BR:'model/2.fbx',SR:'model/3.fbx',E:'model/4.fbx'}],
+ ['crescend','Crescend','base/base1.fbx',{R:sharedRectangle,BR:'model/2.fbx',SR:'model/3.fbx',E:'model/4.fbx'}],
  ['arcus','Arcus','base/Arcus_base.fbx',{R:sharedRectangle,BR:'models/Arcus.fbx',SR:'models/3.fbx'}],
  ['boomerang','Boomerang','base/base1.fbx',{R:'models/1.fbx',BR:'models/boomerang_table.fbx',SR:'models/3.fbx',E:'models/4.fbx'}],
  ['cover-gate','Cover_gate','base/base.fbx',{R:'models/table.fbx'}],
