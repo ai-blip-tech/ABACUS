@@ -1,4 +1,4 @@
-import type {CrescendShape} from './crescend-tabletop';
+import type {FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
 import type {FurnitureQuote} from './cabinet-price-footer';
 import {cabinetFinishPriceGroup,furnitureRetailCents} from './cabinet-pricing.mjs';
@@ -23,12 +23,20 @@ const rectangular:TablePriceRow[]=[
  [1800,[234,315,457,784]],
  [2000,[256,327,468,796]],
  [2200,[278,339,480,808]],
+ [2300,[289,345,486,814]],
+ [2400,[300,351,492,819]],
+ [2600,[323,363,504,831]],
+ [2800,[345,374,515,843]],
 ];
 const rounded:TablePriceRow[]=[
  [1600,[233,326,467,794]],
  [1800,[257,339,480,808]],
  [2000,[281,353,494,821]],
  [2200,[305,366,507,835]],
+ [2300,[317,373,514,842]],
+ [2400,[329,380,521,848]],
+ [2600,[353,393,534,862]],
+ [2800,[377,407,548,875]],
 ];
 const round:TablePriceRow[]=[
  [1100,[143,150,250,306]], // The € rate for Ø1000 also applies to Ø1100.
@@ -36,22 +44,73 @@ const round:TablePriceRow[]=[
  [1500,[279,327,null,484]],
 ];
 
-// Sonorous price list, pp. 82 and 84.
+type FixedDiningTable={
+ name:string;
+ article:string;
+ priceEuro:number;
+ width:{min:number;max:number;step:number;original:number};
+ shapes:readonly FixedTableShape[];
+ onlySixMmCeramic?:boolean;
+ perimeterFrame?:boolean;
+};
+
+const rectangularOnly=['R'] as const;
+const roundedAndRectangular=['R','BR','SR'] as const;
+const allShapes=['R','BR','SR','E'] as const;
+
+// Sonorous price list, pp. 82–84. Crescend keeps the 2200 mm maximum selected for the configurator.
+export const fixedDiningTables={
+ crescend:{name:'Crescend',article:'CR',priceEuro:311,width:{min:1600,max:2200,step:100,original:1800},shapes:allShapes},
+ arcus:{name:'Arcus',article:'ARC',priceEuro:472,width:{min:1800,max:2800,step:100,original:1800},shapes:roundedAndRectangular},
+ boomerang:{name:'Boomerang',article:'BM',priceEuro:250,width:{min:1600,max:2400,step:100,original:1800},shapes:allShapes},
+ 'cover-gate':{name:'Cover Gate',article:'CVR-GT',priceEuro:435,width:{min:2000,max:2400,step:100,original:2000},
+  shapes:rectangularOnly,onlySixMmCeramic:true,perimeterFrame:true},
+ pillar:{name:'Pillar Aluminium',article:'PLAL',priceEuro:250,width:{min:1600,max:2400,step:100,original:1800},
+  shapes:rectangularOnly,perimeterFrame:true},
+ portal:{name:'Portal Aluminium',article:'PTAL',priceEuro:281,width:{min:1600,max:2800,step:100,original:1800},
+  shapes:rectangularOnly,perimeterFrame:true},
+ pose:{name:'Pose',article:'PS',priceEuro:181,width:{min:1800,max:2800,step:100,original:1800},shapes:roundedAndRectangular},
+ stripe:{name:'Stripe Aluminium',article:'ST',priceEuro:218,width:{min:1600,max:2400,step:100,original:1800},shapes:roundedAndRectangular},
+ vectra:{name:'Vectra',article:'VCT',priceEuro:385,width:{min:1800,max:2800,step:100,original:1800},shapes:roundedAndRectangular},
+} satisfies Record<string,FixedDiningTable>;
+
+export type FixedDiningModel=keyof typeof fixedDiningTables;
+export function fixedDiningTable(model:string):FixedDiningTable|undefined{
+ return Object.hasOwn(fixedDiningTables,model)?fixedDiningTables[model as FixedDiningModel]:undefined;
+}
+
 export const tableSupports={
- crescend:{name:'Crescend',article:'CR',priceEuro:311},
+ ...fixedDiningTables,
  monaco:{name:'Ronda',article:'RN',priceEuro:290},
 };
 
+export function isSixMmTableCeramic(sample:CabinetSample|undefined){
+ return sample?.kind==='ceramic'&&/^SP[A-Z]6-/i.test(sample.label.split(' · ')[1]||'');
+}
+
 export type TableModel=keyof typeof tableSupports|'oklahoma'|'neo'|'mushroom';
 
-export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:CrescendShape,
+export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:FixedTableShape,
  sample:CabinetSample|undefined,glassFinish:'gloss'|'matte'):FurnitureQuote{
- const circular=model==='monaco'||model==='oklahoma'||model==='mushroom';
- if(circular&&sizeMm!==undefined&&sizeMm>1000&&sample?.kind==='ceramic'&&sample.decor==='ANT'){
+ const dining=fixedDiningTable(model);
+ if(dining&&(!dining.shapes.includes(shape)||sizeMm!==undefined&&(sizeMm<dining.width.min||sizeMm>dining.width.max))){
   return {reason:'Изготовление невозможно',unavailable:true};
+ }
+ if(dining?.onlySixMmCeramic&&sample&&!isSixMmTableCeramic(sample)){
+  return {reason:'Для этой модели доступен только керамогранит 6 мм',unavailable:true};
  }
  const group=cabinetFinishPriceGroup(sample,glassFinish);
  if(group==null)return {reason:'В прайсе нет ценовой группы для выбранной отделки'};
+ const circular=model==='monaco'||model==='oklahoma'||model==='mushroom';
+ // Sonorous lists PG2 prices above Ø1000 for matte glass (p. 80).
+ if(circular&&sample?.kind==='ceramic'&&sizeMm!==undefined){
+  if(group===2&&sizeMm>1000){
+   return {reason:'Изготовление невозможно, выберите столешницу ценовой группы 3 или 4',unavailable:true};
+  }
+  if(group===3&&sizeMm>1200){
+   return {reason:'Изготовление невозможно, выберите столешницу ценовой группы 4',unavailable:true};
+  }
+ }
  if(model==='neo')return {priceInCents:furnitureRetailCents((group<=2?265:280)*100)};
  if(model==='mushroom')return {priceInCents:furnitureRetailCents(mushroomTable.prices[group-1]*100)};
  if(sizeMm===undefined)return {reason:'Выберите размер столешницы'};
@@ -63,7 +122,6 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  const rows=model==='monaco'?round:shape==='R'?rectangular:rounded;
  const row=rows.find(([listedSize])=>listedSize>=sizeMm);
  const topPrice=row?.[1][group-1];
- const matteGlassOnly=model==='monaco'&&row&&row[0]>=1200&&group===2&&sample?.kind!=='glass';
- if(topPrice==null||matteGlassOnly)return {reason:'В прайсе нет цены для выбранного размера и отделки'};
+ if(topPrice==null)return {reason:'В прайсе нет цены для выбранного размера и отделки'};
  return {priceInCents:furnitureRetailCents((topPrice+tableSupports[model].priceEuro)*100)};
 }

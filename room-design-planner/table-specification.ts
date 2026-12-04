@@ -1,10 +1,10 @@
 import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
-import {crescendShapes,type CrescendShape} from './crescend-tabletop';
+import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
 import {mushroomTable,neoArticle,oklahomaVariants,tableSupports,type TableModel} from './table-pricing';
 
-export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:CrescendShape,
+export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample,glassFinish:'gloss'|'matte',metal:CabinetSample,hasPrice:boolean):NonNullable<CabinetSpecification['table']>{
  const [name,ceramicArticle]=top.label.split(' · ');
  const glass=top.kind==='glass';
@@ -23,7 +23,7 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
  }
  const {name:supportName,article}=tableSupports[model];
  const shape=model==='monaco'?{code:'C',label:'Circular'}:{
-  code:selectedShape,label:crescendShapes.find(([code])=>code===selectedShape)![1],
+  code:selectedShape,label:fixedTableShapes.find(([code])=>code===selectedShape)![1],
  };
  // Sonorous fixed-table code (pp. 87–89), using the flat edge shown in the configurator.
  const sizeCode=`${size.width/100}${model==='monaco'?'':size.depth/100}`;

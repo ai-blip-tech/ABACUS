@@ -1,13 +1,12 @@
-import {ExtrudeGeometry,Float32BufferAttribute,Shape} from 'three';
+import {Shape} from 'three';
 
-export const crescendWidth={min:1600,max:2200,step:100,original:1800};
-export const crescendDepthMm=1000;
-export const crescendShapes=[['R','Rectangular'],['BR','Both Edge Round'],['SR','Short Edge Round'],['E','Elliptical']] as const;
-export type CrescendShape=typeof crescendShapes[number][0];
+export const fixedTableDepthMm=1000;
+export const fixedTableShapes=[['R','Rectangular'],['BR','Both Edge Round'],['SR','Short Edge Round'],['E','Elliptical']] as const;
+export type FixedTableShape=typeof fixedTableShapes[number][0];
 
-export function crescendOutline(code:CrescendShape,widthMm:number) {
+export function tabletopOutline(code:FixedTableShape,widthMm:number) {
  const x=widthMm/2000;
- const z=crescendDepthMm/2000;
+ const z=fixedTableDepthMm/2000;
  const shape=new Shape();
  if(code==='R'){
   shape.moveTo(-x,z);
@@ -37,17 +36,4 @@ export function crescendOutline(code:CrescendShape,widthMm:number) {
  }
  shape.closePath();
  return shape;
-}
-
-export function crescendSlab(shape:Shape,widthMm:number,bottom:number,thickness:number) {
- const geometry=new ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:32});
- geometry.rotateX(-Math.PI/2).translate(0,bottom,0);
- geometry.clearGroups();
- const position=geometry.getAttribute('position');
- const uv=[];
- for(let i=0;i<position.count;i++){
-  uv.push(.5+position.getZ(i)*1000/crescendDepthMm,.5-position.getX(i)*1000/widthMm);
- }
- geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
- return geometry;
 }
