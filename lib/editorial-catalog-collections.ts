@@ -68,7 +68,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
     slug: "italian-furniture",
     group: "furniture",
-    status: "preview",
+    status: "published",
     heading: "Итальянская мебель",
     title: "Итальянская мебель | Room Design",
     description: "Итальянская мебель Naturedesign для гостиной, спальни и хранения. Сравните габариты и материалы, примерьте модели и уточните условия заказа.",
@@ -102,7 +102,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
     slug: "italian-designer-lighting",
     group: "lighting",
-    status: "preview",
+    status: "published",
     heading: "Итальянский дизайнерский свет",
     title: "Итальянский дизайнерский свет | Room Design",
     description: "Свет Lumen Center и Laudarte для дома. Сравните подвесы, бра, потолочные, настольные и напольные светильники по монтажу и назначению.",
@@ -211,7 +211,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
     slug: "italian-dining-chairs",
     group: "dining",
-    status: "preview",
+    status: "published",
     heading: "Итальянские стулья для столовой",
     title: "Итальянские стулья для столовой | Room Design",
     description: "Обеденные стулья и кресла Naturedesign. Сравните высоту сиденья и обивку, подберите модели к столу или барной стойке.",
@@ -251,7 +251,7 @@ const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
     slug: "italian-wall-lights",
     group: "lighting",
-    status: "preview",
+    status: "published",
     heading: "Итальянские бра",
     title: "Итальянские бра | Room Design",
     description: "Настенные светильники Lumen Center и Laudarte для спальни, гостиной и проходных зон. Сравните габариты, вылет от стены и управление.",

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { get as getHttp } from "node:http";
 
 const base = process.argv[2];
 assert.ok(base, "Pass the Room Design origin to check");
@@ -241,6 +242,69 @@ assert.equal(Number(stemTile.price.replace(/\D/g, "")), retailPrice(stem, "Natur
 await page(natureProduct + "stem?variant=s1r", "S1R", "Цена по запросу");
 await page("/sitemap.xml", `<loc>https://roomdesign.com.ru${naturedesign}</loc>`, `https://roomdesign.com.ru${natureProduct}stem`);
 console.log("NATUREDESIGN_RELEASE_SMOKE=PASSED");
+
+// Check the same public hostname on the isolated candidate and after switching live.
+const collectionsOrigin = "https://roomdesign.com.ru";
+const collectionsPath = "/catalog/collections";
+function collectionRequest(path) {
+  const url = new URL(path, base);
+  if (url.origin === collectionsOrigin) return request(path, { redirect: "manual" });
+  return new Promise((resolve, reject) => {
+    getHttp(url, {
+      headers: { Host: new URL(collectionsOrigin).host },
+      signal: AbortSignal.timeout(30_000),
+    }, response => {
+      let html = "";
+      response.setEncoding("utf8");
+      response.on("data", chunk => { html += chunk; });
+      response.on("error", reject);
+      response.on("end", () => resolve({ status: response.statusCode, text: async () => html }));
+    }).on("error", reject);
+  });
+}
+async function collectionPage(path) {
+  const response = await collectionRequest(path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.ok(html.includes(`rel="canonical" href="${collectionsOrigin}${path}"`), path);
+  assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), `${path}: public page must be indexable`);
+  return html;
+}
+const collectionPages = [
+  ["italian-furniture", "Итальянская мебель", 7],
+  ["italian-designer-lighting", "Итальянский дизайнерский свет", 6],
+  ["italian-pendant-lights", "Итальянские подвесные светильники", 12],
+  ["italian-dining-tables", "Итальянские обеденные столы", 12],
+  ["modern-premium-sofas", "Современные премиальные диваны", 4],
+  ["italian-dining-chairs", "Итальянские стулья для столовой", 14],
+  ["italian-wall-lights", "Итальянские бра", 12],
+];
+const catalogEntryResponse = await collectionRequest("/catalog");
+assert.equal(catalogEntryResponse.status, 200, "/catalog");
+const catalogEntry = await catalogEntryResponse.text();
+assert.equal([...catalogEntry.matchAll(/href="\/catalog\/collections"/g)].length, 1);
+assert.doesNotMatch(catalogEntry, /href="\/catalog\/collections\//);
+const collectionDirectory = await collectionPage(collectionsPath);
+assert.equal([...collectionDirectory.matchAll(/<article>/g)].length, collectionPages.length);
+const collectionSitemap = await (await collectionRequest("/sitemap.xml")).text();
+assert.ok(collectionSitemap.includes(`<loc>${collectionsOrigin}${collectionsPath}</loc>`));
+for (const [slug, heading, count] of collectionPages) {
+  const path = `${collectionsPath}/${slug}`;
+  assert.ok(collectionDirectory.includes(`href="${path}"`), path);
+  assert.ok(collectionSitemap.includes(`<loc>${collectionsOrigin}${path}</loc>`), path);
+  const html = await collectionPage(path);
+  assert.ok(html.includes(`<h1>${heading}</h1>`), path);
+  assert.equal([...html.matchAll(/<article>/g)].length, count, path);
+  if (slug === "italian-dining-chairs") assert.ok(html.includes('id="bar-seats"'), path);
+}
+const pendants = `${collectionsPath}/italian-pendant-lights`;
+const finalPendantPage = await collectionPage(`${pendants}?page=5`);
+assert.equal([...finalPendantPage.matchAll(/<article>/g)].length, 1);
+assert.ok(finalPendantPage.includes(`href="${pendants}?page=4"`));
+assert.ok(finalPendantPage.includes('href="/catalog/products/lumen-center/zero-s-m-l"'));
+assert.equal((await collectionRequest(`${pendants}?page=6`)).status, 404);
+assert.doesNotMatch(collectionSitemap, /\/catalog\/collections[^<]*\?page=/);
+console.log("EDITORIAL_COLLECTIONS_RELEASE_SMOKE=PASSED");
 
 assert.equal((await request("/api/cabinet-order", { method: "HEAD" })).status, 204, "Order mail readiness");
 console.log("PUBLIC_CATALOG_RELEASE_SMOKE=PASSED");
