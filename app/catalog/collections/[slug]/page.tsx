@@ -1,34 +1,41 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { catalogCollectionHref, catalogCollectionOrigin, catalogCollectionSiteMode, editorialCatalogCollection } from "@/lib/editorial-catalog-collections";
-import { loadEditorialCollection } from "@/lib/editorial-catalog-source";
+import { catalogCollectionHref, catalogCollectionOrigin, catalogCollectionSiteMode, catalogCollectionsHref, collectionPageNumber, collectionPageSize, editorialCatalogCollection } from "@/lib/editorial-catalog-collections";
+import { editorialCollectionChunk, loadEditorialCollection } from "@/lib/editorial-catalog-source";
+import CollectionProductList from "./collection-product-list";
 
-type CollectionPageProps = { params: Promise<{ slug: string }> };
+type CollectionPageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
+};
 
-export async function generateMetadata({ params }: CollectionPageProps): Promise<Metadata> {
-  const mode = catalogCollectionSiteMode((await headers()).get("host"));
-  const collection = editorialCatalogCollection((await params).slug);
-  if (!collection || mode === "disabled") return {};
-  const { excluded } = await loadEditorialCollection(collection);
+async function collectionPageData({ params, searchParams }: CollectionPageProps) {
+  const [requestHeaders, { slug }, search] = await Promise.all([headers(), params, searchParams]);
+  const mode = catalogCollectionSiteMode(requestHeaders.get("host"));
+  const collection = editorialCatalogCollection(slug);
+  const page = collectionPageNumber(search.page);
+  if (!collection || !page || mode === "disabled") notFound();
+  const { cards, excluded } = await loadEditorialCollection(collection);
+  const chunk = editorialCollectionChunk(slug, cards, page);
+  if (!chunk) notFound();
+  return { collection, chunk, excluded, page, mode };
+}
+
+export async function generateMetadata(props: CollectionPageProps): Promise<Metadata> {
+  const { collection, excluded, mode, page } = await collectionPageData(props);
   return {
-    title: collection.title,
+    title: page === 1 ? collection.title : collection.title.replace(" | Room Design", ` — страница ${page} | Room Design`),
     description: collection.description,
-    alternates: { canonical: catalogCollectionOrigin + catalogCollectionHref(collection.slug) },
+    alternates: { canonical: catalogCollectionOrigin + catalogCollectionHref(collection.slug, page) },
     robots: mode !== "public" || excluded.length ? { index: false, follow: false } : undefined,
   };
 }
 
-export default async function CollectionPage({ params }: CollectionPageProps) {
-  const mode = catalogCollectionSiteMode((await headers()).get("host"));
-  const collection = editorialCatalogCollection((await params).slug);
-  if (!collection || mode === "disabled") notFound();
-
-  const { cards, excluded } = await loadEditorialCollection(collection);
+export default async function CollectionPage(props: CollectionPageProps) {
+  const { collection, chunk, excluded, page } = await collectionPageData(props);
   if (excluded.length) console.warn("Editorial catalog collection exclusions", collection.slug, excluded);
-  if (!cards.length) notFound();
 
   const related = editorialCatalogCollection(collection.related);
   const schema = {
@@ -38,14 +45,15 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Каталог", item: catalogCollectionOrigin + "/catalog" },
-          { "@type": "ListItem", position: 2, name: collection.heading, item: catalogCollectionOrigin + catalogCollectionHref(collection.slug) },
+          { "@type": "ListItem", position: 2, name: "Подборки", item: catalogCollectionOrigin + catalogCollectionsHref },
+          { "@type": "ListItem", position: 3, name: collection.heading, item: catalogCollectionOrigin + catalogCollectionHref(collection.slug, page) },
         ],
       },
       {
         "@type": "ItemList",
         name: collection.heading,
-        itemListElement: cards.map(({ href, name }, index) => ({
-          "@type": "ListItem", position: index + 1, name, url: catalogCollectionOrigin + href,
+        itemListElement: chunk.cards.map(({ href, name }, index) => ({
+          "@type": "ListItem", position: (page - 1) * collectionPageSize + index + 1, name, url: catalogCollectionOrigin + href,
         })),
       },
     ],
@@ -59,7 +67,9 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         <nav aria-label="Каталог"><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav>
       </header>
       <nav className="public-product-breadcrumb editorial-collection-breadcrumb" aria-label="Хлебные крошки">
-        <Link href="/catalog">Каталог</Link><span aria-hidden="true">›</span><span aria-current="page">{collection.heading}</span>
+        <Link href="/catalog">Каталог</Link><span aria-hidden="true">›</span>
+        <Link href={catalogCollectionsHref}>Подборки</Link><span aria-hidden="true">›</span>
+        <span aria-current="page">{collection.heading}</span>
       </nav>
       <header className="public-brands-hero editorial-collection-intro">
         <h1>{collection.heading}</h1>
@@ -67,25 +77,8 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         {collection.assortment && <small>{collection.assortment}</small>}
         <small>Параметры указаны для первого варианта в карточке. На фото могут быть другие отделки.</small>
       </header>
-      <section className="public-product-grid editorial-collection-grid" aria-label={collection.heading}>
-        {cards.map(card => (
-          <article key={card.id}>
-            <Link className="public-product-image" href={card.href} prefetch={false}>
-              <Image fill src={card.image} alt={card.name} sizes="(max-width: 440px) 90vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 22vw" />
-            </Link>
-            <small>{card.brand}</small>
-            <h2><Link href={card.href} prefetch={false}>{card.name}</Link></h2>
-            {card.size && <p>{card.size}</p>}
-            {card.detail && <p>{card.detail}</p>}
-            <div className="editorial-collection-actions">
-              <strong>{card.price > 0 ? `${card.price.toLocaleString("ru-RU")} ₽` : "Цену и срок уточним по запросу"}</strong>
-              <Link className="public-view-product" href={card.href} prefetch={false} aria-label={`Смотреть модель: ${card.name}`}>Смотреть модель</Link>
-              <Link className="editorial-collection-try" href={card.tryHref} target="_blank" rel="noopener" prefetch={false}
-                aria-label={`Примерить в интерьере: ${card.name}`}>Примерить в интерьере <span aria-hidden="true">↗</span></Link>
-            </div>
-          </article>
-        ))}
-      </section>
+      <CollectionProductList key={catalogCollectionHref(collection.slug, page)} initial={chunk}
+        previousHref={page > 1 ? catalogCollectionHref(collection.slug, page - 1) : null} heading={collection.heading} />
       <section className="editorial-collection-guide" aria-labelledby="collection-guide">
         <h2 id="collection-guide">Как выбрать</h2>
         {collection.guide.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

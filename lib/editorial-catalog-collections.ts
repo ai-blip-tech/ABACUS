@@ -1,6 +1,7 @@
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 
-type CollectionProductRef = Pick<FurnitureCatalogProduct, "source" | "sourceId">;
+export type EditorialCollectionSource = Extract<FurnitureCatalogProduct["source"], "lumen-center" | "laudarte" | "naturedesign">;
+type CollectionProductRef = { source: EditorialCollectionSource; sourceId: string };
 
 export type EditorialCatalogCollection = {
   slug: string;
@@ -10,14 +11,25 @@ export type EditorialCatalogCollection = {
   intro: string;
   assortment?: string;
   kind: "pendant" | "dining_table" | "sofa";
-  products: readonly CollectionProductRef[];
+  sources: readonly EditorialCollectionSource[];
+  featured: readonly CollectionProductRef[];
   guide: readonly string[];
   related: string;
   guideLink?: { href: string; label: string };
 };
 
 export const catalogCollectionOrigin = "https://roomdesign.com.ru";
-export const catalogCollectionHref = (slug: string) => `/catalog/collections/${slug}`;
+export const catalogCollectionsHref = "/catalog/collections";
+export const collectionPageSize = 12;
+export const catalogCollectionHref = (slug: string, page = 1) =>
+  `${catalogCollectionsHref}/${slug}${page > 1 ? `?page=${page}` : ""}`;
+
+export function collectionPageNumber(value?: string | string[]) {
+  if (value === undefined) return 1;
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) return null;
+  const page = Number(value);
+  return Number.isSafeInteger(page) ? page : null;
+}
 
 export function catalogCollectionSiteMode(host: string | null) {
   const hostname = host?.split(":")[0].toLowerCase();
@@ -33,7 +45,8 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
     description: "Подвесные светильники Lumen Center и Laudarte. Сравните форму, размеры и тип света, откройте карточку или примерьте модель в своём интерьере.",
     intro: "Один подвес собирает свет над столом, другой становится главным предметом в комнате. В этой подборке мы собрали итальянские светильники Lumen Center и Laudarte: от графичных композиций до моделей, в которых свет играет на стекле и металле.",
     kind: "pendant",
-    products: [
+    sources: ["lumen-center", "laudarte"],
+    featured: [
       { source: "lumen-center", sourceId: "planets-08" },
       { source: "lumen-center", sourceId: "skylines-suspension" },
       { source: "laudarte", sourceId: "memory" },
@@ -55,7 +68,8 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
     intro: "У обеденного стола силуэт основания заметен не меньше, чем столешница. У Fontana массив дерева опирается на литое стекло; у Sail тонкие опоры напоминают раскрытые паруса. Сравните эти и другие итальянские столы по форме и материалам и посмотрите, как меняется с ними обеденная зона.",
     assortment: "Подборка собрана из коллекций Naturedesign.",
     kind: "dining_table",
-    products: [
+    sources: ["naturedesign"],
+    featured: [
       { source: "naturedesign", sourceId: "clover" },
       { source: "naturedesign", sourceId: "fontana" },
       { source: "naturedesign", sourceId: "sail" },
@@ -74,9 +88,10 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
     title: "Современные премиальные диваны | Room Design",
     description: "Подборка современных диванов для гостиной. Сравните конфигурации и отделки, откройте карточку понравившейся модели и примерьте её в интерьере.",
     intro: "Модульный диван помогает собрать гостиную вокруг разговора, отдыха или вечернего кино. Начните с формы и конфигурации: важно, как диван выглядит не только спереди, но и со стороны прохода. Здесь собраны модели, которые можно рассмотреть отдельно и примерить в своей комнате.",
-    assortment: "Стартовая подборка собрана из коллекций Naturedesign.",
+    assortment: "Подборка собрана из коллекций Naturedesign.",
     kind: "sofa",
-    products: [
+    sources: ["naturedesign"],
+    featured: [
       { source: "naturedesign", sourceId: "convivium" },
       { source: "naturedesign", sourceId: "dune" },
       { source: "naturedesign", sourceId: "dune-wood" },

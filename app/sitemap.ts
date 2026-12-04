@@ -5,7 +5,7 @@ import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {mergeFugaCatalogCards} from "@/lib/fuga-catalog-groups";
 import {publicProductHref} from "@/lib/public-catalog";
 import {publicBrandDirectory} from "@/lib/public-brand-profiles";
-import {catalogCollectionHref,catalogCollectionSiteMode,editorialCatalogCollections} from "@/lib/editorial-catalog-collections";
+import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,editorialCatalogCollections} from "@/lib/editorial-catalog-collections";
 import {resolveEditorialCollection} from "@/lib/editorial-catalog-source";
 
 const origin="https://roomdesign.com.ru";
@@ -20,6 +20,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
      return cards.length && !excluded.length ? [{url:origin+catalogCollectionHref(collection.slug),changeFrequency:"weekly" as const,priority:.7}] : [];
     }))).flat()
    : [];
+  if (collectionPages.length) collectionPages.unshift({url:origin+catalogCollectionsHref,changeFrequency:"weekly",priority:.75});
   return [...staticPages,...collectionPages,...brands.map(slug=>({url:origin+`/catalog/brands/${slug}`,changeFrequency:"daily" as const,priority:.75})),...mergeFugaCatalogCards(products).map(product=>({url:origin+publicProductHref(product),lastModified:product._updatedAt?new Date(product._updatedAt):undefined,changeFrequency:"weekly" as const,priority:.65}))];
  }catch{return staticPages;}
 }
