@@ -54,16 +54,17 @@ export default async function CollectionsPage() {
               const href = catalogCollectionHref(collection.slug);
               return (
                 <article key={collection.slug}>
-                  <Link className="public-product-image" href={href} prefetch={false} aria-label={collection.heading}>
-                    <Image fill src={cards[0].image} alt="" sizes="(max-width: 550px) 90vw, (max-width: 920px) 44vw, 30vw" />
-                  </Link>
-                  <div className="editorial-directory-card-copy">
-                    <small>{catalogCollectionModelCount(cards.length)}</small>
-                    <h3><Link href={href} prefetch={false}>{collection.heading}</Link></h3>
-                    <p>{collection.description}</p>
-                    <Link className="editorial-directory-card-link" href={href} prefetch={false}
-                      aria-label={`Смотреть подборку: ${collection.heading}`}>Смотреть подборку <span aria-hidden="true">↗</span></Link>
-                  </div>
+                  <a className="editorial-directory-card" href={href} aria-labelledby={`collection-title-${collection.slug}`}>
+                    <div className="public-product-image">
+                      <Image fill src={cards[0].image} alt="" sizes="(max-width: 550px) 90vw, (max-width: 920px) 44vw, 30vw" />
+                    </div>
+                    <div className="editorial-directory-card-copy">
+                      <small>{catalogCollectionModelCount(cards.length)}</small>
+                      <h3 id={`collection-title-${collection.slug}`}>{collection.heading}</h3>
+                      <p>{collection.description}</p>
+                      <span className="editorial-directory-card-link">Смотреть подборку <span aria-hidden="true">↗</span></span>
+                    </div>
+                  </a>
                 </article>
               );
             })}

@@ -407,7 +407,14 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   .public-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.room-catalog-header .room-catalog-collections-link { justify-self: end; }
+.room-catalog-header .room-catalog-collections-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  justify-self: end;
+}
 @media (max-width: 640px) {
   .room-catalog-browse .room-catalog-header:has(> .room-catalog-collections-link) {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -416,7 +423,13 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   .room-catalog-header .room-catalog-collections-link { padding-inline: 9px; }
 }
 .editorial-collection :is(a, button):focus-visible,
-.room-catalog-collections-link:focus-visible { outline: 2px solid #8f1b30; outline-offset: 3px; }
+.room-catalog-collections-link:focus-visible,
+.editorial-product-return:focus-visible { outline: 2px solid #8f1b30; outline-offset: 3px; }
+.editorial-product-return { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+@media (max-width: 360px) {
+  .public-catalog-nav { gap: 8px 16px; flex-wrap: wrap; }
+  .public-catalog-nav nav { min-width: 0; }
+}
 .editorial-collection-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .editorial-collection-breadcrumb span { color: #6d675f; }
 .editorial-collection-intro { padding-top: 20px; padding-bottom: 28px; }
@@ -450,16 +463,28 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 }
 .editorial-collection-summary h2 { margin: 0; flex-basis: 100%; }
 .editorial-collection-summary span { font-size: 14px; font-weight: 600; }
+.public-product-grid.editorial-collection-directory > article { padding: 0; }
+.editorial-directory-card {
+  display: block;
+  height: 100%;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.editorial-directory-card-link { text-decoration: underline; }
+.editorial-directory-card:hover .public-product-image img { transform: scale(1.025); }
+.editorial-directory-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.editorial-directory-card:active, .room-catalog-header .room-catalog-collections-link:active { background: #eee6da; }
 .editorial-directory-card-copy { min-width: 0; padding: 14px 6px 8px; }
 .editorial-directory-card-copy small { color: #8f1b30; font-size: 12px; }
 .editorial-directory-card-copy h3 { font: 400 25px/1.15 var(--font-cormorant-garamond), serif; margin: 4px 0 8px; }
-.editorial-directory-card-copy h3 a { color: inherit; text-decoration: none; }
-.editorial-directory-card-copy h3 a:hover { text-decoration: underline; }
 .editorial-directory-card-copy p { color: #625d55; font-size: 14px; line-height: 1.55; margin: 0 0 12px; max-width: 64ch; }
 @media (min-width: 551px) {
   .editorial-collection-directory > article:only-child {
     grid-column: 1 / -1;
     max-width: 860px;
+  }
+  .editorial-collection-directory > article:only-child > .editorial-directory-card {
     display: grid;
     grid-template-columns: minmax(170px, 31%) minmax(0, 1fr);
     align-items: center;
@@ -482,6 +507,7 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 .editorial-collection-product-group h3 a:hover { text-decoration: underline; }
 .editorial-collection-actions { display: grid; gap: 8px; margin-top: auto; padding-top: 10px; }
 .editorial-collection-actions strong { font-size: 14px; }
+.editorial-collection .public-view-product[id] { scroll-margin-top: 25vh; }
 .editorial-collection-try { color: #8f1b30; font-size: 13px; text-align: center; text-underline-offset: 3px; }
 .editorial-collection-pages {
   display: flex;
@@ -517,6 +543,7 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 .editorial-collection-guide-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .editorial-collection-guide a { color: #8f1b30; text-underline-offset: 3px; }
 @media (max-width: 760px) {
+  .editorial-directory-card { padding: 9px; }
   .editorial-collection-intro { padding-top: 15px; padding-bottom: 20px; }
   .editorial-collection-intro div { font-size: 14px; }
   .editorial-collection-answers { grid-template-columns: 1fr; }

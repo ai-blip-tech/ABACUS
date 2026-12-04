@@ -283,9 +283,16 @@ const catalogEntryResponse = await collectionRequest("/catalog");
 assert.equal(catalogEntryResponse.status, 200, "/catalog");
 const catalogEntry = await catalogEntryResponse.text();
 assert.equal([...catalogEntry.matchAll(/href="\/catalog\/collections"/g)].length, 1);
+assert.match(catalogEntry, /<a class="room-catalog-home room-catalog-collections-link" href="\/catalog\/collections">Подборки<\/a>/);
 assert.doesNotMatch(catalogEntry, /href="\/catalog\/collections\//);
 const collectionDirectory = await collectionPage(collectionsPath);
-assert.equal([...collectionDirectory.matchAll(/<article>/g)].length, collectionPages.length);
+const directoryCards = [...collectionDirectory.matchAll(/<article>([\s\S]*?)<\/article>/g)];
+assert.equal(directoryCards.length, collectionPages.length);
+for (const [, card] of directoryCards) {
+  assert.equal([...card.matchAll(/<a\s/g)].length, 1, "The collection card has one link");
+  assert.match(card, /^<a class="editorial-directory-card" href="\/catalog\/collections\/[a-z-]+"/);
+  assert.ok(card.includes("Смотреть подборку"));
+}
 const collectionSitemap = await (await collectionRequest("/sitemap.xml")).text();
 assert.ok(collectionSitemap.includes(`<loc>${collectionsOrigin}${collectionsPath}</loc>`));
 for (const [slug, heading, count] of collectionPages) {
@@ -298,10 +305,25 @@ for (const [slug, heading, count] of collectionPages) {
   if (slug === "italian-dining-chairs") assert.ok(html.includes('id="bar-seats"'), path);
 }
 const pendants = `${collectionsPath}/italian-pendant-lights`;
+for (const [slug, source, id] of [
+  ["italian-pendant-lights", "laudarte", "iperione"],
+  ["italian-dining-tables", "naturedesign", "harvest-murano"],
+]) {
+  const batch = `${collectionsPath}/${slug}?page=2`;
+  const product = `/catalog/products/${source}/${id}`;
+  const fallback = `${batch}#product-${encodeURIComponent(`${source}:${id}`)}`;
+  const link = `${product}?from=${encodeURIComponent(fallback)}`;
+  assert.ok((await collectionPage(batch)).includes(`href="${link}"`), link);
+  const response = await collectionRequest(link);
+  assert.equal(response.status, 200, link);
+  const html = await response.text();
+  assert.ok(html.includes(`class="editorial-product-return" href="${fallback}"`), fallback);
+  assert.ok(html.includes(`rel="canonical" href="${collectionsOrigin}${product}"`), product);
+}
 const finalPendantPage = await collectionPage(`${pendants}?page=5`);
 assert.equal([...finalPendantPage.matchAll(/<article>/g)].length, 1);
 assert.ok(finalPendantPage.includes(`href="${pendants}?page=4"`));
-assert.ok(finalPendantPage.includes('href="/catalog/products/lumen-center/zero-s-m-l"'));
+assert.ok(finalPendantPage.includes('href="/catalog/products/lumen-center/zero-s-m-l?from='));
 assert.equal((await collectionRequest(`${pendants}?page=6`)).status, 404);
 assert.doesNotMatch(collectionSitemap, /\/catalog\/collections[^<]*\?page=/);
 console.log("EDITORIAL_COLLECTIONS_RELEASE_SMOKE=PASSED");

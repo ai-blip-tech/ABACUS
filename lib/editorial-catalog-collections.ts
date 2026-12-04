@@ -51,6 +51,18 @@ export function collectionPageNumber(value?: string | string[]) {
   return Number.isSafeInteger(page) ? page : null;
 }
 
+export const editorialCollectionProductAnchor = (productId: string) => `product-${productId}`;
+
+export function editorialProductCollectionReturn(value: string | undefined, productId: string) {
+  const match = value?.match(/^\/catalog\/collections\/([a-z0-9-]+)(?:\?page=([1-9]\d*))?#([^#]+)$/);
+  if (!match) return null;
+  const [, slug, pageValue, anchor] = match;
+  const page = collectionPageNumber(pageValue);
+  if (!page || !editorialCatalogCollection(slug, "preview")
+    || anchor !== encodeURIComponent(editorialCollectionProductAnchor(productId))) return null;
+  return `${catalogCollectionHref(slug, page)}#${anchor}`;
+}
+
 export function catalogCollectionSiteMode(host: string | null) {
   const hostname = host?.split(":")[0].toLowerCase();
   if (process.env.ROOM_DESIGN_EDITORIAL_COLLECTIONS_DISABLED === "1"

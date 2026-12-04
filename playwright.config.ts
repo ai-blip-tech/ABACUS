@@ -44,6 +44,10 @@ export default defineConfig({
       ...process.env,
       ROOM_DESIGN_DATA_DIR: join(tmpdir(), "room-design-playwright"),
       COOKIE_SECURE: "false",
+      ROOM_DESIGN_LUMEN_CENTER_ENABLED: "1",
+      ROOM_DESIGN_LAUDARTE_ENABLED: "1",
+      ROOM_DESIGN_NATUREDESIGN_ENABLED: "1",
+      ROOM_DESIGN_NATUREDESIGN_CATALOG_ENABLED: "1",
     },
   },
 });

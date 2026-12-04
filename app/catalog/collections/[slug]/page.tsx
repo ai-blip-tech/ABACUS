@@ -102,6 +102,7 @@ export default async function CollectionPage(props: CollectionPageProps) {
         </nav>
       )}
       <CollectionProductList key={catalogCollectionHref(collection.slug, page)} initial={chunk}
+        pageHref={catalogCollectionHref(collection.slug, page)}
         previousHref={page > 1 ? catalogCollectionHref(collection.slug, page - 1) : null}
         heading={collection.productHeading ?? collection.heading} groups={groups} supplemental={supplemental}>
         <section id="collection-guide" className="editorial-collection-guide" aria-labelledby="collection-guide-title">

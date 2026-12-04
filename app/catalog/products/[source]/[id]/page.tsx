@@ -6,6 +6,7 @@ import {fugaEditorialDescription} from "@/lib/fuga-editorial-description";
 import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
 import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
+import {editorialProductCollectionReturn} from "@/lib/editorial-catalog-collections";
 import {loadNaturedesignCatalog,loadNaturedesignSelection} from "@/lib/naturedesign-source";
 import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {loadLumenCenterCatalog,lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
@@ -24,6 +25,7 @@ import ProductFactoryPhotos from "../../../product-factory-photos";
 import ProductModelRequest from "../../../product-model-request";
 import CatalogProductShelf, {type ShelfProduct} from "../../../catalog-product-shelf";
 import RecentlyViewedProducts from "../../../recently-viewed-products";
+import CollectionBackLink from "../../../collections/collection-back-link";
 
 type PageProps={params:Promise<{source:string;id:string}>;searchParams:Promise<{from?:string|string[];variant?:string|string[];finishes?:string|string[]}>};
 const collectionShelfSize = 12;
@@ -77,7 +79,9 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const {variant,naturedesign,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
  const configurable=laudarte??unitedAlabaster;
  const finishes=configurable ? laudarteFinishes(configurable,typeof query.finishes==="string"?query.finishes:"") : undefined;
- const type=publicProductType(product),from=safeCatalogReturn(typeof query.from==="string"?query.from:undefined,product.brand);
+ const requestedReturn=typeof query.from==="string"?query.from:undefined;
+ const collectionReturn=editorialProductCollectionReturn(requestedReturn,card.id);
+ const type=publicProductType(product),from=collectionReturn??safeCatalogReturn(requestedReturn,product.brand);
  if(alias){
   const target=product.variants.current.href;
   permanentRedirect(typeof query.from==="string"?`${target}${target.includes("?")?"&":"?"}from=${encodeURIComponent(from)}`:target);
@@ -136,7 +140,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
   <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav></header>
   <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
-    <Link href={from}><span aria-hidden="true">← </span>{`Вернуться в каталог ${product.brand}`}</Link>
+    {collectionReturn ? <CollectionBackLink href={collectionReturn}/> : <Link href={from}><span aria-hidden="true">← </span>{`Вернуться в каталог ${product.brand}`}</Link>}
   </nav>
   <section className="public-product-detail">
    <div className="public-product-media">
