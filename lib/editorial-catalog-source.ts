@@ -19,7 +19,7 @@ function collectionConfiguration(collection: EditorialCatalogCollection, product
   if (collection.kind === "pendant") {
     const model = product.source === "lumen-center" ? lumenProduct(product.sourceId)
       : product.source === "laudarte" ? laudarteProduct(product.sourceId) : undefined;
-    if (model?.type !== "pendant") return null;
+    if (model?.type !== "pendant" || model.component) return null;
     const current = model.variants[0];
     const detail = current.specs.find(({ name }) => name === "Цветовая температура")
       ?? current.specs.find(({ name }) => name === "Цоколь");

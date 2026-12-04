@@ -2,13 +2,38 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import type { EditorialCollectionChunk } from "@/lib/editorial-catalog-source";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { EditorialCollectionCard, EditorialCollectionChunk } from "@/lib/editorial-catalog-source";
 
-export default function CollectionProductList({ initial, previousHref, heading }: {
+function ProductGrid({ cards, heading }: { cards: EditorialCollectionCard[]; heading: string }) {
+  return (
+    <section className="public-product-grid editorial-collection-grid" aria-label={heading}>
+      {cards.map(card => (
+        <article key={card.id}>
+          <Link className="public-product-image" href={card.href} prefetch={false}>
+            <Image fill src={card.image} alt={card.name} sizes="(max-width: 440px) 90vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 22vw" />
+          </Link>
+          <small>{card.brand}</small>
+          <h2><Link href={card.href} prefetch={false}>{card.name}</Link></h2>
+          {card.size && <p>{card.size}</p>}
+          {card.detail && <p>{card.detail}</p>}
+          <div className="editorial-collection-actions">
+            <strong>{card.price > 0 ? `${card.price.toLocaleString("ru-RU")} ₽` : "Уточнить цену и срок"}</strong>
+            <Link className="public-view-product" href={card.href} prefetch={false} aria-label={`Смотреть модель: ${card.name}`}>Смотреть модель</Link>
+            <Link className="editorial-collection-try" href={card.tryHref} target="_blank" rel="noopener" prefetch={false}
+              aria-label={`Примерить в интерьере: ${card.name}`}>Примерить в интерьере <span aria-hidden="true">↗</span></Link>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+export default function CollectionProductList({ initial, previousHref, heading, children }: {
   initial: EditorialCollectionChunk;
   previousHref: string | null;
   heading: string;
+  children: ReactNode;
 }) {
   const [appended, setAppended] = useState<EditorialCollectionChunk[]>([]);
   const [loading, setLoading] = useState(false);
@@ -50,29 +75,14 @@ export default function CollectionProductList({ initial, previousHref, heading }
     };
   }, [nextHref, failed]);
 
-  const cards = Array.from(new Map([initial, ...appended]
-    .flatMap(chunk => chunk.cards).map(card => [card.id, card])).values());
+  const initialIds = new Set(initial.cards.map(card => card.id));
+  const cards = Array.from(new Map(appended.flatMap(chunk => chunk.cards)
+    .filter(card => !initialIds.has(card.id)).map(card => [card.id, card])).values());
   return (
     <>
-      <section className="public-product-grid editorial-collection-grid" aria-label={heading}>
-        {cards.map(card => (
-          <article key={card.id}>
-            <Link className="public-product-image" href={card.href} prefetch={false}>
-              <Image fill src={card.image} alt={card.name} sizes="(max-width: 440px) 90vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 22vw" />
-            </Link>
-            <small>{card.brand}</small>
-            <h2><Link href={card.href} prefetch={false}>{card.name}</Link></h2>
-            {card.size && <p>{card.size}</p>}
-            {card.detail && <p>{card.detail}</p>}
-            <div className="editorial-collection-actions">
-              <strong>{card.price > 0 ? `${card.price.toLocaleString("ru-RU")} ₽` : "Цену и срок уточним по запросу"}</strong>
-              <Link className="public-view-product" href={card.href} prefetch={false} aria-label={`Смотреть модель: ${card.name}`}>Смотреть модель</Link>
-              <Link className="editorial-collection-try" href={card.tryHref} target="_blank" rel="noopener" prefetch={false}
-                aria-label={`Примерить в интерьере: ${card.name}`}>Примерить в интерьере <span aria-hidden="true">↗</span></Link>
-            </div>
-          </article>
-        ))}
-      </section>
+      <ProductGrid cards={initial.cards} heading={heading} />
+      {children}
+      {!!cards.length && <ProductGrid cards={cards} heading="Следующие модели" />}
       {(previousHref || nextHref) && (
         <nav className="editorial-collection-pages" aria-label="Страницы подборки">
           {previousHref && <a href={previousHref}>Предыдущие товары</a>}

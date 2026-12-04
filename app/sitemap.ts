@@ -5,7 +5,7 @@ import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {mergeFugaCatalogCards} from "@/lib/fuga-catalog-groups";
 import {publicProductHref} from "@/lib/public-catalog";
 import {publicBrandDirectory} from "@/lib/public-brand-profiles";
-import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,editorialCatalogCollections} from "@/lib/editorial-catalog-collections";
+import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,visibleEditorialCollections} from "@/lib/editorial-catalog-collections";
 import {resolveEditorialCollection} from "@/lib/editorial-catalog-source";
 
 const origin="https://roomdesign.com.ru";
@@ -15,7 +15,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  try{
   const{products}=await loadFurnitureCatalog(),brands=[...publicBrandDirectory(products).keys()];
   const collectionPages: MetadataRoute.Sitemap = catalogCollectionSiteMode((await headers()).get("host")) === "public"
-   ? (await Promise.all(editorialCatalogCollections.map(async collection => {
+   ? (await Promise.all(visibleEditorialCollections("public").map(async collection => {
      const { cards, excluded } = await resolveEditorialCollection(collection, products);
      return cards.length && !excluded.length ? [{url:origin+catalogCollectionHref(collection.slug),changeFrequency:"weekly" as const,priority:.7}] : [];
     }))).flat()

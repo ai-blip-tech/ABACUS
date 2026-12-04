@@ -10,13 +10,23 @@ export type EditorialCatalogCollection = {
   description: string;
   intro: string;
   assortment?: string;
+  productHeading?: string;
+  group: "lighting" | "dining" | "seating" | "storage-bedroom";
+  status: "draft" | "preview" | "published";
   kind: "pendant" | "dining_table" | "sofa";
   sources: readonly EditorialCollectionSource[];
   featured: readonly CollectionProductRef[];
-  guide: readonly string[];
+  guide: readonly { question: string; answer: string; link?: { href: string; label: string } }[];
   related: string;
   guideLink?: { href: string; label: string };
 };
+
+export const catalogCollectionGroups = [
+  { id: "lighting", title: "Свет" },
+  { id: "dining", title: "Столы и стулья" },
+  { id: "seating", title: "Диваны и кресла" },
+  { id: "storage-bedroom", title: "Хранение и спальня" },
+] as const;
 
 export const catalogCollectionOrigin = "https://roomdesign.com.ru";
 export const catalogCollectionsHref = "/catalog/collections";
@@ -33,13 +43,22 @@ export function collectionPageNumber(value?: string | string[]) {
 
 export function catalogCollectionSiteMode(host: string | null) {
   const hostname = host?.split(":")[0].toLowerCase();
-  if (hostname === "roomdesign.norrmobler.ru" || hostname === "roomdesign.normobler.ru") return "disabled";
+  if (process.env.ROOM_DESIGN_EDITORIAL_COLLECTIONS_DISABLED === "1"
+    || hostname === "roomdesign.norrmobler.ru" || hostname === "roomdesign.normobler.ru") return "disabled";
   return process.env.NODE_ENV === "production" && hostname === "roomdesign.com.ru" ? "public" : "preview";
 }
 
-export const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
+const plurals = new Intl.PluralRules("ru");
+export function catalogCollectionModelCount(count: number) {
+  const form = plurals.select(count);
+  return `${count} ${form === "one" ? "модель" : form === "few" ? "модели" : "моделей"}`;
+}
+
+const editorialCatalogCollections: readonly EditorialCatalogCollection[] = [
   {
     slug: "italian-pendant-lights",
+    group: "lighting",
+    status: "published",
     heading: "Итальянские подвесные светильники",
     title: "Итальянские подвесные светильники | Room Design",
     description: "Подвесные светильники Lumen Center и Laudarte. Сравните форму, размеры и тип света, откройте карточку или примерьте модель в своём интерьере.",
@@ -54,14 +73,19 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
       { source: "laudarte", sourceId: "modulaire" },
     ],
     guide: [
-      "Над столом сравните ширину или диаметр светильника с шириной столешницы. Для высокого потолка заранее проверьте высоту подвеса в выбранном исполнении.",
-      "Одиночный подвес подойдёт для локального света. Если нужна композиция или акцент в комнате, посмотрите, как модель выглядит с разных сторон. Направление света и тип ламп уточняйте по конкретной версии.",
+      { question: "Что повесить над обеденным столом?", answer: "Сравните ширину или диаметр светильника со столешницей. Для длинного стола проверьте длину корпуса, а для высокого потолка — допустимую высоту подвеса выбранной версии." },
+      { question: "Когда выбрать люстру?", answer: "Для выразительной композиции с несколькими лампами посмотрите Lumière. Если нужен более сдержанный силуэт, сравните его с одиночным подвесом или линейной моделью.",
+        link: { href: "/catalog/products/laudarte/lumiere", label: "Люстра Lumière" } },
+      { question: "Чем отличаются хрусталь и муранское стекло?", answer: "У Memory хрустальные капли подвешены на разной высоте. У Crux цветы и подвески сделаны из муранского стекла. Откройте интерьерные фото обеих моделей, чтобы сравнить, как они смотрятся при включённом свете.",
+        link: { href: "/catalog/products/laudarte/crux", label: "Crux из муранского стекла" } },
     ],
     related: "italian-dining-tables",
     guideLink: { href: "/templates/light-scenarios", label: "Сценарии освещения" },
   },
   {
     slug: "italian-dining-tables",
+    group: "dining",
+    status: "published",
     heading: "Итальянские обеденные столы",
     title: "Итальянские обеденные столы: подборка моделей | Room Design",
     description: "Итальянские обеденные столы Naturedesign. Сравните форму, размеры, материалы столешницы и основания и примерьте выбранный стол в комнате.",
@@ -77,18 +101,25 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
       { source: "naturedesign", sourceId: "bloom" },
     ],
     guide: [
-      "Начните с формы и габаритов нужного исполнения. Наметьте контур стола в комнате и учтите место для отодвинутых стульев и прохода вокруг них.",
-      "Сравните материалы столешницы и основания. Расположение опор влияет на посадку, особенно у торцов. Другие размеры и отделки можно посмотреть в карточке модели.",
+      { question: "Круглый или продолговатый стол?", answer: "Наметьте контур стола в комнате и оставьте место для отодвинутых стульев. У круглого Clover диаметр 1400 мм, у продолговатых исполнений другие размеры.",
+        link: { href: "/catalog/products/naturedesign/clover?variant=1400-sienna", label: "Круглый Clover" } },
+      { question: "Как проверить раздвижной стол?", answer: "У Cocoon есть фиксированные и раздвижные исполнения. Выберите раздвижную версию и проверьте, сколько места она займёт в обоих положениях.",
+        link: { href: "/catalog/products/naturedesign/cocoon?variant=extendable-ash-1600", label: "Раздвижной Cocoon" } },
+      { question: "Как подобрать стулья и материал столешницы?", answer: "Сверьте высоту подлокотников с просветом под столешницей и проверьте, где окажутся опоры. У Fontana столешница из дерева Secolare Natural, а у других моделей материал зависит от исполнения.",
+        link: { href: "/catalog/products/naturedesign/fontana", label: "Стол Fontana" } },
     ],
     related: "italian-pendant-lights",
   },
   {
     slug: "modern-premium-sofas",
+    group: "seating",
+    status: "published",
     heading: "Современные премиальные диваны",
     title: "Современные премиальные диваны | Room Design",
     description: "Подборка современных диванов для гостиной. Сравните конфигурации и отделки, откройте карточку понравившейся модели и примерьте её в интерьере.",
     intro: "Модульный диван помогает собрать гостиную вокруг разговора, отдыха или вечернего кино. Начните с формы и конфигурации: важно, как диван выглядит не только спереди, но и со стороны прохода. Здесь собраны модели, которые можно рассмотреть отдельно и примерить в своей комнате.",
     assortment: "Подборка собрана из коллекций Naturedesign.",
+    productHeading: "Диваны итальянских фабрик",
     kind: "sofa",
     sources: ["naturedesign"],
     featured: [
@@ -98,11 +129,21 @@ export const editorialCatalogCollections: readonly EditorialCatalogCollection[] 
       { source: "naturedesign", sourceId: "daku" },
     ],
     guide: [
-      "Для прямого дивана измерьте стену и глубину посадки. Для угловой или модульной схемы проверьте, в какую сторону выступает секция и сколько места останется для прохода.",
-      "У Convivium сверяйте габариты выбранной схемы, а у Dune и Dune Wood — исполнение основания. Обивку и доступные конфигурации можно сравнить в карточках.",
+      { question: "Как подобрать модульную схему?", answer: "У Convivium сравните симметричную схему L208/A с исполнениями, где одна секция удлинена. Сторону удлинения проверяйте по виду спереди.",
+        link: { href: "/catalog/products/naturedesign/convivium?variant=l208-b-knotty", label: "Convivium с удлинённой секцией справа" } },
+      { question: "Чем отличаются Dune и Dune Wood?", answer: "У Dune Wood основание из дерева. Проверьте ширину двухместной версии и место для прохода. Параметры более крупной композиции уточняются отдельно." },
+      { question: "Как выбрать обивку и узнать условия заказа?", answer: "Сравните доступные ткани в карточке конкретного исполнения. Если нужен другой материал или состав, через «Заказать» команда Room Design уточнит цену, доступность и срок." },
     ],
     related: "italian-dining-tables",
   },
 ];
 
-export const editorialCatalogCollection = (slug: string) => editorialCatalogCollections.find(collection => collection.slug === slug);
+type CollectionSiteMode = ReturnType<typeof catalogCollectionSiteMode>;
+
+export function visibleEditorialCollections(mode: CollectionSiteMode) {
+  return editorialCatalogCollections.filter(({ status }) =>
+    mode !== "disabled" && (status === "published" || mode === "preview" && status === "preview"));
+}
+
+export const editorialCatalogCollection = (slug: string, mode: CollectionSiteMode) =>
+  visibleEditorialCollections(mode).find(collection => collection.slug === slug);

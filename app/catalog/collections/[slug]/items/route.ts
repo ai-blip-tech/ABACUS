@@ -3,10 +3,10 @@ import { editorialCollectionChunk, loadEditorialCollection } from "@/lib/editori
 
 export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
-  const collection = editorialCatalogCollection((await params).slug);
+  const collection = editorialCatalogCollection((await params).slug, catalogCollectionSiteMode(request.headers.get("host")));
   const values = new URL(request.url).searchParams.getAll("page");
   const page = collectionPageNumber(values.length > 1 ? values : values[0]);
-  if (!collection || !page || catalogCollectionSiteMode(request.headers.get("host")) === "disabled") {
+  if (!collection || !page) {
     return Response.json(null, { status: 404, headers });
   }
   const { cards } = await loadEditorialCollection(collection);
