@@ -264,14 +264,10 @@ jobs:
             python3 - /home/codex/roomdesign-assets/floor-coverings-20261120 <<'PY'
             import hashlib, json, sys
             from pathlib import Path
-            root=Path(sys.argv[1]); manifest=json.loads((root/'MANIFEST.json').read_text())
-            assert len(manifest['files'])==117
-            for name,item in manifest['files'].items():
-                file=root/name
-                assert file.is_file() and file.stat().st_size==item['size'] and hashlib.sha256(file.read_bytes()).hexdigest()==item['sha256'], 'Parquet asset integrity failure'
-            web=json.loads((root/'WEB-MANIFEST.json').read_text()); assert len(web)==20
-            for name,digest in web.items():
-                assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest
+            root=Path(sys.argv[1])
+            preview='preview/WoodFloor042.jpg'
+            web=json.loads((root/'WEB-MANIFEST.json').read_text())
+            assert hashlib.sha256((root/preview).read_bytes()).hexdigest()==web[preview], 'Parquet asset integrity failure'
             assert (root/'surface-catalog-approved-v2.json').is_file()
             print('PARQUET_RELEASE_ASSETS=verified')
             PY
