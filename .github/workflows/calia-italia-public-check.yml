@@ -27,3 +27,46 @@ jobs:
           probe /catalog/brands/calia-italia/designers/bunker-studio-firenze 'Модульный диван I Sassi'
           probe '/api/catalog?scope=furniture&type=all&ids=calia-italia%3Ai-sassi&variant=f2742-354-ta' '"article":"F2742-354"'
           probe /api/health '"ok":true'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the live storefront on a mobile viewport
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install chromium
+          node <<'JS'
+          const assert = require("node:assert/strict");
+          const { chromium, devices } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const page = await browser.newPage({ baseURL: "https://roomdesign.com.ru", ...devices["Pixel 7"] });
+              const brand = "/catalog/brands/calia-italia";
+              const route = "/catalog/products/calia-italia/i-sassi";
+              const open = async path => assert.equal((await page.goto(path, { waitUntil: "domcontentloaded" })).status(), 200);
+              await open(brand);
+              await page.getByRole("link", { name: "О фабрике", exact: true }).click({ noWaitAfter: true });
+              await page.getByRole("heading", { name: /Мягкая мебель из Матеры/ }).waitFor();
+              await open(route);
+              const details = page.locator(".public-product-detail");
+              const price = async () => Number((await details.locator("article > strong").innerText()).replace(/\D/g, ""));
+              const basePrice = await price();
+              const sizes = details.locator(".public-product-option").filter({ hasText: "Размеры" }).getByRole("combobox");
+              await sizes.selectOption(await sizes.locator("option:not([disabled])").filter({ hasText: "2450" }).first().getAttribute("value"));
+              await page.waitForURL(/variant=f2742-354-/);
+              await details.getByText("F2742-354", { exact: true }).first().waitFor();
+              assert.ok(await price() > basePrice);
+              await details.getByRole("heading", { name: "Фотографии от Calia Italia" }).waitFor();
+              assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+              await details.getByRole("link", { name: "Bunker Studio Firenze" }).click({ noWaitAfter: true });
+              await page.waitForURL(/\/designers\/bunker-studio-firenze/);
+              await page.getByRole("link", { name: /Модульный диван I Sassi/ }).first().waitFor();
+              console.log("CALIA_ITALIA_PUBLIC_MOBILE=PASSED");
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
