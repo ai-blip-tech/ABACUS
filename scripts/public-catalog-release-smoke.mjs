@@ -5,7 +5,13 @@ const base = process.argv[2];
 assert.ok(base, "Pass the Room Design origin to check");
 
 async function request(path, options = {}) {
-  return fetch(new URL(path, base), { signal: AbortSignal.timeout(30_000), ...options });
+  // The factory directory builds from the live supplier feeds on a cold process.
+  const timeout = path === "/catalog/brands" ? 90_000 : 30_000;
+  try {
+    return await fetch(new URL(path, base), { signal: AbortSignal.timeout(timeout), ...options });
+  } catch (cause) {
+    throw new Error(`Catalog smoke request failed for ${path}`, { cause });
+  }
 }
 
 async function page(path, ...expected) {
