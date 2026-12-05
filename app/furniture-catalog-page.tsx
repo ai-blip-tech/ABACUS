@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
-import { furnitureCatalogCategories, furnitureCatalogPageSize } from "@/lib/furniture-catalog-options";
+import { furnitureCatalogCategories } from "@/lib/furniture-catalog-options";
 import { catalogDiscount } from "@/lib/catalog-search";
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import {catalogModelPreviewStatus} from "@/lib/catalog-model3d";
@@ -13,9 +13,7 @@ import "./furniture-catalog-page.css";
 import {useCoveringHistory} from './use-covering-history';
 import {productFromTile} from '@/lib/floor-2/model';
 import TileCatalogView from "./tile-catalog-view";
-import CatalogSortMenu from "./catalog-sort-menu";
 import {publicBrandHref,publicProductHref} from "@/lib/public-catalog";
-import type { PublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 
 export type CatalogProduct = { id:string; sourceId?:string; priceUnit?:string; hasModel3D?:boolean; model3dUrl?:string; source?:"norrmobler"|"leve-home"|"gomoon"|"lumen-center"|"laudarte"|"united-alabaster"|"naturedesign"; brand:string; name:string; article:string; image:string; images:string[]; url:string; price:number; oldPrice:number; available:boolean; category:string; subtype:string; color:string; material:string; widthMm:number|null; depthMm:number|null; heightMm:number|null; description:string; parameters:Array<{name:string;value:string}> };
 type Brand = { id:string; name:string; count:number };
@@ -24,31 +22,30 @@ export type Filters = { designs:string[]; colors:string[]; formats:string[]; typ
 const initialFilters: Filters = {designs:[],colors:[],formats:[],type:"sofa",format:"",brands:[],query:"",subtype:"",color:"",recliner:"",sleeper:"",ottoman:"",available:false,model3d:false,sort:"",priceMin:"",priceMax:"",widthMin:"",widthMax:"",page:1};
 const brandLogos:Record<string,string> = {"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:norr carpets":"/catalog-brands/norr-carpets.png","brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
 
-export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage}) {
+export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode}) {
   const browseOnly = !onClose;
   const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
   const categories = browseOnly ? furnitureCatalogCategories.filter(({ type }) => !["technical_light", "porcelain", "sanitary"].includes(type)) : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
     : furnitureCatalogCategories.some(category=>category.type===initialCategory) ? initialCategory : "sofa";
   const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
-  const firstFilters = useRef(initialPage ? filters : null);
   const coveringHistory=useCoveringHistory();
   const [tileDesignOptions,setTileDesignOptions]=useState<string[]>([]);
   const recentIds=surfaceOnly&&surfaceDetails?coveringHistory.products.filter(p=>p.category==='tile').map(p=>p.id).join(','):'';
   const selectProduct=(product:CatalogProduct,category:string)=>{onSelect?.(product,category);if(category==='porcelain')try{void coveringHistory.remember(productFromTile(product));}catch{}};
   const [searchInput,setSearchInput]=useState("");
-  const [products,setProducts]=useState<CatalogProduct[]>(initialPage?.products ?? []);
-  const [brands,setBrands]=useState<Brand[]>(initialPage?.productBrands ?? []);
-  const [categorySubtypes,setCategorySubtypes]=useState<Record<string,string[]>>(initialPage?.categorySubtypes ?? {});
-  const [categoryColors,setCategoryColors]=useState<Record<string,string[]>>(initialPage?.categoryColors ?? {});
-  const [categoryCounts,setCategoryCounts]=useState<Record<string,number>>(initialPage?.categoryCounts ?? {});
+  const [products,setProducts]=useState<CatalogProduct[]>([]);
+  const [brands,setBrands]=useState<Brand[]>([]);
+  const [categorySubtypes,setCategorySubtypes]=useState<Record<string,string[]>>({});
+  const [categoryColors,setCategoryColors]=useState<Record<string,string[]>>({});
+  const [categoryCounts,setCategoryCounts]=useState<Record<string,number>>({});
   const cabinetCategory = browseOnly && (initialCategory === "dresser" || initialCategory === "tv_stand") ? initialCategory : null;
   const [expandedCategory,setExpandedCategory]=useState<string|null>(cabinetCategory);
-  const [total,setTotal]=useState(initialPage?.total ?? 0);const [tileFormats,setTileFormats]=useState<string[]>([]);
-  const [loading,setLoading]=useState(!initialPage);
+  const [total,setTotal]=useState(0);const [tileFormats,setTileFormats]=useState<string[]>([]);
+  const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
-  const [catalogNotice,setCatalogNotice]=useState(initialPage?.catalogNotice ?? "");
-  const [unavailableSources,setUnavailableSources]=useState<string[]>(initialPage?.unavailableSources ?? []);
+  const [catalogNotice,setCatalogNotice]=useState("");
+  const [unavailableSources,setUnavailableSources]=useState<string[]>([]);
   const [retry,setRetry]=useState(0);
   const [detail,setDetail]=useState<CatalogProduct|null>(null);
   const firstControl=useRef<HTMLButtonElement>(null);
@@ -59,9 +56,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   useEffect(()=>{const timer=window.setTimeout(()=>setFilters(current=>current.query===searchInput.trim()?current:{...current,query:searchInput.trim(),page:1}),300);return()=>window.clearTimeout(timer);},[searchInput]);
   useEffect(()=>{
     if(surfaceOnly&&surfaceDetails&&!coveringHistory.ready)return;
-    if(filters===firstFilters.current)return;
     const controller=new AbortController();setLoading(true);setError("");
-    const params=new URLSearchParams({type:filters.type,page:String(filters.page),limit:String(furnitureCatalogPageSize)});
+    const params=new URLSearchParams({type:filters.type,page:String(filters.page),limit:"24"});
     if(surfaceOnly)params.set("scope","surfaces");
     else if(browseOnly)params.set("scope","furniture");
     if(surfaceDetails){params.set("covering","1");if(filters.format)params.set("format",filters.format);}
@@ -94,13 +90,6 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type});setSearchInput("");};
   const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
-  const sortOptions = [
-    { value: "", label: "Без сортировки" },
-    ...(prefer3D ? [{ value: "model3d_first", label: "Сначала с 3D-моделью" }] : []),
-    { value: "price_asc", label: "Сначала дешевле" },
-    { value: "price_desc", label: "Сначала дороже" },
-    { value: "discount_desc", label: "По величине скидки" },
-  ];
 
   if(surfaceOnly&&surfaceDetails&&onClose)return <TileCatalogView designs={tileDesignOptions} products={products} brands={brands} colors={categoryColors[filters.type]||[]} formats={tileFormats} filters={filters} search={searchInput} onSearch={setSearchInput} update={update} reset={reset} total={total} loading={loading} error={error} notice={catalogNotice} retry={()=>setRetry(v=>v+1)} more={()=>setFilters(current=>({...current,page:current.page+1}))} onClose={onClose} onSelect={selectProduct} selectedIds={selectedIds} requiredFormat={requiredFormat}/>;
 
@@ -162,16 +151,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <fieldset><legend>Ширина, мм</legend><div className="room-catalog-range"><input inputMode="numeric" value={filters.widthMin} onChange={event=>update({widthMin:event.target.value.replace(/\D/g,"")})} placeholder="от" aria-label="Минимальная ширина"/><input inputMode="numeric" value={filters.widthMax} onChange={event=>update({widthMax:event.target.value.replace(/\D/g,"")})} placeholder="до" aria-label="Максимальная ширина"/></div></fieldset>
       </aside>
       <main className="room-catalog-results">
-        <div className="room-catalog-toolbar">
-          <form onSubmit={event=>{event.preventDefault();update({query:searchInput.trim()});}}><span>⌕</span><input value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Название, бренд или артикул" aria-label="Поиск по каталогу"/></form>
-          <div>
-            <span>{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span>
-            {browseOnly ? <CatalogSortMenu options={sortOptions} value={filters.sort} onChange={sort => update({sort})} /> :
-              <select value={filters.sort} onChange={event=>update({sort:event.target.value})} aria-label="Сортировка">
-                {sortOptions.map(({value,label}) => <option key={value} value={value}>{label}</option>)}
-              </select>}
-          </div>
-        </div>
+        <div className="room-catalog-toolbar"><form onSubmit={event=>{event.preventDefault();update({query:searchInput.trim()});}}><span>⌕</span><input value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Название, бренд или артикул" aria-label="Поиск по каталогу"/></form><div><span>{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span><select value={filters.sort} onChange={event=>update({sort:event.target.value})} aria-label="Сортировка"><option value="">Без сортировки</option>{prefer3D&&<option value="model3d_first">Сначала с 3D-моделью</option>}<option value="price_asc">Сначала дешевле</option><option value="price_desc">Сначала дороже</option><option value="discount_desc">По величине скидки</option></select></div></div>
         {filters.query&&<p className="room-catalog-search-note" role="status">{surfaceDetails?"Поиск по покрытиям с учётом выбранных фильтров.":"Поиск по всему каталогу. Фильтры слева временно не применяются; сортировка сохраняется."}</p>}
         {surfaceDetails&&filterCount>0&&<div className="room-catalog-active-filters">{filters.brands.map(id=><button key={id} onClick={()=>update({brands:filters.brands.filter(b=>b!==id)})}>{brands.find(b=>b.id===id)?.name||id} ×</button>)}{filters.format&&<button disabled={!!requiredFormat} onClick={()=>update({format:""})}>{filters.format.replace('x',' × ')} мм{!requiredFormat&&' ×'}</button>}{filters.color&&<button onClick={()=>update({color:""})}>{filters.color} ×</button>}{filters.available&&<button onClick={()=>update({available:false})}>В наличии ×</button>}{(filters.priceMin||filters.priceMax)&&<button onClick={()=>update({priceMin:"",priceMax:""})}>Цена {filters.priceMin||'0'}–{filters.priceMax||'∞'} ×</button>}{(filters.widthMin||filters.widthMax)&&<button onClick={()=>update({widthMin:"",widthMax:""})}>Ширина ×</button>}{filters.query&&<button onClick={()=>{setSearchInput("");update({query:""});}}>Поиск: {filters.query} ×</button>}</div>}
         {filterCount>0&&<div className="room-catalog-active-filters"><span>Выбрано фильтров: {filterCount}</span><button type="button" onClick={reset}>Сбросить фильтры</button></div>}

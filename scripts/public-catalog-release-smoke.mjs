@@ -58,7 +58,6 @@ assert.match(mest, /<a\b[^>]*target="_blank"[^>]*>Примерить в инте
 const mikelPath = "/catalog/products/norrmobler/23198";
 const mikel = await page(mikelPath, "FUG00016", "Фотографии от FUGA", "Открыть фото фабрики 1 на весь экран",
   "Открыть фото 1 на весь экран", "Примерить в интерьере", "Заказать", "Запросить");
-assert.ok(mikel.includes('<a class="public-product-brand-link" href="/catalog/brands/fuga">FUGA</a>'), mikelPath);
 assert.ok(!mikel.includes("Открыть этот артикул у партнёра"), mikelPath);
 assertFactoryPhotosBelowSlider(mikel, mikelPath);
 await page("/catalog/products/norrmobler/29335", "FUG00279", "Есть у поставщика");
@@ -280,21 +279,9 @@ const collectionPages = [
   ["italian-dining-chairs", "Итальянские стулья для столовой", 14],
   ["italian-wall-lights", "Итальянские бра", 12],
 ];
-const storefrontPath = "/api/catalog?scope=furniture&type=all&page=1&limit=24";
-const storefrontResponse = await request(storefrontPath);
-assert.equal(storefrontResponse.status, 200, storefrontPath);
-const storefront = await storefrontResponse.json();
-assert.equal(storefront.products.length, 24);
-assert.ok(storefront.total >= 24);
 const catalogEntryResponse = await collectionRequest("/catalog");
 assert.equal(catalogEntryResponse.status, 200, "/catalog");
 const catalogEntry = await catalogEntryResponse.text();
-assert.equal([...catalogEntry.matchAll(/<article class="room-catalog-card">/g)].length, storefront.products.length);
-assert.doesNotMatch(catalogEntry, /<div class="room-catalog-skeleton"/);
-assert.match(catalogEntry, /<button class="room-catalog-sort-trigger"[^>]+aria-haspopup="menu"/);
-await page("/catalog/products/naturedesign/convivium",
-  '<a class="public-product-brand-link" href="/catalog/brands/naturedesign">Naturedesign</a>');
-console.log("CATALOG_STOREFRONT_RELEASE_SMOKE=PASSED");
 assert.equal([...catalogEntry.matchAll(/href="\/catalog\/collections"/g)].length, 1);
 assert.match(catalogEntry, /<a class="room-catalog-home room-catalog-collections-link" href="\/catalog\/collections">Подборки<\/a>/);
 assert.doesNotMatch(catalogEntry, /href="\/catalog\/collections\//);

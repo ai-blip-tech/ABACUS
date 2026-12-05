@@ -252,9 +252,6 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   to { background-position: 100% 50%; }
 }
 .public-model-available { color: #376c51; font-weight: 600; }
-.public-product-brand-link { color: inherit; text-decoration: none; text-underline-offset: 3px; }
-.public-product-brand-link:is(:hover, :focus-visible) { text-decoration: underline; }
-.public-product-brand-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .public-product-spec-link { color: #8f1b30; text-underline-offset: 3px; }
 .public-product-spec-link:is(:hover, :focus-visible) { color: #651422; text-decoration: underline; }
 .public-product-spec-link--instruction { text-transform: uppercase; }

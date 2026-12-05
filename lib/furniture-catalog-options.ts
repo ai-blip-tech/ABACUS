@@ -1,5 +1,3 @@
-export const furnitureCatalogPageSize = 24;
-
 export const furnitureCatalogCategories = [
   {type:"sofa",name:"Диван",icon:"sofa"}, {type:"armchair",name:"Кресло",icon:"chair"},
   {type:"chair",name:"Стул",icon:"stool"}, {type:"ottoman",name:"Пуфы",icon:"stool"}, {type:"dining_table",name:"Стол обеденный",icon:"table"},
