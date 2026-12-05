@@ -12,7 +12,7 @@ import {Box3, Color, Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace
 import {CABINET_PRODUCT,CABINET_GEOMETRY_VERSION,cabinetCatalog,assembleCabinets,newCabinet,cabinetBounds,cabinetURL,normalizeCabinetConfig,cabinetWidthMm,type CabinetConfig,type CabinetCatalog,type GlassPart} from './modular-cabinets';
 import type {CabinetFrontFinish} from '../lib/planning-plan/modular-cabinet';
 import {isTableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
-import {cabinetConfiguratorKinds,cabinetConfiguratorOptions,furnitureConfiguratorOptions,type CabinetConfiguratorKind,type CabinetConfiguratorCategory} from '../lib/planning-plan/cabinet-configurator-kinds';
+import {cabinetConfiguratorKinds,type CabinetConfiguratorKind,type CabinetConfiguratorCategory} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {CABINET_SIZE_CONFLICT,MAX_CABINET_WIDTH_MM,cabinetCombinationConflict,cabinetInCategory,isStandaloneCabinet,slabCut} from './cabinet-layout.mjs';
 import {cabinetFrontFinish,glassCabinetArticle,hasFixedCabinetFronts,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 import {cabinetMetalFinishId} from './cabinet-metal-finishes.mjs';
@@ -29,6 +29,7 @@ import {cabinetFingerprint,cabinetSpecificationFinishes,catalogSpecificationScop
 import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {CabinetSelect} from './cabinet-select';
+import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {furnitureSurfaces,updateFurnitureSurfaces} from './furniture-surface-geometry.mjs';
 import './cabinet-configurator.css';
 
@@ -632,6 +633,10 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   }
   setShowDimensions(value=>!value);
  }
+ const closeButton=<button type="button" disabled={pending} onClick={onClose}>{catalogSession?'Назад в каталог':'Назад к плану'}</button>;
+ const confirmButton=<button type="button" disabled={pending||assembling||(emptyCabinet?!!creation||!!noCategoryModels:!model)} onClick={()=>void confirm()}>
+  {emptyCabinet&&!creation&&!catalogSession?'Удалить изделие':cabinet?'Сохранить':'ОК'}
+ </button>;
  return <dialog ref={dialog} className={'rd-furniture-surface-editor'+(cabinet?' rd-cabinet-editor':'')} aria-label="Редактор текстур мебели" onKeyDownCapture={event=>{
   const deleteKey=event.key==='Delete'||event.key==='Backspace';
   if(!cabinet||!deleteKey||event.altKey||event.ctrlKey||event.metaKey||(event.target instanceof Element&&event.target.closest('.rd-order-page,.rd-cabinet-favorites,.rd-cabinet-remove-module,input,textarea,select,[role="combobox"],[role="listbox"],[contenteditable="true"]')))return;
@@ -639,15 +644,20 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   event.stopPropagation();
   if(!event.repeat)removeModule(activeModule);
  }} onCancel={event=>{event.preventDefault();if(!pending)onClose();}}>
-  <header className={cabinet?'rd-cabinet-bar':undefined}>
-   {cabinet&&<><span className="rd-cabinet-wordmark">ROOM DESIGN</span><h2>Конфигуратор мебели</h2></>}
-   <button type="button" disabled={pending} onClick={onClose}>{catalogSession?'Назад в каталог':'Назад к плану'}</button>
-   {cabinet&&<CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>}
-   {cabinet?<div className="rd-cabinet-category"><span>Тип товара</span><CabinetSelect label="Тип товара" value={category}
-    onChange={browseCategory} options={catalogSession?furnitureConfiguratorOptions:cabinetConfiguratorOptions}/></div>:<h2>{node?.name||'TETRA'}</h2>}
-   {cabinet&&<FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>}
-   <button type="button" disabled={pending||assembling||(emptyCabinet?!!creation||!!noCategoryModels:!model)} onClick={()=>void confirm()}>{emptyCabinet&&!creation&&!catalogSession?'Удалить изделие':cabinet?'Сохранить':'ОК'}</button>
-  </header>
+  {cabinet ? (
+   <FurnitureConfiguratorHeader productType={category} onProductTypeChange={browseCategory} planner={!catalogSession}>
+    {closeButton}
+    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>
+    <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
+    {confirmButton}
+   </FurnitureConfiguratorHeader>
+  ) : (
+   <header>
+    {closeButton}
+    <h2>{node?.name||'TETRA'}</h2>
+    {confirmButton}
+   </header>
+  )}
   <div className={cabinet?'rd-cabinet-workspace':'rd-furniture-texture-workspace'}>
   <aside className={cabinet?'rd-cabinet-sidebar':undefined}>
   {cabinet&&<nav className="rd-cabinet-tabs" aria-label="Настройки комода">

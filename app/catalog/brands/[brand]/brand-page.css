@@ -4,12 +4,15 @@
   --brand-line: #e4dfda;
   --brand-accent: #97132f;
   --brand-green: #426d50;
+  --brand-control-height: 46px;
   --brand-serif: var(--font-cormorant-garamond), Georgia, serif;
   background: white;
   color: var(--brand-ink);
   color-scheme: light;
   font: 14px/1.5 var(--font-manrope), Arial, sans-serif;
 }
+
+.brand-page--configurator { --brand-control-height: 44px; --brand-action-width: 169px; }
 
 .brand-page :where(h1, h2, h3, p, figure) { margin: 0; }
 .brand-page :where(a) { color: inherit; text-decoration: none; }
@@ -83,6 +86,14 @@
   transition: background .15s, color .15s;
 }
 .brand-hero-cta { min-height: 43px; margin-top: 24px; padding: 10px 19px; background: var(--brand-accent); color: white; font-size: 12px; }
+.brand-page--configurator .brand-hero-cta,
+.brand-tabs .brand-configurator {
+  box-sizing: border-box;
+  width: var(--brand-action-width);
+  height: var(--brand-control-height);
+  font-size: 12px;
+}
+.brand-page--configurator .brand-hero-cta { padding: 0 12px; }
 .brand-hero-cta:hover { background: #751024; }
 .brand-hero-image { min-width: 0; padding-left: 12px; }
 .brand-hero--profile .brand-hero-image { padding-bottom: 32px; }
@@ -94,6 +105,21 @@
 .brand-tabs a:hover,
 .brand-tabs a[aria-current] { color: var(--brand-accent); }
 .brand-tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--brand-accent); }
+.brand-tabs .brand-configurator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-block: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--brand-accent);
+  border-radius: 999px;
+  color: var(--brand-accent);
+  text-align: center;
+  line-height: 1.2;
+}
+.brand-tabs .brand-configurator:hover { background: var(--brand-accent); color: white; }
+.brand-tabs .brand-configurator:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
 .brand-tabs .brand-official { margin-left: auto; font-size: 11px; }
 .brand-official span { margin-left: 4px; }
 .brand-catalog { padding: 29px 0 42px; }
@@ -110,7 +136,7 @@
 .brand-filters input[type="search"] {
   width: 100%;
   min-width: 0;
-  height: 46px;
+  height: var(--brand-control-height);
   padding: 0 16px;
   border: 1px solid var(--brand-line);
   border-radius: 999px;
@@ -121,6 +147,10 @@
 }
 .brand-filters select { cursor: pointer; }
 .brand-filter-menu .room-catalog-sort-trigger { width: 100%; gap: 9px; }
+.brand-page--configurator .brand-filter-menu .room-catalog-sort-trigger {
+  min-height: var(--brand-control-height);
+  height: var(--brand-control-height);
+}
 .brand-filter-menu .room-catalog-sort-value {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -139,7 +169,7 @@
 .brand-filter-icon svg { position: absolute; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); pointer-events: none; }
 .brand-filter-icon svg:first-child { left: 15px; }
 .brand-filters input[type="search"] { padding-left: 42px; }
-.brand-filters .brand-stock-filter { display: flex; align-items: center; gap: 8px; height: 46px; white-space: nowrap; cursor: pointer; }
+.brand-filters .brand-stock-filter { display: flex; align-items: center; gap: 8px; height: var(--brand-control-height); white-space: nowrap; cursor: pointer; }
 .brand-stock-filter input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand-accent); cursor: pointer; }
 .brand-reset { justify-self: start; color: var(--brand-accent); font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
 .brand-filter-submit { justify-self: start; padding: 8px 12px; border: 1px solid var(--brand-line); border-radius: 999px; background: white; color: var(--brand-accent); font: inherit; font-size: 11px; cursor: pointer; }
@@ -234,6 +264,8 @@
   .brand-hero-image img { height: 225px; }
   .brand-tabs { gap: 16px; }
   .brand-tabs a { font-size: 12px; }
+  .brand-tabs:has(.brand-configurator) { flex-wrap: wrap; gap: 0 10px; }
+  .brand-tabs:has(.brand-configurator) a:not(.brand-configurator, .brand-official) { white-space: nowrap; }
   .brand-tabs .brand-official { text-align: right; }
   .brand-catalog-heading { gap: 10px; }
   .brand-page h2 { font-size: 29px; }

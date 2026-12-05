@@ -4,8 +4,9 @@ import {ContactShadows,Environment,Lightformer,OrbitControls} from '@react-three
 import {Box3,DoubleSide,Group,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
-import {cabinetConfiguratorOptions,furnitureConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
+import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {CabinetSelect} from './cabinet-select';
+import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {cabinetCatalog,type CabinetCatalog,type CabinetSample} from './modular-cabinets';
 import {cabinetTexturedMetalFinishes,DEFAULT_CABINET_METAL} from './cabinet-metal-finishes.mjs';
 import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
@@ -381,15 +382,13 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   <span>{sample.kind==='glass'?`${sample.label} · ${glassCabinetArticle(sample.id,draft.glassFinish)}`:sample.kind==='metal'?`${sample.label} · ${sample.id}`:sample.label}</span>
  </button>;
  return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-table-editor" aria-label={tableConfiguratorKinds[kind]} onCancel={event=>event.preventDefault()}>
-  <header className="rd-cabinet-bar">
-   <span className="rd-cabinet-wordmark">ROOM DESIGN</span><h2>Конфигуратор мебели</h2>
+  <FurnitureConfiguratorHeader productType={kind}
+   onProductTypeChange={value=>window.top?.location.assign('/catalog/configurator/'+(cabinetConfiguratorOptions.find(option=>option.value===value)?.kind??value))}>
    <button type="button" onClick={()=>window.top?.location.assign('/catalog?type='+kind)}>Назад в каталог</button>
    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>
-   <div className="rd-cabinet-category"><span>Тип товара</span><CabinetSelect label="Тип товара" value={kind} options={furnitureConfiguratorOptions}
-    onChange={value=>window.top?.location.assign('/catalog/configurator/'+(cabinetConfiguratorOptions.find(option=>option.value===value)?.kind??value))}/></div>
    <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
    <button type="button" disabled={!source||!catalog} onClick={save}>{saved?'Сохранено':'Сохранить'}</button>
-  </header>
+  </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
     <nav className="rd-cabinet-tabs" aria-label="Настройки стола">

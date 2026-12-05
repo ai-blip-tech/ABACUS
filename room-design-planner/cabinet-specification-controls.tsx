@@ -1,8 +1,13 @@
 import type {ReactNode} from 'react';
 
 export function FurnitureProposalButton({count,busy,onPrint}:{count:number;busy:boolean;onPrint:()=>void}){
- return <button type="button" className="rd-cabinet-print" aria-label="Открыть предпросмотр PowerPoint"
-  title={count?'Открыть PowerPoint в новой вкладке':'Добавьте товар в спецификацию'} disabled={!count||busy} onClick={onPrint}>▤</button>;
+ return <button type="button" className="rd-cabinet-print" aria-label="Печать спецификации"
+  title={count?'Печать спецификации · предпросмотр PowerPoint':'Добавьте товар в спецификацию'} disabled={!count||busy} onClick={onPrint}>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+   <path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
+   <path d="M6 14h12v7H6zM17 12h2"/>
+  </svg>
+ </button>;
 }
 
 export function FurnitureViewTools({product,showDimensions,canMeasure,onMeasure,selected,canFavorite,onFavorite,count,children}:{

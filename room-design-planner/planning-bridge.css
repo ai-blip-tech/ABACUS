@@ -46,9 +46,9 @@ html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}.linked-room-pla
 .rd-furniture-surface-menu button:hover { background: #f6edf0; }
 .rd-furniture-surface-editor { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: white; color: #352b27; }
 .rd-furniture-surface-editor[open] { display: flex; flex-direction: column; }
-.rd-furniture-surface-editor header { padding: 12px 16px; border-bottom: 1px solid #eee7df; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.rd-furniture-surface-editor header h2 { font: 600 16px Arial, sans-serif; margin: 0; }
-.rd-furniture-surface-editor header button:last-child { background: #92132f; color: white; }
+.rd-furniture-surface-editor header:where(:not(.rd-cabinet-header)) { padding: 12px 16px; border-bottom: 1px solid #eee7df; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rd-furniture-surface-editor header:where(:not(.rd-cabinet-header)) h2 { font: 600 16px Arial, sans-serif; margin: 0; }
+.rd-furniture-surface-editor header:where(:not(.rd-cabinet-header)) button:last-child { background: #92132f; color: white; }
 .rd-furniture-surface-editor button:disabled { opacity: .58; cursor: default; }
 .rd-furniture-texture-samples { display: flex; overflow: auto; align-items: start; gap: 8px; padding: 12px 16px; flex: none; }
 .rd-furniture-texture-samples button { min-width: 78px; padding: 4px; }
