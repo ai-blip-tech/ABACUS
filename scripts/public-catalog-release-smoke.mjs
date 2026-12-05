@@ -295,6 +295,22 @@ assert.deepEqual(storefront.unavailableSources, []);
 for (const supplier of ["norrmobler", "leve-home"]) {
   assert.ok(storefront.brands.some(brand => brand.id === supplier && brand.available), supplier);
 }
+const norrPath = `${storefrontPath}&brands=norrmobler&sort=`;
+const norr = await request(norrPath).then(async response => {
+  assert.equal(response.status, 200, norrPath);
+  return response.json();
+});
+assert.ok(norr.total > 0 && !norr.unavailableSources.includes("norrmobler"), norrPath);
+assert.ok(norr.products.every(product => product.source === "norrmobler"), norrPath);
+const liveNorrResponse = await request(`${norrPath}&covering=1`, { signal: AbortSignal.timeout(90_000) })
+  .catch(() => undefined);
+if (liveNorrResponse?.ok) {
+  const liveNorr = await liveNorrResponse.json();
+  if (!liveNorr.unavailableSources.includes("norrmobler")) {
+    assert.equal(norr.total, liveNorr.total, "The snapshot must include the full NORR assortment");
+  }
+}
+console.log(`CATALOG_NORR_TOTAL=${norr.total}`);
 const catalogEntryResponse = await collectionRequest("/catalog");
 assert.equal(catalogEntryResponse.status, 200, "/catalog");
 const catalogEntry = await catalogEntryResponse.text();
