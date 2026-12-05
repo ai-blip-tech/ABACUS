@@ -8,6 +8,8 @@ import { fugaCatalogGroup, fugaCatalogMember } from "@/lib/fuga-catalog-groups";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "@/lib/furniture-catalog";
 import { lumenProduct, lumenRetailQuote } from "@/lib/lumen-center-source";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
+import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
+import { loadCaliaItaliaSelection } from "@/lib/calia-italia-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
@@ -89,10 +91,10 @@ export async function POST(request: Request) {
   if ((isModelRequest || email) && !emailPattern.test(email)) {
     return Response.json({ error: "Проверьте адрес электронной почты." }, { status: 400 });
   }
-  let naturedesign: Awaited<ReturnType<typeof loadNaturedesignSelection>> = null;
+  let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection>> = null;
   let catalogProduct: FurnitureCatalogProduct | null = null;
   if (isModelRequest || catalogSource || catalogId) {
-    if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign") || !catalogId) {
+    if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
     }
     try {
@@ -100,10 +102,11 @@ export async function POST(request: Request) {
         catalogProduct = await loadLaudarteCatalogProduct(catalogId);
       } else if (catalogSource === "united-alabaster") {
         catalogProduct = await loadUnitedAlabasterCatalogProduct(catalogId);
-      } else if (catalogSource === "naturedesign") {
-        naturedesign = await loadNaturedesignSelection(catalogId, catalogVariant || undefined);
-        if (!naturedesign && catalogVariant) return Response.json({ error: "Эта комплектация недоступна. Выберите вариант снова." }, { status: 400 });
-        catalogProduct = naturedesign?.product ?? null;
+      } else if (catalogSource === "naturedesign" || catalogSource === "calia-italia") {
+        const loadSelection = catalogSource === "calia-italia" ? loadCaliaItaliaSelection : loadNaturedesignSelection;
+        matrixProduct = await loadSelection(catalogId, catalogVariant || undefined);
+        if (!matrixProduct && catalogVariant) return Response.json({ error: "Эта комплектация недоступна. Выберите вариант снова." }, { status: 400 });
+        catalogProduct = matrixProduct?.product ?? null;
       } else {
         const { products, unavailableSources } = await loadFurnitureCatalog();
         if (unavailableSources.includes(catalogSource)) throw new Error("Source unavailable");
@@ -128,7 +131,7 @@ export async function POST(request: Request) {
   const selection = local?.variants.find(option => option.sku === (catalogVariant || local.variants[0].sku));
   const variant = !local && catalogVariant && catalogProduct
     ? catalogFactoryVariant(catalogProduct, catalogVariant) : undefined;
-  if (catalogVariant && !variant && !selection && !naturedesign) {
+  if (catalogVariant && !variant && !selection && !matrixProduct) {
     return Response.json({ error: "Эта комплектация недоступна. Обновите карточку и выберите вариант снова." }, { status: 400 });
   }
 
@@ -155,7 +158,7 @@ export async function POST(request: Request) {
     : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
   const catalogPrice = isModelRequest || finishes?.query ? undefined
     : variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
-  const selectedId = naturedesign?.variant.id ?? selection?.sku ?? variant?.id;
+  const selectedId = matrixProduct?.variant.id ?? selection?.sku ?? variant?.id;
   const grouped = catalogProduct && fugaCatalogGroup(catalogProduct);
   const published = grouped?.find(member => member.article === catalogProduct?.article && member.variant === selectedId);
   const customFinish = Boolean(grouped && selectedId && !published);
@@ -166,20 +169,20 @@ export async function POST(request: Request) {
   const productRows = catalogProduct ? [
     ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], [customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул", selection?.article ?? selection?.sku ?? catalogProduct.article],
     ["Код фабрики", variant?.code],
-    ...(naturedesign ? [
-      ["Коллекция", naturedesign.item.collection],
-      ["Комплектация Room Design", naturedesign.variant.id],
-      ["Размеры / схема", naturedesign.variant.size],
-      ["Отделка", naturedesign.variant.finish],
-      ...naturedesign.variant.specs.map(({ name, value }) => [name, value]),
-      ["Статус", naturedesign.product.price ? "Наличие уточняется" : "Запрос на уточнение"],
+    ...(matrixProduct ? [
+      ["Коллекция", matrixProduct.item.collection],
+      ["Комплектация Room Design", matrixProduct.variant.id],
+      ["Размеры / схема", matrixProduct.variant.size],
+      ["Отделка", matrixProduct.variant.finish],
+      ...matrixProduct.variant.specs.map(({ name, value }) => [name, value]),
+      ["Статус", matrixProduct.product.price ? "Наличие уточняется" : "Запрос на уточнение"],
     ] : []),
-    ["Ш × Г × В", naturedesign ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : "")],
+    ["Ш × Г × В", matrixProduct ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : "")],
     ["Отделка по прайсу", variant?.finish],
     ["Размер", selection?.size], [configurable ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
-    ["Материал", variant || selection || naturedesign ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
+    ["Материал", variant || selection || matrixProduct ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
     ["Стоимость", catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : ""],
-    ["Курс ЦБ от", naturedesign?.effectiveDate ?? quote?.effectiveDate],
+    ["Курс ЦБ от", matrixProduct?.effectiveDate ?? quote?.effectiveDate],
     ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(card ?? catalogProduct)}${cardParams.size ? `?${cardParams}` : ""}`],
     ["Карточка партнёра", catalogProduct.url], ["Фото", finishes?.image ?? selection?.image ?? catalogProduct.image],
   ] : [
@@ -196,7 +199,8 @@ export async function POST(request: Request) {
     ["Вопросы к фабрике", questions.join(", ")], ["Свой вопрос", field("extra", 500)],
   ];
   const { smtpUrl, from, preview: configuredPreview } = getMailSettings();
-  const preview = configuredPreview || (process.env.NODE_ENV === "development" && Boolean(unitedAlabaster || naturedesign));
+  const preview = configuredPreview || (catalogProduct?.source === "calia-italia" && caliaItaliaPreviewEnabled())
+    || (process.env.NODE_ENV === "development" && Boolean(unitedAlabaster || matrixProduct));
   if (!preview && (!smtpUrl || !from)) {
     return Response.json({ error: "Отправка заявок пока недоступна. Попробуйте позже." }, { status: 503 });
   }

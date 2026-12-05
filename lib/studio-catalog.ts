@@ -1,3 +1,4 @@
+import {isCaliaItaliaCatalogImage} from "./calia-italia.ts";
 import {matchesCatalogType} from './catalog-filter.ts';
 import {loadSurfaceCatalog} from './surface-catalog.ts';
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog.ts";
@@ -13,7 +14,8 @@ export const lightingSubtypeLabels:Record<LightingProductType,string> = {track:"
 export function catalogProductHasPhoto(product:{image:string}) {
   if (isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))
-    || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(product.image))) return true;
+    || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(product.image))
+    || isCaliaItaliaCatalogImage(product.image)) return true;
   try {const url=new URL(product.image.trim());return url.protocol==="https:"||url.protocol==="http:";}
   catch {return false;}
 }

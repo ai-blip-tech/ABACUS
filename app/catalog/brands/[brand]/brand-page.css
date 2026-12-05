@@ -225,6 +225,17 @@
 .brand-about-section h3 { font: 500 23px/1.15 var(--brand-serif); }
 .brand-about-section p { margin-top: 5px; color: var(--brand-muted); font-size: 12px; line-height: 1.6; }
 .brand-editorial-grid figcaption { margin-top: 12px; }
+.brand-about-intro:has(> .brand-about-gallery) { align-items: start; }
+.brand-about-gallery .brand-editorial-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+  gap: 18px 14px;
+}
+.brand-about-gallery figure:first-child { grid-column: 1 / -1; }
+.brand-about-gallery img { aspect-ratio: 3 / 2; }
+.brand-about-gallery figcaption { margin-top: 7px; }
+.brand-about-gallery h3 { margin: 0; color: var(--brand-muted); font: 500 12px/1.4 var(--font-manrope), sans-serif; }
+
 .brand-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .brand-resources a { border: 1px solid var(--brand-line); }
 .brand-resources a:hover { border-color: var(--brand-accent); }

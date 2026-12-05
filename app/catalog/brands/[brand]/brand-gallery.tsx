@@ -14,7 +14,10 @@ export default function BrandGallery({ photos, brand }: { photos: BrandGalleryPh
             <button type="button" aria-haspopup="dialog" aria-label={`Увеличить фото: ${photo.alt}`} onClick={() => setActive(index)}>
               <img src={photo.src} alt={photo.alt} loading="lazy" />
             </button>
-            <figcaption><h3>{photo.title}</h3><p>{photo.caption}</p></figcaption>
+            <figcaption>
+              <h3>{photo.title}</h3>
+              {photo.caption && <p>{photo.caption}</p>}
+            </figcaption>
           </figure>
         ))}
       </div>

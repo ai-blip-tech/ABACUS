@@ -5,6 +5,9 @@ import francoMarabelli from "@/assets/brands/laudarte/designers/franco-marabelli
 import olgaPodolskaya from "@/assets/brands/laudarte/designers/olga-podolskaya.webp";
 import giovanniMalerba from "@/assets/brands/laudarte/designers/giovanni-maria-malerba-di-busca.webp";
 import mingottiGiordano from "@/assets/brands/laudarte/designers/mingotti-e-giordano-architetti.webp";
+import { caliaItaliaDesignerCards, caliaItaliaDesignerProfile } from "./calia-italia-designers";
+import { caliaItaliaSlug } from "./calia-italia";
+import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog.ts";
 import { lumenCatalogEnabled, lumenProductTypes } from "./lumen-center-catalog.ts";
 import { lumenDesignerCards, lumenDesignerForProduct, lumenDesignerProfile, type DesignerCardData } from "./lumen-center-designers.ts";
@@ -15,9 +18,10 @@ import { naturedesignCatalogEnabled, naturedesignEnabled, naturedesignWebsite } 
 
 export type PublicDesignerCard = Omit<DesignerCardData, "image" | "originalName">
   & Partial<Pick<DesignerCardData, "originalName">>
-  & { image?: DesignerCardData["image"] & { monochrome?: boolean } };
-type PublicDesignerProfile = PublicDesignerCard & {
+  & { searchAliases?: readonly string[]; image?: DesignerCardData["image"] & { monochrome?: boolean } };
+export type PublicDesignerProfile = PublicDesignerCard & {
   bio: string;
+  previewOnly?: boolean;
   factories: readonly { name: string; source: string }[];
   more?: { label: string; href: string };
 };
@@ -152,6 +156,7 @@ const unitedAlabasterDesigners = {
 } satisfies Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">>;
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+  if (brand === caliaItaliaSlug) return caliaItaliaDesignerProfile(slug);
   if (brand === "naturedesign" && slug === carolloSlug && naturedesignEnabled()) return carolloProfile;
   if (brand === "naturedesign" && slug === lucatelloSlug && naturedesignCatalogEnabled()) return lucatelloProfile;
   if (brand === "laudarte" && Object.hasOwn(laudarteDesigners, slug)) {
@@ -181,6 +186,7 @@ export function publicDesignerCards(): PublicDesignerCard[] {
       return factories ? { ...card, brand: [card.brand, ...factories.map(factory => factory.name)].join(", ") } : card;
     }),
     ...Object.keys(laudarteDesigners).map(laudarteDesignerProfile),
+    ...caliaItaliaDesignerCards(),
     ...(naturedesignEnabled() ? [carolloProfile] : []),
     ...(naturedesignCatalogEnabled() ? [lucatelloProfile] : []),
     ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),
@@ -205,6 +211,11 @@ export function publicCatalogDesigner(product: FurnitureCatalogProduct) {
 }
 
 export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: string) {
+  if (profile.href.startsWith(`/catalog/brands/${caliaItaliaSlug}/designers/`)) {
+    const products = await loadCaliaItaliaCatalog();
+    return products.filter(product => caliaItaliaProduct(product.sourceId)?.designers.some(credit => credit.slug === slug))
+      .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }));
+  }
   const works = profile.factories.some(factory => factory.name === "Lumen Center")
     ? lumenProductsByDesigner(slug).map(product => ({
       href: publicProductHref({ source: "lumen-center", sourceId: product.id }),

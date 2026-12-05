@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64, json, os, re, subprocess, sys
+import base64, gzip, json, os, re, subprocess, sys
 
 path = Path(sys.argv[1])
 private_model = os.environ.get("ROOM_DESIGN_MEASURE_AI_MODEL", "").strip()
@@ -75,6 +75,25 @@ naturedesign_configurations = {
 if not set(naturedesign_prices) <= naturedesign_configurations:
     raise SystemExit("Naturedesign private prices refer to unknown configurations")
 print("NATUREDESIGN_PRIVATE_PRICES=verified")
+calia_italia_price_data = os.environ.get("ROOM_DESIGN_CALIA_ITALIA_PRICES", "").strip()
+try:
+    calia_italia_prices = json.loads(gzip.decompress(base64.b64decode(calia_italia_price_data, validate=True)))
+    if not isinstance(calia_italia_prices, dict) or not calia_italia_prices or any(
+        not re.fullmatch(r"[a-z0-9-]{1,128}/[a-z0-9-]{1,96}", key) or type(price) is not int or price <= 0
+        for key, price in calia_italia_prices.items()
+    ):
+        raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private Calia Italia price data") from None
+calia_italia_catalog = json.loads(subprocess.check_output([
+    "git", "show", f"{sys.argv[4]}:lib/calia-italia-products.json"
+]))
+calia_italia_priced_configurations = {
+    f'{item["id"]}/{variant["id"]}' for item in calia_italia_catalog for variant in item["variants"] if variant["finish"]
+}
+if set(calia_italia_prices) != calia_italia_priced_configurations:
+    raise SystemExit("Calia Italia private prices do not match the priced catalog configurations")
+print("CALIA_ITALIA_PRIVATE_PRICES=verified")
 updates = {
     "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
     "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -87,6 +106,8 @@ updates = {
     "ROOM_DESIGN_NATUREDESIGN_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_CATALOG_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_PRICES": naturedesign_price_data,
+    "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
+    "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,
     "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
     "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
     "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",

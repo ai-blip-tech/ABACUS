@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
 import { publicDesignerCards } from "@/lib/public-designers";
 import DesignerCard from "../designer-card";
 import "./designers.css";
 
-export const metadata: Metadata = {
-  title: "Дизайнеры Room Design",
-  description: "Познакомьтесь с авторами мебели и светильников из каталога Room Design и посмотрите их работы.",
-  alternates: { canonical: "https://roomdesign.com.ru/designers" },
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: "Дизайнеры Room Design",
+    description: "Познакомьтесь с авторами мебели и светильников из каталога Room Design и посмотрите их работы.",
+    alternates: { canonical: "https://roomdesign.com.ru/designers" },
+    ...(caliaItaliaPreviewEnabled() ? { robots: { index: false, follow: false } } : {}),
+  };
+}
 
 function searchText(value: string) {
   return value.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("ru");
@@ -19,7 +23,7 @@ export default async function DesignersPage({ searchParams }: { searchParams: Pr
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const search = searchText(query);
   const designers = publicDesignerCards()
-    .filter(({ name, originalName }) => searchText(`${name} ${originalName ?? ""}`).includes(search))
+    .filter(({ name, originalName, searchAliases = [] }) => searchText([name, originalName, ...searchAliases].join(" ")).includes(search))
     .sort((first, second) => first.name.localeCompare(second.name, "ru"));
 
   return (

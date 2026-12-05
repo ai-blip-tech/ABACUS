@@ -7,6 +7,8 @@ import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
 import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
 import {editorialProductCollectionReturn} from "@/lib/editorial-catalog-collections";
+import {caliaItaliaPreviewEnabled} from "@/lib/calia-italia";
+import {loadCaliaItaliaCatalog,loadCaliaItaliaSelection} from "@/lib/calia-italia-source";
 import {loadNaturedesignCatalog,loadNaturedesignSelection} from "@/lib/naturedesign-source";
 import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {loadLumenCenterCatalog,lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
@@ -14,7 +16,7 @@ import {loadLaudarteCatalog,laudarteProduct,laudarteRetailQuote} from "@/lib/lau
 import {loadUnitedAlabasterCatalog,unitedAlabasterProduct,unitedAlabasterRetailQuote} from "@/lib/united-alabaster-source";
 import {laudarteFinishes} from "@/lib/laudarte-catalog";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
-import {publicCatalogDesigner} from "@/lib/public-designers";
+import {publicCatalogDesigner,publicDesignerProfile} from "@/lib/public-designers";
 import {publicBrandHref,publicBrandSlug,publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
 import {publicCollectionProducts} from "@/lib/public-product-collection";
 import {catalogFactoryBaseSelection,catalogFactoryVariant,catalogMatrixVariants,lumenProductVariants,publicProductVariants} from "@/lib/public-product-variants";
@@ -35,11 +37,18 @@ function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
 }
 
 async function productData(source:string,id:string,variantId?:string){
+ if(source==="calia-italia"){
+  const caliaItalia=await loadCaliaItaliaSelection(decodeURIComponent(id),variantId);
+  if(!caliaItalia)return null;
+  const {item,variant,product}=caliaItalia;
+  return {...product,caliaItalia,naturedesign:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
+   catalog:await loadCaliaItaliaCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+ }
  if(source==="naturedesign"){
   const naturedesign=await loadNaturedesignSelection(decodeURIComponent(id),variantId);
   if(!naturedesign)return null;
   const {item,variant,product}=naturedesign;
-  return {...product,naturedesign,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
+  return {...product,naturedesign,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
    catalog:await loadNaturedesignCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
  }
  const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
@@ -54,7 +63,7 @@ async function productData(source:string,id:string,variantId?:string){
   const cover = unitedAlabaster && selection.image
    ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
    : {};
-  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;
@@ -65,18 +74,19 @@ async function productData(source:string,id:string,variantId?:string){
  const published=variant&&fugaCatalogMember(products,card,variant.id);
  const selected=published||card;
  const customFinish=Boolean(variant&&!published&&fugaCatalogGroup(card));
- return {...selected,name:card.name,variant,naturedesign:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
+ return {...selected,name:card.name,variant,naturedesign:undefined,caliaItalia:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
   description:fugaEditorialDescription(selected,products),variants:publicProductVariants(card,products,undefined,variant?.id)};
 }
-export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},openGraph:{title:product.name,images:[product.image],url:canonical}};}
+export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},robots:product.caliaItalia&&caliaItaliaPreviewEnabled()?{index:false,follow:false}:undefined,openGraph:{title:product.name,images:[product.image],url:canonical}};}
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
- if(source==="naturedesign" && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
+ if((source==="naturedesign" || source==="calia-italia") && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
  if((source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
  const product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);
  if(!product)notFound();
- const {variant,naturedesign,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
+ const {variant,naturedesign,caliaItalia,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
+ const matrixProduct=naturedesign??caliaItalia;
  const configurable=laudarte??unitedAlabaster;
  const finishes=configurable ? laudarteFinishes(configurable,typeof query.finishes==="string"?query.finishes:"") : undefined;
  const requestedReturn=typeof query.from==="string"?query.from:undefined;
@@ -88,7 +98,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  }
  const grouped=fugaCatalogGroup(card);
  const customConfiguration=customFinish || Boolean(variant&&!grouped);
- const selectedCatalogVariant=naturedesign?.variant.id??selection?.sku??variant?.id??(grouped?catalogFactoryBaseSelection(product):undefined);
+ const selectedCatalogVariant=matrixProduct?.variant.id??selection?.sku??variant?.id??(grouped?catalogFactoryBaseSelection(product):undefined);
  const upholstered=["sofa","bed","ottoman","armchair","chair","bench","bar-stool"].some(kind=>kind===type?.type)
   || /^(?:Кресло|Стул|Пуф|Банкетка)\s/i.test(product.name);
  const hasModel = catalogHasModel3D(product);
@@ -96,20 +106,27 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
  const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
  const retailQuote = selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
- const quote = naturedesign ?? retailQuote;
+ const quote = matrixProduct ?? retailQuote;
  const priceRub = local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
  const configuredPrice = finishes?.query ? 0 : priceRub;
  const articleLabel = customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
  const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : "Цена по запросу";
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
  const manufacturer = fugaProductGallery(product);
- const manufacturerPhotos = (naturedesign?.item.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
+ const manufacturerPhotos = (matrixProduct?.item.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
  const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
  const designer = publicCatalogDesigner(card);
+ const caliaDesigners = caliaItalia?.item.designers.flatMap(({slug,role})=>{
+  const profile=publicDesignerProfile("calia-italia",slug);
+  return profile?[{...profile,creditRole:role}]:[];
+ }) ?? [];
  const documents = local?.documents;
  const documentRows = [
   { name: "Инструкции", label: "Инструкция по монтажу", href: documents?.manual, prominent: true },
   { name: "Паспорт", label: unitedAlabaster && documents?.datasheet ? "Технический PDF семейства Moon" : "Технический паспорт производителя", href: selection?.datasheet ?? documents?.datasheet },
+  ...((caliaItalia?.item.technical ?? []).map((href,index) => ({
+   name:index===0?"Паспорт":"Дополнительный паспорт",label:index===0?"Технический паспорт производителя (PDF)":"Дополнительные схемы производителя (PDF)",href,prominent:false,
+  }))),
   { name: "Чертежи", label: "Технические чертежи из каталога Naturedesign (PDF)", href: naturedesign?.item.technical },
   { name: "Чертёж", label: "Схема производителя", href: unitedAlabaster?.technicalDrawing },
   { name: "3D и фотометрия", label: "Архив 3D и фотометрии производителя", href: documents?.model },
@@ -128,15 +145,15 @@ export default async function ProductPage({params,searchParams}:PageProps){
   : "Описание";
  const editorialDescription = naturedesign?.item.editorialDescription ?? unitedAlabaster?.editorialDescription;
  const detailRows = [
-  ["Бренд",product.brand],[articleLabel,product.article],["Тип",local||naturedesign?product.subtype:type?.name||product.subtype],
-  ["Коллекция",naturedesign?.item.collection],
+  ["Бренд",product.brand],[articleLabel,product.article],["Тип",local||matrixProduct?product.subtype:type?.name||product.subtype],
+  ["Коллекция",matrixProduct?.item.collection],
   ["Серия",laudarte?.series],
   ["Код фабрики",variant?.code],
-  ["Материалы",customConfiguration||configurable||naturedesign?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
-  ...(naturedesign?.variant.specs.map(({name,value})=>[name,value])??[]),
+  ["Материалы",customConfiguration||configurable||matrixProduct?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
+  ...(matrixProduct?.variant.specs.filter(({name})=>!caliaItalia || name!=="Код комплектации").map(({name,value})=>[name,value])??[]),
   ...(selection?.specs.map(({name,value})=>[name,value])??[]),
  ].filter(([,value]) => Boolean(value));
- const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte||naturedesign?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!unitedAlabaster&&!naturedesign&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
+ const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte||matrixProduct?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!unitedAlabaster&&!matrixProduct&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
   <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav></header>
   <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
@@ -147,7 +164,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     <ProductPhotoSlider key={photos[0]??product.id} name={product.name} photos={photos}/>
     {manufacturerPhotos.length > 0 && <section id="factory-photos" className="public-product-photos">
      <h2>{`Фотографии от ${product.brand}`}</h2>
-     <p>{naturedesign ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
+     <p>{matrixProduct ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
      <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
     </section>}
    </div>
@@ -156,10 +173,11 @@ export default async function ProductPage({params,searchParams}:PageProps){
     <h1>{product.name}</h1>
     {product.article && <p>{articleLabel}: <b>{product.article}</b></p>}
     <strong>{price}</strong>
-    {naturedesign && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    {!unitedAlabaster && !naturedesign && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||naturedesign)} dimensionLabel={naturedesign?.item.dimensionLabel} configurationOnly={naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
+    {matrixProduct && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
+    {!unitedAlabaster && !matrixProduct && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
+    <CatalogProductOptions variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={naturedesign?.item.dimensionLabel} configurationOnly={naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
     {naturedesign && <p className="public-product-variant-note">Фото показывают модель в одной из отделок.{naturedesign.item.note && ` ${naturedesign.item.note}`}</p>}
+    {caliaItalia && <p className="public-product-variant-note">Фото показывают модель в одной из комплектаций. Размеры и цена указаны для выбранной версии и категории обивки.</p>}
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
     {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
@@ -175,6 +193,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
      </dd></div>
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
      {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
+     {caliaDesigners.map(person=><div key={person.href}><dt>{person.creditRole}</dt><dd><Link className="public-product-spec-link" href={person.href}>{person.name}</Link></dd></div>)}
      {!designer && naturedesign?.item.credit && <div><dt>Дизайнер</dt><dd>{naturedesign.item.credit}</dd></div>}
      {documentRows.map(({name,label,href,prominent})=>href && <div key={name}>
       <dt>{name}</dt>

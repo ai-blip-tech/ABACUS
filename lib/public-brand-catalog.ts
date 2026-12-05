@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { caliaItaliaSlug } from "./calia-italia";
+import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
 import { loadNaturedesignCatalog } from "./naturedesign-source";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog";
 import { matchesCatalogType } from "./catalog-filter";
@@ -25,7 +27,7 @@ const typeLabels: Record<string, string> = {
   console: "Консоли", shoe_rack: "Обувницы", bed: "Кровати", rug: "Ковры",
   light: "Светильники", cabinet: "Шкафы", dresser: "Комоды", nightstand: "Прикроватные тумбы",
   tv_stand: "ТВ-тумбы", shelving: "Стеллажи", shelf: "Полки", bar_stool: "Барные стулья", bench: "Скамьи",
-  daybed: "Кушетки", mirror: "Зеркала", screen: "Ширмы", wall_storage: "Настенные секции",
+  ottoman: "Пуфы", daybed: "Кушетки", mirror: "Зеркала", screen: "Ширмы", wall_storage: "Настенные секции",
   living_system: "Модульные системы", kitchen_accessory: "Аксессуары для кухни", pet_bed: "Лежанки для собак", vase: "Вазы",
 };
 const tableTypes = ["dining_table", "coffee_table", "desk_table"];
@@ -49,6 +51,7 @@ export type BrandChunk = {
 };
 
 const brandData = cache(async (slug: string) => {
+  if (slug === caliaItaliaSlug) return loadCaliaItaliaCatalog();
   if (slug === "naturedesign") return loadNaturedesignCatalog();
   const { products } = await loadFurnitureCatalog();
   return applyFugaCatalogPrices(publicBrandProducts(products, slug));
@@ -75,7 +78,8 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
       : product.source === "laudarte" ? laudarteProduct(product.sourceId)
       : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined;
     if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || "")))) return false;
-    const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? [])].join(" "));
+    const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? []),
+      ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
 }
@@ -102,8 +106,8 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     name: product.name,
     image: product.image,
     available: product.available,
-    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || undefined,
-    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" ? product.subtype : publicProductType(product)?.name || "",
+    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || undefined,
+    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,
     price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",

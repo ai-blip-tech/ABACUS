@@ -1,6 +1,7 @@
 import type {MetadataRoute} from "next";
 import {headers} from "next/headers";
 import {connection} from "next/server";
+import {caliaItaliaPublished,caliaItaliaSlug} from "@/lib/calia-italia";
 import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {mergeFugaCatalogCards} from "@/lib/fuga-catalog-groups";
 import {publicProductHref} from "@/lib/public-catalog";
@@ -13,7 +14,9 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  await connection();
  const staticPages:MetadataRoute.Sitemap=["","/catalog","/catalog/brands","/templates"].map(path=>({url:origin+path,changeFrequency:"daily",priority:path===""?1:.8}));
  try{
-  const{products}=await loadFurnitureCatalog(),brands=[...publicBrandDirectory(products).keys()];
+  const catalog=await loadFurnitureCatalog();
+  const products=caliaItaliaPublished()?catalog.products:catalog.products.filter(product=>product.source!==caliaItaliaSlug);
+  const brands=[...publicBrandDirectory(products).keys()];
   const collectionPages: MetadataRoute.Sitemap = catalogCollectionSiteMode((await headers()).get("host")) === "public"
    ? (await Promise.all(visibleEditorialCollections("public").map(async collection => {
      const { cards, excluded } = await resolveEditorialCollection(collection, products);

@@ -1,5 +1,7 @@
 "use client";
 
+import type { CatalogProduct } from "@/lib/furniture-catalog-product";
+
 import {PlanogramRoomDimension} from '@/app/planogram-room-dimension';
 import "./planogram-controls";
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
@@ -34,10 +36,9 @@ type Product = { name: string; type: string; price: string; image: string };
 type DetectedObject = { id: string; name: string; x: number; y: number; width: number; height: number; polygon?: number[][] };
 type HistoryItem = { id: string; name: string; image: string; generated: boolean; proposalItems?: PlanItem[] };
 type LayerStroke = { id: string; name: string; points: number[][] };
-type ProductParameter = { name: string; value: string };
-type PlanItem = { id: string; kind: "sofa" | "table" | "chair" | "stool" | "bed" | "cabinet" | "dresser" | "nightstand" | "tv_stand" | "lamp" | "plant" | "rug" | "decor" | "window" | "door"; name: string; x: number; y: number; width: number; depth: number; rotation: number; rugShape?: "rectangular" | "round"; referenceImage?: string; referenceImages?: string[]; referenceName?: string; referenceProductId?: string; referenceArticle?: string; referenceBrand?: string; referenceCatalogSource?: "norrmobler"|"leve-home"|"gomoon"|"lumen-center"|"laudarte"|"united-alabaster"|"naturedesign"; referenceUrl?: string; referencePrice?: number; referenceOldPrice?: number; referenceCategory?: string; referenceSubtype?: string; referenceColor?: string; referenceMaterial?: string; referenceHeightMm?: number|null; referenceDescription?: string; referenceParameters?: ProductParameter[]; proposalOverride?: { name?: string; width?: number; depth?: number; height?: number; price?: number; priceText?: string; quantity?: number; brand?: string; configuration?: string; option?: string; notes?: string } };
+type PlanItem = { id: string; kind: "sofa" | "table" | "chair" | "stool" | "bed" | "cabinet" | "dresser" | "nightstand" | "tv_stand" | "lamp" | "plant" | "rug" | "decor" | "window" | "door"; name: string; x: number; y: number; width: number; depth: number; rotation: number; rugShape?: "rectangular" | "round"; referenceImage?: string; referenceImages?: string[]; referenceName?: string; referenceProductId?: string; referenceArticle?: string; referenceBrand?: string; referenceCatalogSource?: CatalogProduct["source"]; referenceUrl?: string; referencePrice?: number; referenceOldPrice?: number; referenceCategory?: string; referenceSubtype?: string; referenceColor?: string; referenceMaterial?: string; referenceHeightMm?: number|null; referenceDescription?: string; referenceParameters?: CatalogProduct["parameters"]; proposalOverride?: { name?: string; width?: number; depth?: number; height?: number; price?: number; priceText?: string; quantity?: number; brand?: string; configuration?: string; option?: string; notes?: string } };
 type PlanCamera = { x: number; y: number; height: number; rotation: number };
-type CatalogProduct = { id:string; source?:"norrmobler"|"leve-home"|"gomoon"|"lumen-center"|"laudarte"|"united-alabaster"|"naturedesign"; brand:string; name:string; article:string; image:string; images:string[]; url:string; price:number; oldPrice:number; available:boolean; category:string; subtype:string; color:string; material:string; widthMm:number|null; depthMm:number|null; heightMm:number|null; description:string; parameters:ProductParameter[] };
+
 type StudioMaterial = { id:string; kind:"catalog"; product:CatalogProduct; addedAt:number };
 type FurnitureReferenceDetails = { name:string; description:string; widthMm:string; depthMm:string; heightMm:string };
 type FurnitureEdit = { id:string; action:"add"|"replace"; point:{x:number;y:number}; referenceName:string; referenceImage:string; product:CatalogProduct };

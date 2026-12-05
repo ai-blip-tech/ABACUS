@@ -3,6 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
@@ -55,6 +56,7 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
   delete publicProduct._trail;
   const provenance = {
     naturedesign: "naturedesign_price_list",
+    "calia-italia": "calia_italia_price_list",
     "united-alabaster": "united_alabaster_price_list",
     laudarte: "laudarte_price_list",
     "lumen-center": "lumen_center_price_list",
@@ -94,7 +96,8 @@ async function readSnapshot() {
       && Array.isArray(saved.products)
       && saved.products.every(product => product && typeof product.id === "string" && typeof product.image === "string")
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
-      state.snapshot = { ...saved, firstPage: buildFirstPage(saved.products, []) };
+      const products = [...saved.products.filter(product => product.source !== "calia-italia"), ...await loadCaliaItaliaCatalog()];
+      state.snapshot = { ...saved, products, firstPage: buildFirstPage(products, []) };
     }
   } catch {
     // An empty, unreadable or invalid snapshot can be replaced by a fresh import.

@@ -12,6 +12,8 @@ import unitedAlabasterInterior from "@/assets/brands/united-alabaster/halo-inter
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import naturedesignClover from "@/assets/brands/naturedesign/clover.webp";
 import naturedesignFontana from "@/assets/brands/naturedesign/fontana.webp";
+import { caliaItaliaLogoSrc, caliaItaliaProfile } from "./calia-italia-profile";
+import { caliaItaliaCatalogEnabled, caliaItaliaSlug } from "./calia-italia";
 import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign";
 import { publicBrandSlug } from "./public-catalog";
 import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog";
@@ -20,7 +22,7 @@ import unitedAlabasterWavyDesk from "@/assets/brands/united-alabaster/projects/w
 import unitedAlabasterSolaris from "@/assets/brands/united-alabaster/projects/solaris.webp";
 
 type BrandImage = { src: string; alt: string };
-export type BrandGalleryPhoto = BrandImage & { title: string; caption: string };
+export type BrandGalleryPhoto = BrandImage & { title: string; caption?: string };
 type BrandResource = { title: string; description: string; href: string; image?: BrandImage & { fit?: "contain" } };
 type BrandArticleSection = {
   title: string;
@@ -33,6 +35,7 @@ type BrandArticleSection = {
 export type PublicBrandProfile = {
   displayName?: string;
   listWithoutProducts?: boolean;
+  previewOnly?: boolean;
   officialUrl: string;
   manufacturer?: string;
   titleInLogo?: boolean;
@@ -49,6 +52,7 @@ export type PublicBrandProfile = {
   timeline?: { year: string; text: string }[];
   resourcesTitle?: string;
   aboutImage: BrandImage;
+  aboutGallery?: BrandGalleryPhoto[];
   facts: { value: string; label: string }[];
   gallery: BrandGalleryPhoto[];
   resources: BrandResource[];
@@ -65,6 +69,7 @@ const publicBrandLogos: Record<string, string> = {
   laudarte: laudarteLogo.src,
   "united-alabaster": unitedAlabasterLogo.src,
   naturedesign: naturedesignLogo.src,
+  [caliaItaliaSlug]: caliaItaliaLogoSrc,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -75,6 +80,7 @@ const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
 const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  [caliaItaliaSlug]: caliaItaliaProfile,
   naturedesign: {
     displayName: "Naturedesign",
     manufacturer: "Мебельная фабрика",
@@ -433,6 +439,7 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === caliaItaliaSlug && !caliaItaliaCatalogEnabled()) return undefined;
   if (slug === "naturedesign" && !naturedesignEnabled()) return undefined;
   if (slug === "united-alabaster" && process.env.NODE_ENV === "production" && !unitedAlabasterCatalogEnabled()) return undefined;
   return profiles[slug];

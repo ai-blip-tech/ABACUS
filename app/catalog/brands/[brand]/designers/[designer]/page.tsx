@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: DesignerPageProps): Promise<M
     title: `${profile.name} · ${profile.brand} | Room Design`,
     description: profile.bio,
     alternates: { canonical: `https://roomdesign.com.ru${profile.href}` },
+    ...(profile.previewOnly ? { robots: { index: false, follow: false } } : {}),
   } : {};
 }
 

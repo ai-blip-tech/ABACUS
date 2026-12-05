@@ -7,7 +7,7 @@ export function catalogTryOnHref({ source, studioId, variant, finishes }: {
   finishes?: string;
 }) {
   const query = new URLSearchParams({ studioMode: "image", [CATALOG_TRY_ON_QUERY_PARAMETER]: studioId });
-  if (source === "laudarte" || source === "united-alabaster" || source === "naturedesign") {
+  if (source === "laudarte" || source === "united-alabaster" || source === "naturedesign" || source === "calia-italia") {
     if (variant) query.set("tryVariant", variant);
     if (finishes) query.set("tryFinishes", finishes);
   }

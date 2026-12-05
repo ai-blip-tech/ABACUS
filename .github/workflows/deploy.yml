@@ -26,6 +26,7 @@ jobs:
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
         env:
+          EXPECTED_RELEASE_SHA: ${{ github.sha }}
           PLANNER_BUILD_ID: ${{ steps.planner.outputs.artifact-id }}
           PLANNER_BUILD_DIGEST: ${{ steps.planner.outputs.digest }}
           PLANNER_BUILD_TOKEN: ${{ github.token }}
@@ -36,11 +37,12 @@ jobs:
           ROOM_DESIGN_LAUDARTE_PRICES: ${{ secrets.ROOM_DESIGN_LAUDARTE_PRICES }}
           ROOM_DESIGN_UNITED_ALABASTER_PRICES: ${{ secrets.ROOM_DESIGN_UNITED_ALABASTER_PRICES }}
           ROOM_DESIGN_NATUREDESIGN_PRICES: ${{ secrets.ROOM_DESIGN_NATUREDESIGN_PRICES }}
+          ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES
+          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_CALIA_ITALIA_PRICES
           command_timeout: 18m
           script: |
             set -eu
@@ -159,7 +161,10 @@ jobs:
 
             release_sha="$(git rev-parse origin/main)"
             release_dir="../ABACUS-release-${release_sha}-$(date +%Y%m%d%H%M%S)"
+            test "$release_sha" = "$EXPECTED_RELEASE_SHA"
             rollback_dir=""
+            rollback_catalog_snapshot=""
+            catalog_snapshot_replaced=0
             candidate_pid=""
             cabinet_previous_revision=""
             cabinet_revision=""
@@ -209,6 +214,14 @@ jobs:
               if [ -n "$env_backup" ] && [ -f "$env_backup" ]; then
                 cp "$env_backup" "$env_file"
                 echo "PRODUCTION_ENV_RESTORED=${env_backup}"
+              fi
+              if [ "$catalog_snapshot_replaced" = "1" ]; then
+                pm2 stop roomdesign
+                if [ -n "$rollback_catalog_snapshot" ]; then
+                  mv -f "$rollback_catalog_snapshot" "$live_catalog_snapshot"
+                else
+                  rm -f "$live_catalog_snapshot"
+                fi
               fi
               git reset --keep "$previous_sha"
               if [ -n "$rollback_dir" ] && [ -d "$rollback_dir" ]; then
@@ -329,6 +342,7 @@ jobs:
             FLOOR_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/floor-covering-release-smoke.mjs
             WALL_RELEASE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/wall-decoration-preview-smoke.mjs
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            node scripts/calia-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
             mkdir -p "$(dirname "$live_catalog_snapshot")"
@@ -345,6 +359,11 @@ jobs:
             test ! -e "$rollback_dir"
             mv .next "$rollback_dir"
             mv "$candidate_dir" .next
+            if [ -f "$live_catalog_snapshot" ]; then
+              rollback_catalog_snapshot="$(mktemp "$live_catalog_snapshot.rollback-XXXXXX")"
+              install -m 600 "$live_catalog_snapshot" "$rollback_catalog_snapshot"
+            fi
+            catalog_snapshot_replaced=1
             mv -f "$staged_catalog_snapshot" "$live_catalog_snapshot"
             if [ "$cabinet_revision" != "$cabinet_previous_revision" ]; then
               test "$(cat "$cabinet_library/versions/current")" = "$cabinet_previous_revision"
@@ -379,12 +398,16 @@ jobs:
 
             ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 ROOM_DESIGN_CABINET_REVISION="$cabinet_revision" node scripts/room-design-planner-http-smoke.mjs https://roomdesign.com.ru
             node scripts/public-catalog-release-smoke.mjs https://roomdesign.com.ru
+            node scripts/calia-italia-release-smoke.mjs https://roomdesign.com.ru
 
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"
             production_css="$(printf '%s' "$production_html" | grep -oE '/_next/static/[^\" ]+\.css' | sort -u | while IFS= read -r asset; do curl --fail --silent --show-error "http://127.0.0.1:3000${asset}"; done)"
             printf '%s' "$production_css" | grep -q '\.material-tool'
             printf '%s' "$production_css" | grep -q '\.material-brush-trigger'
 
+            if [ -n "$rollback_catalog_snapshot" ]; then
+              rm -f "$rollback_catalog_snapshot"
+            fi
             trap - ERR INT TERM
             echo "ROLLBACK_BUILD=${rollback_dir}"
             echo "ROLLBACK_ENV=${env_backup}"

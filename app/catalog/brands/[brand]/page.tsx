@@ -28,7 +28,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     title, description,
     alternates: { canonical },
     ...(profile?.metadata ? { openGraph: { title, description, url: canonical, images: [{ url: new URL(profile.hero.src, canonical).href, alt: profile.hero.alt }] } } : {}),
-    ...(query || type || sort || stock || collection ? { robots: { index: false, follow: true } } : {}),
+    ...(profile?.previewOnly || query || type || sort || stock || collection
+      ? { robots: { index: false, follow: !profile?.previewOnly } }
+      : {}),
   };
 }
 
@@ -52,7 +54,13 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
             <a href={profile.factsSource} target="_blank" rel="noreferrer">Данные о производстве — по сведениям {name} ↗</a>
           </p>}
         </div>
-        {profile && <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />}
+        {profile && (profile.aboutGallery?.length ? (
+          <div className="brand-about-gallery">
+            <BrandGallery photos={profile.aboutGallery} brand={name} />
+          </div>
+        ) : (
+          <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />
+        ))}
       </div>
       {profile?.aboutSections?.map((section, index) => {
         const products = section.products?.filter(product => laudarteProduct(product.id)) ?? [];

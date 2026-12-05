@@ -11,6 +11,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
 import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "@/lib/united-alabaster-catalog";
+import { isCaliaItaliaCatalogImage } from "@/lib/calia-italia";
 import { isNaturedesignCatalogImage, naturedesignCatalogEnabled } from "@/lib/naturedesign";
 import { isLaudarteCatalogImage, laudarteCatalogEnabled } from "@/lib/laudarte-catalog";
 
@@ -458,7 +459,8 @@ async function generateResponse(request: Request) {
   const isLocalCatalogImage = (source: string) => (lumenCatalogEnabled() && isLumenCatalogImage(source))
     || (laudarteCatalogEnabled() && isLaudarteCatalogImage(source))
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(source))
-    || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(source));
+    || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(source))
+    || isCaliaItaliaCatalogImage(source);
   const furnitureImageSourceToBlob = async (source: string, signal?: AbortSignal) => {
     if (source.startsWith("data:")) return dataUrlToBlob(source);
     if (isLocalCatalogImage(source)) {
