@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import CatalogOptionMenu from "@/app/catalog-sort-menu";
+
+const subscribeToHydration = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
 
 type Props = {
   base: string;
@@ -17,6 +22,7 @@ type Props = {
 
 export default function BrandFilters({ base, types, sortOptions, query, type, sort, stock, collection }: Props) {
   const router = useRouter();
+  const enhanced = useSyncExternalStore(subscribeToHydration, clientHydrated, serverHydrated);
   const formRef = useRef<HTMLFormElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -51,6 +57,7 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
     <form
       className="brand-filters"
       ref={formRef}
+      data-enhanced={enhanced || undefined}
       action={base}
       onSubmit={event => {
         event.preventDefault();
@@ -78,25 +85,9 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
           />
         </span>
       </label>
-      <label>
-        <span>Тип товара</span>
-        <span className="brand-filter-icon">
-          <select name="type" key={type} defaultValue={type} onChange={event => apply(event.currentTarget.form!)}>
-            <option value="">Все категории</option>
-            {types.map(option => <option key={option.type} value={option.type}>{option.name}</option>)}
-          </select>
-          <Chevron />
-        </span>
-      </label>
-      <label>
-        <span>Сортировка</span>
-        <span className="brand-filter-icon">
-          <select name="sort" key={sort} defaultValue={sort} onChange={event => apply(event.currentTarget.form!)}>
-            {sortOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-          <Chevron />
-        </span>
-      </label>
+      <BrandFilterMenu name="type" label="Тип товара" value={type} enhanced={enhanced} onApply={apply}
+        options={[{ value: "", label: "Все категории" }, ...types.map(({ type, name }) => ({ value: type, label: name }))]} />
+      <BrandFilterMenu name="sort" label="Сортировка" value={sort} enhanced={enhanced} onApply={apply} options={sortOptions} />
       <label className="brand-stock-filter">
         <input type="checkbox" name="stock" value="1" key={String(stock)} defaultChecked={stock} onChange={event => apply(event.currentTarget.form!)}/>
         <span>Только в наличии</span>
@@ -110,6 +101,37 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
   );
 }
 
-function Chevron() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;
+function BrandFilterMenu({ name, label, value, options, enhanced, onApply }: {
+  name: "type" | "sort";
+  label: string;
+  value: string;
+  options: Props["sortOptions"];
+  enhanced: boolean;
+  onApply: (form: HTMLFormElement) => void;
+}) {
+  const id = useId();
+  const select = useRef<HTMLSelectElement>(null);
+  const [selection, setSelection] = useState({ fromRoute: value, current: value });
+  if (selection.fromRoute !== value) setSelection({ fromRoute: value, current: value });
+
+  return (
+    <div className="brand-filter-menu" data-filter={name}>
+      {enhanced ? <span className="brand-filter-menu-label">{label}</span> : <label className="brand-filter-menu-label" htmlFor={id}>{label}</label>}
+      <select name={name} id={id} key={value} defaultValue={value} ref={select} hidden={enhanced} onChange={event => {
+        setSelection({ fromRoute: value, current: event.currentTarget.value });
+        if (event.currentTarget.form) onApply(event.currentTarget.form);
+      }}>
+        {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
+      {enhanced && (
+        <CatalogOptionMenu label={label} value={selection.current} options={options} onChange={next => {
+          const field = select.current;
+          if (!field?.form) return;
+          field.value = next;
+          setSelection({ fromRoute: value, current: next });
+          onApply(field.form);
+        }} />
+      )}
+    </div>
+  );
 }

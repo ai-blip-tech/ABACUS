@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import "./catalog-sort-menu.css";
 
-export default function CatalogSortMenu({ options, value, onChange }: {
+export default function CatalogOptionMenu({ label = "Сортировка", options, value, onChange }: {
+  label?: string;
   options: { value: string; label: string }[];
   value: string;
   onChange: (value: string) => void;
@@ -52,17 +54,17 @@ export default function CatalogSortMenu({ options, value, onChange }: {
   return (
     <div className="room-catalog-sort" ref={root}>
       <button className="room-catalog-sort-trigger" type="button" ref={trigger}
-        aria-label={`Сортировка: ${current.label}`} aria-haspopup="menu" aria-expanded={open}
+        aria-label={`${label}: ${current.label}`} aria-haspopup="menu" aria-expanded={open}
         aria-controls={open ? menuId : undefined} onClick={() => setOpen(!open)}
         onKeyDown={event => {
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
           event.preventDefault();
           setOpen(true);
         }}>
-        {current.label}<span className="room-catalog-sort-chevron" aria-hidden="true" />
+        <span className="room-catalog-sort-value">{current.label}</span><span className="room-catalog-sort-chevron" aria-hidden="true" />
       </button>
       {open && (
-        <div className="room-catalog-sort-menu" id={menuId} ref={menu} role="menu" aria-label="Сортировка" tabIndex={-1} onKeyDown={moveFocus}>
+        <div className="room-catalog-sort-menu" id={menuId} ref={menu} role="menu" aria-label={label} tabIndex={-1} onKeyDown={moveFocus}>
           {options.map(option => (
             <button key={option.value} type="button" role="menuitemradio" tabIndex={-1} aria-checked={option.value === current.value}
               onClick={() => {
