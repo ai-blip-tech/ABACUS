@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ambientParquet, hasAmbientParquetPreview } from '../lib/floor-2/ambient-parquet.ts';
+import { ambientParquet, hasAmbientParquetPreview, isSelectableFloorCovering } from '../lib/floor-2/ambient-parquet.ts';
 import { assignProduct, materialQuantity, suggestLayout, validateExtraRegions } from '../lib/floor-2/model.ts';
 
 test('only the temporary parquet is selectable, with its physical repeat', () => {
@@ -14,6 +14,9 @@ test('only the temporary parquet is selectable, with its physical repeat', () =>
   assert.equal(hasAmbientParquetPreview('WoodFloor032', 'Color'), true);
   assert.equal(hasAmbientParquetPreview('WoodFloor032', 'NormalDX'), false);
   assert.equal(hasAmbientParquetPreview('WoodFloor999', 'Color'), false);
+  assert.equal(isSelectableFloorCovering(product), true);
+  assert.equal(isSelectableFloorCovering({ category: 'parquet', id: 'WoodFloor032' }), false);
+  assert.equal(isSelectableFloorCovering({ category: 'tile', id: 'tile-1' }), true);
 });
 
 test('repeat textures preserve metre scale but never pretend repeats are purchasable boards', () => {

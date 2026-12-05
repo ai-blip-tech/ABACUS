@@ -17,6 +17,10 @@ export function hasAmbientParquetPreview(id: string, map: string) {
   return map === 'Color' && (id === parquetId || retiredParquetIds.has(id));
 }
 
+export function isSelectableFloorCovering(product: Pick<CoverProduct, 'category' | 'id'>) {
+  return product.category === 'tile' || product.id === parquetId;
+}
+
 export const ambientParquet: CoverProduct[] = [{
   id: parquetId,
   variantId: '4K-JPG',
