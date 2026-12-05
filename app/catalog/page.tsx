@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { catalogCollectionsHref, catalogCollectionSiteMode, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
+import { readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import FurnitureCatalogPage from "../furniture-catalog-page";
 
 export const metadata: Metadata = { title: "Каталог мебели | Room Design" };
@@ -10,5 +11,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const collectionsLink = visibleEditorialCollections(catalogCollectionSiteMode(requestHeaders.get("host"))).length > 0
     ? <a className="room-catalog-home room-catalog-collections-link" href={catalogCollectionsHref}>Подборки</a>
     : undefined;
-  return <FurnitureCatalogPage initialCategory={type === "dresser" || type === "tv_stand" ? type : "all"} headerAction={collectionsLink} />;
+  const initialCategory = type === "dresser" || type === "tv_stand" ? type : "all";
+  const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
+  return <FurnitureCatalogPage key={initialCategory} initialCategory={initialCategory} initialPage={firstPage} headerAction={collectionsLink} />;
 }

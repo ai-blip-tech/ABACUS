@@ -311,6 +311,13 @@ jobs:
             ln -s "$cabinet_library/versions/$cabinet_revision" "$candidate_cabinet_versions/$cabinet_revision"
             printf '%s\n' "$cabinet_revision" > "$candidate_cabinet_versions/current"
 
+            catalog_snapshot_rel=storage/public-furniture-catalog-v1.json
+            live_catalog_snapshot="$data_dir/$catalog_snapshot_rel"
+            candidate_catalog_snapshot="$(pwd)/isolated-smoke-data/$catalog_snapshot_rel"
+            if [ -s "$live_catalog_snapshot" ]; then
+              cp "$live_catalog_snapshot" "$candidate_catalog_snapshot"
+            fi
+
             candidate_port=3901
             ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-smoke-data" PORT="$candidate_port" ./node_modules/.bin/next start >candidate.log 2>&1 &
             candidate_pid=$!
@@ -327,6 +334,10 @@ jobs:
             WALL_RELEASE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/wall-decoration-preview-smoke.mjs
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
+            test -s "$candidate_catalog_snapshot"
+            mkdir -p "$(dirname "$live_catalog_snapshot")"
+            staged_catalog_snapshot="$live_catalog_snapshot.candidate-$release_sha"
+            install -m 600 "$candidate_catalog_snapshot" "$staged_catalog_snapshot"
 
             cd "$live_dir"
             git merge --ff-only "$release_sha"
@@ -338,6 +349,7 @@ jobs:
             test ! -e "$rollback_dir"
             mv .next "$rollback_dir"
             mv "$candidate_dir" .next
+            mv -f "$staged_catalog_snapshot" "$live_catalog_snapshot"
             if [ "$cabinet_revision" != "$cabinet_previous_revision" ]; then
               test "$(cat "$cabinet_library/versions/current")" = "$cabinet_previous_revision"
               cabinet_library_switched=1

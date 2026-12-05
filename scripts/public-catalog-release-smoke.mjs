@@ -286,9 +286,21 @@ const collectionPages = [
   ["italian-dining-chairs", "Итальянские стулья для столовой", 14],
   ["italian-wall-lights", "Итальянские бра", 12],
 ];
+const storefrontPath = "/api/catalog?scope=furniture&type=all&page=1&limit=24";
+const storefrontResponse = await request(storefrontPath, { signal: AbortSignal.timeout(110_000) });
+assert.equal(storefrontResponse.status, 200, storefrontPath);
+const storefront = await storefrontResponse.json();
+assert.equal(storefront.products.length, 24);
+assert.deepEqual(storefront.unavailableSources, []);
+for (const supplier of ["norrmobler", "leve-home"]) {
+  assert.ok(storefront.brands.some(brand => brand.id === supplier && brand.available), supplier);
+}
 const catalogEntryResponse = await collectionRequest("/catalog");
 assert.equal(catalogEntryResponse.status, 200, "/catalog");
 const catalogEntry = await catalogEntryResponse.text();
+assert.equal([...catalogEntry.matchAll(/<article class="room-catalog-card">/g)].length, 24);
+assert.doesNotMatch(catalogEntry, /<div class="room-catalog-skeleton"/);
+console.log("CATALOG_COMPLETE_SNAPSHOT_SMOKE=PASSED");
 assert.match(catalogEntry, /<button class="room-catalog-sort-trigger"[^>]+aria-haspopup="menu"/);
 await page("/catalog/products/naturedesign/convivium",
   '<a class="public-product-brand-link" href="/catalog/brands/naturedesign">Naturedesign</a>');
