@@ -23,6 +23,26 @@ jobs:
           persist-credentials: false
       - id: planner
         uses: ./.github/actions/build-room-design-planner
+      - name: Stage Calia Italia private prices
+        id: stage_calia_prices
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          EXPECTED_RELEASE_SHA: ${{ github.sha }}
+          ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES
+          script: |
+            set -eu
+            umask 077
+            test -n "$ROOM_DESIGN_CALIA_ITALIA_PRICES"
+            price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
+            temporary="$(mktemp "$price_file.XXXXXX")"
+            trap 'rm -f "$temporary"' EXIT
+            printf '%s' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" > "$temporary"
+            mv -fT "$temporary" "$price_file"
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -37,15 +57,18 @@ jobs:
           ROOM_DESIGN_LAUDARTE_PRICES: ${{ secrets.ROOM_DESIGN_LAUDARTE_PRICES }}
           ROOM_DESIGN_UNITED_ALABASTER_PRICES: ${{ secrets.ROOM_DESIGN_UNITED_ALABASTER_PRICES }}
           ROOM_DESIGN_NATUREDESIGN_PRICES: ${{ secrets.ROOM_DESIGN_NATUREDESIGN_PRICES }}
-          ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_CALIA_ITALIA_PRICES
+          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES
           command_timeout: 18m
           script: |
             set -eu
+            price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
+            test -s "$price_file"
+            export ROOM_DESIGN_CALIA_ITALIA_PRICES="$(cat "$price_file")"
+            rm -f "$price_file"
             cd ~/ABACUS
 
             live_dir="$(pwd)"
@@ -414,3 +437,15 @@ jobs:
             echo "ONO_SERVER_STATE=enabled"
             echo "PRODUCTION_SHA_AFTER=$(git rev-parse HEAD)"
             pm2 describe roomdesign
+      - name: Remove staged Calia Italia price file
+        continue-on-error: true
+        if: ${{ always() && steps.stage_calia_prices.outcome == 'success' }}
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          EXPECTED_RELEASE_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: EXPECTED_RELEASE_SHA
+          script: rm -f "$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
