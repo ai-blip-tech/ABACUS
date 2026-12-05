@@ -89,19 +89,23 @@ export function parseFurnitureCatalog(xml: string, source: FurnitureFeedSource,o
   return products;
 }
 
-async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[number]) {
+async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[number], refresh: boolean) {
   const cached = catalogCaches.get(source.id);
-  if (cached && cached.expiresAt > Date.now()) return cached.products;
-  const response = await fetch(source.feedUrl, { headers: { Accept: "application/xml,text/xml" }, cache: "no-store" });
+  if (!refresh && cached && cached.expiresAt > Date.now()) return cached.products;
+  const response = await fetch(source.feedUrl, {
+    headers: { Accept: "application/xml,text/xml" }, cache: "no-store",
+    signal: refresh ? AbortSignal.timeout(15_000) : undefined,
+  });
   if (!response.ok) throw new Error(`${source.name} feed responded with ${response.status}`);
   const products = parseFurnitureCatalog(await response.text(), source.id);
+  if (refresh && !products.length) throw new Error(`${source.name} returned an empty feed`);
   catalogCaches.set(source.id, { expiresAt: Date.now() + CATALOG_CACHE_TTL, products });
   return products;
 }
 
-export async function loadFurnitureCatalog() {
+export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
   const [results, lumen, laudarte, unitedAlabaster, naturedesign] = await Promise.all([
-    Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(loadFurnitureSource)),
+    Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(source => loadFurnitureSource(source, refreshFeeds))),
     loadLumenCenterCatalog(),
     loadLaudarteCatalog(),
     loadUnitedAlabasterCatalog(),

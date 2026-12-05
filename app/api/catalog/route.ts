@@ -4,11 +4,12 @@ import { catalogHasModel3D, catalogModelUrl } from "@/lib/catalog-model3d";
 import { matchesCatalogType } from "@/lib/catalog-filter";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog } from "@/lib/furniture-catalog";
 import {loadSurfaceCatalog,surfaceCatalogNotice} from "@/lib/surface-catalog";
-import { catalogProductHasPhoto, loadStudioCatalog } from "@/lib/studio-catalog";
+import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
-import { applyFugaCatalogPrices } from "@/lib/fuga-catalog-price";
+import { furnitureCatalogPageSize } from "@/lib/furniture-catalog-options";
+import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurnitureProducts, readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
@@ -48,21 +49,28 @@ export async function GET(request: Request) {
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
   const directId = ids.size === 1 ? /^(laudarte|united-alabaster|naturedesign):([a-z0-9-]+)$/.exec([...ids][0]) : null;
+  const usePublicSnapshot = scope === "furniture" && !ids.size && !covering;
   const loadDirectProduct = directId?.[1] === "naturedesign"
     ? async (id: string) => (await loadNaturedesignSelection(id, search.get("variant") ?? undefined))?.product ?? null
     : directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
 
   try {
-    const { products:sourceProducts, unavailableSources } = await (directId && scope !== "surfaces"
+    if (usePublicSnapshot && type === "all" && page === 1 && limit === furnitureCatalogPageSize
+      && [...search.keys()].every(key => ["scope", "type", "page", "limit"].includes(key))) {
+      const firstPage = await readPublicFurnitureFirstPage();
+      if (firstPage) return Response.json(firstPage);
+    }
+    const catalog = await (usePublicSnapshot
+      ? loadPublicFurnitureSnapshot()
+      : directId && scope !== "surfaces"
       ? loadDirectProduct(directId[2]).then(product => ({ products: product ? [product] : [], unavailableSources: [] }))
       : scope === "furniture"
       ? loadFurnitureCatalog()
       : (scope === "surfaces" || (type === "porcelain" && !query && !ids.size))
         ? loadSurfaceCatalog().then(products => ({ products, unavailableSources: [] }))
         : loadStudioCatalog());
-    const loadedProducts = scope === "furniture" ? await applyFugaCatalogPrices(sourceProducts.filter(product =>
-      catalogProductHasPhoto(product) && !matchesCatalogType(product, "porcelain", product._trail || "") &&
-      !matchesCatalogType(product, "sanitary", product._trail || ""))) : sourceProducts;
+    const { products:sourceProducts, unavailableSources } = catalog;
+    const loadedProducts = scope === "furniture" && !usePublicSnapshot ? await preparePublicFurnitureProducts(sourceProducts) : sourceProducts;
     const products=search.get("covering")==="1"?loadedProducts.map(p=>{if(!matchesCatalogType(p,'porcelain',p._trail||''))return p;try{const tile=floorTileFromProduct(p);return{...p,catalogImage:p.image,widthMm:tile.widthMm,depthMm:tile.heightMm,heightMm:tile.thicknessMm||null,price:tile.price||0,oldPrice:0};}catch{return p;}}):loadedProducts;
     const allTypes = scope === "furniture" && type === "all";
     const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query});
@@ -124,11 +132,12 @@ export async function GET(request: Request) {
     if (directId?.[1] === "naturedesign" && (!sourceProducts.length || search.has("finishes"))) {
       return Response.json({ error: "Эта комплектация недоступна." }, { status: 404 });
     }
-    const pageProducts = selectedProducts.map(({ _trail, _updatedAt, ...product }) => ({ ...product, canonicalUrl: product.url, updatedAt: _updatedAt, provenance: product.source === "naturedesign" ? "naturedesign_price_list" : product.source === "united-alabaster" ? "united_alabaster_price_list" : product.source === "laudarte" ? "laudarte_price_list" : product.source === "lumen-center" ? "lumen_center_price_list" : product.source === "gomoon" ? "gomoon_yml" : product.source === "leve-home" ? "leve_home_yml" : "norrmobler_yml" }));
+    const pageProducts = selectedProducts.map(catalogResponseProduct);
     return Response.json({
       products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, total: matched.length, page, limit, subtypes, ...navigation,
       brands: (scope === "furniture" ? FURNITURE_CATALOG_SOURCES : [...FURNITURE_CATALOG_SOURCES, {id:"gomoon",name:"GoMoon"}]).map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),
-      unavailableSources, catalogNotice:scope === "furniture" ? "" : surfaceCatalogNotice(),
+      unavailableSources, catalogNotice:scope === "furniture"
+        ? ("catalogNotice" in catalog ? catalog.catalogNotice : "") : surfaceCatalogNotice(),
     });
   } catch {
     return Response.json({ error: "Каталог временно недоступен. Попробуйте ещё раз." }, { status: 502 });
