@@ -1,0 +1,29 @@
+name: Check public Calia Italia from a GitHub runner
+on:
+  push:
+    branches: [codex/calia-italia-public-verification]
+permissions: {}
+jobs:
+  public-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify public HTTPS and Calia Italia
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://roomdesign.com.ru
+          probe() {
+            path=$1
+            expected=$2
+            curl --silent --show-error --fail --retry 2 --retry-connrefused --max-time 12 --connect-timeout 5 \
+              "$base$path" --output "$RUNNER_TEMP/room-design-response"
+            grep -Fq "$expected" "$RUNNER_TEMP/room-design-response"
+            printf 'PASS %s\n' "$path"
+          }
+          probe /api/health '"ok":true'
+          probe /catalog/brands/calia-italia 'Calia Italia'
+          probe '/catalog/brands/calia-italia?tab=about' 'Мягкая мебель из Матеры'
+          probe /catalog/brands/calia-italia/designers/bunker-studio-firenze 'Модульный диван I Sassi'
+          probe '/api/catalog?scope=furniture&type=all&ids=calia-italia%3Ai-sassi&variant=f2742-354-ta' '"article":"F2742-354"'
+          probe /api/health '"ok":true'
