@@ -13,6 +13,7 @@ import "./furniture-catalog-page.css";
 import {useCoveringHistory} from './use-covering-history';
 import {productFromTile} from '@/lib/floor-2/model';
 import TileCatalogView from "./tile-catalog-view";
+import CatalogSortMenu from "./catalog-sort-menu";
 import {publicBrandHref,publicProductHref} from "@/lib/public-catalog";
 
 export type CatalogProduct = { id:string; sourceId?:string; priceUnit?:string; hasModel3D?:boolean; model3dUrl?:string; source?:"norrmobler"|"leve-home"|"gomoon"|"lumen-center"|"laudarte"|"united-alabaster"|"naturedesign"; brand:string; name:string; article:string; image:string; images:string[]; url:string; price:number; oldPrice:number; available:boolean; category:string; subtype:string; color:string; material:string; widthMm:number|null; depthMm:number|null; heightMm:number|null; description:string; parameters:Array<{name:string;value:string}> };
@@ -90,6 +91,13 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type});setSearchInput("");};
   const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
+  const sortOptions = [
+    { value: "", label: "Без сортировки" },
+    ...(prefer3D ? [{ value: "model3d_first", label: "Сначала с 3D-моделью" }] : []),
+    { value: "price_asc", label: "Сначала дешевле" },
+    { value: "price_desc", label: "Сначала дороже" },
+    { value: "discount_desc", label: "По величине скидки" },
+  ];
 
   if(surfaceOnly&&surfaceDetails&&onClose)return <TileCatalogView designs={tileDesignOptions} products={products} brands={brands} colors={categoryColors[filters.type]||[]} formats={tileFormats} filters={filters} search={searchInput} onSearch={setSearchInput} update={update} reset={reset} total={total} loading={loading} error={error} notice={catalogNotice} retry={()=>setRetry(v=>v+1)} more={()=>setFilters(current=>({...current,page:current.page+1}))} onClose={onClose} onSelect={selectProduct} selectedIds={selectedIds} requiredFormat={requiredFormat}/>;
 
@@ -151,7 +159,16 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <fieldset><legend>Ширина, мм</legend><div className="room-catalog-range"><input inputMode="numeric" value={filters.widthMin} onChange={event=>update({widthMin:event.target.value.replace(/\D/g,"")})} placeholder="от" aria-label="Минимальная ширина"/><input inputMode="numeric" value={filters.widthMax} onChange={event=>update({widthMax:event.target.value.replace(/\D/g,"")})} placeholder="до" aria-label="Максимальная ширина"/></div></fieldset>
       </aside>
       <main className="room-catalog-results">
-        <div className="room-catalog-toolbar"><form onSubmit={event=>{event.preventDefault();update({query:searchInput.trim()});}}><span>⌕</span><input value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Название, бренд или артикул" aria-label="Поиск по каталогу"/></form><div><span>{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span><select value={filters.sort} onChange={event=>update({sort:event.target.value})} aria-label="Сортировка"><option value="">Без сортировки</option>{prefer3D&&<option value="model3d_first">Сначала с 3D-моделью</option>}<option value="price_asc">Сначала дешевле</option><option value="price_desc">Сначала дороже</option><option value="discount_desc">По величине скидки</option></select></div></div>
+        <div className="room-catalog-toolbar">
+          <form onSubmit={event=>{event.preventDefault();update({query:searchInput.trim()});}}><span>⌕</span><input value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Название, бренд или артикул" aria-label="Поиск по каталогу"/></form>
+          <div>
+            <span>{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span>
+            {browseOnly ? <CatalogSortMenu options={sortOptions} value={filters.sort} onChange={sort => update({sort})} /> :
+              <select value={filters.sort} onChange={event=>update({sort:event.target.value})} aria-label="Сортировка">
+                {sortOptions.map(({value,label}) => <option key={value} value={value}>{label}</option>)}
+              </select>}
+          </div>
+        </div>
         {filters.query&&<p className="room-catalog-search-note" role="status">{surfaceDetails?"Поиск по покрытиям с учётом выбранных фильтров.":"Поиск по всему каталогу. Фильтры слева временно не применяются; сортировка сохраняется."}</p>}
         {surfaceDetails&&filterCount>0&&<div className="room-catalog-active-filters">{filters.brands.map(id=><button key={id} onClick={()=>update({brands:filters.brands.filter(b=>b!==id)})}>{brands.find(b=>b.id===id)?.name||id} ×</button>)}{filters.format&&<button disabled={!!requiredFormat} onClick={()=>update({format:""})}>{filters.format.replace('x',' × ')} мм{!requiredFormat&&' ×'}</button>}{filters.color&&<button onClick={()=>update({color:""})}>{filters.color} ×</button>}{filters.available&&<button onClick={()=>update({available:false})}>В наличии ×</button>}{(filters.priceMin||filters.priceMax)&&<button onClick={()=>update({priceMin:"",priceMax:""})}>Цена {filters.priceMin||'0'}–{filters.priceMax||'∞'} ×</button>}{(filters.widthMin||filters.widthMax)&&<button onClick={()=>update({widthMin:"",widthMax:""})}>Ширина ×</button>}{filters.query&&<button onClick={()=>{setSearchInput("");update({query:""});}}>Поиск: {filters.query} ×</button>}</div>}
         {filterCount>0&&<div className="room-catalog-active-filters"><span>Выбрано фильтров: {filterCount}</span><button type="button" onClick={reset}>Сбросить фильтры</button></div>}

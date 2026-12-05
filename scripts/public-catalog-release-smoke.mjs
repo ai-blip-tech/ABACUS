@@ -59,6 +59,7 @@ const mikelPath = "/catalog/products/norrmobler/23198";
 const mikel = await page(mikelPath, "FUG00016", "Фотографии от FUGA", "Открыть фото фабрики 1 на весь экран",
   "Открыть фото 1 на весь экран", "Примерить в интерьере", "Заказать", "Запросить");
 assert.ok(!mikel.includes("Открыть этот артикул у партнёра"), mikelPath);
+assert.ok(mikel.includes('<a class="public-product-brand-link" href="/catalog/brands/fuga">FUGA</a>'), mikelPath);
 assertFactoryPhotosBelowSlider(mikel, mikelPath);
 await page("/catalog/products/norrmobler/29335", "FUG00279", "Есть у поставщика");
 await page("/catalog/products/norrmobler/22052", "FUG00032", "Кресло полностью изготовлено вручную.");
@@ -282,6 +283,10 @@ const collectionPages = [
 const catalogEntryResponse = await collectionRequest("/catalog");
 assert.equal(catalogEntryResponse.status, 200, "/catalog");
 const catalogEntry = await catalogEntryResponse.text();
+assert.match(catalogEntry, /<button class="room-catalog-sort-trigger"[^>]+aria-haspopup="menu"/);
+await page("/catalog/products/naturedesign/convivium",
+  '<a class="public-product-brand-link" href="/catalog/brands/naturedesign">Naturedesign</a>');
+console.log("CATALOG_STOREFRONT_NAVIGATION_SMOKE=PASSED");
 assert.equal([...catalogEntry.matchAll(/href="\/catalog\/collections"/g)].length, 1);
 assert.match(catalogEntry, /<a class="room-catalog-home room-catalog-collections-link" href="\/catalog\/collections">Подборки<\/a>/);
 assert.doesNotMatch(catalogEntry, /href="\/catalog\/collections\//);

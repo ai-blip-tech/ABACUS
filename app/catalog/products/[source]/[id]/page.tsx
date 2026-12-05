@@ -152,7 +152,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     </section>}
    </div>
    <article>
-    <small>{product.brand}</small>
+    <small><a className="public-product-brand-link" href={publicBrandHref(product.brand)}>{product.brand}</a></small>
     <h1>{product.name}</h1>
     {product.article && <p>{articleLabel}: <b>{product.article}</b></p>}
     <strong>{price}</strong>
