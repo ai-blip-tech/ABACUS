@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { parseFurnitureCatalog } from "../lib/furniture-catalog.ts";
+import { loadFurnitureCatalog, parseFurnitureCatalog } from "../lib/furniture-catalog.ts";
 import { loadPublicFurnitureSnapshot, readPublicFurnitureFirstPage, startPublicFurnitureSnapshotRefresh } from "../lib/public-furniture-catalog-snapshot.ts";
 
 function offer(id, price) {
@@ -82,4 +82,12 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   assert.deepEqual(result.unavailableSources, []);
   assert.deepEqual(result.firstPage.products.map(product => product.price), [100, 250]);
   assert.match((await loadPublicFurnitureSnapshot()).catalogNotice, /сохранённые данные/);
+
+  now += 31 * 60_000;
+  norr = () => { throw new Error("NORR timed out"); };
+  levePrice = 275;
+  const directory = await loadFurnitureCatalog();
+  assert.deepEqual(directory.products.map(product => product.price), [100, 275]);
+  assert.deepEqual(directory.unavailableSources, []);
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).products.map(product => product.price), [100, 250]);
 });

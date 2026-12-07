@@ -90,31 +90,43 @@ export function parseFurnitureCatalog(xml: string, source: FurnitureFeedSource,o
   return products;
 }
 
-async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[number], refresh: boolean) {
+async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[number], refresh: boolean, saved: FurnitureCatalogProduct[]) {
   const cached = catalogCaches.get(source.id);
   if (!refresh && cached && cached.expiresAt > Date.now()) return cached.products;
   const response = await fetch(source.feedUrl, {
     headers: { Accept: "application/xml,text/xml" }, cache: "no-store",
     // A healthy NORR export can take well over 30 seconds to generate.
-    signal: refresh ? AbortSignal.timeout(source.id === "norrmobler" ? 90_000 : 30_000) : undefined,
+    signal: refresh ? AbortSignal.timeout(source.id === "norrmobler" ? 90_000 : 30_000)
+      : saved.length ? AbortSignal.timeout(5000) : undefined,
   });
   if (!response.ok) throw new Error(`${source.name} feed responded with ${response.status}`);
   const xml = await response.text();
-  if (refresh) {
+  if (refresh || saved.length) {
     const endOfFeed = /<yml_catalog\b/i.test(xml)
       ? /<\/offers>\s*<\/shop>\s*<\/yml_catalog>\s*$/i
       : /<\/offers>\s*<\/shop>\s*$/i;
     if (!endOfFeed.test(xml)) throw new Error(`${source.name} returned an incomplete feed`);
   }
   const products = parseFurnitureCatalog(xml, source.id);
-  if (refresh && !products.length) throw new Error(`${source.name} returned an empty feed`);
+  if ((refresh || saved.length) && !products.length) throw new Error(`${source.name} returned an empty feed`);
   catalogCaches.set(source.id, { expiresAt: Date.now() + CATALOG_CACHE_TTL, products });
   return products;
 }
 
 export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
+  const savedFeeds = refreshFeeds ? [] : await import("./public-furniture-catalog-snapshot.ts")
+    .then(module => module.readSavedFurnitureFeeds());
   const [results, lumen, laudarte, unitedAlabaster, naturedesign, caliaItalia] = await Promise.all([
-    Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(source => loadFurnitureSource(source, refreshFeeds))),
+    Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(source => {
+      const saved = savedFeeds.filter(product => product.source === source.id);
+      return loadFurnitureSource(source, refreshFeeds, saved).catch(error => {
+        if (!saved.length) throw error;
+        const existing = catalogCaches.get(source.id);
+        if (existing && existing.expiresAt > Date.now()) return existing.products;
+        catalogCaches.set(source.id, { expiresAt: Date.now() + 30_000, products: saved });
+        return saved;
+      });
+    })),
     loadLumenCenterCatalog(),
     loadLaudarteCatalog(),
     loadUnitedAlabasterCatalog(),

@@ -185,3 +185,8 @@ export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFir
     catalogNotice: catalogNotice(snapshot),
   };
 }
+
+export async function readSavedFurnitureFeeds(): Promise<FurnitureCatalogProduct[]> {
+  await (state.initialization ??= readSnapshot());
+  return state.snapshot?.products.filter(product => feedSources.some(source => source === product.source)) ?? [];
+}
