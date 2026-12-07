@@ -1,0 +1,1588 @@
+[
+  {
+    "id": "hotel-poltrona",
+    "label": "Hotel",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/HOTEL_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F0804-100",
+        "label": "Стандартное",
+        "article": "F0804-100",
+        "dimensions": [
+          790,
+          850,
+          730
+        ],
+        "categories": {
+          "TA": "f0804-100-ta",
+          "TB": "f0804-100-tb",
+          "TC": "f0804-100-tc",
+          "TE": "f0804-100-te",
+          "TD": "f0804-100-td",
+          "TF": "f0804-100-tf",
+          "TJ": "f0804-100-tj",
+          "01": "f0804-100-01",
+          "12": "f0804-100-12",
+          "15": "f0804-100-15",
+          "20": "f0804-100-20",
+          "25": "f0804-100-25",
+          "40": "f0804-100-40",
+          "50": "f0804-100-50",
+          "95": "f0804-100-95"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/hotel-poltrona-100.3ds",
+        "baseMaterials": [
+          "03"
+        ]
+      },
+      {
+        "id": "F0804-804",
+        "label": "Версия 804",
+        "article": "F0804-804",
+        "dimensions": [
+          790,
+          850,
+          730
+        ],
+        "categories": {
+          "01": "f0804-804-01",
+          "12": "f0804-804-12",
+          "15": "f0804-804-15",
+          "20": "f0804-804-20",
+          "25": "f0804-804-25",
+          "40": "f0804-804-40",
+          "50": "f0804-804-50",
+          "95": "f0804-804-95"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/hotel-poltrona-804.3ds",
+        "baseMaterials": [
+          "04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "norman",
+    "label": "Norman",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2026/04/NORMAN_SCHEDA_EN-1.pdf"
+    ],
+    "options": [
+      {
+        "id": "CAL1160-E24",
+        "label": "Версия E24",
+        "article": "CAL1160-E24",
+        "dimensions": [
+          760,
+          860,
+          750
+        ],
+        "categories": {},
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 400,
+          "Глубина сиденья": 560
+        },
+        "asset": "armchairs/norman-e24.3ds",
+        "baseMaterials": [
+          "03",
+          "04"
+        ],
+        "upholsteryCategories": [
+          "TA",
+          "TB",
+          "TC",
+          "TD",
+          "TE",
+          "TF"
+        ],
+        "accentMaterials": [
+          "02"
+        ],
+        "accentMaterial": {
+          "color": 8483946,
+          "metalness": 0,
+          "roughness": 0.65
+        }
+      }
+    ]
+  },
+  {
+    "id": "jacob",
+    "label": "Jacob",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/04/JACOB_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2229-100",
+        "label": "Стандартное",
+        "article": "F2229-100",
+        "dimensions": [
+          800,
+          880,
+          1120
+        ],
+        "categories": {
+          "TA": "f2229-100-ta",
+          "TE": "f2229-100-te",
+          "TB": "f2229-100-tb",
+          "TC": "f2229-100-tc",
+          "TD": "f2229-100-td",
+          "TF": "f2229-100-tf",
+          "TJ": "f2229-100-tj",
+          "01": "f2229-100-01",
+          "12": "f2229-100-12",
+          "15": "f2229-100-15",
+          "20": "f2229-100-20",
+          "25": "f2229-100-25",
+          "40": "f2229-100-40",
+          "50": "f2229-100-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 540
+        },
+        "asset": "armchairs/jacob-100.3ds",
+        "baseMaterials": [
+          "03"
+        ],
+        "ignoredMeshes": [
+          "Object025"
+        ]
+      },
+      {
+        "id": "F2229-107",
+        "label": "Низкая спинка",
+        "article": "F2229-107",
+        "dimensions": [
+          800,
+          860,
+          950
+        ],
+        "categories": {
+          "TA": "f2229-107-ta",
+          "TE": "f2229-107-te",
+          "TB": "f2229-107-tb",
+          "TC": "f2229-107-tc",
+          "TD": "f2229-107-td",
+          "TF": "f2229-107-tf",
+          "TJ": "f2229-107-tj",
+          "01": "f2229-107-01",
+          "12": "f2229-107-12",
+          "15": "f2229-107-15",
+          "20": "f2229-107-20",
+          "25": "f2229-107-25",
+          "40": "f2229-107-40",
+          "50": "f2229-107-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 540
+        },
+        "asset": "armchairs/jacob-107.3ds",
+        "baseMaterials": [
+          "03"
+        ]
+      },
+      {
+        "id": "F2229-143",
+        "label": "Поворотное",
+        "article": "F2229-143",
+        "dimensions": [
+          800,
+          880,
+          1120
+        ],
+        "categories": {
+          "TA": "f2229-143-ta",
+          "TE": "f2229-143-te",
+          "TB": "f2229-143-tb",
+          "TC": "f2229-143-tc",
+          "TD": "f2229-143-td",
+          "TF": "f2229-143-tf",
+          "TJ": "f2229-143-tj",
+          "01": "f2229-143-01",
+          "12": "f2229-143-12",
+          "15": "f2229-143-15",
+          "20": "f2229-143-20",
+          "25": "f2229-143-25",
+          "40": "f2229-143-40",
+          "50": "f2229-143-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 540
+        },
+        "asset": "armchairs/jacob-143.3ds",
+        "baseMaterials": [
+          "03",
+          "04"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2229-P69",
+        "label": "Низкое поворотное",
+        "article": "F2229-P69",
+        "dimensions": [
+          800,
+          860,
+          950
+        ],
+        "categories": {
+          "TA": "f2229-p69-ta",
+          "TE": "f2229-p69-te",
+          "TB": "f2229-p69-tb",
+          "TC": "f2229-p69-tc",
+          "TD": "f2229-p69-td",
+          "TF": "f2229-p69-tf",
+          "TJ": "f2229-p69-tj",
+          "01": "f2229-p69-01",
+          "12": "f2229-p69-12",
+          "15": "f2229-p69-15",
+          "20": "f2229-p69-20",
+          "25": "f2229-p69-25",
+          "40": "f2229-p69-40",
+          "50": "f2229-p69-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 540
+        },
+        "asset": "armchairs/jacob-p69.3ds",
+        "baseMaterials": [
+          "03",
+          "04"
+        ],
+        "swivel": true
+      }
+    ]
+  },
+  {
+    "id": "vivi",
+    "label": "Vivì",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/VIVI_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2711-E24",
+        "label": "Стандартное",
+        "article": "F2711-E24",
+        "dimensions": [
+          920,
+          700,
+          1110
+        ],
+        "categories": {
+          "TA": "f2711-e24-ta",
+          "TE": "f2711-e24-te",
+          "TB": "f2711-e24-tb",
+          "TC": "f2711-e24-tc",
+          "TD": "f2711-e24-td",
+          "TF": "f2711-e24-tf",
+          "01": "f2711-e24-01",
+          "12": "f2711-e24-12",
+          "15": "f2711-e24-15",
+          "20": "f2711-e24-20",
+          "25": "f2711-e24-25",
+          "40": "f2711-e24-40",
+          "50": "f2711-e24-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 510,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/vivi-e24.3ds",
+        "baseMaterials": [
+          "02"
+        ]
+      },
+      {
+        "id": "F2711-I44",
+        "label": "С отсеком для хранения",
+        "article": "F2711-I44",
+        "dimensions": [
+          920,
+          700,
+          1110
+        ],
+        "categories": {
+          "TA": "f2711-i44-ta",
+          "TE": "f2711-i44-te",
+          "TB": "f2711-i44-tb",
+          "TC": "f2711-i44-tc",
+          "TD": "f2711-i44-td",
+          "TF": "f2711-i44-tf",
+          "01": "f2711-i44-01",
+          "12": "f2711-i44-12",
+          "15": "f2711-i44-15",
+          "20": "f2711-i44-20",
+          "25": "f2711-i44-25",
+          "40": "f2711-i44-40",
+          "50": "f2711-i44-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 510,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/vivi-i44.3ds",
+        "baseMaterials": [
+          "02"
+        ]
+      },
+      {
+        "id": "F2711-P98",
+        "label": "Поворотное",
+        "article": "F2711-P98",
+        "dimensions": [
+          920,
+          700,
+          1130
+        ],
+        "categories": {
+          "TA": "f2711-p98-ta",
+          "TE": "f2711-p98-te",
+          "TB": "f2711-p98-tb",
+          "TC": "f2711-p98-tc",
+          "TD": "f2711-p98-td",
+          "TF": "f2711-p98-tf",
+          "01": "f2711-p98-01",
+          "12": "f2711-p98-12",
+          "15": "f2711-p98-15",
+          "20": "f2711-p98-20",
+          "25": "f2711-p98-25",
+          "40": "f2711-p98-40",
+          "50": "f2711-p98-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 530,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/vivi-p98.3ds",
+        "baseMaterials": [
+          "03"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2711-P99",
+        "label": "Поворотное, с отсеком для хранения",
+        "article": "F2711-P99",
+        "dimensions": [
+          920,
+          700,
+          1130
+        ],
+        "categories": {
+          "TA": "f2711-p99-ta",
+          "TE": "f2711-p99-te",
+          "TB": "f2711-p99-tb",
+          "TC": "f2711-p99-tc",
+          "TD": "f2711-p99-td",
+          "TF": "f2711-p99-tf",
+          "01": "f2711-p99-01",
+          "12": "f2711-p99-12",
+          "15": "f2711-p99-15",
+          "20": "f2711-p99-20",
+          "25": "f2711-p99-25",
+          "40": "f2711-p99-40",
+          "50": "f2711-p99-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 530,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/vivi-p99.3ds",
+        "baseMaterials": [],
+        "swivel": true,
+        "basePartHeight": 0.045
+      }
+    ]
+  },
+  {
+    "id": "coco-poltrona",
+    "label": "Cocò",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/COCO_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2245-100",
+        "label": "Стандартное",
+        "article": "F2245-100",
+        "dimensions": [
+          680,
+          800,
+          800
+        ],
+        "categories": {
+          "TA": "f2245-100-ta",
+          "TE": "f2245-100-te",
+          "TB": "f2245-100-tb",
+          "TC": "f2245-100-tc",
+          "TD": "f2245-100-td",
+          "TF": "f2245-100-tf",
+          "01": "f2245-100-01",
+          "12": "f2245-100-12",
+          "15": "f2245-100-15",
+          "20": "f2245-100-20",
+          "25": "f2245-100-25",
+          "40": "f2245-100-40",
+          "50": "f2245-100-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 450,
+          "Глубина сиденья": 510
+        },
+        "asset": "armchairs/coco-poltrona-100.3ds",
+        "baseMaterials": [
+          "02"
+        ],
+        "accentMaterials": [
+          "03"
+        ],
+        "accentMaterial": {
+          "color": 2499617,
+          "metalness": 0,
+          "roughness": 0.7
+        }
+      }
+    ]
+  },
+  {
+    "id": "delizia-2",
+    "label": "Delizia",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2024/03/DELIZIA_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2219-100",
+        "label": "Стандартное",
+        "article": "F2219-100",
+        "dimensions": [
+          790,
+          840,
+          710
+        ],
+        "categories": {
+          "TA": "f2219-100-ta",
+          "TE": "f2219-100-te",
+          "TB": "f2219-100-tb",
+          "TC": "f2219-100-tc",
+          "TD": "f2219-100-td",
+          "TF": "f2219-100-tf",
+          "01": "f2219-100-01",
+          "12": "f2219-100-12",
+          "15": "f2219-100-15",
+          "20": "f2219-100-20",
+          "25": "f2219-100-25",
+          "40": "f2219-100-40"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/delizia-2-100.3ds",
+        "baseMaterials": [],
+        "basePartHeight": 0.092
+      }
+    ]
+  },
+  {
+    "id": "deliziante",
+    "label": "Deliziante",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2026/02/DELIZIANTE_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2225-100",
+        "label": "Стандартное",
+        "article": "F2225-100",
+        "dimensions": [
+          850,
+          840,
+          710
+        ],
+        "categories": {
+          "TA": "f2225-100-ta",
+          "TE": "f2225-100-te",
+          "TB": "f2225-100-tb",
+          "TC": "f2225-100-tc",
+          "TD": "f2225-100-td",
+          "TF": "f2225-100-tf",
+          "01": "f2225-100-01",
+          "12": "f2225-100-12",
+          "15": "f2225-100-15",
+          "20": "f2225-100-20",
+          "25": "f2225-100-25",
+          "40": "f2225-100-40",
+          "50": "f2225-100-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/deliziante-100.3ds",
+        "baseMaterials": [
+          "02",
+          "03"
+        ]
+      },
+      {
+        "id": "F2225-H96",
+        "label": "На металлической опоре",
+        "article": "F2225-H96",
+        "dimensions": [
+          850,
+          840,
+          710
+        ],
+        "categories": {
+          "TA": "f2225-h96-ta",
+          "TE": "f2225-h96-te",
+          "TB": "f2225-h96-tb",
+          "TC": "f2225-h96-tc",
+          "TD": "f2225-h96-td",
+          "TF": "f2225-h96-tf",
+          "01": "f2225-h96-01",
+          "12": "f2225-h96-12",
+          "15": "f2225-h96-15",
+          "20": "f2225-h96-20",
+          "25": "f2225-h96-25",
+          "40": "f2225-h96-40",
+          "50": "f2225-h96-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/deliziante-h96.3ds",
+        "baseMaterials": [
+          "03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deliziosa",
+    "label": "Deliziosa",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2026/02/DELIZIOSA_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2222-100",
+        "label": "Стандартное",
+        "article": "F2222-100",
+        "dimensions": [
+          850,
+          840,
+          710
+        ],
+        "categories": {
+          "TA": "f2222-100-ta",
+          "TE": "f2222-100-te",
+          "TB": "f2222-100-tb",
+          "TC": "f2222-100-tc",
+          "TD": "f2222-100-td",
+          "TF": "f2222-100-tf",
+          "01": "f2222-100-01",
+          "12": "f2222-100-12",
+          "15": "f2222-100-15",
+          "20": "f2222-100-20",
+          "25": "f2222-100-25",
+          "40": "f2222-100-40"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/deliziosa-100.3ds",
+        "baseMaterials": [
+          "03",
+          "05"
+        ]
+      },
+      {
+        "id": "F2222-H96",
+        "label": "На металлической опоре",
+        "article": "F2222-H96",
+        "dimensions": [
+          850,
+          840,
+          710
+        ],
+        "categories": {
+          "TA": "f2222-h96-ta",
+          "TE": "f2222-h96-te",
+          "TB": "f2222-h96-tb",
+          "TC": "f2222-h96-tc",
+          "TD": "f2222-h96-td",
+          "TF": "f2222-h96-tf",
+          "01": "f2222-h96-01",
+          "12": "f2222-h96-12",
+          "15": "f2222-h96-15",
+          "20": "f2222-h96-20",
+          "25": "f2222-h96-25",
+          "40": "f2222-h96-40"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/deliziosa-h96.3ds",
+        "baseMaterials": [
+          "04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dona-g",
+    "label": "Doña G",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/06/DONA_G_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2709-E24",
+        "label": "Стандартное",
+        "article": "F2709-E24",
+        "dimensions": [
+          730,
+          620,
+          800
+        ],
+        "categories": {
+          "TA": "f2709-e24-ta",
+          "TE": "f2709-e24-te",
+          "TB": "f2709-e24-tb",
+          "TC": "f2709-e24-tc",
+          "TD": "f2709-e24-td",
+          "TF": "f2709-e24-tf",
+          "01": "f2709-e24-01",
+          "12": "f2709-e24-12",
+          "15": "f2709-e24-15",
+          "20": "f2709-e24-20",
+          "25": "f2709-e24-25",
+          "40": "f2709-e24-40",
+          "50": "f2709-e24-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 510,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/dona-g-e24.3ds",
+        "baseMaterials": [
+          "04"
+        ]
+      },
+      {
+        "id": "F2709-I44",
+        "label": "С отсеком для хранения",
+        "article": "F2709-I44",
+        "dimensions": [
+          730,
+          620,
+          800
+        ],
+        "categories": {
+          "TA": "f2709-i44-ta",
+          "TE": "f2709-i44-te",
+          "TB": "f2709-i44-tb",
+          "TC": "f2709-i44-tc",
+          "TD": "f2709-i44-td",
+          "TF": "f2709-i44-tf",
+          "01": "f2709-i44-01",
+          "12": "f2709-i44-12",
+          "15": "f2709-i44-15",
+          "20": "f2709-i44-20",
+          "25": "f2709-i44-25",
+          "40": "f2709-i44-40",
+          "50": "f2709-i44-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 510,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/dona-g-i44.3ds",
+        "baseMaterials": [
+          "04"
+        ]
+      },
+      {
+        "id": "F2709-P98",
+        "label": "Поворотное",
+        "article": "F2709-P98",
+        "dimensions": [
+          730,
+          620,
+          820
+        ],
+        "categories": {
+          "TA": "f2709-p98-ta",
+          "TE": "f2709-p98-te",
+          "TB": "f2709-p98-tb",
+          "TC": "f2709-p98-tc",
+          "TD": "f2709-p98-td",
+          "TF": "f2709-p98-tf",
+          "01": "f2709-p98-01",
+          "12": "f2709-p98-12",
+          "15": "f2709-p98-15",
+          "20": "f2709-p98-20",
+          "25": "f2709-p98-25",
+          "40": "f2709-p98-40",
+          "50": "f2709-p98-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 530,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/dona-g-p98.3ds",
+        "baseMaterials": [
+          "05"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2709-P99",
+        "label": "Поворотное, с отсеком для хранения",
+        "article": "F2709-P99",
+        "dimensions": [
+          730,
+          620,
+          820
+        ],
+        "categories": {
+          "TA": "f2709-p99-ta",
+          "TE": "f2709-p99-te",
+          "TB": "f2709-p99-tb",
+          "TC": "f2709-p99-tc",
+          "TD": "f2709-p99-td",
+          "TF": "f2709-p99-tf",
+          "01": "f2709-p99-01",
+          "12": "f2709-p99-12",
+          "15": "f2709-p99-15",
+          "20": "f2709-p99-20",
+          "25": "f2709-p99-25",
+          "40": "f2709-p99-40",
+          "50": "f2709-p99-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 530,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/dona-g-p99.3ds",
+        "baseMaterials": [
+          "05"
+        ],
+        "swivel": true
+      }
+    ]
+  },
+  {
+    "id": "drusilla",
+    "label": "Drusilla",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/DRUSILLA_SCHEDA_EN.pdf",
+      "https://www.caliaitalia.com/wp-content/uploads/import/SUPERIOR/POLTRONE/DRUSILLA/DOWNLOADS/TECHNICAL/DRUSILLA_SCHEDA_SFOD_EN.PDF"
+    ],
+    "options": [
+      {
+        "id": "F2668-E24",
+        "label": "Версия E24",
+        "article": "F2668-E24",
+        "dimensions": [
+          890,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2668-e24-ta",
+          "TE": "f2668-e24-te",
+          "TB": "f2668-e24-tb",
+          "TC": "f2668-e24-tc",
+          "TD": "f2668-e24-td",
+          "TF": "f2668-e24-tf",
+          "TJ": "f2668-e24-tj",
+          "01": "f2668-e24-01",
+          "12": "f2668-e24-12",
+          "15": "f2668-e24-15",
+          "20": "f2668-e24-20",
+          "25": "f2668-e24-25",
+          "40": "f2668-e24-40",
+          "50": "f2668-e24-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 510
+        },
+        "asset": "armchairs/drusilla-e24.3ds",
+        "baseMaterials": [],
+        "basePartHeight": 0.218
+      },
+      {
+        "id": "F2669-E24",
+        "label": "Версия E24 · съёмный чехол",
+        "article": "F2669-E24",
+        "dimensions": [
+          890,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2669-e24-ta",
+          "TE": "f2669-e24-te",
+          "TB": "f2669-e24-tb",
+          "TC": "f2669-e24-tc",
+          "TD": "f2669-e24-td",
+          "TF": "f2669-e24-tf",
+          "TJ": "f2669-e24-tj"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 510
+        },
+        "asset": "armchairs/drusilla-e24.3ds",
+        "baseMaterials": [],
+        "basePartHeight": 0.218
+      }
+    ]
+  },
+  {
+    "id": "fleur-poltrona",
+    "label": "Fleur",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/FLEUR_SCHEDA_EN.pdf",
+      "https://www.caliaitalia.com/wp-content/uploads/import/SUPERIOR/POLTRONE/FLEUR/DOWNLOADS/TECHNICAL/FLEUR_SCHEDA_SFOD_EN.PDF"
+    ],
+    "options": [
+      {
+        "id": "F2536-100",
+        "label": "Версия 100",
+        "article": "F2536-100",
+        "dimensions": [
+          820,
+          820,
+          820
+        ],
+        "categories": {
+          "TA": "f2536-100-ta",
+          "TE": "f2536-100-te",
+          "TB": "f2536-100-tb",
+          "TC": "f2536-100-tc",
+          "TD": "f2536-100-td",
+          "TF": "f2536-100-tf",
+          "01": "f2536-100-01",
+          "12": "f2536-100-12",
+          "15": "f2536-100-15",
+          "20": "f2536-100-20",
+          "25": "f2536-100-25",
+          "40": "f2536-100-40",
+          "50": "f2536-100-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/fleur-poltrona-100.3ds",
+        "baseMaterials": [
+          "03",
+          "04"
+        ]
+      },
+      {
+        "id": "F2538-100",
+        "label": "Версия 100 · съёмный чехол",
+        "article": "F2538-100",
+        "dimensions": [
+          820,
+          820,
+          820
+        ],
+        "categories": {
+          "TA": "f2538-100-ta",
+          "TE": "f2538-100-te",
+          "TB": "f2538-100-tb",
+          "TC": "f2538-100-tc",
+          "TD": "f2538-100-td",
+          "TF": "f2538-100-tf"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 460,
+          "Глубина сиденья": 530
+        },
+        "asset": "armchairs/fleur-poltrona-100.3ds",
+        "baseMaterials": [
+          "03",
+          "04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fox-trot-relax-poltrona",
+    "label": "Fox Trot Relax",
+    "collection": "Modular",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/FOX_TROT_RELAX_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F5675-AN6",
+        "label": "Электрический реклайнер",
+        "article": "F5675-AN6",
+        "dimensions": [
+          1070,
+          1020,
+          880
+        ],
+        "categories": {
+          "TA": "f5675-an6-ta",
+          "TE": "f5675-an6-te",
+          "TB": "f5675-an6-tb",
+          "TC": "f5675-an6-tc",
+          "TD": "f5675-an6-td",
+          "TF": "f5675-an6-tf",
+          "12": "f5675-an6-12",
+          "15": "f5675-an6-15",
+          "20": "f5675-an6-20",
+          "40": "f5675-an6-40"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 400,
+          "Глубина сиденья": 560
+        },
+        "asset": "armchairs/fox-trot-relax-poltrona-an6.3ds",
+        "openAsset": "armchairs/fox-trot-relax-poltrona-an6-open.3ds",
+        "openDepth": 1580,
+        "baseMaterials": [
+          "04"
+        ],
+        "openBaseMaterials": [
+          "03",
+          "04"
+        ],
+        "openHeight": 758
+      },
+      {
+        "id": "F5675-100",
+        "label": "Стандартное",
+        "article": "F5675-100",
+        "dimensions": [
+          1070,
+          1020,
+          880
+        ],
+        "categories": {
+          "TA": "f5675-100-ta",
+          "TE": "f5675-100-te",
+          "TB": "f5675-100-tb",
+          "TC": "f5675-100-tc",
+          "TD": "f5675-100-td",
+          "TF": "f5675-100-tf",
+          "12": "f5675-100-12",
+          "15": "f5675-100-15",
+          "20": "f5675-100-20",
+          "40": "f5675-100-40"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 400,
+          "Глубина сиденья": 560
+        },
+        "asset": "armchairs/fox-trot-relax-poltrona-100.3ds",
+        "baseMaterials": [
+          "04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "madame-g",
+    "label": "Madame G",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/MADAME_G_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2663-E24",
+        "label": "Стандартное",
+        "article": "F2663-E24",
+        "dimensions": [
+          730,
+          620,
+          800
+        ],
+        "categories": {
+          "TA": "f2663-e24-ta",
+          "TE": "f2663-e24-te",
+          "TB": "f2663-e24-tb",
+          "TC": "f2663-e24-tc",
+          "TD": "f2663-e24-td",
+          "TF": "f2663-e24-tf",
+          "01": "f2663-e24-01",
+          "12": "f2663-e24-12",
+          "13": "f2663-e24-13",
+          "15": "f2663-e24-15",
+          "20": "f2663-e24-20",
+          "25": "f2663-e24-25",
+          "40": "f2663-e24-40",
+          "50": "f2663-e24-50",
+          "70": "f2663-e24-70"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 510,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/madame-g-e24.3ds",
+        "baseMaterials": [
+          "02"
+        ]
+      },
+      {
+        "id": "F2663-P98",
+        "label": "Поворотное",
+        "article": "F2663-P98",
+        "dimensions": [
+          730,
+          620,
+          820
+        ],
+        "categories": {
+          "TA": "f2663-p98-ta",
+          "TE": "f2663-p98-te",
+          "TB": "f2663-p98-tb",
+          "TC": "f2663-p98-tc",
+          "TD": "f2663-p98-td",
+          "TF": "f2663-p98-tf",
+          "01": "f2663-p98-01",
+          "12": "f2663-p98-12",
+          "13": "f2663-p98-13",
+          "15": "f2663-p98-15",
+          "20": "f2663-p98-20",
+          "25": "f2663-p98-25",
+          "40": "f2663-p98-40",
+          "50": "f2663-p98-50",
+          "70": "f2663-p98-70"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 530,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/madame-g-p98.3ds",
+        "baseMaterials": [
+          "02"
+        ],
+        "swivel": true
+      }
+    ]
+  },
+  {
+    "id": "milla",
+    "label": "Milla",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/MILLA_SCHEDA_EN.pdf",
+      "https://www.caliaitalia.com/wp-content/uploads/import/SUPERIOR/POLTRONE/MILLA/DOWNLOADS/TECHNICAL/MILLA_SCHEDA_SFOD_EN.PDF"
+    ],
+    "options": [
+      {
+        "id": "F2671-E24",
+        "label": "На ножках",
+        "article": "F2671-E24",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2671-e24-ta",
+          "TE": "f2671-e24-te",
+          "TB": "f2671-e24-tb",
+          "TC": "f2671-e24-tc",
+          "TD": "f2671-e24-td",
+          "TF": "f2671-e24-tf",
+          "TJ": "f2671-e24-tj",
+          "01": "f2671-e24-01",
+          "12": "f2671-e24-12",
+          "15": "f2671-e24-15",
+          "20": "f2671-e24-20",
+          "25": "f2671-e24-25",
+          "40": "f2671-e24-40",
+          "50": "f2671-e24-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-e24.3ds",
+        "baseMaterials": [
+          "02",
+          "03"
+        ]
+      },
+      {
+        "id": "F2671-P98",
+        "label": "Поворотное",
+        "article": "F2671-P98",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2671-p98-ta",
+          "TE": "f2671-p98-te",
+          "TB": "f2671-p98-tb",
+          "TC": "f2671-p98-tc",
+          "TD": "f2671-p98-td",
+          "TF": "f2671-p98-tf",
+          "TJ": "f2671-p98-tj",
+          "01": "f2671-p98-01",
+          "12": "f2671-p98-12",
+          "15": "f2671-p98-15",
+          "20": "f2671-p98-20",
+          "25": "f2671-p98-25",
+          "40": "f2671-p98-40",
+          "50": "f2671-p98-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-p98.3ds",
+        "baseMaterials": [
+          "04"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2671-Q58",
+        "label": "Поворотное на открытой опоре",
+        "article": "F2671-Q58",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2671-q58-ta",
+          "TE": "f2671-q58-te",
+          "TB": "f2671-q58-tb",
+          "TC": "f2671-q58-tc",
+          "TD": "f2671-q58-td",
+          "TF": "f2671-q58-tf",
+          "TJ": "f2671-q58-tj",
+          "01": "f2671-q58-01",
+          "12": "f2671-q58-12",
+          "15": "f2671-q58-15",
+          "20": "f2671-q58-20",
+          "25": "f2671-q58-25",
+          "40": "f2671-q58-40",
+          "50": "f2671-q58-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-q58.3ds",
+        "baseMaterials": [
+          "05"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2672-E24",
+        "label": "На ножках · съёмный чехол",
+        "article": "F2672-E24",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2672-e24-ta",
+          "TE": "f2672-e24-te",
+          "TB": "f2672-e24-tb",
+          "TC": "f2672-e24-tc",
+          "TD": "f2672-e24-td",
+          "TF": "f2672-e24-tf",
+          "TJ": "f2672-e24-tj"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-e24.3ds",
+        "baseMaterials": [
+          "02",
+          "03"
+        ]
+      },
+      {
+        "id": "F2672-P98",
+        "label": "Поворотное · съёмный чехол",
+        "article": "F2672-P98",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2672-p98-ta",
+          "TE": "f2672-p98-te",
+          "TB": "f2672-p98-tb",
+          "TC": "f2672-p98-tc",
+          "TD": "f2672-p98-td",
+          "TF": "f2672-p98-tf",
+          "TJ": "f2672-p98-tj"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-p98.3ds",
+        "baseMaterials": [
+          "04"
+        ],
+        "swivel": true
+      },
+      {
+        "id": "F2672-Q58",
+        "label": "Поворотное на открытой опоре · съёмный чехол",
+        "article": "F2672-Q58",
+        "dimensions": [
+          750,
+          740,
+          740
+        ],
+        "categories": {
+          "TA": "f2672-q58-ta",
+          "TE": "f2672-q58-te",
+          "TB": "f2672-q58-tb",
+          "TC": "f2672-q58-tc",
+          "TD": "f2672-q58-td",
+          "TF": "f2672-q58-tf",
+          "TJ": "f2672-q58-tj"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 430,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/milla-q58.3ds",
+        "baseMaterials": [
+          "05"
+        ],
+        "swivel": true
+      }
+    ]
+  },
+  {
+    "id": "nicolas-poltrona",
+    "label": "Nicolas",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/NICOLAS_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F5559-Q56",
+        "label": "Поворотное с качанием",
+        "article": "F5559-Q56",
+        "dimensions": [
+          810,
+          780,
+          810
+        ],
+        "categories": {
+          "TA": "f5559-q56-ta",
+          "TE": "f5559-q56-te",
+          "TB": "f5559-q56-tb",
+          "TC": "f5559-q56-tc",
+          "TD": "f5559-q56-td",
+          "TF": "f5559-q56-tf",
+          "01": "f5559-q56-01",
+          "12": "f5559-q56-12",
+          "15": "f5559-q56-15",
+          "20": "f5559-q56-20",
+          "25": "f5559-q56-25",
+          "40": "f5559-q56-40",
+          "50": "f5559-q56-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 450,
+          "Глубина сиденья": 520
+        },
+        "asset": "armchairs/nicolas-poltrona-q56.3ds",
+        "baseMaterials": []
+      }
+    ]
+  },
+  {
+    "id": "puella",
+    "label": "Puella",
+    "collection": "Premium",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/PUELLA_SCHEDA_EN.pdf",
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/PUELLA_SFOD_SCHEDA_EN.pdf"
+    ],
+    "options": [
+      {
+        "id": "F2299-100",
+        "label": "На ножках",
+        "article": "F2299-100",
+        "dimensions": [
+          840,
+          940,
+          900
+        ],
+        "categories": {
+          "TA": "f2299-100-ta",
+          "TE": "f2299-100-te",
+          "TB": "f2299-100-tb",
+          "TC": "f2299-100-tc",
+          "TD": "f2299-100-td",
+          "TF": "f2299-100-tf",
+          "01": "f2299-100-01",
+          "12": "f2299-100-12",
+          "15": "f2299-100-15",
+          "20": "f2299-100-20",
+          "25": "f2299-100-25",
+          "40": "f2299-100-40",
+          "50": "f2299-100-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 550
+        },
+        "asset": "puella-armchair.3ds"
+      },
+      {
+        "id": "F2299-143",
+        "label": "Поворотное",
+        "article": "F2299-143",
+        "dimensions": [
+          840,
+          940,
+          900
+        ],
+        "categories": {
+          "TA": "f2299-143-ta",
+          "TE": "f2299-143-te",
+          "TB": "f2299-143-tb",
+          "TC": "f2299-143-tc",
+          "TD": "f2299-143-td",
+          "TF": "f2299-143-tf",
+          "01": "f2299-143-01",
+          "12": "f2299-143-12",
+          "15": "f2299-143-15",
+          "20": "f2299-143-20",
+          "25": "f2299-143-25",
+          "40": "f2299-143-40",
+          "50": "f2299-143-50"
+        },
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 550
+        },
+        "asset": "puella-swivel.3ds"
+      },
+      {
+        "id": "F2300-100",
+        "label": "На ножках · съёмный чехол",
+        "article": "F2300-100",
+        "dimensions": [
+          840,
+          940,
+          900
+        ],
+        "categories": {
+          "TA": "f2300-100-ta",
+          "TE": "f2300-100-te",
+          "TB": "f2300-100-tb",
+          "TC": "f2300-100-tc",
+          "TD": "f2300-100-td",
+          "TF": "f2300-100-tf"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 550
+        },
+        "asset": "puella-armchair.3ds"
+      },
+      {
+        "id": "F2300-143",
+        "label": "Поворотное · съёмный чехол",
+        "article": "F2300-143",
+        "dimensions": [
+          840,
+          940,
+          900
+        ],
+        "categories": {
+          "TA": "f2300-143-ta",
+          "TE": "f2300-143-te",
+          "TB": "f2300-143-tb",
+          "TC": "f2300-143-tc",
+          "TD": "f2300-143-td",
+          "TF": "f2300-143-tf"
+        },
+        "removable": true,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 550
+        },
+        "asset": "puella-swivel.3ds"
+      }
+    ]
+  },
+  {
+    "id": "venere-poltrona",
+    "label": "Venere",
+    "collection": "Superior",
+    "technical": [
+      "https://www.caliaitalia.com/wp-content/uploads/2025/02/VENERE_SCHEDA_EN.pdf",
+      "https://www.caliaitalia.com/wp-content/uploads/import/SUPERIOR/POLTRONE/VENERE/DOWNLOADS/TECHNICAL/VENERE_SCHEDA_SFOD_EN.PDF"
+    ],
+    "options": [
+      {
+        "id": "CAL1149-E24",
+        "label": "Версия E24",
+        "article": "CAL1149-E24",
+        "dimensions": [
+          800,
+          680,
+          720
+        ],
+        "categories": {},
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 550
+        },
+        "asset": "armchairs/venere-poltrona-e24.3ds",
+        "baseMaterials": [],
+        "upholsteryCategories": [
+          "TA",
+          "TB",
+          "TC",
+          "TD",
+          "TE",
+          "TF"
+        ],
+        "baseMeshes": [
+          "Object"
+        ],
+        "accentMaterials": [
+          "05"
+        ],
+        "accentMaterial": {
+          "color": 2630946,
+          "metalness": 0,
+          "roughness": 0.7
+        }
+      },
+      {
+        "id": "CAL1149-190",
+        "label": "Версия 190",
+        "article": "CAL1149-190",
+        "dimensions": [
+          800,
+          730,
+          800
+        ],
+        "categories": {},
+        "removable": false,
+        "seatSize": {
+          "Высота сиденья": 440,
+          "Глубина сиденья": 500
+        },
+        "asset": "armchairs/venere-poltrona-190.3ds",
+        "baseMaterials": [],
+        "upholsteryCategories": [
+          "TA",
+          "TB",
+          "TC",
+          "TD",
+          "TE",
+          "TF"
+        ],
+        "baseMeshes": [
+          "Object017"
+        ],
+        "accentMaterials": [
+          "05"
+        ],
+        "accentMaterial": {
+          "color": 2630946,
+          "metalness": 0,
+          "roughness": 0.7
+        }
+      }
+    ]
+  }
+]

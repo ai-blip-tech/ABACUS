@@ -1,29 +1,31 @@
-import React, { useState, type ReactNode } from 'react';
-import { furnitureConfiguratorFactories } from '../lib/planning-plan/furniture-configurator-factories';
+import React, { type ReactNode } from 'react';
+import { caliaFurnitureFactory, furnitureConfiguratorFactories } from '../lib/planning-plan/furniture-configurator-factories';
 import { CabinetSelect } from './cabinet-select';
+import { FurnitureInMyRoom, type FurnitureRoomAction } from './furniture-in-my-room';
 
 export function FurnitureConfiguratorHeader({
   productType,
   onProductTypeChange,
   planner = false,
+  factory = 'norr-mobler',
+  inMyRoom,
   children,
 }: {
   productType: string;
   onProductTypeChange: (value: string) => void;
   planner?: boolean;
+  factory?: 'norr-mobler' | 'calia-italia';
+  inMyRoom?: FurnitureRoomAction;
   children: ReactNode;
 }) {
-  const [factory, setFactory] = useState(furnitureConfiguratorFactories[0]);
-  const productTypes = planner ? factory.plannerProductTypes : factory.productTypes;
+  const norr = furnitureConfiguratorFactories[0];
+  const caliaAvailable = !planner && new URLSearchParams(location.search).get('calia') === '1';
+  const factories = caliaAvailable ? [norr, caliaFurnitureFactory] : [norr];
+  const productTypes = planner ? norr.plannerProductTypes : factory === 'calia-italia' ? caliaFurnitureFactory.productTypes : norr.productTypes;
 
   function changeFactory(value: string) {
-    const nextFactory = furnitureConfiguratorFactories.find(option => option.value === value);
-    if (!nextFactory) return;
-    const nextTypes = planner ? nextFactory.plannerProductTypes : nextFactory.productTypes;
-    setFactory(nextFactory);
-    if (nextTypes.length && !nextTypes.some(option => option.value === productType)) {
-      onProductTypeChange(nextTypes[0].value);
-    }
+    const nextFactory = factories.find(option => option.value === value);
+    if (nextFactory && nextFactory.value !== factory) window.top?.location.assign(nextFactory.href);
   }
 
   return (
@@ -34,10 +36,11 @@ export function FurnitureConfiguratorHeader({
       </div>
       <div className="rd-cabinet-context">
         <h2>Конфигуратор мебели</h2>
+        {!planner && inMyRoom && <FurnitureInMyRoom action={inMyRoom} />}
         <div className="rd-cabinet-filters">
           <div className="rd-cabinet-category">
             <span>Фабрика</span>
-            <CabinetSelect label="Фабрика" value={factory.value} options={furnitureConfiguratorFactories} onChange={changeFactory} />
+            <CabinetSelect label="Фабрика" value={factory} options={factories} onChange={changeFactory} />
           </div>
           <div className="rd-cabinet-category">
             <span>Тип товара</span>

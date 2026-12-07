@@ -421,6 +421,11 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  </button>;
  return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-table-editor" aria-label={tableConfiguratorKinds[kind]} onCancel={event=>event.preventDefault()}>
   <FurnitureConfiguratorHeader productType={kind}
+   inMyRoom={{ready:!!(photoAvailable&&size&&selectedTable),capture:async()=>{
+    if(!size||!selectedTable)throw Error('Дождитесь загрузки 3D-модели.');
+    return {name:`${selectedTable.name} · NORR Møbler`,image:(await photograph()).view,size,
+     description:details?.finishes.map(finish=>finish.material).filter(Boolean).join(' / ')};
+   }}}
    onProductTypeChange={value=>window.top?.location.assign('/catalog/configurator/'+(cabinetConfiguratorOptions.find(option=>option.value===value)?.kind??value))}>
    <button type="button" onClick={()=>window.top?.location.assign('/catalog?type='+kind)}>Назад в каталог</button>
    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>

@@ -12,3 +12,10 @@ export const furnitureConfiguratorFactories = [
     plannerProductTypes: cabinetConfiguratorOptions,
   },
 ];
+
+export const caliaFurnitureFactory = {
+  value: 'calia-italia',
+  label: 'Calia Italia',
+  href: '/catalog/configurator/calia-italia',
+  productTypes: [{value: 'sofa', label: 'Диваны'}, {value: 'armchair', label: 'Кресла'}],
+};

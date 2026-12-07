@@ -5,6 +5,8 @@ import { getBrandCatalog, sortOptions, type BrandSearch } from "@/lib/public-bra
 import { publicBrandLogo, type PublicBrandProfile } from "@/lib/public-brand-profiles";
 import { laudarteProduct } from "@/lib/laudarte-source";
 import { publicProductHref } from "@/lib/public-catalog";
+import { headers } from "next/headers";
+import { caliaConfiguratorHref, caliaConfiguratorEnabled, isNorrConfiguratorHost } from "@/lib/calia-configurator";
 import { furnitureConfiguratorFactories } from "@/lib/planning-plan/furniture-configurator-factories";
 import BrandFilters from "./brand-filters";
 import BrandGallery from "./brand-gallery";
@@ -113,15 +115,19 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
 
 export default async function BrandPage({ params, searchParams }: PageProps) {
   const [{ brand }, search] = await Promise.all([params, searchParams]);
+  const host = brand === "calia-italia" ? (await headers()).get("host") : null;
+  if (brand === "calia-italia" && isNorrConfiguratorHost(host)) notFound();
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) notFound();
   const { name, base, profile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
   const logo = publicBrandLogo(brand);
-  const configurator = furnitureConfiguratorFactories.find(factory => factory.value === brand);
+  const configuratorHref = brand === "calia-italia" && caliaConfiguratorEnabled(host)
+    ? caliaConfiguratorHref
+    : furnitureConfiguratorFactories.find(factory => factory.value === brand)?.href;
   const titleInLogo = Boolean(logo && profile?.titleInLogo);
 
   return (
-    <main className={`public-catalog-shell brand-page${configurator ? " brand-page--configurator" : ""}`}>
+    <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}`}>
       <header className="brand-masthead">
         <div className="brand-container">
           <Link href="/" className="brand-wordmark">ROOM DESIGN</Link>
@@ -158,7 +164,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         <nav className="brand-tabs" aria-label={`Страница ${name}`}>
           <Link href={listUrl} scroll={false} aria-current={about ? undefined : "page"}>Товары</Link>
           <Link href={aboutUrl} scroll={false} aria-current={about ? "page" : undefined}>О фабрике</Link>
-          {configurator && <Link className="brand-configurator" href={configurator.href}>Конфигуратор фабрики</Link>}
+          {configuratorHref && <Link className="brand-configurator" href={configuratorHref}>Конфигуратор фабрики</Link>}
           {profile && <a className="brand-official" href={profile.officialUrl} target="_blank" rel="noreferrer">Сайт производителя <span aria-hidden="true">↗</span></a>}
         </nav>
         {about ? <BrandAbout profile={profile} name={name} count={total} /> : (

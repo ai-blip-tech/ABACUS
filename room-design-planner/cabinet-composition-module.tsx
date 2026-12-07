@@ -1,11 +1,13 @@
-import React, {useEffect,useRef,useState,type ReactNode} from 'react';
+import React, {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 
-export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,children}:{
+export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,children,label,style}:{
  selected:boolean;
  disabled:boolean;
  onSelect:()=>void;
  onRemove:()=>void;
  children:ReactNode;
+ label?:string;
+ style?:CSSProperties;
 }){
  const [showRemove,setShowRemove]=useState(false);
  const root=useRef<HTMLDivElement>(null);
@@ -32,14 +34,14 @@ export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,ch
   return()=>document.removeEventListener('pointerdown',closeOutside,true);
  },[showRemove]);
 
- return <div className="rd-cabinet-composition-module" ref={root} onKeyDown={event=>{
+ return <div className="rd-cabinet-composition-module" ref={root} style={style} onKeyDown={event=>{
   if(event.key!=='Escape'||!showRemove)return;
   event.preventDefault();
   event.stopPropagation();
   setShowRemove(false);
   card.current?.focus();
  }}>
-  <button type="button" ref={card} className="rd-cabinet-composition-card" aria-pressed={selected} disabled={disabled}
+  <button type="button" ref={card} className="rd-cabinet-composition-card" aria-pressed={selected} aria-label={label} disabled={disabled}
    onClick={onSelect}
    onPointerDown={event=>{
     if(!selected||!event.isPrimary||event.button!==0)return;

@@ -1,0 +1,335 @@
+.rd-calia-editor .rd-cabinet-tabs {
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+}
+
+.rd-calia-editor .rd-cabinet-tabs button[aria-pressed] {
+  padding-inline: 6px;
+  font-weight: 600;
+}
+
+.rd-calia-field {
+  margin-top: 16px;
+}
+
+.rd-calia-sectional-version .rd-cabinet-select-trigger span {
+  white-space: normal;
+  overflow: visible;
+}
+
+.rd-calia-relax-modes {
+  flex: none;
+  padding: 10px var(--cabinet-sidebar-gutter) 0;
+}
+
+.rd-calia-editor .rd-calia-relax-modes button[aria-pressed='true'] {
+  background: var(--cabinet-ruby);
+  color: white;
+}
+
+.rd-calia-panel section > p:not(.rd-cabinet-model-code) {
+  margin: 8px 0;
+}
+
+.rd-calia-seat-motion {
+  margin-top: 16px;
+}
+
+.rd-calia-seat-motion p {
+  margin: 0 0 8px;
+  color: var(--cabinet-muted);
+  font-size: 13px;
+}
+
+.rd-calia-muted,
+.rd-calia-loading {
+  color: var(--cabinet-muted);
+}
+
+.rd-calia-link {
+  color: var(--cabinet-ruby);
+  text-underline-offset: 4px;
+}
+
+.rd-calia-loading {
+  position: absolute;
+  inset: 46% 0 auto;
+  padding: 0 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .rd-calia-editor .rd-cabinet-view-tools p {
+    display: none;
+  }
+}
+
+.rd-puella-material-types button {
+  min-height: 36px;
+}
+
+.rd-puella-current {
+  color: var(--cabinet-muted);
+  font-size: 12px;
+}
+
+.rd-puella-category {
+  margin-top: 16px;
+}
+
+.rd-puella-category h4 {
+  margin: 0 0 6px;
+  color: var(--cabinet-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rd-puella-category details {
+  border-top: 1px solid var(--cabinet-rule);
+}
+
+.rd-puella-category details:last-child {
+  border-bottom: 1px solid var(--cabinet-rule);
+}
+
+.rd-puella-category summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.rd-puella-category summary::-webkit-details-marker {
+  display: none;
+}
+
+.rd-puella-category summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 3px 3px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.rd-puella-category details[open] > summary {
+  color: var(--cabinet-ruby);
+}
+
+.rd-puella-category details[open] > summary::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+
+.rd-puella-category summary:focus-visible {
+  outline: 2px solid var(--cabinet-ruby);
+  outline-offset: 2px;
+}
+
+.rd-puella-category summary small {
+  margin-left: auto;
+  color: var(--cabinet-muted);
+}
+
+.rd-cabinet-editor .rd-puella-swatches {
+  padding-bottom: 10px;
+}
+
+.rd-puella-swatches img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.rd-puella-swatches span {
+  display: block;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.rd-puella-base-finishes h4 {
+  margin-top: 10px;
+}
+
+.rd-puella-base-finishes .rd-puella-swatches small {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.rd-calia-measurements {
+  position: absolute;
+  z-index: 2;
+  top: 62px;
+  left: 16px;
+  width: min(304px, calc(100% - 32px));
+  max-height: min(370px, calc(100% - 132px));
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  border: 1px solid var(--cabinet-rule);
+  border-radius: 12px;
+  background: #fffcf8;
+  box-shadow: 0 6px 18px #251a121a;
+  pointer-events: auto;
+}
+
+.rd-calia-measurements:focus-visible {
+  outline: 2px solid var(--cabinet-ruby);
+  outline-offset: 2px;
+}
+
+.rd-calia-interactive-model:focus-visible {
+  outline: 2px solid var(--cabinet-ruby);
+  outline-offset: 2px;
+}
+
+.rd-calia-measurements table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--cabinet-ink);
+  font-size: 12px;
+}
+
+.rd-calia-measurements caption {
+  padding: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rd-calia-measurements th,
+.rd-calia-measurements td {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--cabinet-rule);
+  line-height: 1.25;
+}
+
+.rd-calia-measurements th {
+  padding-right: 10px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.rd-calia-measurements td {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.rd-calia-measurements small {
+  display: block;
+  margin-top: 6px;
+  color: var(--cabinet-muted);
+  font-size: 10px;
+}
+
+@media (max-width: 700px) {
+  .rd-calia-measurements {
+    top: 54px;
+    max-height: max(72px, calc(100% - 120px));
+  }
+}
+
+.rd-calia-chair-models details > .rd-table-model-list {
+  margin: 0 0 12px;
+}
+
+.rd-calia-editor .rd-cabinet-price-retry {
+  padding: 4px 0;
+  color: var(--cabinet-ruby);
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rd-calia-editor .rd-calia-finish-color {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.rd-cabinet-editor .rd-calia-modular-upholstery-overlay {
+  pointer-events: none;
+}
+
+.rd-calia-modular-controls {
+  display: flex;
+  gap: .4rem;
+}
+
+.rd-cabinet-editor .rd-calia-modular-controls button {
+  border: 1px solid var(--cabinet-ruby);
+  border-radius: 999px;
+  background: var(--cabinet-paper);
+  color: var(--cabinet-ruby);
+  min-height: 38px;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.rd-cabinet-editor .rd-calia-modular-upholstery {
+  padding: .55rem .85rem;
+  white-space: nowrap;
+  font-size: .78rem;
+}
+
+.rd-cabinet-editor .rd-calia-modular-controls > .rd-calia-modular-remove {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  padding: 0;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rd-cabinet-editor .rd-calia-use-default-fabric {
+  padding: .35rem 0;
+  border: none;
+  background: transparent;
+  color: var(--cabinet-ruby);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+
+.rd-cabinet-editor .rd-calia-modular-panel {
+  padding-block-start: 10px;
+}
+
+.rd-calia-modular-panel .rd-calia-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.rd-cabinet-editor .rd-calia-modular-cards button {
+  align-content: start;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rd-calia-modular-cards img {
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.rd-calia-modular-cards .rd-calia-modular-price {
+  color: var(--cabinet-ruby);
+}

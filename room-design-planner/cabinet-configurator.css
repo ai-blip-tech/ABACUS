@@ -62,6 +62,7 @@
 }
 
 .rd-cabinet-context {
+  --cabinet-context-control-width: 155px;
   min-height: 56px;
   padding-block: 8px;
 }
@@ -291,7 +292,7 @@
 }
 
 .rd-cabinet-category .rd-cabinet-select {
-  width: 155px;
+  width: var(--cabinet-context-control-width, 155px);
 }
 
 .rd-cabinet-workspace {

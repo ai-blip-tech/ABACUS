@@ -1,0 +1,426 @@
+// In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
+import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const [roomId, transferId] = location.hash.slice(1).split("/");
+const demoRoom = new URL("./assets/room-demo-scene-1.jpg", location.href).href;
+const background = $("#roomBackground");
+const canvas = $("#roomCanvas");
+const pointMenu = $("#placementPoint");
+const startHint = $("#roomStartHint");
+const roomPrompt = $("#roomPrompt");
+const generate = $("#generateRoom");
+const temperature = $("#roomLightTemperature");
+const historyList = $("#renderHistoryList");
+const defaultLighting = { timeOfDay: "day", cctK: 3500 };
+let reference, room, point, action, busy = false, uploading = false, version = 0, toastTimer;
+
+function toast(message) {
+  const node = $("#toast");
+  node.textContent = message;
+  node.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => node.classList.remove("show"), 3000);
+}
+
+function save() {
+  return writeRoomRecord(`room:${roomId}`, room).catch(() => toast("This browser could not save the room. Keep this tab open."));
+}
+
+function imageData(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Unable to read the image."));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function preparePhoto(file) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024) {
+    throw new Error("Choose a JPG, PNG or WebP image up to 15 MB.");
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode().catch(() => { throw new Error("Unable to open the room photo."); });
+    const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+    const frame = document.createElement("canvas");
+    frame.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    frame.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = frame.getContext("2d");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, frame.width, frame.height);
+    context.drawImage(image, 0, 0, frame.width, frame.height);
+    return frame.toDataURL("image/jpeg", .92);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function pointInOriginalImage() {
+  // Escapade displays a cover crop. Send the matching point in the uncropped photo.
+  const { width, height } = canvas.getBoundingClientRect();
+  const scale = Math.max(width / background.naturalWidth, height / background.naturalHeight);
+  const imageWidth = background.naturalWidth * scale;
+  const imageHeight = background.naturalHeight * scale;
+  return {
+    x: (point.x * width + (imageWidth - width) * 50) / imageWidth,
+    y: (point.y * height + (imageHeight - height) * 50) / imageHeight,
+  };
+}
+
+function markedRoomImage(sourceImage, position) {
+  const frame = document.createElement("canvas");
+  frame.width = sourceImage.naturalWidth;
+  frame.height = sourceImage.naturalHeight;
+  const context = frame.getContext("2d");
+  context.drawImage(sourceImage, 0, 0);
+  const x = frame.width * position.x / 100;
+  const y = frame.height * position.y / 100;
+  const radius = Math.max(18, Math.min(frame.width, frame.height) * .027);
+  const line = Math.max(4, radius * .16);
+  context.lineCap = "round";
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.moveTo(x - radius * 1.55, y);
+  context.lineTo(x + radius * 1.55, y);
+  context.moveTo(x, y - radius * 1.55);
+  context.lineTo(x, y + radius * 1.55);
+  context.strokeStyle = "rgba(255,255,255,.96)";
+  context.lineWidth = line * 2.5;
+  context.stroke();
+  context.strokeStyle = "#4b5e43";
+  context.lineWidth = line;
+  context.stroke();
+  return frame.toDataURL("image/png");
+}
+
+function setStatus(message, title, instruction) {
+  $("#roomPointStatus").textContent = message;
+  if (title) $("#roomWorkspaceTitle").textContent = title;
+  if (instruction) $("#roomCanvasInstruction").textContent = instruction;
+}
+
+function updateAvailability() {
+  if (!room) return;
+  const lightingChanged = room.lighting.cctK !== room.appliedLighting.cctK || room.lighting.timeOfDay !== room.appliedLighting.timeOfDay;
+  generate.disabled = busy || uploading || !background.complete || !background.naturalWidth ||
+    !(point && action || lightingChanged && !room.isDemo);
+}
+
+function syncLighting() {
+  temperature.value = room.lighting.cctK;
+  temperature.setAttribute("aria-valuetext", `${room.lighting.cctK} Kelvin`);
+  $("#roomLightTemperatureValue").value = `${room.lighting.cctK} K`;
+  $$("[data-room-time]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.roomTime === room.lighting.timeOfDay)));
+}
+
+function updateLighting(change) {
+  room.lighting = { ...room.lighting, ...change };
+  syncLighting();
+  updateAvailability();
+  if (!point || !action) {
+    setStatus(room.isDemo ? "Add your product to the demo room before rendering its lighting." :
+      generate.disabled ? "Click the image to add or replace a product, or change the lighting." :
+        "Lighting updated. Click Create Render to apply it to this room.");
+  }
+  void save();
+}
+
+function clearPoint() {
+  point = action = undefined;
+  pointMenu.hidden = true;
+  startHint.hidden = !room.isDemo;
+  $("#roomOrderTargetRow").hidden = true;
+  $("#roomResultLabel").classList.remove("show");
+  $$("[data-point-action]").forEach(button => button.classList.remove("active"));
+  setStatus("Click the image, then choose Add or Replace.", "Click the image to place a point", "Set a point, then choose Add or Replace");
+  updateAvailability();
+}
+
+function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
+  room.source = source;
+  room.items = items;
+  room.isDemo = isDemo;
+  room.uploadLabel = uploadLabel;
+  background.src = source;
+  background.hidden = false;
+  $("#roomEmptyState").hidden = true;
+  $("#roomWorkspace").hidden = false;
+  $("#roomUploadLabel").textContent = uploadLabel;
+  clearPoint();
+}
+
+function placePoint(x, y) {
+  if (busy) return;
+  point = { x: Math.max(15, Math.min(85, x)), y: Math.max(20, Math.min(88, y)) };
+  action = undefined;
+  pointMenu.style.left = `${point.x}%`;
+  pointMenu.style.top = `${point.y}%`;
+  pointMenu.hidden = false;
+  startHint.hidden = true;
+  $("#roomOrderTargetRow").hidden = true;
+  $("#roomResultLabel").classList.remove("show");
+  $$("[data-point-action]").forEach(button => button.classList.remove("active"));
+  setStatus("Point selected. Choose Add or Replace beside it.", "Choose an action beside the point",
+    "Add places your product here · Replace swaps the object underneath");
+  updateAvailability();
+}
+
+function chooseAction(nextAction) {
+  if (!point || busy) return;
+  action = nextAction;
+  const replace = action === "replace";
+  const target = $("#roomOrderTarget");
+  target.replaceChildren(new Option("Existing room furniture (not in this order)", "existing"));
+  room.items.forEach((item, index) => target.add(new Option(item.name, String(index))));
+  const matchingIndex = room.items.findLastIndex(item => item.name === reference.name);
+  if (room.items.length) target.value = String(matchingIndex < 0 ? room.items.length - 1 : matchingIndex);
+  $("#roomOrderTargetRow").hidden = !replace || room.items.length < 2;
+  $$("[data-point-action]").forEach(button => button.classList.toggle("active", button.dataset.pointAction === action));
+  setStatus(replace ? "Replace selected. The object under the point will be replaced with your product." :
+    "Add selected. Your product will be placed at this point.", `${replace ? "Replace" : "Add"} · point selected`,
+    replace ? "The item at the point will be replaced with your product" : "Your product will be added at the selected point");
+  updateAvailability();
+}
+
+function showOverlay(overlay, visible) {
+  overlay.hidden = !visible;
+  overlay.setAttribute("aria-hidden", String(!visible));
+  if (visible) overlay.querySelector("[aria-label='Close']")?.focus();
+}
+
+function renderHistory() {
+  $("#renderHistoryCount").textContent = `${room.history.length} render${room.history.length === 1 ? "" : "s"}`;
+  $("#renderHistoryEmpty").hidden = room.history.length > 0;
+  historyList.replaceChildren(...room.history.map(entry => {
+    const template = document.createElement("template");
+    template.innerHTML = `<article class="render-history-card">
+      <button class="render-history-thumb" type="button"><img></button>
+      <div class="render-history-card-foot">
+        <time></time>
+        <span class="render-history-actions"><button class="edit-render" type="button">Edit</button><a class="download-render" download>Download</a><a class="order-render" target="_blank" rel="noopener">To Order</a></span>
+      </div>
+    </article>`;
+    const card = template.content.firstElementChild;
+    const image = card.querySelector("img");
+    const thumbnail = card.querySelector(".render-history-thumb");
+    const time = card.querySelector("time");
+    const download = card.querySelector(".download-render");
+    const filename = `room-design-${entry.id}.${entry.source.startsWith("data:image/png") ? "png" : "webp"}`;
+    image.src = entry.source;
+    image.alt = entry.label;
+    time.dateTime = entry.created;
+    time.textContent = new Date(entry.created).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    download.href = entry.source;
+    download.download = filename;
+    card.querySelector(".order-render").href = `/in-my-room/order?room=${roomId}&transfer=${transferId}&render=${entry.id}`;
+    card.querySelector(".order-render").hidden = entry.items.length === 0;
+    thumbnail.setAttribute("aria-label", `Open ${entry.label} full screen`);
+    thumbnail.onclick = () => {
+      $("#renderLightboxTitle").textContent = entry.label;
+      $("#renderLightboxImage").src = entry.source;
+      $("#renderLightboxDownload").href = entry.source;
+      $("#renderLightboxDownload").download = filename;
+      showOverlay($("#renderLightbox"), true);
+    };
+    card.querySelector(".edit-render").onclick = () => {
+      if (busy || uploading) return;
+      room.lighting = { ...entry.lighting };
+      room.appliedLighting = { ...entry.lighting };
+      syncLighting();
+      setPhoto(entry.source, false, structuredClone(entry.items));
+      setStatus("Interior render loaded. Set a point and choose Add or Replace.");
+      canvas.scrollIntoView({ block: "center" });
+      void save();
+    };
+    return card;
+  }));
+}
+
+async function renderRoom() {
+  updateAvailability();
+  if (generate.disabled) return;
+  const completedAction = point && action ? action : "lighting";
+  const position = point && action ? pointInOriginalImage() : undefined;
+  const lighting = { ...room.lighting };
+  const items = structuredClone(room.items);
+  const brief = roomPrompt.value.trim();
+  const currentRoom = room.source;
+  const thisVersion = ++version;
+  const replace = completedAction === "replace";
+  const lightingOnly = completedAction === "lighting";
+  const lightInstruction = [
+    lighting.timeOfDay === "night"
+      ? "Show a true nighttime exterior. Remove daylight and illuminate the room with existing artificial lights."
+      : "Show daytime natural light, consistent with the visible windows and the original architecture.",
+    `Set artificial lighting to ${lighting.cctK} K. Preserve the geometry, materials, and camera framing.`,
+    brief,
+  ].filter(Boolean).join(" ");
+  busy = true;
+  updateAvailability();
+  $("#signIn").hidden = true;
+  $("#roomProcessing").classList.add("show");
+  $("#roomProcessingTitle").textContent = lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…";
+  try {
+    const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
+    const ratio = background.naturalWidth / background.naturalHeight;
+    const prompt = lightingOnly ? lightInstruction : replace
+      ? `Replace the furniture at the marked point with the configured ${reference.name}.`
+      : `Place the configured ${reference.name} at the marked point in the room.`;
+    const payload = { roomImage, prompt, outputSize: ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024" };
+    if (lightingOnly) {
+      Object.assign(payload, { operation: "global_edit", globalEdit: { instruction: lightInstruction } });
+    } else {
+      const item = { name: reference.name, size: reference.size, description: reference.description };
+      const target = $("#roomOrderTarget").value;
+      const targetName = replace && target !== "existing" ? items[Number(target)]?.name : undefined;
+      if (targetName) items[Number(target)] = item;
+      else items.push(item);
+      Object.assign(payload, {
+        operation: replace ? "replace" : "place",
+        ...(replace ? { replacement: { name: targetName || "the furniture under the marker" } } : { placement: position }),
+        referenceImage: await imageData(reference.image),
+        furnitureReference: { name: item.name, description: item.description, widthMm: item.size.width, depthMm: item.size.depth, heightMm: item.size.height },
+        pointEdit: { ...position, markedImage: markedRoomImage(background, position) },
+        additionalInstruction: lightInstruction,
+      });
+    }
+    const response = await fetch("/api/generate", {
+      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      $("#signIn").hidden = response.status !== 401;
+      const error = await response.json().catch(() => ({}));
+      throw new Error(response.status === 401 ? "Log in to Room Design to create a render." : error.error || "Unable to create the render.");
+    }
+    const result = await response.blob();
+    if (!result.size || !result.type.startsWith("image/")) throw new Error("The render service did not return an image.");
+    const source = await imageData(result);
+    if (thisVersion !== version) return;
+    const label = lightingOnly ? "Room · lighting updated" : `${reference.name} · ${replace ? "replaced in room" : "added to room"}`;
+    room.history.unshift({ id: crypto.randomUUID(), source, label, items, lighting, created: new Date().toISOString() });
+    room.appliedLighting = lighting;
+    setPhoto(source, false, items);
+    const resultLabel = $("#roomResultLabel");
+    resultLabel.textContent = lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added";
+    resultLabel.classList.add("show");
+    setStatus(label, "AI render ready", "Click the image to set another point");
+    await save();
+    renderHistory();
+  } catch (error) {
+    if (thisVersion === version) {
+      setStatus(error.message);
+      toast(error.message);
+    }
+  } finally {
+    if (thisVersion === version) {
+      busy = false;
+      $("#roomProcessing").classList.remove("show");
+      updateAvailability();
+    }
+  }
+}
+
+async function initialize() {
+  if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
+  let transfer;
+  for (let attempt = 0; attempt < 80 && !transfer; attempt++) {
+    transfer = await readRoomRecord(`transfer:${transferId}`);
+    if (!transfer) await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  if (!transfer?.product) throw new Error(transfer?.error || "The furniture preview could not be loaded. Open In My Room from the configurator again.");
+  reference = transfer.product;
+  room = await readRoomRecord(`room:${roomId}`) || {
+    source: demoRoom, isDemo: true, items: [], history: [], lighting: { ...defaultLighting },
+    appliedLighting: { ...defaultLighting }, prompt: "", uploadLabel: "Upload your own room",
+  };
+  const back = new URL(transfer.configurator, location.origin);
+  if (back.origin !== location.origin || !back.pathname.startsWith("/catalog/configurator")) throw new Error("Open In My Room from a furniture configurator.");
+  back.searchParams.set("inMyRoom", roomId);
+  $("#backToConfigurator").href = $("#editConfiguration").href = back.href;
+
+  const name = reference.name.split(" · ")[0].replace(/^(Диван|Кресло|Стол|Столик)\s+/i, "");
+  const size = [reference.size.width, reference.size.depth, reference.size.height].join(" × ") + " mm";
+  $$("[data-product-copy]").forEach(node => { node.textContent = node.dataset.productCopy.replace("{product}", name); });
+  $$("[data-product-label]").forEach(node => node.setAttribute("aria-label", node.dataset.productLabel.replace("{product}", name)));
+  $("#roomTitle").classList.toggle("long-product-name", name.length > 12);
+  $("#changeRoomConfiguration strong").textContent = name;
+  $("#roomProductSummary").textContent = size;
+  $("#roomFabricSummary").textContent = reference.description || reference.name.split(" · ").at(-1);
+  $("#roomPrompt").placeholder = $("#roomPrompt").dataset.productPlaceholder.replace("{product}", name);
+  const productUrl = URL.createObjectURL(reference.image);
+  $("#roomProductImage").src = $("#roomCatalogImage").src = productUrl;
+  $("#roomProductImage").alt = name;
+  $("#roomCatalogLabel").textContent = reference.name;
+  $("#roomCatalogDimensions").textContent = size;
+  roomPrompt.value = room.prompt;
+  $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
+  syncLighting();
+  setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
+  renderHistory();
+  $("#roomLoadingStatus").hidden = true;
+  $("#roomPanel").hidden = false;
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || event.target.closest(".placement-point-menu, #roomProcessing, #roomStartHint")) return;
+  const box = canvas.getBoundingClientRect();
+  placePoint((event.clientX - box.left) * 100 / box.width, (event.clientY - box.top) * 100 / box.height);
+});
+startHint.addEventListener("click", () => { placePoint(50, 55); chooseAction("add"); });
+$$("[data-point-action]").forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
+$("#resetRoom").addEventListener("click", () => { if (!busy) clearPoint(); });
+background.addEventListener("load", updateAvailability);
+temperature.addEventListener("input", () => updateLighting({ cctK: Number(temperature.value) }));
+$$("[data-room-time]").forEach(button => button.addEventListener("click", () => updateLighting({ timeOfDay: button.dataset.roomTime })));
+roomPrompt.addEventListener("input", () => {
+  room.prompt = roomPrompt.value;
+  $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
+  void save();
+});
+$("#useDemoRoom").addEventListener("click", () => {
+  if (busy || uploading) return;
+  version++;
+  room.appliedLighting = { ...room.lighting };
+  setPhoto(demoRoom, true, [], "Upload your own room");
+  void save();
+});
+$("#roomUpload").addEventListener("change", async event => {
+  const input = event.target;
+  const file = input.files?.[0];
+  input.value = "";
+  if (!file || busy) return;
+  const uploadVersion = ++version;
+  uploading = true;
+  updateAvailability();
+  setStatus("Loading the selected room photo…");
+  try {
+    const photo = await preparePhoto(file);
+    if (uploadVersion !== version) return;
+    room.appliedLighting = { ...room.lighting };
+    setPhoto(photo, false, [], file.name);
+    setStatus("New room photo loaded. Click the image, then choose Add or Replace.");
+    void save();
+  } catch (error) {
+    if (uploadVersion === version) setStatus(error.message);
+  } finally {
+    if (uploadVersion === version) {
+      uploading = false;
+      updateAvailability();
+    }
+  }
+});
+generate.addEventListener("click", () => void renderRoom());
+$("#changeRoomConfiguration").addEventListener("click", () => showOverlay($("#roomCatalog"), true));
+$$("[data-close-room-catalog]").forEach(button => button.addEventListener("click", () => showOverlay($("#roomCatalog"), false)));
+$$("[data-close-render]").forEach(button => button.addEventListener("click", () => showOverlay($("#renderLightbox"), false)));
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  for (const overlay of [$("#roomCatalog"), $("#renderLightbox")]) if (!overlay.hidden) showOverlay(overlay, false);
+});
+initialize().catch(error => { $("#roomLoadingStatus").textContent = error.message; });

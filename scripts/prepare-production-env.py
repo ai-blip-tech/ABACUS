@@ -94,6 +94,22 @@ calia_italia_priced_configurations = {
 if set(calia_italia_prices) != calia_italia_priced_configurations:
     raise SystemExit("Calia Italia private prices do not match the priced catalog configurations")
 print("CALIA_ITALIA_PRIVATE_PRICES=verified")
+calia_configurator_price_data = os.environ.get("ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES", "").strip()
+try:
+    price_tables = json.loads(gzip.decompress(base64.b64decode(calia_configurator_price_data, validate=True)))
+    if not isinstance(price_tables, dict) or set(price_tables) != {"armchairs", "sofas", "factorySofas"}:
+        raise ValueError
+    for table in price_tables.values():
+        if not isinstance(table, dict) or not table:
+            raise ValueError
+        for article, prices in table.items():
+            if not re.fullmatch(r"[A-Z0-9+ -]{1,100}", article, re.IGNORECASE) or not isinstance(prices, dict) or not prices:
+                raise ValueError
+            if any(not re.fullmatch(r"[A-Z0-9]{2}", code) or type(price) is not int or price <= 0 for code, price in prices.items()):
+                raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private Calia Italia configurator prices") from None
+print("CALIA_CONFIGURATOR_PRIVATE_PRICES=verified")
 updates = {
     "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
     "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -108,6 +124,8 @@ updates = {
     "ROOM_DESIGN_NATUREDESIGN_PRICES": naturedesign_price_data,
     "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
     "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,
+    "ROOM_DESIGN_CALIA_CONFIGURATOR_ENABLED": "1",
+    "ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES": calia_configurator_price_data,
     "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
     "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
     "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",

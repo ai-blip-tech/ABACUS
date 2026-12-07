@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>In My Room · Room Design</title>
+  <link rel="stylesheet" href="./escapade-room.css">
+</head>
+<body>
+  <main>
+    <div class="room-page-links">
+      <a id="backToConfigurator" href="/catalog/configurator">← Configuration</a>
+      <a id="signIn" href="/?auth=login" target="_blank" rel="noopener" hidden>Log in to Room Design ↗</a>
+    </div>
+    <p id="roomLoadingStatus" role="status">Loading your configuration…</p>
+    <section class="mode-panel" id="roomPanel" aria-labelledby="roomTitle" hidden>
+      <div class="ai-intro">
+        <span class="eyebrow">In my room · AI</span>
+        <h2 id="roomTitle" data-product-copy="Place your {product} at home.">Place your product at home.</h2>
+        <p>Upload a photo, set the placement point and let AI match your product to the room’s scale, light and perspective.</p>
+      </div>
+      <div class="room-tool">
+        <div class="room-controls">
+          <h3 data-product-copy="Your configured {product}">Your configured product</h3>
+          <button class="chosen-product" id="changeRoomConfiguration" type="button" aria-haspopup="dialog" aria-controls="roomCatalog" data-product-label="Change the configured {product}" aria-label="Change the configured product">
+            <img id="roomProductImage" data-product-alt="Configured {product}" alt="Configured product">
+            <div><strong>Selected product</strong><span id="roomProductSummary">Your configuration</span><small id="roomFabricSummary">Selected upholstery</small></div>
+            <i>↗</i>
+          </button>
+          <h3 class="room-upload-heading">Add your room</h3>
+          <label class="upload-control" for="roomUpload">
+            <input id="roomUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            <span>↥</span><div><strong id="roomUploadLabel">Upload a photo</strong><small>JPG, PNG or WEBP</small></div>
+          </label>
+          <div class="room-light-toolbar">
+            <button class="room-demo-button" id="useDemoRoom" type="button">Use demo room</button>
+            <div class="room-time-toggle" role="group" aria-label="Time of day">
+              <button type="button" data-room-time="day" aria-pressed="true">Day</button>
+              <button type="button" data-room-time="night" aria-pressed="false">Night</button>
+            </div>
+            <label class="room-light-temperature" for="roomLightTemperature">
+              <span>Light temperature <output id="roomLightTemperatureValue" for="roomLightTemperature">3500 K</output></span>
+              <input id="roomLightTemperature" type="range" min="2200" max="6500" step="100" value="3500" aria-label="Light temperature">
+              <small><span>Warm</span><span>Cool</span></small>
+            </label>
+          </div>
+          <p class="tool-note" id="roomPointStatus">Click the image to place your sofa, or upload your own room.</p>
+          <label class="plan-catalog-field" id="roomOrderTargetRow" hidden>Order item to update · optional<select id="roomOrderTarget" aria-label="Item being replaced in your order"></select></label>
+          <label class="room-prompt" for="roomPrompt">
+            <span>Your brief <small>Optional</small></span>
+            <textarea id="roomPrompt" maxlength="800" data-product-placeholder="For example: place the {product} against the wall and keep the coffee table." placeholder="For example: place the product against the wall and keep the coffee table."></textarea>
+            <output id="roomPromptCount">0/800</output>
+          </label>
+        </div>
+        <div class="room-empty-state" id="roomEmptyState">
+          <span>Room image</span>
+          <strong>Upload a photo to begin</strong>
+          <p data-product-copy="Your configured {product} will be ready to add or replace directly on the image.">Your configured product will be ready to add or replace directly on the image.</p>
+        </div>
+        <div class="room-workspace" id="roomWorkspace" hidden>
+          <div class="workspace-bar"><span id="roomWorkspaceTitle">Click the image to place a point</span><button id="resetRoom" type="button">Clear point</button></div>
+          <div class="room-canvas" id="roomCanvas">
+            <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
+            <button class="room-start-hint" id="roomStartHint" type="button" data-product-label="Click to place your {product}" aria-label="Click to place your product">
+              <span class="room-start-plus" aria-hidden="true">+</span>
+              <strong data-product-copy="Click to place your {product}">Click to place your product</strong>
+              <small>Choose a point, then Create Render</small>
+            </button>
+            <div id="placementPoint" class="placement-point-menu" hidden>
+              <span class="point-orbit" aria-hidden="true"></span>
+              <button class="point-action point-action-add" data-point-action="add" data-label="Add" type="button" aria-label="Add the configured product at this point">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="point-action point-action-replace" data-point-action="replace" data-label="Replace" type="button" aria-label="Replace the item at this point with the configured product">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.5A7 7 0 0 1 18 7l2 5M17.9 15.5A7 7 0 0 1 6 17l-2-5"/></svg>
+              </button>
+              <button class="point-marker" type="button" aria-label="Selected point"><span></span></button>
+            </div>
+            <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
+            <span class="result-label" id="roomResultLabel">AI result · Your product</span>
+          </div>
+          <div class="workspace-caption"><span id="roomCanvasInstruction">Set a point, then choose Add or Replace</span><strong>Room geometry preserved</strong></div>
+          <div class="room-render-bar">
+            <button class="primary-button" id="generateRoom" type="button" disabled>Create render <span>AI</span></button>
+          </div>
+          <section class="render-history" id="renderHistory" aria-labelledby="renderHistoryTitle">
+            <div class="render-history-head">
+              <div><span>Current session</span><h3 id="renderHistoryTitle">Render history</h3></div>
+              <small id="renderHistoryCount">0 renders</small>
+            </div>
+            <div class="render-history-empty" id="renderHistoryEmpty">Generated images will appear here.</div>
+            <div class="render-history-list" id="renderHistoryList"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="render-lightbox" id="renderLightbox" aria-hidden="true" hidden>
+    <button class="render-lightbox-backdrop" data-close-render type="button" aria-label="Close render preview"></button>
+    <div class="render-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="renderLightboxTitle">
+      <div class="render-lightbox-bar">
+        <div><span>AI render</span><strong id="renderLightboxTitle">Your furniture in the room</strong></div>
+        <div><a id="renderLightboxDownload" href="#" download>Download</a><button data-close-render type="button" aria-label="Close">×</button></div>
+      </div>
+      <img id="renderLightboxImage" alt="Generated room render">
+    </div>
+  </aside>
+
+  <aside class="plan-catalog" id="roomCatalog" aria-hidden="true" hidden>
+    <button class="plan-catalog-backdrop" data-close-room-catalog type="button" aria-label="Close configuration"></button>
+    <div class="plan-catalog-panel" role="dialog" aria-modal="true" aria-labelledby="roomCatalogTitle">
+      <div class="plan-catalog-head">
+        <div><span>Room Design</span><h2 id="roomCatalogTitle">Your configuration</h2></div>
+        <button data-close-room-catalog type="button" aria-label="Close">×</button>
+      </div>
+      <div class="plan-catalog-preview">
+        <img id="roomCatalogImage" alt="Selected furniture">
+        <span id="roomCatalogLabel"></span>
+      </div>
+      <div class="plan-catalog-summary"><span>Configuration dimensions</span><strong id="roomCatalogDimensions"></strong></div>
+      <a class="primary-button" id="editConfiguration" href="/catalog/configurator">Edit in configurator <span>↗</span></a>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./room.mjs"></script>
+</body>
+</html>

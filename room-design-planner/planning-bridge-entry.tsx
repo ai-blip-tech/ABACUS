@@ -11,6 +11,7 @@ import {FurnitureSurfaceMenu,StandaloneCabinetConfigurator} from './furniture-su
 import {isCabinetConfiguratorKind} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {isTableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
 import {TableConfigurator} from './table-configurator';
+import {CaliaConfigurator} from './calia-configurator';
 import {WallRegionIndicator} from './wall-region-indicator.tsx';
 import {FloorSurfaces} from './floor-surfaces.tsx';
 import {CameraCapture} from './camera-capture.tsx';
@@ -191,4 +192,5 @@ createRoot(document.getElementById('root')!,{
   console.error('Room Design 3D runtime error',error);
   send({type:'pascal:error',error:'Не удалось отобразить сцену в 3D.'});
  },
-}).render(isCabinetConfiguratorKind(cabinetKind)?<StandaloneCabinetConfigurator kind={cabinetKind}/>:isTableConfiguratorKind(cabinetKind)?<TableConfigurator kind={cabinetKind}/>:<App/>);
+}).render(params.get('calia')==='1'&&!cabinetKind?<CaliaConfigurator initialType={params.get('type')==='armchair'?'armchair':'sofa'} initialModelId={params.get('model')??undefined}/>
+ :isCabinetConfiguratorKind(cabinetKind)?<StandaloneCabinetConfigurator kind={cabinetKind}/>:isTableConfiguratorKind(cabinetKind)?<TableConfigurator kind={cabinetKind}/>:<App/>);

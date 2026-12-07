@@ -36,7 +36,7 @@ type CaliaProduct = {
 
 const products: CaliaProduct[] = publicProducts;
 const productsById = new Map(products.map(item => [item.id, item]));
-const listPriceMultiplier = 0.55 * 1.4 * 2;
+export const caliaItaliaListPriceMultiplier = 0.55 * 1.4 * 2;
 
 export function caliaItaliaProduct(id: string) {
   return caliaItaliaCatalogEnabled() ? productsById.get(id) : undefined;
@@ -69,7 +69,7 @@ function furnitureProduct(item: CaliaProduct, variant: CaliaVariant, cents: unkn
     id: `${caliaItaliaSlug}:${item.id}`, source: caliaItaliaSlug, sourceId: item.id, brand: "Calia Italia",
     name: item.name, article: variant.article, image: item.image, images: item.mainPhotos, url: item.url,
     price: typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
-      ? rublesWithCurrencyMarkup(cents, rate, listPriceMultiplier) : 0,
+      ? rublesWithCurrencyMarkup(cents, rate, caliaItaliaListPriceMultiplier) : 0,
     oldPrice: 0, available: false, category: item.type, subtype: item.type, catalogType: item.catalogType,
     collection: item.collection, color: "", material: variant.finish, widthMm, depthMm, heightMm,
     description: item.description, parameters: variant.specs, hasModel3D: item.hasModel3D,

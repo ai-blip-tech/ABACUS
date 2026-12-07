@@ -1,0 +1,90 @@
+.rd-in-my-room-entry {
+  position: relative;
+  width: var(--cabinet-context-control-width);
+  margin-inline: auto;
+}
+
+.rd-cabinet-context:has(> .rd-in-my-room-entry) .rd-cabinet-filters {
+  margin-left: 0;
+}
+
+.rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
+  background-size: 320% 100%;
+  font: 600 13px 'RD Manrope', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@keyframes rd-in-my-room-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger:enabled {
+    animation: rd-in-my-room-gradient 4s ease-in-out infinite alternate;
+  }
+}
+
+.rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-entry > .rd-in-my-room-trigger:enabled:is(:hover, :focus-visible) {
+  animation: none;
+  background: var(--cabinet-ruby);
+  color: #fff;
+}
+
+.rd-in-my-room-trigger:disabled {
+  cursor: wait;
+}
+
+.rd-in-my-room-capture-error {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 220px;
+  margin: 0;
+  padding: 10px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--cabinet-rule);
+  border-radius: 12px;
+  background: var(--cabinet-paper);
+}
+
+@media (max-width: 900px) {
+  .rd-cabinet-context:has(> .rd-in-my-room-entry) {
+    --cabinet-factory-column: min(var(--cabinet-context-control-width), calc((100% - 8px) * .4));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--cabinet-factory-column);
+    gap: 8px;
+  }
+
+  .rd-in-my-room-entry {
+    width: 100%;
+  }
+
+  .rd-cabinet-context:has(> .rd-in-my-room-entry) .rd-cabinet-filters {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--cabinet-factory-column) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .rd-cabinet-context:has(> .rd-in-my-room-entry) .rd-cabinet-category {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .rd-cabinet-context:has(> .rd-in-my-room-entry) .rd-cabinet-category .rd-cabinet-select {
+    width: 100%;
+  }
+}

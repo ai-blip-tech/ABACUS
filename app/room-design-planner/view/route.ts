@@ -1,10 +1,12 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {caliaConfiguratorEnabled} from '@/lib/calia-configurator';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
+  if (query.get('calia') === '1' && !caliaConfiguratorEnabled(request.headers.get('host'))) return new Response(null, {status:404});
   const filename = query.get('proposal') === '1' && query.get('cabinet') === 'dresser'
     ? 'cabinet-proposal.html' : 'planning-bridge.html';
   try {

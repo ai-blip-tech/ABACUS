@@ -29,19 +29,21 @@ jobs:
         env:
           EXPECTED_RELEASE_SHA: ${{ github.sha }}
           ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
+          ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES
+          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES,ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES
           script: |
             set -eu
             umask 077
             test -n "$ROOM_DESIGN_CALIA_ITALIA_PRICES"
+            test -n "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES"
             price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
             temporary="$(mktemp "$price_file.XXXXXX")"
             trap 'rm -f "$temporary"' EXIT
-            printf '%s' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" > "$temporary"
+            printf '%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" > "$temporary"
             mv -fT "$temporary" "$price_file"
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
@@ -67,7 +69,8 @@ jobs:
             set -eu
             price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
             test -s "$price_file"
-            export ROOM_DESIGN_CALIA_ITALIA_PRICES="$(cat "$price_file")"
+            export ROOM_DESIGN_CALIA_ITALIA_PRICES="$(sed -n '1p' "$price_file")"
+            export ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES="$(sed -n '2p' "$price_file")"
             rm -f "$price_file"
             cd ~/ABACUS
 
@@ -366,6 +369,7 @@ jobs:
             WALL_RELEASE_SMOKE_BASE="http://127.0.0.1:${candidate_port}" node --no-experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/wall-decoration-preview-smoke.mjs
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            node scripts/calia-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
             mkdir -p "$(dirname "$live_catalog_snapshot")"
@@ -422,6 +426,7 @@ jobs:
             ROOM_DESIGN_CHECK_CABINET_LIBRARY=1 ROOM_DESIGN_CABINET_REVISION="$cabinet_revision" node scripts/room-design-planner-http-smoke.mjs https://roomdesign.com.ru
             node scripts/public-catalog-release-smoke.mjs https://roomdesign.com.ru
             node scripts/calia-italia-release-smoke.mjs https://roomdesign.com.ru
+            node scripts/calia-configurator-release-smoke.mjs https://roomdesign.com.ru https://configurator.norrmobler.ru
 
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"
             production_css="$(printf '%s' "$production_html" | grep -oE '/_next/static/[^\" ]+\.css' | sort -u | while IFS= read -r asset; do curl --fail --silent --show-error "http://127.0.0.1:3000${asset}"; done)"

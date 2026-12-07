@@ -564,6 +564,17 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const favoriteItem=specification.items?.find(item=>item.fingerprint===fingerprint);
  const noCategoryModels=catalogSession&&cabinetData&&!catalogueModels.some(item=>item.available3D);
  const cabinetStatus=pending?'Сохраняем композицию…':specification.operation==='save'?'Добавляем в спецификацию…':specification.operation==='print'?'Готовим PowerPoint…':assembling?'Обновляем 3D-модель…':savedDraft?'Черновик сохранён в этом браузере.':noCategoryModels?'Для этого типа товара пока нет 3D-моделей. Можно посмотреть модули.':'';
+ async function captureRoomReference(){
+  if(!model||!capturePhoto.current)throw Error('Дождитесь загрузки 3D-модели.');
+  const dimensions=cabinetBounds(model).dimensions;
+  updateFurnitureSurfaces(parts,{},null,null);
+  setSelected(null);
+  const {view}=await capturePhoto.current(dimensions);
+  const [width,height,depth]=dimensions.map(value=>Math.round(value*1000));
+  const finishes=cabinetData?cabinetSpecificationFinishes(configuration,cabinetData).flat():[];
+  return {name:`${compositionTitle||'Модульный комод'} · NORR Møbler`,image:view,size:{width,height,depth},
+   description:[...new Set(finishes.map(finish=>finish.material).filter(Boolean))].join(' / ')};
+ }
  async function openOrder(){
   if(openingOrder||assembling||!model||!capturePhoto.current||!cabinetData||!firstModel||!price)return;
   setOpeningOrder(true);
@@ -645,7 +656,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   if(!event.repeat)removeModule(activeModule);
  }} onCancel={event=>{event.preventDefault();if(!pending)onClose();}}>
   {cabinet ? (
-   <FurnitureConfiguratorHeader productType={category} onProductTypeChange={browseCategory} planner={!catalogSession}>
+   <FurnitureConfiguratorHeader productType={category} onProductTypeChange={browseCategory} planner={!catalogSession}
+    inMyRoom={catalogSession?{ready:!!model&&photoReady&&!assembling&&!emptyCabinet&&!pending,capture:captureRoomReference}:undefined}>
     {closeButton}
     <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>
     <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
