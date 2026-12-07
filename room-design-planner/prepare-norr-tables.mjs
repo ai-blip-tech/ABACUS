@@ -21,7 +21,6 @@ loader.manager.addHandler(/./,{setPath(){return this;},load:()=>new Texture()});
 
 const tables=[
  ['monaco','Monaco','base/base1.fbx','model/Monaco1.fbx'],
- ['mushroom','Mushroom','base/base1.fbx','models/table.fbx'],
  ['oklahoma','Oklahoma','base/base1.fbx','models/table.fbx'],
  ['neo','Neo','base/base.fbx','models/neo.fbx'],
  ['ct-set1-bmr-a','CT-SET1-BMR-A','base/base.fbx','model/model.fbx'],
@@ -33,6 +32,15 @@ const tables=[
  ['kl-42','KL-42','base/base.fbx','models/models.fbx'],
  ['maxi-triple-a','MAXI TRIPLE-A','base/base.fbx','model/model.fbx',true],
  ['maxi-triple-b','MAXI TRIPLE-B','base/base.fbx','models/model.fbx',true],
+];
+// These FBX sets supply the tabletop and support as distinct meshes.
+const revisedCoffeeTables=[
+ {id:'ct-drm',directory:'CT-DRM',base:'base/base.fbx',top:'models/model.fbx',duplicateTop:'Object2029364854'},
+ {id:'ct-set-cn-a',directory:'CT-SET-CN-A L',base:'base/base.fbx',top:'models/models.fbx',backing:'TOP_CERAMIC005'},
+ {id:'mushroom',directory:'CT-SET-CN-B',base:'base/base.fbx',top:'models/models.fbx',backing:'TOP_CERAMIC003'},
+ {id:'ct-set4-a',directory:'CT-SET4-A',top:'models/table.fbx',topMesh:'Object2029364850'},
+ {id:'ct-set4-b',directory:'CT-SET4-B',top:'models/table.fbx',topMesh:'Object2029364852'},
+ {id:'mushroom-80',directory:'Mushroom 80X80',base:'base/base.fbx',top:'models/model.fbx'},
 ];
 // Shapes are matched to the factory silhouettes in the fixed-table price list.
 const sharedRectangle='Cover_gate/models/table.fbx';
@@ -79,8 +87,8 @@ function joinedGlassBacking(top){
  )?.mesh;
 }
 function baseSurfaceRole(id,name){
- if(id==='mushroom'&&name==='BOTTOM_GLASS001'||id==='neo'&&name==='Obj_000002')return 'glassBacking';
- if(id==='mushroom'&&name==='BOTTOM_SUBSTRATE001')return 'connector';
+ if(id==='neo'&&name==='Obj_000002')return 'glassBacking';
+ if((id==='mushroom'||id==='ct-set-cn-a')&&name.startsWith('BOTTOM_SUBSTRATE'))return 'connector';
  // The two telescoping sections have a fixed black finish. Only the floor plate accepts a swatch.
  if(id==='neo'&&name!=='Obj_000003')return 'fixedBlack';
  return 'support';
@@ -150,7 +158,7 @@ function addPart(model,geometry,name,role,width,depth,mountingPlate=false){
  if(mountingPlate)part.userData.tableMountingPlate=true;
  model.add(part);
 }
-async function exportTable(id,directory,base,top,shape){
+async function exportTable(id,directory,base,top,shape,backingName){
  const baseBox=new Box3().setFromObject(base,true);
  const topBox=new Box3().setFromObject(top,true);
  const modelBox=baseBox.clone().union(topBox);
@@ -159,7 +167,7 @@ async function exportTable(id,directory,base,top,shape){
  const topSize=topBox.getSize(new Vector3());
  const topCenter=topBox.getCenter(new Vector3());
  const baseCenter=baseBox.getCenter(new Vector3());
- const backing=joinedGlassBacking(top);
+ const backing=backingName?requiredMesh(top,backingName,directory):joinedGlassBacking(top);
  const model=new Group();
  model.name=directory;
  for(const [root,isTop] of [[base,false],[top,true]]){
@@ -174,7 +182,6 @@ async function exportTable(id,directory,base,top,shape){
     geometry.translate(0,-baseBox.min.y,0).scale(1,verticalScale,1).translate(0,baseBox.min.y,0);
    }
    if(isTop&&id==='oklahoma')geometry.translate(0,baseBox.max.y-topBox.min.y,0);
-   if(isTop&&id==='mushroom')geometry.translate(0,baseBox.max.y-topBox.min.y+.15,0);
    if(isTop&&shape){
     // The supplied shape variants are stored at different scene coordinates.
     geometry.translate(-topCenter.x,baseBox.max.y-topBox.min.y-modelBox.min.y,-topCenter.z);
@@ -209,6 +216,28 @@ async function exportTable(id,directory,base,top,shape){
  console.log(`${asset}: ${bounds.toArray().map(value=>Math.round(value*1000)).join(' × ')} mm`);
 }
 
+function requiredMesh(root,name,directory){
+ const mesh=root.getObjectByName(name);
+ if(!mesh?.isMesh)throw Error(`В модели ${directory} отсутствует деталь ${name}.`);
+ return mesh;
+}
+
+for(const table of revisedCoffeeTables){
+ const {id,directory,backing,duplicateTop,topMesh}=table;
+ let top=await readPart(`${directory}/${table.top}`);
+ let base;
+ if(topMesh){
+  // The combined FBX pairs a recessed slab with a metal rim and legs.
+  base=top;
+  top=new Group();
+  top.attach(requiredMesh(base,topMesh,directory));
+ }else{
+  base=await readPart(`${directory}/${table.base}`);
+  // Drum's base FBX contains the same slab supplied in the separate tabletop FBX.
+  if(duplicateTop)requiredMesh(base,duplicateTop,directory).removeFromParent();
+ }
+ await exportTable(id,directory,base,top,undefined,backing);
+}
 for(const [id,directory,baseFile,topFile,quarterTurn] of tables){
  const [base,top]=await Promise.all([readPart(`${directory}/${baseFile}`),readPart(`${directory}/${topFile}`)]);
  if(quarterTurn){

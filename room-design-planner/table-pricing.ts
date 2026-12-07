@@ -14,8 +14,18 @@ export const oklahomaVariants=[
  {diameterMm:1000,article:'CT-RN100',prices:[176,197,283,338]},
 ] as const;
 export const neoArticle='CT HYD LIFT';
-// Sonorous price list, p. 70. The row includes the complete table.
-export const mushroomTable={article:'CT-SET-CN-B',diameterMm:490,heightMm:480,prices:[118,124,137,148]} as const;
+// Sonorous price list, p. 70. Mushroom Ø800 has an agreed retail price and no confirmed factory article.
+export const mushroomVariants={
+ mushroom:{article:'CT-SET-CN-B',diameterMm:490,heightMm:480,prices:[118,124,137,148]},
+ 'ct-set-cn-a':{article:'CT-SET-CN-A',diameterMm:490,heightMm:580,prices:[121,127,139,148]},
+ 'mushroom-80':{article:undefined,diameterMm:800,heightMm:414,retailPriceInCents:150_000},
+} as const;
+export type MushroomVariant=keyof typeof mushroomVariants;
+export const defaultMushroomVariant='mushroom';
+
+export function isMushroomVariant(value:unknown):value is MushroomVariant{
+ return typeof value==='string'&&Object.hasOwn(mushroomVariants,value);
+}
 
 type FixedCoffeeTable={
  name:string;
@@ -23,10 +33,11 @@ type FixedCoffeeTable={
  widthMm:number;
  depthMm:number;
  heightMm:number;
+ circular?:true;
  prices:readonly [number,number,number,number];
 };
 
-// Sonorous price list, pp. 71 and 74–75. The price includes the tabletop and the support.
+// Sonorous price list, pp. 70–75. The price includes the tabletop and the support.
 export const fixedCoffeeTables={
  'ct-set1-bmr-a':{name:'CT-SET1-BMR-A',article:'CT-SET1-BMR-A',widthMm:1000,depthMm:1000,heightMm:350,prices:[191,212,257,296]},
  'ct-set1-bmr-b':{name:'CT-SET1-BMR-B',article:'CT-SET1-BMR-B',widthMm:1000,depthMm:650,heightMm:300,prices:[147,161,190,216]},
@@ -35,8 +46,11 @@ export const fixedCoffeeTables={
  'cts-65g':{name:'CTS-65G',article:'CTS-65G',widthMm:650,depthMm:650,heightMm:360,prices:[75,87,102,115]},
  'cts-100g':{name:'CTS-100G',article:'CTS-100G',widthMm:1000,depthMm:1000,heightMm:360,prices:[132,152,189,220]},
  'kl-42':{name:'Klee KL-42',article:'KL-42',widthMm:420,depthMm:420,heightMm:420,prices:[40,43,51,58]},
- 'maxi-triple-a':{name:'Maxi Triple A',article:'MAXI TRIPLE-A',widthMm:1200,depthMm:700,heightMm:450,prices:[145,163,200,233]},
- 'maxi-triple-b':{name:'Maxi Triple B',article:'MAXI TRIPLE-B',widthMm:560,depthMm:680,heightMm:400,prices:[74,82,99,114]},
+ 'maxi-triple-a':{name:'Triple A',article:'MAXI TRIPLE-A',widthMm:1200,depthMm:700,heightMm:450,prices:[145,163,200,233]},
+ 'maxi-triple-b':{name:'Triple B',article:'MAXI TRIPLE-B',widthMm:560,depthMm:680,heightMm:400,prices:[74,82,99,114]},
+ 'ct-drm':{name:'Drum · CT-DRM',article:'CT-DRM',widthMm:1060,depthMm:1060,heightMm:330,circular:true,prices:[249,273,350,418]},
+ 'ct-set4-a':{name:'CT-SET4-A',article:'CT-SET4-A',widthMm:700,depthMm:700,heightMm:420,circular:true,prices:[145,163,200,233]},
+ 'ct-set4-b':{name:'CT-SET4-B',article:'CT-SET4-B',widthMm:400,depthMm:400,heightMm:510,circular:true,prices:[119,129,151,169]},
 } satisfies Record<string,FixedCoffeeTable>;
 
 export type FixedCoffeeModel=keyof typeof fixedCoffeeTables;
@@ -120,7 +134,7 @@ export function isSixMmTableCeramic(sample:CabinetSample|undefined){
 export type TableModel=keyof typeof tableSupports|FixedCoffeeModel|'oklahoma'|'neo'|'mushroom';
 
 export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:FixedTableShape,
- sample:CabinetSample|undefined,glassFinish:'gloss'|'matte'):FurnitureQuote{
+ sample:CabinetSample|undefined,glassFinish:'gloss'|'matte',mushroomVariant:MushroomVariant=defaultMushroomVariant):FurnitureQuote{
  const dining=fixedDiningTable(model);
  if(dining&&(!dining.shapes.includes(shape)||sizeMm!==undefined&&(sizeMm<dining.width.min||sizeMm>dining.width.max))){
   return {reason:'Изготовление невозможно',unavailable:true};
@@ -130,18 +144,24 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  }
  const group=cabinetFinishPriceGroup(sample,glassFinish);
  if(group==null)return {reason:'В прайсе нет ценовой группы для выбранной отделки'};
- const circular=model==='monaco'||model==='oklahoma'||model==='mushroom';
+ const coffee:FixedCoffeeTable|undefined=isFixedCoffeeModel(model)?fixedCoffeeTables[model]:undefined;
+ const circularSize=coffee?.circular?coffee.widthMm:model==='mushroom'?mushroomVariants[mushroomVariant].diameterMm:
+  model==='monaco'||model==='oklahoma'?sizeMm:undefined;
  // Sonorous lists PG2 prices above Ø1000 for matte glass (p. 80).
- if(circular&&sample?.kind==='ceramic'&&sizeMm!==undefined){
-  if(group===2&&sizeMm>1000){
+ if(sample?.kind==='ceramic'&&circularSize!==undefined){
+  if(group===2&&circularSize>1000){
    return {reason:'Изготовление невозможно, выберите столешницу ценовой группы 3 или 4',unavailable:true};
   }
-  if(group===3&&sizeMm>1200){
+  if(group===3&&circularSize>1200){
    return {reason:'Изготовление невозможно, выберите столешницу ценовой группы 4',unavailable:true};
   }
  }
  if(model==='neo')return {priceInCents:furnitureRetailCents((group<=2?265:280)*100)};
- if(model==='mushroom')return {priceInCents:furnitureRetailCents(mushroomTable.prices[group-1]*100)};
+ if(model==='mushroom'){
+  const variant=mushroomVariants[mushroomVariant];
+  if('retailPriceInCents' in variant)return {priceInCents:variant.retailPriceInCents};
+  return {priceInCents:furnitureRetailCents(variant.prices[group-1]*100)};
+ }
  if(isFixedCoffeeModel(model)){
   return {priceInCents:furnitureRetailCents(fixedCoffeeTables[model].prices[group-1]*100)};
  }

@@ -2,10 +2,11 @@ import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
 import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
-import {fixedCoffeeTables,isFixedCoffeeModel,mushroomTable,neoArticle,oklahomaVariants,tableSupports,type TableModel} from './table-pricing';
+import {defaultMushroomVariant,fixedCoffeeTables,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,tableSupports,type MushroomVariant,type TableModel} from './table-pricing';
 
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
- top:CabinetSample,glassFinish:'gloss'|'matte',metal:CabinetSample,hasPrice:boolean):NonNullable<CabinetSpecification['table']>{
+ top:CabinetSample,glassFinish:'gloss'|'matte',metal:CabinetSample,hasPrice:boolean,
+ mushroomVariant:MushroomVariant=defaultMushroomVariant):NonNullable<CabinetSpecification['table']>{
  const [name,ceramicArticle]=top.label.split(' · ');
  const glass=top.kind==='glass';
  const glassCode=glass?glassCabinetArticle(top.id,glassFinish):undefined;
@@ -17,13 +18,15 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
  ];
  if(model==='neo')return {article:neoArticle,finishes:[...finishes,{surface:'Труба',material:'Чёрный металл'}]};
  if(model==='oklahoma'||model==='mushroom'){
-  const article=model==='mushroom'?mushroomTable.article:oklahomaVariants.find(variant=>variant.diameterMm===size.width)?.article;
+  const article=model==='mushroom'?mushroomVariants[mushroomVariant].article:oklahomaVariants.find(variant=>variant.diameterMm===size.width)?.article;
   const factoryCode=article&&decor?`${article}-${decor}-${metal.id}`:undefined;
   return {article,shape:{code:'C',label:'Circular'},factoryCode,finishes};
  }
  if(isFixedCoffeeModel(model)){
-  const {article,widthMm,depthMm}=fixedCoffeeTables[model];
-  const shape=widthMm===depthMm?{code:'S',label:'Square'}:{code:'R',label:'Rectangular'};
+  const table=fixedCoffeeTables[model];
+  const {article,widthMm,depthMm}=table;
+  const shape='circular' in table?{code:'C',label:'Circular'}:
+   widthMm===depthMm?{code:'S',label:'Square'}:{code:'R',label:'Rectangular'};
   return {article,shape,finishes};
  }
  const {name:supportName,article}=tableSupports[model];
