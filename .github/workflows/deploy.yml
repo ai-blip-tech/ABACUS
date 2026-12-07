@@ -352,6 +352,9 @@ jobs:
             if [ -s "$live_catalog_snapshot" ]; then
               cp "$live_catalog_snapshot" "$candidate_catalog_snapshot"
             fi
+            if [ -s "$data_dir/storage/cabinet-euro-rate.json" ]; then
+              cp "$data_dir/storage/cabinet-euro-rate.json" isolated-smoke-data/storage/cabinet-euro-rate.json
+            fi
 
             candidate_port=3901
             ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-smoke-data" PORT="$candidate_port" ./node_modules/.bin/next start >candidate.log 2>&1 &

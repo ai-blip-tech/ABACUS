@@ -1,5 +1,6 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
 import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
+import { configuratorReturnUrl, norrConfiguratorOrigin, roomDesignOrigin, roomReadyMessage, roomTransferMessage } from "./handoff.mjs";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -326,21 +327,49 @@ async function renderRoom() {
   }
 }
 
-async function initialize() {
-  if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
+async function receiveSelection() {
+  const selected = await readRoomRecord(`transfer:${transferId}`);
+  if (selected) return selected;
+  const opener = window.opener;
+  if (opener && location.origin === roomDesignOrigin) {
+    const transfer = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        window.removeEventListener("message", receive);
+        reject(new Error("The furniture preview could not be loaded. Open In My Room from the configurator again."));
+      }, 30000);
+      function receive(event) {
+        if (event.source !== opener || event.origin !== norrConfiguratorOrigin ||
+            event.data?.type !== roomTransferMessage || event.data?.id !== transferId) return;
+        clearTimeout(timer);
+        window.removeEventListener("message", receive);
+        resolve(event.data.selection);
+      }
+      window.addEventListener("message", receive);
+      opener.postMessage({ type: roomReadyMessage, id: transferId }, norrConfiguratorOrigin);
+    });
+    window.opener = null;
+    if (transfer?.product?.image instanceof Blob) await writeRoomRecord(`transfer:${transferId}`, transfer);
+    return transfer;
+  }
+
   let transfer;
   for (let attempt = 0; attempt < 80 && !transfer; attempt++) {
     transfer = await readRoomRecord(`transfer:${transferId}`);
     if (!transfer) await new Promise(resolve => setTimeout(resolve, 250));
   }
+  return transfer;
+}
+
+async function initialize() {
+  if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
+  const transfer = await receiveSelection();
   if (!transfer?.product) throw new Error(transfer?.error || "The furniture preview could not be loaded. Open In My Room from the configurator again.");
   reference = transfer.product;
   room = await readRoomRecord(`room:${roomId}`) || {
     source: demoRoom, isDemo: true, items: [], history: [], lighting: { ...defaultLighting },
     appliedLighting: { ...defaultLighting }, prompt: "", uploadLabel: "Upload your own room",
   };
-  const back = new URL(transfer.configurator, location.origin);
-  if (back.origin !== location.origin || !back.pathname.startsWith("/catalog/configurator")) throw new Error("Open In My Room from a furniture configurator.");
+  const back = configuratorReturnUrl(transfer.configurator);
   back.searchParams.set("inMyRoom", roomId);
   $("#backToConfigurator").href = $("#editConfiguration").href = back.href;
 

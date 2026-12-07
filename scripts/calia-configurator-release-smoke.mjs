@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {request as httpRequest} from 'node:http';
 
 const [base, norrBase] = process.argv.slice(2);
 assert.ok(base, 'Supply the candidate or Room Design URL');
@@ -8,11 +9,20 @@ const tablePath = '/catalog/configurator/dining_table';
 const factoryPath = '/catalog/configurator';
 
 async function request(origin, path, {host, status = 200, method = 'GET'} = {}) {
-  const response = await fetch(new URL(path, origin), {
-    headers: host ? {host} : undefined,
-    method,
-    signal: AbortSignal.timeout(25000),
-  });
+  const url = new URL(path, origin);
+  const signal = AbortSignal.timeout(25000);
+  // fetch replaces the Host header with the URL hostname. The isolated
+  // candidate needs a real Host header to exercise the same policy as nginx.
+  const response = host ? await new Promise((resolve, reject) => {
+    const connection = httpRequest(url, {headers:{host},method,signal}, incoming => {
+      const chunks = [];
+      incoming.on('data', chunk => chunks.push(chunk));
+      incoming.on('error', reject);
+      incoming.on('end', () => resolve(new Response(Buffer.concat(chunks), {status:incoming.statusCode})));
+    });
+    connection.on('error', reject);
+    connection.end();
+  }) : await fetch(url, {method,signal});
   assert.equal(response.status, status, `${host ?? origin}${path}`);
   return response;
 }
@@ -32,22 +42,28 @@ assert.ok(Number.isSafeInteger(price) && price > 0, 'Foxtrot Relax has a calcula
 
 const norrOrigin = norrBase ?? base;
 const norrOptions = norrBase ? undefined : {host:'configurator.norrmobler.ru'};
-const norrCatalog = await (await request(norrOrigin, factoryPath, norrOptions)).text();
-assert.match(norrCatalog, /NORR Møbler/);
-assert.doesNotMatch(norrCatalog, /Calia Italia/);
+if (norrBase) {
+  const norrLandingPage = await (await request(norrOrigin, '/')).text();
+  assert.ok(!norrLandingPage.includes('calia=1'), 'NORR entry must omit Calia Italia');
+  assert.match(norrLandingPage, /view\?cabinet=/);
+} else {
+  const norrCatalog = await (await request(norrOrigin, factoryPath, norrOptions)).text();
+  assert.match(norrCatalog, /NORR Møbler/);
+  assert.ok(!norrCatalog.includes('Calia Italia'), 'NORR entry must omit Calia Italia');
+}
 const norrPage = await (await request(norrOrigin, tablePath, norrOptions)).text();
-assert.doesNotMatch(norrPage, /calia=1/);
+assert.ok(!norrPage.includes('calia=1'), 'NORR product iframe must omit Calia Italia');
 for (const path of [caliaPath, '/catalog/brands/calia-italia', quotePath, '/room-design-planner/view?calia=1']) {
   await request(norrOrigin, path, {...norrOptions,status:404});
 }
 
-for (const [origin, options] of [[base, undefined], [norrOrigin, norrOptions]]) {
-  const workspace = await (await request(origin, '/in-my-room/index.html', options)).text();
-  assert.match(workspace, /id="roomPanel"/);
-  assert.match(workspace, /id="renderHistory"/);
-  await request(origin, '/in-my-room/room.mjs', options);
-  await request(origin, '/in-my-room/assets/room-demo-scene-1.jpg', {...options,method:'HEAD'});
-  await request(origin, '/api/generate', {...options,method:'POST',status:401});
-}
+const workspace = await (await request(base, '/in-my-room/index.html')).text();
+assert.match(workspace, /id="roomPanel"/);
+assert.match(workspace, /id="renderHistory"/);
+await request(base, '/in-my-room/room.mjs');
+const handoff = await (await request(base, '/in-my-room/handoff.mjs')).text();
+assert.match(handoff, /https:\/\/configurator\.norrmobler\.ru/);
+await request(base, '/in-my-room/assets/room-demo-scene-1.jpg', {method:'HEAD'});
+await request(base, '/api/generate', {method:'POST',status:401});
 
 console.log('Calia configurator, private quote, NORR host restrictions and In My Room verified.');
