@@ -32,6 +32,9 @@ function assertFactoryPhotosBelowSlider(html, path) {
 
 await page("/", 'href="/catalog/brands"', "Все производители", 'href="/designers"');
 await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
+const norrBrand = "/catalog/brands/norr-mobler";
+await page("/catalog", `href="${norrBrand}"`);
+await page(norrBrand, "NORR Møbler", "Товары NORR Møbler", "Конфигуратор фабрики");
 const fugaPath = "/catalog/brands/fuga";
 const fuga = await page(fugaPath, "Мебельная фабрика", "С 1991 года", "О фабрике", "Только в наличии");
 assert.ok(!fuga.includes("Современная мебель с характером"));

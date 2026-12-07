@@ -6,6 +6,7 @@ import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-
 import { matchesCatalogType } from "./catalog-filter";
 import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
+import { loadPublicFurnitureSnapshot } from "./public-furniture-catalog-snapshot";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups";
 import { lumenProductTypes } from "./lumen-center-catalog";
@@ -53,7 +54,9 @@ export type BrandChunk = {
 const brandData = cache(async (slug: string) => {
   if (slug === caliaItaliaSlug) return loadCaliaItaliaCatalog();
   if (slug === "naturedesign") return loadNaturedesignCatalog();
-  const { products } = await loadFurnitureCatalog();
+  const { products } = slug === "norr-mobler"
+    ? await loadPublicFurnitureSnapshot().catch(() => loadFurnitureCatalog())
+    : await loadFurnitureCatalog();
   return applyFugaCatalogPrices(publicBrandProducts(products, slug));
 });
 
