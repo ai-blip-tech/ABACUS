@@ -1,27 +1,31 @@
 import 'server-only';
 
-import {caliaConfiguratorPrices} from './calia-configurator-prices';
 import {caliaArmchair} from './calia-armchairs';
+import {caliaConfiguratorPrices} from './calia-configurator-prices';
 import {getCabinetEuroRate} from './cabinet-euro-rate';
-import {caliaItaliaRetailQuote,loadCaliaItaliaSelection} from './calia-italia-source';
+import {caliaItaliaListPriceMultiplier,loadCaliaItaliaSelection} from './calia-italia-source';
+import {rublesWithCurrencyMarkup} from './catalog-currency';
 
 export async function caliaArmchairPreviewPrice(model:string,query:URLSearchParams){
   const option=caliaArmchair(model)?.options.find(candidate=>candidate.id===query.get('configuration'));
   const category=query.get('category')?.toUpperCase()??'';
   const variant=option?.categories[category];
-  if(!option||!variant)return {price:null,priceInCents:null};
+  if(!option||!variant)return null;
   const [rows,{quote}]=await Promise.all([
     caliaConfiguratorPrices('armchairs'),
     getCabinetEuroRate(),
   ]);
-  const retail=caliaItaliaRetailQuote(rows?.[option.article]?.[category],quote?.rublesPerEuro);
-  if(retail.priceInCents!==null)return retail;
-  const selection=await loadCaliaItaliaSelection(model,variant);
-  if(!selection)return retail;
-  if(selection.product.price>0||selection.priceInCents!==null){
-    return {price:selection.product.price||null,priceInCents:selection.priceInCents};
+  const cents=rows?.[option.article]?.[category];
+  const listPrice=typeof cents==='number'&&Number.isSafeInteger(cents)&&cents>0?cents:null;
+  if(listPrice&&quote?.rublesPerEuro){
+    return rublesWithCurrencyMarkup(listPrice,quote.rublesPerEuro,caliaItaliaListPriceMultiplier);
   }
-  return {price:await publishedCaliaRetailPrice(selection,variant),priceInCents:null};
+  const selection=await loadCaliaItaliaSelection(model,variant);
+  if(!selection)return null;
+  if(selection.product.price>0)return selection.product.price;
+  const retailPrice=await publishedCaliaRetailPrice(selection,variant);
+  if(retailPrice===null&&listPrice)throw Error('Курс евро недоступен');
+  return retailPrice;
 }
 
 export async function publishedCaliaRetailPrice(selection:NonNullable<Awaited<ReturnType<typeof loadCaliaItaliaSelection>>>,variant:string){

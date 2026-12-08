@@ -2,11 +2,9 @@ import {useEffect,useRef,useState} from 'react';
 import type {CabinetEuroRate} from './cabinet-currency';
 import {cabinetCatalog,type CabinetCatalog} from './modular-cabinets';
 import {openCabinetProposal} from './cabinet-proposal-window';
-import {useFurnitureLanguage} from './furniture-language';
-import {isCaliaSpecification,loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
+import {loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
 
-export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void,template:'norr-mobler'|'room-design'='norr-mobler'){
- const {language}=useFurnitureLanguage();
+export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void){
  const [items,setItems]=useState<CabinetSpecification[]|null>(null);
  const [operation,setOperation]=useState<'save'|'remove'|'print'|null>(null);
  const channel=useRef<BroadcastChannel|null>(null);
@@ -62,22 +60,19 @@ export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEur
   try{await remove(item);}
   catch{onError('Не удалось удалить товар из избранного. Попробуйте ещё раз.');}
  }
- const roomDesign=template==='room-design';
- const savedProposalItems=items?.filter(item=>isCaliaSpecification(item)===roomDesign)??[];
- async function print(prepareCurrent?:()=>Promise<CabinetSpecification>){
-  if(operation||(!prepareCurrent&&!savedProposalItems.length))return;
+ async function print(){
+  if(!items?.length||operation)return;
   onError('');
   setOperation('print');
   try{
-   await openCabinetProposal(language,roomDesign,async()=>{
-    if(prepareCurrent)return {items:[await prepareCurrent()],rate};
-    const legacy=savedProposalItems.some(item=>item.modules.some(module=>!module.finishes));
+   await openCabinetProposal(async()=>{
+    const legacy=items.some(item=>item.modules.some(module=>!module.finishes));
     const finishes=legacy?(catalog||await cabinetCatalog().catch(()=>null)):null;
-    return {items:finishes?savedProposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):savedProposalItems,rate};
+    return {items:finishes?items.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):items,rate};
    });
   }catch(cause){
    onError(cause instanceof Error?cause.message:'Не удалось открыть предпросмотр PowerPoint.');
   }finally{setOperation(null);}
  }
- return {items,operation,busy:operation!==null,toggle,remove,print,savedProposalCount:savedProposalItems.length};
+ return {items,operation,busy:operation!==null,toggle,remove,print};
 }

@@ -1,4 +1,3 @@
-import {useFurnitureLanguage} from './furniture-language';
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type RefObject} from 'react';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {ContactShadows,Environment,Html,Lightformer,OrbitControls} from '@react-three/drei';
@@ -453,7 +452,6 @@ function CaliaCamera({dimensions,mobile,controls,center,geometryKey,assemblyLabe
  center?:ModularSofaLayout['center'];geometryKey:string;assemblyLabel?:string;
 }){
  const {camera,size,gl}=useThree();
- const {t}=useFurnitureLanguage();
  const [width,height,depth]=dimensions;
  const setOrbit=useCallback((instance:CaliaOrbitRef['current'])=>{controls.current=instance;},[controls]);
  const frameKey=[geometryKey,size.width,size.height,mobile].join(':');
@@ -463,12 +461,12 @@ function CaliaCamera({dimensions,mobile,controls,center,geometryKey,assemblyLabe
   if(!editable)return;
   const canvas=gl.domElement;
   canvas.tabIndex=0;
-  canvas.setAttribute('aria-label',t(`3D-сборка ${assemblyLabel}`));
+  canvas.setAttribute('aria-label',`3D-сборка ${assemblyLabel}`);
   return()=>{
    canvas.removeAttribute('tabindex');
    canvas.removeAttribute('aria-label');
   };
- },[editable,gl,assemblyLabel,t]);
+ },[editable,gl,assemblyLabel]);
  useLayoutEffect(()=>{
   if(!(camera instanceof THREE.PerspectiveCamera))return;
   const vertical=camera.fov*Math.PI/180;
@@ -513,7 +511,6 @@ export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,ch
  onModuleUpholstery?:(id:string)=>void;
  onModuleRemove?:(id:string)=>void;
 }){
- const {t}=useFurnitureLanguage();
  const controls=useRef<CaliaOrbitRef['current']>(null);
  const [moving,setMoving]=useState(false);
  const variant=chair??CALIA_VARIANTS[shape];
@@ -534,11 +531,11 @@ export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,ch
  const selectedIndex=assembly?.layout.modules.findIndex(module=>module.id===assembly.selected)??-1;
  const selected=assembly?.layout.modules[selectedIndex];
  const selectionPart=assembly?.layout.parts[selectedIndex];
- return <Canvas camera={{fov:35,position:[2,1.5,3]}} dpr={[1,1.5]} fallback={<p>{t("Для просмотра 3D требуется WebGL.")}</p>}
+ return <Canvas camera={{fov:35,position:[2,1.5,3]}} dpr={[1,1.5]} fallback={<p>Для просмотра 3D требуется WebGL.</p>}
   className={chair?.poseLabel?'rd-calia-interactive-model':undefined}
   role={chair?.poseLabel?'group':undefined} tabIndex={chair?.poseLabel?0:undefined}
-  aria-label={onReclinerToggle?t('3D-модель дивана. Enter переключает левый реклайнер, Shift+Enter — правый.'):
-   chair?.poseLabel?t(`3D-модель ${chair.product==='диван'?'дивана':'кресла'}. Enter или пробел переключает положение (${chair.poseLabel}).`):undefined}
+  aria-label={onReclinerToggle?'3D-модель дивана. Enter переключает левый реклайнер, Shift+Enter — правый.':
+   chair?.poseLabel?`3D-модель ${chair.product==='диван'?'дивана':'кресла'}. Enter или пробел переключает положение (${chair.poseLabel}).`:undefined}
   onKeyDown={chair?.poseLabel?event=>{
    if(event.repeat||(event.key!=='Enter'&&event.key!==' '))return;
    event.preventDefault();
@@ -559,10 +556,10 @@ export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,ch
    calculatePosition={modularControlsPosition} zIndexRange={[15,10]}>
    <div className="rd-calia-modular-controls" data-calia-modular-controls onPointerDown={event=>event.stopPropagation()}>
     <button type="button" className="rd-calia-modular-upholstery" onClick={()=>onModuleUpholstery(selected.id)}>
-     {selected.fabricId?t('Изменить обивку'):t('Добавить обивку')}
+     {selected.fabricId?'Изменить обивку':'Добавить обивку'}
     </button>
     {onModuleRemove&&<button type="button" className="rd-calia-modular-remove"
-     aria-label={t("Удалить модуль")} onClick={()=>onModuleRemove(selected.id)}>×</button>}
+     aria-label="Удалить модуль" onClick={()=>onModuleRemove(selected.id)}>×</button>}
    </div>
   </Html>}
   {measurements&&<group name="cabinet-measurements"><CabinetDimensions dimensions={dimensions}/></group>}

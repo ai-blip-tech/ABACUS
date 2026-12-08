@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import { rublesWithCurrencyMarkup } from '../lib/catalog-currency.ts';
-import { furnitureLanguages } from '../public/in-my-room/furniture-locale.mjs';
-import type { FurnitureLanguage } from './furniture-language';
 
 export type CabinetEuroRate = {
   quote: { effectiveDate: string; rublesPerEuro: number } | null;
@@ -10,15 +8,6 @@ export type CabinetEuroRate = {
 };
 
 export const cabinetEuro = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'EUR' });
-const cabinetEuroByLanguage = {
-  ru: cabinetEuro,
-  en: new Intl.NumberFormat(furnitureLanguages.en.locale, { style: 'currency', currency: 'EUR' }),
-  it: new Intl.NumberFormat(furnitureLanguages.it.locale, { style: 'currency', currency: 'EUR' }),
-};
-
-export function formatCabinetEuro(cents: number, language: FurnitureLanguage) {
-  return cabinetEuroByLanguage[language].format(cents / 100);
-}
 const cabinetRuble = new Intl.NumberFormat('ru-RU', {
   style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 0,
 });

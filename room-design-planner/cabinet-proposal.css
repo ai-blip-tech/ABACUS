@@ -37,20 +37,6 @@ body { margin: 0; }
 
 .proposal-download:hover { background: #711024; }
 
-.proposal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.proposal-print {
-  padding: 9px 16px;
-  border: 1px solid #92142d;
-  border-radius: 24px;
-  background: #fffdf9;
-  color: #92142d;
-  font: inherit;
-  cursor: pointer;
-}
-
-.proposal-print:hover { background: #f5e9eb; }
-
 .proposal-status {
   margin: 24px auto;
   padding: 0 16px;
@@ -83,7 +69,6 @@ body { margin: 0; }
   align-content: center;
   overflow: hidden;
   white-space: pre-line;
-  overflow-wrap: anywhere;
   line-height: 1.14;
 }
 
@@ -102,28 +87,3 @@ body { margin: 0; }
 }
 
 .proposal-slide-table th { background: #f7f5f1; }
-
-.proposal-slide-table--rules :is(td, th) {
-  padding: 0 .12cqw 0 0;
-  border: 0;
-  border-bottom: 1px solid var(--proposal-row-rule);
-  background: transparent;
-}
-
-@page room-design-proposal { size: A4 landscape; margin: 0; }
-
-@media print {
-  [data-proposal-template="room-design"] { background: white; }
-  [data-proposal-template="room-design"] :is(.proposal-toolbar,.proposal-status) { display: none; }
-  [data-proposal-template="room-design"] .proposal-slides { display: block; padding: 0; }
-  [data-proposal-template="room-design"] .proposal-slide {
-    page: room-design-proposal;
-    width: 297mm;
-    height: 210mm;
-    margin: 0;
-    box-shadow: none;
-    break-after: page;
-    print-color-adjust: exact;
-  }
-  [data-proposal-template="room-design"] .proposal-slide:last-child { break-after: auto; }
-}

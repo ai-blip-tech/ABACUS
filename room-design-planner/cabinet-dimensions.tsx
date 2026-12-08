@@ -1,4 +1,3 @@
-import {useFurnitureLanguage} from './furniture-language';
 import React from 'react';
 import {Html,Line} from '@react-three/drei';
 
@@ -6,7 +5,6 @@ type Point=[number,number,number];
 type Dimension={from:Point;to:Point;edges:[Point,Point];label:Point;name:string;millimetres:number};
 
 export function CabinetDimensions({dimensions}:{dimensions:[number,number,number]}){
- const {t}=useFurnitureLanguage();
  const [width,height,depth]=dimensions;
  const scale=Math.max(...dimensions);
  const gap=.14*scale,tick=.025*scale;
@@ -27,7 +25,7 @@ export function CabinetDimensions({dimensions}:{dimensions:[number,number,number
     <Line points={[[point[0]-tick,point[1]-tick,point[2]],[point[0]+tick,point[1]+tick,point[2]]]} color="#24211f" lineWidth={1.5} depthTest={false} renderOrder={101}/>
    </group>)}
    <Html center position={dimension.label} zIndexRange={[20,0]} style={{pointerEvents:'none'}}>
-    <span className="rd-cabinet-dimension-label">{t(dimension.name)} {Math.round(dimension.millimetres)}{t(" мм")}</span>
+    <span className="rd-cabinet-dimension-label">{dimension.name} {Math.round(dimension.millimetres)} мм</span>
    </Html>
   </group>)}
  </group>;
