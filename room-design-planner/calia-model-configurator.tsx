@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent} from 'react';
 import {caliaChairExcludedCollections,type CaliaFactoryModel,type CaliaFactoryOption} from '../lib/calia-armchairs';
 import {CaliaScene,type CaliaChairAsset} from './calia-configurator-scene';
@@ -14,7 +15,7 @@ import {useCaliaQuote} from './use-calia-quote';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
-import {catalogSpecificationScope} from './cabinet-specification';
+import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 
 import {modularSofaArticle,modularSofaDefinition,modularSofaMaximumModules,type ModularSofaDefinition} from '../lib/calia-modular-sofas';
@@ -47,6 +48,7 @@ function readDraft(model:CaliaFactoryModel,storageKey:string,modularSofa?:Modula
 }
 
 export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:CaliaFactoryModel;onSelect:(id:string)=>void;type:'sofa'|'armchair'}){
+ const {t}=useFurnitureLanguage();
  const sofa=type==='sofa';
  const storageKey=`roomdesign:calia:${sofa?'sofa':'chair'}:${model.id}`;
  const dialog=useRef<HTMLDialogElement>(null);
@@ -62,6 +64,7 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
  const [swivelAngle,setSwivelAngle]=useState(0);
  const [saved,setSaved]=useState(false);
  const [ready,setReady]=useState(false);
+ const [previewReady,setPreviewReady]=useState(false);
  const [assetError,setAssetError]=useState('');
  const [error,setError]=useState('');
  const [showDimensions,setShowDimensions]=useState(false);
@@ -115,13 +118,13 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
   category:sample.category,
  }).toString():sample&&option.categories[sample.category]&&!baseFinish?.onRequest?
   new URLSearchParams({configuration:option.id,category:sample.category}).toString():'';
- const {display:price,pending,failed,priceLabel,modulePrices}=useCaliaQuote(quoteKey?`${model.id}?${quoteKey}`:'',baseFinish?.onRequest?'Фабрика уточнит стоимость специальной отделки.':'Цена выбранной комплектации уточняется.');
+ const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents,modulePrices}=useCaliaQuote(quoteKey?`${model.id}?${quoteKey}`:'',baseFinish?.onRequest?'Фабрика уточнит стоимость специальной отделки.':'Цена выбранной комплектации уточняется.');
  const technical=model.technical[option.removable&&model.technical.length>1?1:0];
  const fingerprint=JSON.stringify([sofa?'calia-factory-sofa':'calia-chair',model.id,
   composition?composition.modules.map(({code,left,top,turn},index)=>[
    code,left,top,turn,...(moduleFabrics?.[index].id!==fabric.id?[moduleFabrics?.[index].id]:[]),
   ]):option.id,sample?.id??null,baseFinish?.id??null]);
- const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError);
+ const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError,'room-design');
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
  const groups=sofa?[...new Set(model.options.map(variant=>variant.group))]:[];
  const versions=sofa?model.options.filter(variant=>variant.group===option.group):[];
@@ -272,58 +275,59 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
   }catch(cause){setError(cause instanceof Error?cause.message:'Не удалось открыть форму заказа.');}
   finally{setOpening(false);}
  }
- async function prepareSpecification(){
+ async function prepareSpecification():Promise<CabinetSpecification>{
   const finishes=[{surface:'Обивка',material:finish}];
   if(baseFinish)finishes.push({surface:'Опора',material:baseFinish.label});
   const modules=modularSofa&&composition?composition.modules.map(({code,module},index)=>({
    article:modularSofaArticle(modularSofa,code),type:module.label,size:{width:module.width,depth:module.depth,height:module.height},
    finishes:[{surface:'Обивка',material:fabricLabel(moduleFabrics?.[index]??fabric)}],
   })):[{article:option.article,type:option.label,size,finishes}];
-  return {scope:catalogSpecificationScope,fingerprint,createdAt:Date.now(),name:title,size,price:priceLabel,
+  return {scope:catalogSpecificationScope,fingerprint,createdAt:Date.now(),name:title,factory:'calia-italia',size,price:rublePriceLabel,priceInCents,
    modules,photos:await photograph()};
  }
 
  return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-calia-editor rd-table-editor"
-  aria-label="Конфигуратор мебели Calia Italia" onCancel={event=>event.preventDefault()}
+  aria-label={t("Конфигуратор мебели Calia Italia")} onCancel={event=>event.preventDefault()}
   onKeyDown={modularSofa?handleAssemblyKeys:undefined}>
-  <FurnitureConfiguratorHeader factory="calia-italia" productType={type} inMyRoom={{ready,capture:captureRoomReference}} onProductTypeChange={next=>{
+  <FurnitureConfiguratorHeader factory="calia-italia" productType={type} inMyRoom={{ready,capture:captureRoomReference}}
+   saveAction={<button type="button" disabled={!ready&&(!modularSofa||draft.composition.length>0)} onClick={save}>{saved?t('Сохранено'):t('Сохранить')}</button>}
+   onProductTypeChange={next=>{
    if(next!==type)window.top?.location.assign(`/catalog/configurator/calia-italia${next==='armchair'?'?type=armchair':''}`);
   }}>
-   <button type="button" onClick={()=>window.top?.location.assign('/catalog/brands/calia-italia')}>Назад в каталог</button>
-   <CabinetFavorites items={specification.items} rate={null} busy={specification.busy} onRemove={specification.remove}/>
-   <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
-   <button type="button" disabled={!ready&&(!modularSofa||draft.composition.length>0)} onClick={save}>{saved?'Сохранено':'Сохранить'}</button>
+   <button type="button" onClick={()=>window.top?.location.assign('/catalog/brands/calia-italia')}>{t("Назад в каталог")}</button>
+   <CabinetFavorites items={specification.items} rate={null} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
+   <FurnitureProposalButton ready={ready&&!pending&&!failed} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
-    <nav className="rd-cabinet-tabs" aria-label="Настройки Calia Italia">
+    <nav className="rd-cabinet-tabs" aria-label={t("Настройки Calia Italia")}>
      {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>{
       setFabricModuleId(undefined);
       setPanel(id);
-     }}>{label}</button>)}
+     }}>{t(label)}</button>)}
     </nav>
-    {isFoxTrotRelax&&panel==='shape'&&<div className="rd-table-model-list rd-calia-relax-modes" role="group" aria-label="Комплектация Fox Trot Relax">
-     <button type="button" aria-pressed={draft.relaxMode==='modules'} onClick={()=>selectRelaxMode('modules')}>Модули</button>
-     <button type="button" aria-pressed={relaxRecliner} onClick={()=>selectRelaxMode('recliner')}>Диван с реклайнером</button>
+    {isFoxTrotRelax&&panel==='shape'&&<div className="rd-table-model-list rd-calia-relax-modes" role="group" aria-label={t("Комплектация Fox Trot Relax")}>
+     <button type="button" aria-pressed={draft.relaxMode==='modules'} onClick={()=>selectRelaxMode('modules')}>{t("Модули")}</button>
+     <button type="button" aria-pressed={relaxRecliner} onClick={()=>selectRelaxMode('recliner')}>{t("Диван с реклайнером")}</button>
     </div>}
     <div className={`rd-cabinet-panel rd-calia-panel${modularSofa&&panel==='shape'?' rd-calia-modular-panel':''}`}>
-     {error&&<p role="alert">{error}</p>}
-     {panel==='models'?<section><h3>{sofa?'Диваны':'Кресла'}</h3><CaliaModels type={type} selected={model.id} onSelect={onSelect}/></section>:<section>
+     {error&&<p role="alert">{t(error)}</p>}
+     {panel==='models'?<section><h3>{sofa?t('Диваны'):t('Кресла')}</h3><CaliaModels type={type} selected={model.id} onSelect={onSelect}/></section>:<section>
       {!(panel==='shape'&&(modularSofa||isFoxTrotRelax))&&<>
-       <p className="rd-cabinet-model-code">{model.label}</p>
-       <h3>{panel==='shape'?'Комплектация':fabricModule?`Обивка модуля ${composition!.modules.indexOf(fabricModule)+1}`:modularSofa?'Обивка всех модулей':'Обивка'}</h3>
+       <p className="rd-cabinet-model-code">{t(model.label)}</p>
+       <h3>{panel==='shape'?t('Комплектация'):fabricModule?t(`Обивка модуля ${composition!.modules.indexOf(fabricModule)+1}`):modularSofa?t('Обивка всех модулей'):t('Обивка')}</h3>
       </>}
       {panel==='shape'?<>
        {modularSofa&&composition&&<CaliaModularSofaModules sofa={modularSofa} moduleCount={composition.modules.length} prices={modulePrices}
         message={assemblyMessage} onAdd={addModule}/>}
        {relaxRecliner&&<>
-        <div className="rd-cabinet-finish-field rd-calia-field"><span>Версия</span>
-         <CabinetSelect label="Версия" value={independentRecliners?'both':'single'} options={[
+        <div className="rd-cabinet-finish-field rd-calia-field"><span>{t("Версия")}</span>
+         <CabinetSelect label={t("Версия")} value={independentRecliners?'both':'single'} options={[
           {value:'single',label:'2020 мм · один реклайнер'},{value:'both',label:'2020 мм · два реклайнера'},
          ]} onChange={id=>selectOption(model.options.find(item=>item.id===`electric-${id==='single'?singleReclinerSide.current:'both'}`)!)}/>
         </div>
-        {!independentRecliners&&<div className="rd-cabinet-finish-field rd-calia-field"><span>Сторона</span>
-         <CabinetSelect label="Сторона" value={option.id} options={[
+        {!independentRecliners&&<div className="rd-cabinet-finish-field rd-calia-field"><span>{t("Сторона")}</span>
+         <CabinetSelect label={t("Сторона")} value={option.id} options={[
           {value:'electric-left',label:'Слева'},{value:'electric-right',label:'Справа'},
          ]} onChange={id=>{
           singleReclinerSide.current=id==='electric-right'?'right':'left';
@@ -332,23 +336,23 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
         </div>}
        </>}
        {!isFoxTrotRelax&&!modularSofa&&sofa&&groups.length>1&&<div className="rd-table-model-list">{groups.map(group=><button type="button" key={group}
-        aria-pressed={group===option.group} onClick={()=>selectOption(model.options.find(variant=>variant.group===group)!)}>{group}</button>)}</div>}
-       {!isFoxTrotRelax&&!modularSofa&&sofa&&versions.length>1&&<div className="rd-cabinet-finish-field rd-calia-field rd-calia-sectional-version"><span>Версия</span>
-        <CabinetSelect label="Версия" value={option.id} options={versions.map(variant=>({value:variant.id,label:variant.label}))}
+        aria-pressed={group===option.group} onClick={()=>selectOption(model.options.find(variant=>variant.group===group)!)}>{t(group)}</button>)}</div>}
+       {!isFoxTrotRelax&&!modularSofa&&sofa&&versions.length>1&&<div className="rd-cabinet-finish-field rd-calia-field rd-calia-sectional-version"><span>{t("Версия")}</span>
+        <CabinetSelect label={t("Версия")} value={option.id} options={versions.map(variant=>({value:variant.id,label:variant.label}))}
          onChange={id=>selectOption(versions.find(variant=>variant.id===id)!)}/></div>}
        {!sofa&&model.options.length>1?<div className="rd-table-model-list">{model.options.map(variant=><button type="button" key={variant.id}
-        aria-pressed={variant.id===option.id} onClick={()=>selectOption(variant)}>{variant.label}</button>)}</div>:null}
+        aria-pressed={variant.id===option.id} onClick={()=>selectOption(variant)}>{t(variant.label)}</button>)}</div>:null}
        {baseFinish&&baseOptions.length>1&&<CaliaBaseFinishPicker current={baseFinish} options={baseOptions} onSelect={id=>{
         if(id!==baseFinish.id){setDraft(current=>({...current,baseFinishId:id}));setSaved(false);}
        }}/>}
-       {!modularSofa&&sizeLabel&&<p>{sizeLabel}</p>}
-       {technical&&<a className="rd-calia-link" href={technical} target="_blank" rel="noreferrer">Технический паспорт ↗</a>}
+       {!modularSofa&&sizeLabel&&<p>{t(sizeLabel)}</p>}
+       {technical&&<a className="rd-calia-link" href={technical} target="_blank" rel="noreferrer">{t("Технический паспорт ↗")}</a>}
       </>:currentUpholstery?<>
        {fabricModule?.fabricId&&<button type="button" className="rd-calia-use-default-fabric"
-        onClick={()=>changeModuleFabric(fabricModule.id)}>Использовать общую обивку</button>}
+        onClick={()=>changeModuleFabric(fabricModule.id)}>{t("Использовать общую обивку")}</button>}
        <CaliaUpholstery key={fabricModule?.id??option.id} current={currentUpholstery} removable={option.removable} allowed={allowed} onSelect={changeFabric}/>
       </>
-       :<p>Совместимые обивки уточняются у фабрики.</p>}
+       :<p>{t("Совместимые обивки уточняются у фабрики.")}</p>}
      </section>}
     </div>
    </aside>
@@ -357,15 +361,15 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
      onMeasure={()=>setShowDimensions(value=>!value)} selected={!!favorite}
      canFavorite={!!specification.items&&!specification.busy&&(!!favorite||ready&&!pending&&!failed)}
      onFavorite={()=>void specification.toggle(favorite,prepareSpecification)} count={specification.items?.length||0}/>
-    {showDimensions&&<div className="rd-calia-measurements" tabIndex={0} role="region" aria-label={sofa?'Размеры дивана':'Размеры кресла'}>
-     <table><caption>Размеры</caption><tbody>
+    {showDimensions&&<div className="rd-calia-measurements" tabIndex={0} role="region" aria-label={sofa?t('Размеры дивана'):t('Размеры кресла')}>
+     <table><caption>{t("Размеры")}</caption><tbody>
       {Object.entries({Ширина:size.width,Глубина:size.depth,Высота:size.height,...(!modularSofa?option.seatSize:{}),
        ...(open&&option.openWidth&&option.openWidth!==size.width?{'Ширина в разложенном положении':option.openWidth}:{}),
        ...(hasOpenRecliner&&option.openDepth?{[sofa?'Глубина в разложенном положении':'Глубина с открытым реклайнером']:option.openDepth}:{})}).map(([label,value])=>value?
-       <tr key={label}><th scope="row">{label}</th><td>{value} мм</td></tr>:null)}
+       <tr key={label}><th scope="row">{t(label)}</th><td>{value}{t(" мм")}</td></tr>:null)}
      </tbody></table>
     </div>}
-    {modularSofa&&draft.composition.length===0&&<p className="rd-calia-loading">Выберите первый модуль {modularSofa.label}</p>}
+    {modularSofa&&draft.composition.length===0&&<p className="rd-calia-loading">{t("Выберите первый модуль ")}{modularSofa.label}</p>}
     {(!modularSofa||draft.composition.length>0)&&<CaliaScene shape="puella-armchair" chair={chair} width={(open?option.openWidth??size.width:size.width)/10} mirrored={!!option.mirrored} fabric={fabric} baseFinish={baseFinish} measurements={false}
      assembly={modularSofa&&composition?{sofa:modularSofa,layout:composition,selected:moduleSelection?.source==='scene'?moduleSelection.id:undefined,
       onSelect:id=>selectModule(id?{id,source:'scene'}:undefined),
@@ -377,8 +381,8 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
      }}
      onChairToggle={hasMotion&&!independentRecliners&&!modularSofa?toggleRecliner:option.swivel?turnChair:undefined}
      onReclinerToggle={independentRecliners?toggleReclinerSide:undefined}
-     swivelAngle={option.swivel?swivelAngle:undefined} onReady={setReady} onError={setAssetError} capture={capture}/>}
-    {!ready&&(!modularSofa||draft.composition.length>0)&&<p className="rd-calia-loading" role={assetError?'alert':'status'}>{assetError||'Загружаем 3D-модель…'}</p>}
+     swivelAngle={option.swivel?swivelAngle:undefined} onReady={setReady} onError={setAssetError} onPreviewReady={setPreviewReady} capture={capture}/>}
+    {!ready&&(!modularSofa||draft.composition.length>0)&&<p className={'rd-calia-loading'+(previewReady?' rd-calia-loading--details':'')} role={assetError?'alert':'status'}>{t(assetError||(previewReady?'Загружаем детали и обивку…':'Загружаем 3D-модель…'))}</p>}
     <CabinetPriceFooter price={modularSofa&&!draft.composition.length?null:price} rate={null} opening={opening} disabled={!ready||((!!modularSofa||relaxRecliner)&&(pending||failed))}
      onOrder={()=>void orderChair()}/>
    </div>

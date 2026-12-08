@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import {useState} from 'react';
 import {caliaArmchairs} from '../lib/calia-armchairs';
 import {caliaFactorySofas} from '../lib/calia-factory-sofas';
@@ -10,6 +11,7 @@ const sofas=[
 ];
 
 export function CaliaModels({selected,onSelect,type}:{selected:string;onSelect:(id:string)=>void;type:'sofa'|'armchair'}){
+ const {t}=useFurnitureLanguage();
  const allModels=type==='sofa'?sofas:caliaArmchairs;
  const [collection,setCollection]=useState(allModels.find(model=>model.id===selected)?.collection??collections[0]);
  return <div className="rd-calia-chair-models rd-puella-category">
@@ -19,9 +21,9 @@ export function CaliaModels({selected,onSelect,type}:{selected:string;onSelect:(
    return <details key={label} open={collection===label} onToggle={event=>{
     if(event.currentTarget.open)setCollection(label);
    }}>
-    <summary><span>{label}</span><small>{models.length}</small></summary>
+    <summary><span>{t(label)}</span><small>{models.length}</small></summary>
     <div className="rd-table-model-list">
-     {models.map(model=><button key={model.id} type="button" aria-pressed={model.id===selected} onClick={()=>onSelect(model.id)}>{model.label}</button>)}
+     {models.map(model=><button key={model.id} type="button" aria-pressed={model.id===selected} onClick={()=>onSelect(model.id)}>{t(model.label)}</button>)}
     </div>
    </details>;
   })}

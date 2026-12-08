@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import React, {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {CABINET_ORDER_RECIPIENT,cabinetOrderTopics,isCabinetOrderPhone,type CabinetOrderProduct} from '../lib/cabinet-order';
 import './cabinet-order.css';
@@ -15,6 +16,7 @@ type OrderProps = {product: CabinetOrderProduct; onClose: () => void} & (
 );
 
 export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
+ const {t}=useFurnitureLanguage();
  const dialog=useRef<HTMLDialogElement>(null);
  const [photoUrl,setPhotoUrl]=useState('');
  const [mode,setMode]=useState<'manual'|'ai'>('manual');
@@ -86,58 +88,58 @@ export function CabinetOrder({product,photo,catalog,onClose}:OrderProps){
  }}>
   <header className="rd-order-masthead"><div>
    <span className="rd-cabinet-wordmark">ROOM DESIGN</span>
-   <button type="button" className="rd-order-back" disabled={sending} onClick={onClose}>{catalog?'Назад к товару':'Назад к конфигуратору'}</button>
+   <button type="button" className="rd-order-back" disabled={sending} onClick={onClose}>{catalog?t('Назад к товару'):t('Назад к конфигуратору')}</button>
   </div></header>
   <main className="rd-order-main">
-   <h1 id="rd-order-title">{catalog?'Заявка на заказ':'Заказ товара'}</h1>
-   {catalog&&<p className="rd-order-lead">Оставьте контакты. Команда Room Design уточнит цену, наличие и условия заказа и свяжется с вами</p>}
+   <h1 id="rd-order-title">{catalog?t('Заявка на заказ'):t('Заказ товара')}</h1>
+   {catalog&&<p className="rd-order-lead">{t("Оставьте контакты. Команда Room Design уточнит цену, наличие и условия заказа и свяжется с вами")}</p>}
    <div className="rd-order-layout">
     <section className="rd-order-panel">
-     <div className="rd-order-modes" role="group" aria-label="Способ оформления заказа">
-      <button type="button" className="rd-order-button" aria-pressed={mode==='manual'} onClick={()=>setMode('manual')}>Самостоятельно</button>
-      <button type="button" className="rd-order-button" aria-pressed={mode==='ai'} onClick={()=>setMode('ai')}>С помощью AI</button>
+     <div className="rd-order-modes" role="group" aria-label={t("Способ оформления заказа")}>
+      <button type="button" className="rd-order-button" aria-pressed={mode==='manual'} onClick={()=>setMode('manual')}>{t("Самостоятельно")}</button>
+      <button type="button" className="rd-order-button" aria-pressed={mode==='ai'} onClick={()=>setMode('ai')}>{t("С помощью AI")}</button>
      </div>
      <form className="rd-order-form" hidden={mode!=='manual'} onSubmit={submit} onChange={event=>{updateSummary(event.currentTarget);setError('');}}>
-      {!catalog&&<div><h2>Как оформить заказ самостоятельно</h2><p className="rd-order-subtitle">Оставьте контакт для связи по заказу.</p></div>}
+      {!catalog&&<div><h2>{t("Как оформить заказ самостоятельно")}</h2><p className="rd-order-subtitle">{t("Оставьте контакт для связи по заказу.")}</p></div>}
       <div className="rd-order-fields">
-       <label className="rd-order-field rd-order-full">Имя <input name="name" autoComplete="name" maxLength={80} required/></label>
-       <label className="rd-order-field">Телефон <input name="phone" type="tel" autoComplete="tel" maxLength={35} placeholder="+7 999 000-00-00" required/></label>
-       <label className="rd-order-field">Электронная почта <input name="email" type="email" autoComplete="email" maxLength={120} placeholder="name@example.com"/></label>
+       <label className="rd-order-field rd-order-full">{t("Имя ")}<input name="name" autoComplete="name" maxLength={80} required/></label>
+       <label className="rd-order-field">{t("Телефон ")}<input name="phone" type="tel" autoComplete="tel" maxLength={35} placeholder="+7 999 000-00-00" required/></label>
+       <label className="rd-order-field">{t("Электронная почта ")}<input name="email" type="email" autoComplete="email" maxLength={120} placeholder="name@example.com"/></label>
       </div>
-      <p className="rd-order-hint">Имя и телефон обязательны.</p>
+      <p className="rd-order-hint">{t("Имя и телефон обязательны.")}</p>
       <div className="rd-order-options">
-       <OrderSection title="Пожелания" hint={sectionSummary.wishes?'Заполнено':'Добавить при необходимости'}>
+       <OrderSection title={t("Пожелания")} hint={sectionSummary.wishes?t('Заполнено'):t('Добавить при необходимости')}>
         <div className="rd-order-fields">
-         <label className="rd-order-field">Желаемый срок <input name="deadline" maxLength={80} placeholder="Например, до 15 января"/></label>
-         <label className="rd-order-field">Ориентировочный бюджет <input name="budget" maxLength={100} placeholder="Сумма и валюта"/></label>
-         <label className="rd-order-field">Город доставки <input name="city" maxLength={100}/></label>
-         <label className="rd-order-field rd-order-full">Комментарий <textarea name="note" maxLength={800}/></label>
+         <label className="rd-order-field">{t("Желаемый срок ")}<input name="deadline" maxLength={80} placeholder={t("Например, до 15 января")}/></label>
+         <label className="rd-order-field">{t("Ориентировочный бюджет ")}<input name="budget" maxLength={100} placeholder={t("Сумма и валюта")}/></label>
+         <label className="rd-order-field">{t("Город доставки ")}<input name="city" maxLength={100}/></label>
+         <label className="rd-order-field rd-order-full">{t("Комментарий ")}<textarea name="note" maxLength={800}/></label>
         </div>
        </OrderSection>
-       <OrderSection title="Вопросы к фабрике" hint={sectionSummary.questions?'Выбрано · '+sectionSummary.questions:'Выбрать вопросы'}>
-        {cabinetOrderTopics.map(topic=><label className="rd-order-check" key={topic}><input type="checkbox" name="topics" value={topic}/>{topic}</label>)}
-        <label className="rd-order-field rd-order-extra">Свой вопрос фабрике <textarea name="extra" maxLength={500}/></label>
+       <OrderSection title={t("Вопросы к фабрике")} hint={sectionSummary.questions?t('Выбрано')+' · '+sectionSummary.questions:t('Выбрать вопросы')}>
+        {cabinetOrderTopics.map(topic=><label className="rd-order-check" key={topic}><input type="checkbox" name="topics" value={topic}/>{t(topic)}</label>)}
+        <label className="rd-order-field rd-order-extra">{t("Свой вопрос фабрике ")}<textarea name="extra" maxLength={500}/></label>
        </OrderSection>
       </div>
-      {error&&<p className="rd-order-error" role="alert">{error}</p>}
-      <div><button type="submit" className="rd-order-button rd-order-primary" disabled={sending||!!sent}>{sending?'Отправляем…':catalog?'Отправить заявку':'Отправить заказ'}</button></div>
+      {error&&<p className="rd-order-error" role="alert">{t(error)}</p>}
+      <div><button type="submit" className="rd-order-button rd-order-primary" disabled={sending||!!sent}>{sending?t('Отправляем…'):catalog?t('Отправить заявку'):t('Отправить заказ')}</button></div>
       {sent&&<p className="rd-order-status" role="status">
-       {catalog?'Заявка принята. Команда Room Design свяжется с вами.':!sent.preview&&'Заявка отправлена. Свяжемся с вами по указанному телефону.'}
-       {sent.preview&&<span>{catalog?' ':''}Тестовая заявка сохранена в превью. Получатель — {CABINET_ORDER_RECIPIENT}.</span>}
+       {catalog?t('Заявка принята. Команда Room Design свяжется с вами.'):!sent.preview&&t('Заявка отправлена. Свяжемся с вами по указанному телефону.')}
+       {sent.preview&&<span>{catalog?' ':''}{t("Тестовая заявка сохранена в превью. Получатель — ")}{CABINET_ORDER_RECIPIENT}.</span>}
       </p>}
      </form>
-     {mode==='ai'&&<section className="rd-order-assistant"><h2>Оформление с помощью AI</h2><p className="rd-order-subtitle">Помощник скоро появится.</p>
-      <button type="button" className="rd-order-button" onClick={()=>setMode('manual')}>Оформить самостоятельно</button>
+     {mode==='ai'&&<section className="rd-order-assistant"><h2>{t("Оформление с помощью AI")}</h2><p className="rd-order-subtitle">{t("Помощник скоро появится.")}</p>
+      <button type="button" className="rd-order-button" onClick={()=>setMode('manual')}>{t("Оформить самостоятельно")}</button>
      </section>}
     </section>
-    <aside className="rd-order-product" aria-label="Выбранный товар">
-     {(catalog?.image||photoUrl)&&<img src={catalog?.image||photoUrl} alt={product.name}/>}
+    <aside className="rd-order-product" aria-label={t("Выбранный товар")}>
+     {(catalog?.image||photoUrl)&&<img src={catalog?.image||photoUrl} alt={t(product.name)}/>}
      <div className="rd-order-product-body">
-      <p>Товар</p><h2>{product.name}</h2>
-      <dl>{[
+      <p>{t("Товар")}</p><h2>{t(product.name)}</h2>
+      <dl>{([
        ['Бренд',product.brand],[product.articleLabel||'Артикул',product.article],['Ш × Г × В',product.dimensions],
        ['Отделка',product.finish],['Конструкция',product.construction],['Стоимость',product.price],
-      ].map(([label,value])=>value?<React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>:null)}</dl>
+      ] as const).map(([label,value])=>value?<React.Fragment key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></React.Fragment>:null)}</dl>
      </div>
     </aside>
    </div>

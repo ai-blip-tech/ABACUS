@@ -58,6 +58,10 @@
   pointer-events: none;
 }
 
+.rd-calia-loading--details {
+  inset: auto 0 104px;
+}
+
 @media (max-width: 600px) {
   .rd-calia-editor .rd-cabinet-view-tools p {
     display: none;

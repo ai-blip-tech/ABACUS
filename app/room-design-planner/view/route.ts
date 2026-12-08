@@ -1,17 +1,51 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {caliaConfiguratorEnabled} from '@/lib/calia-configurator';
+import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
+import type {ProposalFactoryProfile} from '@/lib/proposal-brand';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
-  if (query.get('calia') === '1' && !caliaConfiguratorEnabled(request.headers.get('host'))) return new Response(null, {status:404});
-  const filename = query.get('proposal') === '1' && query.get('cabinet') === 'dresser'
-    ? 'cabinet-proposal.html' : 'planning-bridge.html';
+  const cabinet = query.get('cabinet');
+  const calia = query.get('calia') === '1';
+  const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
+  const filename = proposal ? 'cabinet-proposal.html'
+    : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
+  const caliaProposal = filename === 'cabinet-proposal.html' && query.get('template') === 'room-design';
+  if ((calia || caliaProposal) && !caliaConfiguratorEnabled(request.headers.get('host'))) {
+    return new Response(null, {status:404});
+  }
   try {
     const file = await readFile(join(process.cwd(), '.next', 'static', 'room-design-planner', filename));
-    return new Response(new Uint8Array(file), {headers: {
+    let content: string | Uint8Array<ArrayBuffer> = new Uint8Array(file);
+    const progressiveCalia = process.env.ROOM_DESIGN_CALIA_PROGRESSIVE_3D === '1'
+      || (process.env.NODE_ENV !== 'production' && process.env.ROOM_DESIGN_CALIA_3D_PREVIEW === '1');
+    if (filename === 'calia-configurator.html' && progressiveCalia) {
+      const model = query.get('model');
+      const previewUrl = model && query.get('type') !== 'armchair' && caliaFirstPreviewGeometryUrl(model);
+      content = file.toString('utf8').replace('<html ', '<html data-calia-preview3d="1" ');
+      if (previewUrl) {
+        const draftKey = JSON.stringify('roomdesign:calia:sofa:' + model).replaceAll('<', '\\u003c');
+        const url = JSON.stringify(previewUrl);
+        // A saved sofa may use another width. The component requests that asset when restoring the draft.
+        content = content.replace('</head>', `<script>try{if(!localStorage.getItem(${draftKey})){const hint=document.createElement('link');hint.rel='preload';hint.as='fetch';hint.crossOrigin='anonymous';hint.fetchPriority='high';hint.href=${url};document.head.append(hint)}}catch{}</script></head>`);
+      }
+    }
+    if (caliaProposal) {
+      const {caliaItaliaLogoSrc,caliaItaliaProfile} = await import('@/lib/calia-italia-profile');
+      const factory:ProposalFactoryProfile = {
+        name:caliaItaliaProfile.displayName??'Calia Italia',
+        logo:caliaItaliaLogoSrc,
+        origin:caliaItaliaProfile.origin,
+        intro:caliaItaliaProfile.intro,
+        hero:caliaItaliaProfile.hero,
+      };
+      const profile=JSON.stringify(factory).replaceAll('<','\\u003c');
+      content = file.toString('utf8').replace('</body>',()=>`<script type="application/json" id="proposal-factory-profile">${profile}</script></body>`);
+    }
+    return new Response(content, {headers: {
       'Content-Type':'text/html; charset=utf-8',
       'Cache-Control':'no-store',
       'Content-Security-Policy':"frame-ancestors 'self'",

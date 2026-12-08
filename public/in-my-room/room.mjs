@@ -2,6 +2,12 @@
 import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
 import { configuratorReturnUrl, norrConfiguratorOrigin, roomDesignOrigin, roomReadyMessage, roomTransferMessage } from "./handoff.mjs";
 
+import { furnitureLanguages, readFurnitureLanguage, rememberFurnitureLanguage } from "./furniture-locale.mjs";
+import { translateFurnitureText } from "./furniture-text.mjs";
+import { italianRoomCopy } from "./room-it.mjs";
+import { russianRoomCopy } from "./room-ru.mjs";
+import { mountFurnitureLanguagePicker } from "./language-picker.mjs";
+
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const [roomId, transferId] = location.hash.slice(1).split("/");
@@ -15,11 +21,69 @@ const generate = $("#generateRoom");
 const temperature = $("#roomLightTemperature");
 const historyList = $("#renderHistoryList");
 const defaultLighting = { timeOfDay: "day", cctK: 3500 };
-let reference, room, point, action, busy = false, uploading = false, version = 0, toastTimer;
+let reference, returnUrl, room, point, action, busy = false, uploading = false, version = 0, toastTimer;
+
+let language = readFurnitureLanguage();
+let lightboxEntry;
+const dynamicCopy = new Map();
+const roomTranslations = { ru: russianRoomCopy, en: {}, it: italianRoomCopy };
+function roomCopy(value) {
+  const copy = roomTranslations[language];
+  return Object.hasOwn(copy, value) ? copy[value] : translateFurnitureText(value, language);
+}
+const staticCopy = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+  const original = node.nodeValue;
+  const key = original.trim();
+  if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key)) {
+    staticCopy.push(() => { node.nodeValue = original.replace(key, roomCopy(key)); });
+  }
+}
+for (const attribute of ["aria-label", "alt", "data-label"]) {
+  for (const node of $$(`[${attribute}]`)) {
+    const key = node.getAttribute(attribute);
+    if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key)) {
+      staticCopy.push(() => node.setAttribute(attribute, roomCopy(key)));
+    }
+  }
+}
+
+function setCopy(selector, value) {
+  dynamicCopy.set(selector, value);
+  updateCopy(selector, value);
+}
+
+function renderLabel(label) {
+  const translated = roomCopy(label);
+  return translated === label ? label.split(" · ").map(roomCopy).join(" · ") : translated;
+}
+
+function updateCopy(selector, value) {
+  $(selector).textContent = selector === "#roomPointStatus" ? renderLabel(value) : roomCopy(value);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  languagePicker.setLanguage(language);
+  staticCopy.forEach(update => update());
+  dynamicCopy.forEach((value, selector) => updateCopy(selector, value));
+  if (!room) return;
+  syncProductCopy();
+  syncLighting();
+  for (const option of $("#roomOrderTarget").options) {
+    const name = option.value === "existing"
+      ? "Existing room furniture (not in this order)"
+      : room.items[Number(option.value)]?.name;
+    if (name) option.textContent = roomCopy(name);
+  }
+  if (lightboxEntry) $("#renderLightboxTitle").textContent = renderLabel(lightboxEntry.label);
+  renderHistory();
+}
 
 function toast(message) {
   const node = $("#toast");
-  node.textContent = message;
+  setCopy("#toast", message);
   node.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => node.classList.remove("show"), 3000);
@@ -100,9 +164,9 @@ function markedRoomImage(sourceImage, position) {
 }
 
 function setStatus(message, title, instruction) {
-  $("#roomPointStatus").textContent = message;
-  if (title) $("#roomWorkspaceTitle").textContent = title;
-  if (instruction) $("#roomCanvasInstruction").textContent = instruction;
+  setCopy("#roomPointStatus", message);
+  if (title) setCopy("#roomWorkspaceTitle", title);
+  if (instruction) setCopy("#roomCanvasInstruction", instruction);
 }
 
 function updateAvailability() {
@@ -114,8 +178,8 @@ function updateAvailability() {
 
 function syncLighting() {
   temperature.value = room.lighting.cctK;
-  temperature.setAttribute("aria-valuetext", `${room.lighting.cctK} Kelvin`);
-  $("#roomLightTemperatureValue").value = `${room.lighting.cctK} K`;
+  temperature.setAttribute("aria-valuetext", `${room.lighting.cctK} ${roomCopy("Kelvin")}`);
+  $("#roomLightTemperatureValue").value = `${room.lighting.cctK} ${roomCopy("K")}`;
   $$("[data-room-time]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.roomTime === room.lighting.timeOfDay)));
 }
 
@@ -151,7 +215,7 @@ function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
   background.hidden = false;
   $("#roomEmptyState").hidden = true;
   $("#roomWorkspace").hidden = false;
-  $("#roomUploadLabel").textContent = uploadLabel;
+  setCopy("#roomUploadLabel", uploadLabel);
   clearPoint();
 }
 
@@ -176,8 +240,8 @@ function chooseAction(nextAction) {
   action = nextAction;
   const replace = action === "replace";
   const target = $("#roomOrderTarget");
-  target.replaceChildren(new Option("Existing room furniture (not in this order)", "existing"));
-  room.items.forEach((item, index) => target.add(new Option(item.name, String(index))));
+  target.replaceChildren(new Option(roomCopy("Existing room furniture (not in this order)"), "existing"));
+  room.items.forEach((item, index) => target.add(new Option(roomCopy(item.name), String(index))));
   const matchingIndex = room.items.findLastIndex(item => item.name === reference.name);
   if (room.items.length) target.value = String(matchingIndex < 0 ? room.items.length - 1 : matchingIndex);
   $("#roomOrderTargetRow").hidden = !replace || room.items.length < 2;
@@ -191,11 +255,15 @@ function chooseAction(nextAction) {
 function showOverlay(overlay, visible) {
   overlay.hidden = !visible;
   overlay.setAttribute("aria-hidden", String(!visible));
-  if (visible) overlay.querySelector("[aria-label='Close']")?.focus();
+  if (visible) overlay.querySelector(".render-lightbox-bar button, .plan-catalog-head button")?.focus();
 }
 
 function renderHistory() {
-  $("#renderHistoryCount").textContent = `${room.history.length} render${room.history.length === 1 ? "" : "s"}`;
+  const count = room.history.length;
+  const plural = new Intl.PluralRules(language).select(count);
+  const unit = language === "ru" ? { one: "рендер", few: "рендера", many: "рендеров", other: "рендера" }[plural]
+    : language === "en" && plural !== "one" ? "renders" : "render";
+  $("#renderHistoryCount").textContent = `${count} ${unit}`;
   $("#renderHistoryEmpty").hidden = room.history.length > 0;
   historyList.replaceChildren(...room.history.map(entry => {
     const template = document.createElement("template");
@@ -203,7 +271,7 @@ function renderHistory() {
       <button class="render-history-thumb" type="button"><img></button>
       <div class="render-history-card-foot">
         <time></time>
-        <span class="render-history-actions"><button class="edit-render" type="button">Edit</button><a class="download-render" download>Download</a><a class="order-render" target="_blank" rel="noopener">To Order</a></span>
+        <span class="render-history-actions"><button class="edit-render" type="button">${roomCopy("Edit")}</button><a class="download-render" download>${roomCopy("Download")}</a><a class="order-render" target="_blank" rel="noopener">${roomCopy("To Order")}</a></span>
       </div>
     </article>`;
     const card = template.content.firstElementChild;
@@ -213,16 +281,18 @@ function renderHistory() {
     const download = card.querySelector(".download-render");
     const filename = `room-design-${entry.id}.${entry.source.startsWith("data:image/png") ? "png" : "webp"}`;
     image.src = entry.source;
-    image.alt = entry.label;
+    const label = renderLabel(entry.label);
+    image.alt = label;
     time.dateTime = entry.created;
-    time.textContent = new Date(entry.created).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    time.textContent = new Date(entry.created).toLocaleString(furnitureLanguages[language].locale, { dateStyle: "medium", timeStyle: "short" });
     download.href = entry.source;
     download.download = filename;
-    card.querySelector(".order-render").href = `/in-my-room/order?room=${roomId}&transfer=${transferId}&render=${entry.id}`;
+    card.querySelector(".order-render").href = `/in-my-room/order?room=${roomId}&transfer=${transferId}&render=${entry.id}&lang=${language}`;
     card.querySelector(".order-render").hidden = entry.items.length === 0;
-    thumbnail.setAttribute("aria-label", `Open ${entry.label} full screen`);
+    thumbnail.setAttribute("aria-label", roomCopy("Open {render} full screen").replace("{render}", label));
     thumbnail.onclick = () => {
-      $("#renderLightboxTitle").textContent = entry.label;
+      lightboxEntry = entry;
+      $("#renderLightboxTitle").textContent = label;
       $("#renderLightboxImage").src = entry.source;
       $("#renderLightboxDownload").href = entry.source;
       $("#renderLightboxDownload").download = filename;
@@ -265,7 +335,7 @@ async function renderRoom() {
   updateAvailability();
   $("#signIn").hidden = true;
   $("#roomProcessing").classList.add("show");
-  $("#roomProcessingTitle").textContent = lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…";
+  setCopy("#roomProcessingTitle", lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…");
   try {
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
@@ -308,7 +378,7 @@ async function renderRoom() {
     room.appliedLighting = lighting;
     setPhoto(source, false, items);
     const resultLabel = $("#roomResultLabel");
-    resultLabel.textContent = lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added";
+    setCopy("#roomResultLabel", lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added");
     resultLabel.classList.add("show");
     setStatus(label, "AI render ready", "Click the image to set another point");
     await save();
@@ -360,6 +430,25 @@ async function receiveSelection() {
   return transfer;
 }
 
+function syncProductCopy() {
+  returnUrl.searchParams.set("inMyRoom", roomId);
+  returnUrl.searchParams.set("lang", language);
+  $("#backToConfigurator").href = $("#editConfiguration").href = returnUrl.href;
+
+  const name = reference.name.split(" · ")[0].replace(/^(Диван|Кресло|Стол|Столик|Sofa|Armchair|Table)\s+/i, "");
+  const size = [reference.size.width, reference.size.depth, reference.size.height].join(" × ") + " " + roomCopy("mm");
+  $$("[data-product-copy]").forEach(node => { node.textContent = roomCopy(node.dataset.productCopy).replace("{product}", name); });
+  $$("[data-product-label]").forEach(node => node.setAttribute("aria-label", roomCopy(node.dataset.productLabel).replace("{product}", name)));
+  $("#roomTitle").classList.toggle("long-product-name", name.length > 12);
+  $("#changeRoomConfiguration strong").textContent = name;
+  $("#roomProductSummary").textContent = size;
+  $("#roomFabricSummary").textContent = roomCopy(reference.description || reference.name.split(" · ").at(-1));
+  $("#roomPrompt").placeholder = roomCopy($("#roomPrompt").dataset.productPlaceholder).replace("{product}", name);
+  $("#roomProductImage").alt = name;
+  $("#roomCatalogLabel").textContent = roomCopy(reference.name);
+  $("#roomCatalogDimensions").textContent = size;
+}
+
 async function initialize() {
   if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
   const transfer = await receiveSelection();
@@ -369,24 +458,10 @@ async function initialize() {
     source: demoRoom, isDemo: true, items: [], history: [], lighting: { ...defaultLighting },
     appliedLighting: { ...defaultLighting }, prompt: "", uploadLabel: "Upload your own room",
   };
-  const back = configuratorReturnUrl(transfer.configurator);
-  back.searchParams.set("inMyRoom", roomId);
-  $("#backToConfigurator").href = $("#editConfiguration").href = back.href;
-
-  const name = reference.name.split(" · ")[0].replace(/^(Диван|Кресло|Стол|Столик)\s+/i, "");
-  const size = [reference.size.width, reference.size.depth, reference.size.height].join(" × ") + " mm";
-  $$("[data-product-copy]").forEach(node => { node.textContent = node.dataset.productCopy.replace("{product}", name); });
-  $$("[data-product-label]").forEach(node => node.setAttribute("aria-label", node.dataset.productLabel.replace("{product}", name)));
-  $("#roomTitle").classList.toggle("long-product-name", name.length > 12);
-  $("#changeRoomConfiguration strong").textContent = name;
-  $("#roomProductSummary").textContent = size;
-  $("#roomFabricSummary").textContent = reference.description || reference.name.split(" · ").at(-1);
-  $("#roomPrompt").placeholder = $("#roomPrompt").dataset.productPlaceholder.replace("{product}", name);
+  returnUrl = configuratorReturnUrl(transfer.configurator);
   const productUrl = URL.createObjectURL(reference.image);
   $("#roomProductImage").src = $("#roomCatalogImage").src = productUrl;
-  $("#roomProductImage").alt = name;
-  $("#roomCatalogLabel").textContent = reference.name;
-  $("#roomCatalogDimensions").textContent = size;
+  syncProductCopy();
   roomPrompt.value = room.prompt;
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
   syncLighting();
@@ -452,4 +527,14 @@ document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   for (const overlay of [$("#roomCatalog"), $("#renderLightbox")]) if (!overlay.hidden) showOverlay(overlay, false);
 });
-initialize().catch(error => { $("#roomLoadingStatus").textContent = error.message; });
+const languagePicker = mountFurnitureLanguagePicker($("#roomLanguage"), language, next => {
+  if (next === language) return;
+  language = next;
+  rememberFurnitureLanguage(language);
+  const url = new URL(location.href);
+  url.searchParams.set("lang", language);
+  history.replaceState(history.state, "", url);
+  applyLanguage();
+});
+applyLanguage();
+initialize().catch(error => { setCopy("#roomLoadingStatus", error.message); });

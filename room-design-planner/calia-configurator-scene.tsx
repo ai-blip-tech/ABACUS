@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type RefObject} from 'react';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {ContactShadows,Environment,Html,Lightformer,OrbitControls} from '@react-three/drei';
@@ -7,6 +8,7 @@ import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {prepareCaliaGeometry} from '../public/calia-configurator/calia-model-preparation.mjs';
 import {applyCaliaUpholstery} from '../public/calia-configurator/calia-upholstery.mjs';
 import {prepareContinuousSwatch} from '../public/calia-configurator/calia-texture.mjs';
+import {caliaPreviewGeometryUrl} from '../lib/calia-preview-geometry.mjs';
 import {CALIA_VARIANTS} from '../public/calia-configurator/calia-assets.mjs';
 import type {CaliaFactoryPart} from '../lib/calia-armchairs';
 import {CabinetDimensions} from './cabinet-dimensions';
@@ -37,7 +39,7 @@ export type CaliaChairAsset={file:string;depth:number;height:number;cameraDepth:
 };
 export type CaliaShape=keyof typeof CALIA_VARIANTS;
 export type CaliaFabric={id:string;label:string;code:string;file:string;kind?:string;collection?:string;category?:string;standard?:boolean};
-const buffers=new Map<string,Promise<ArrayBuffer>>();
+const buffers=new Map<string,{request:Promise<ArrayBuffer>;signal?:AbortSignal;ready?:true}>();
 const textures=new Map<string,Promise<THREE.Texture>>();
 const photoMounted=()=>{};
 
@@ -59,17 +61,31 @@ function pointedSeat(event:ThreeEvent<PointerEvent|MouseEvent>):SeatSide|null{
  return event.intersections[0]?.object.userData.caliaSeatSide??null;
 }
 
-function modelBuffer(file:string){
+function modelBuffer(file:string,signal?:AbortSignal){
  const cached=buffers.get(file);
- if(cached){buffers.delete(file);buffers.set(file,cached);return cached;}
+ if(cached&&!cached.signal?.aborted){buffers.delete(file);buffers.set(file,cached);return cached.request;}
  const path=file.includes('/')?'/calia-configurator/assets/'+file:caliaAssetPath+file;
- const pending=fetch(path).then(response=>{
+ const request=fetch(path,signal?{signal,priority:'low'}:undefined).then(response=>{
   if(!response.ok)throw Error('Файл 3D-модели недоступен.');
   return response.arrayBuffer();
- }).catch(error=>{if(buffers.get(file)===pending)buffers.delete(file);throw error;});
- buffers.set(file,pending);
+ }).then(bytes=>{
+  if(buffers.get(file)?.request===request)buffers.set(file,{request,ready:true});
+  return bytes;
+ }).catch(error=>{if(buffers.get(file)?.request===request)buffers.delete(file);throw error;});
+ buffers.set(file,{request,signal});
  if(buffers.size>12)buffers.delete(buffers.keys().next().value!);
- return pending;
+ return request;
+}
+
+function disposeCaliaModel(root:THREE.Group|undefined){
+ const materials=new Set<THREE.Material>();
+ root?.traverse(node=>{
+  if(node instanceof THREE.Mesh){
+   node.geometry.dispose();
+   for(const material of [node.material].flat())materials.add(material);
+  }
+ });
+ materials.forEach(material=>material.dispose());
 }
 
 function fabricTexture(fabric:CaliaFabric){
@@ -92,16 +108,18 @@ function fabricTexture(fabric:CaliaFabric){
  return loading;
 }
 
-function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair,onChairToggle,onReclinerToggle,animatedReclinerOpen,swivelAngle,onReady,onError,
+function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair,onChairToggle,onReclinerToggle,animatedReclinerOpen,swivelAngle,onReady,onError,onPreviewReady,onReclinerSettled,
  assembly,modularParts,moduleFabrics,controls,onMoving}:{
  shape:CaliaShape;width:number;mirrored:boolean;fabric:CaliaFabric;baseFinish?:CaliaBaseFinish;
  chair?:CaliaChairAsset;onChairToggle?:()=>void;animatedReclinerOpen:boolean;swivelAngle?:number;
  onReclinerToggle?:(side:TaylorSeatSide)=>void;
- seatMotion?:TaylorSeatMotion;onReady:(ready:boolean)=>void;onError:(message:string)=>void;
+ seatMotion?:TaylorSeatMotion;onReady:(ready:boolean)=>void;onError:(message:string)=>void;onPreviewReady?:(ready:boolean)=>void;
  assembly?:CaliaModularSofaInteraction;modularParts?:readonly CaliaFactoryPart[];moduleFabrics?:readonly CaliaFabric[];
- controls:CaliaOrbitRef;onMoving:(moving:boolean)=>void;
+ controls:CaliaOrbitRef;onMoving:(moving:boolean)=>void;onReclinerSettled?:()=>void;
 }){
  const [object,setObject]=useState<THREE.Group|null>(null);
+ const [preview,setPreview]=useState<THREE.Group|null>(null);
+ const [finishedObject,setFinishedObject]=useState<THREE.Group>();
  const [modularFinish,setModularFinish]=useState<{object:THREE.Group;materials:THREE.MeshStandardMaterial[];fabrics:readonly CaliaFabric[]}>();
  const latestModularSofaFinish=useRef(modularFinish);
  const latestModularSofaFabrics=useRef(moduleFabrics);
@@ -174,13 +192,24 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
   }
   let active=true;
   let prepared:THREE.Group|undefined;
-  onError('');
-  setObject(null);
-  baseMaterial.current=null;
-  onReady(false);
+  let previewGeometry:THREE.Group|undefined;
+  let frame=0;
+  const controller=new AbortController();
   const parts=modularParts??chair?.parts;
   const files=parts?.map(part=>part.file)??[chair?.file??CALIA_VARIANTS[shape].file];
-  Promise.all(files.map(modelBuffer)).then(loaded=>{
+  const pilotUrl=!parts&&chair&&document.documentElement.dataset.caliaPreview3d==='1'&&caliaPreviewGeometryUrl(files[0]);
+  const previewUrl=buffers.get(files[0])?.ready?undefined:pilotUrl;
+  onError('');
+  onPreviewReady?.(false);
+  setObject(null);
+  setPreview(null);
+  setFinishedObject(undefined);
+  baseMaterial.current=null;
+  onReady(false);
+  if(pilotUrl)canvas.dataset.caliaModelStage='loading';
+
+  async function loadDetails(){
+   const loaded=await Promise.all(files.map(file=>modelBuffer(file,pilotUrl?controller.signal:undefined)));
    if(!active)return;
    const loader={...THREE,TDSLoader,mergeVertices};
    if(parts){
@@ -231,9 +260,42 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
    }
    if(swivels)swivelPivot.current=prepareCaliaChairSwivel(prepared);
    setObject(prepared);
-  }).catch(()=>{if(active)onError('Не удалось загрузить 3D-модель.');});
+  }
+  function startDetails(){
+   void loadDetails().catch(()=>{if(active)onError('Не удалось загрузить 3D-модель.');});
+  }
+  if(previewUrl){
+   const bytes=fetch(previewUrl,{signal:controller.signal}).then(response=>{
+    if(!response.ok)throw Error('Не удалось загрузить предпросмотр 3D-модели.');
+    return response.arrayBuffer();
+   });
+   void Promise.all([bytes,import('./calia-preview-geometry')]).then(([data,{parseCaliaPreviewGeometry}])=>parseCaliaPreviewGeometry(data)).then(group=>{
+    if(!active){disposeCaliaModel(group);return;}
+    previewGeometry=group;
+    if(mirrored)group.scale.x=-1;
+    let drawn=false;
+    group.traverse(node=>{
+     if(!(node instanceof THREE.Mesh))return;
+     node.onAfterRender=renderer=>{
+      if(drawn||renderer.getRenderTarget())return;
+      drawn=true;
+      frame=requestAnimationFrame(()=>{
+       if(!active)return;
+       canvas.dataset.caliaModelStage='preview';
+       onPreviewReady?.(true);
+       startDetails();
+      });
+     };
+    });
+    setPreview(group);
+   }).catch(()=>{if(active)startDetails();});
+  }else startDetails();
   return ()=>{
    active=false;
+   controller.abort();
+   cancelAnimationFrame(frame);
+   delete canvas.dataset.caliaModelStage;
+   disposeCaliaModel(previewGeometry);
    interactiveSeats.current=[];
    factoryBackrests.current=[];
    skylineControls.current=[];
@@ -245,17 +307,9 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
    chairUpholstery.current=null;
    reclinerUpholstery.current=undefined;
    canvas.style.cursor='';
-   const materials=new Set<THREE.Material>();
-   prepared?.traverse(node=>{
-    if(node instanceof THREE.Mesh){
-     node.geometry.dispose();
-     const slots=Array.isArray(node.material)?node.material:[node.material];
-     slots.forEach(material=>materials.add(material));
-    }
-   });
-   materials.forEach(material=>material.dispose());
+   disposeCaliaModel(prepared);
   };
- },[shape,width,mirrored,motionKind,openDepth,chair,modularParts,backrest,headrestConfiguration,swivels,independentRecliners,canvas,onReady,onError]);
+ },[shape,width,mirrored,motionKind,openDepth,chair,modularParts,backrest,headrestConfiguration,swivels,independentRecliners,canvas,onReady,onError,onPreviewReady]);
 
  useEffect(()=>{
   if(!object)return;
@@ -297,11 +351,13 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
    baseMaterial.current=base;
    const wood=woodMap.current;
    if(finish&&wood&&wood.url===finish.woodTexture)applyCaliaBaseFinish(base,finish,wood.texture);
+   setFinishedObject(object);
+   if(canvas.dataset.caliaModelStage)canvas.dataset.caliaModelStage='full';
    onReady(true);
    invalidate();
   }).catch(()=>{if(active)onError('Не удалось загрузить обивку.');});
   return()=>{active=false;};
- },[object,fabric,fabricsKey,chair?.poseLabel,modular,independentRecliners,onReady,onError,invalidate]);
+ },[object,fabric,fabricsKey,chair?.poseLabel,modular,independentRecliners,onReady,onError,invalidate,canvas]);
 
  useLayoutEffect(()=>{
   if(!baseFinish)return;
@@ -330,6 +386,7 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
    reclinerProgress.current=reducedMotion.current.matches?reclinerTarget:reclinerProgress.current+
     THREE.MathUtils.clamp(reclinerTarget-reclinerProgress.current,-delta/1.05,delta/1.05);
    romeoRecliner.current.move(THREE.MathUtils.smoothstep(reclinerProgress.current,0,1));
+   if(reclinerProgress.current===reclinerTarget)onReclinerSettled?.();
   }
   for(const rest of factoryBackrests.current){
    const target=raisedHeadrests.current.has(rest.id)?1:0;
@@ -380,13 +437,14 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
   }
  });
 
+ if(preview&&(!object||finishedObject!==object))return <primitive object={preview}/>;
  if(!object)return null;
  if(assembly){
-  if(object.children.length!==assembly.layout.modules.length||modularFinish?.object!==object)return null;
+  if(object.children.length!==assembly.layout.modules.length)return null;
   return <>
    <primitive object={object}/>
-   <CaliaModularSofaDrag object={object} materials={modularFinish.materials} interaction={assembly}
-    controls={controls} seatGlow={seatGlow} onMoving={onMoving}/>
+   {modularFinish?.object===object&&<CaliaModularSofaDrag object={object} materials={modularFinish.materials} interaction={assembly}
+    controls={controls} seatGlow={seatGlow} onMoving={onMoving}/>}
   </>;
  }
  const movablePartOnly=!!chair?.animatedRecliner||(chair?.parts?.some(part=>part.moves)??false);
@@ -452,6 +510,7 @@ function CaliaCamera({dimensions,mobile,controls,center,geometryKey,assemblyLabe
  center?:ModularSofaLayout['center'];geometryKey:string;assemblyLabel?:string;
 }){
  const {camera,size,gl}=useThree();
+ const {t}=useFurnitureLanguage();
  const [width,height,depth]=dimensions;
  const setOrbit=useCallback((instance:CaliaOrbitRef['current'])=>{controls.current=instance;},[controls]);
  const frameKey=[geometryKey,size.width,size.height,mobile].join(':');
@@ -461,12 +520,12 @@ function CaliaCamera({dimensions,mobile,controls,center,geometryKey,assemblyLabe
   if(!editable)return;
   const canvas=gl.domElement;
   canvas.tabIndex=0;
-  canvas.setAttribute('aria-label',`3D-сборка ${assemblyLabel}`);
+  canvas.setAttribute('aria-label',t(`3D-сборка ${assemblyLabel}`));
   return()=>{
    canvas.removeAttribute('tabindex');
    canvas.removeAttribute('aria-label');
   };
- },[editable,gl,assemblyLabel]);
+ },[editable,gl,assemblyLabel,t]);
  useLayoutEffect(()=>{
   if(!(camera instanceof THREE.PerspectiveCamera))return;
   const vertical=camera.fov*Math.PI/180;
@@ -500,20 +559,34 @@ function CaliaCamera({dimensions,mobile,controls,center,geometryKey,assemblyLabe
  return <OrbitControls ref={setOrbit} target={center?undefined:[0,height*.45,0]} minDistance={.55} maxDistance={12} enablePan={!!center} maxPolarAngle={Math.PI*.52}/>;
 }
 
-export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,chair,onChairToggle,onReclinerToggle,swivelAngle,measurements,capture,onReady,onError,
+export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,chair,onChairToggle,onReclinerToggle,swivelAngle,measurements,capture,onReady,onError,onPreviewReady,
  assembly,moduleFabrics,onModuleUpholstery,onModuleRemove}:{
  shape:CaliaShape;width:number;mirrored:boolean;fabric:CaliaFabric;baseFinish?:CaliaBaseFinish;measurements:boolean;
  chair?:CaliaChairAsset;onChairToggle?:()=>void;swivelAngle?:number;
  onReclinerToggle?:(side:TaylorSeatSide)=>void;
- seatMotion?:TaylorSeatMotion;capture:RefObject<CaptureCabinet|null>;onReady:(ready:boolean)=>void;onError:(message:string)=>void;
+ seatMotion?:TaylorSeatMotion;capture:RefObject<CaptureCabinet|null>;onReady:(ready:boolean)=>void;onError:(message:string)=>void;onPreviewReady?:(ready:boolean)=>void;
  assembly?:CaliaModularSofaInteraction;
  moduleFabrics?:readonly CaliaFabric[];
  onModuleUpholstery?:(id:string)=>void;
  onModuleRemove?:(id:string)=>void;
 }){
+ const {t}=useFurnitureLanguage();
  const controls=useRef<CaliaOrbitRef['current']>(null);
  const [moving,setMoving]=useState(false);
  const variant=chair??CALIA_VARIANTS[shape];
+ const pilotPreview=chair&&!chair.parts&&document.documentElement.dataset.caliaPreview3d==='1'&&caliaPreviewGeometryUrl(chair.file);
+ const [firstFrameDrawn,setFirstFrameDrawn]=useState(false);
+ const [shadowRevision,setShadowRevision]=useState(0);
+ const refreshReclinerShadow=useCallback(()=>setShadowRevision(revision=>revision+1),[]);
+ const showDetailedLighting=!pilotPreview||firstFrameDrawn;
+ const markPreview=useCallback((ready:boolean)=>{
+  if(ready)setFirstFrameDrawn(true);
+  onPreviewReady?.(ready);
+ },[onPreviewReady]);
+ const markFinished=useCallback((ready:boolean)=>{
+  if(ready)setFirstFrameDrawn(true);
+  onReady(ready);
+ },[onReady]);
  const configuration=chair?.adjustableBackrest?.configuration;
  const [localRecliner,setLocalRecliner]=useState<{configuration:string;open:boolean}|null>(null);
  const animatedReclinerOpen=!!chair?.animatedRecliner&&localRecliner?.configuration===configuration&&!!localRecliner?.open;
@@ -531,11 +604,11 @@ export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,ch
  const selectedIndex=assembly?.layout.modules.findIndex(module=>module.id===assembly.selected)??-1;
  const selected=assembly?.layout.modules[selectedIndex];
  const selectionPart=assembly?.layout.parts[selectedIndex];
- return <Canvas camera={{fov:35,position:[2,1.5,3]}} dpr={[1,1.5]} fallback={<p>Для просмотра 3D требуется WebGL.</p>}
+ return <Canvas camera={{fov:35,position:[2,1.5,3]}} dpr={[1,1.5]} fallback={<p>{t("Для просмотра 3D требуется WebGL.")}</p>}
   className={chair?.poseLabel?'rd-calia-interactive-model':undefined}
   role={chair?.poseLabel?'group':undefined} tabIndex={chair?.poseLabel?0:undefined}
-  aria-label={onReclinerToggle?'3D-модель дивана. Enter переключает левый реклайнер, Shift+Enter — правый.':
-   chair?.poseLabel?`3D-модель ${chair.product==='диван'?'дивана':'кресла'}. Enter или пробел переключает положение (${chair.poseLabel}).`:undefined}
+  aria-label={onReclinerToggle?t('3D-модель дивана. Enter переключает левый реклайнер, Shift+Enter — правый.'):
+   chair?.poseLabel?t(`3D-модель ${chair.product==='диван'?'дивана':'кресла'}. Enter или пробел переключает положение (${chair.poseLabel}).`):undefined}
   onKeyDown={chair?.poseLabel?event=>{
    if(event.repeat||(event.key!=='Enter'&&event.key!==' '))return;
    event.preventDefault();
@@ -544,28 +617,28 @@ export function CaliaScene({shape,width,mirrored,fabric,baseFinish,seatMotion,ch
   }:undefined}>
   <ambientLight intensity={.95}/>
   <directionalLight position={[3,5,2]} intensity={1.5}/>
-  <Environment resolution={128}>
+  {showDetailedLighting&&<Environment resolution={128}>
    <Lightformer intensity={2} position={[0,3,1]} rotation={[Math.PI/2,0,0]} scale={[4,3,1]}/>
    <Lightformer intensity={1.4} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[4,3,1]}/>
-  </Environment>
+  </Environment>}
   <FurnitureModel shape={shape} width={assembly?0:width} mirrored={mirrored} fabric={fabric} baseFinish={baseFinish} seatMotion={seatMotion}
-   chair={assembly?undefined:chair} onChairToggle={toggleChair} onReclinerToggle={onReclinerToggle} animatedReclinerOpen={animatedReclinerOpen} swivelAngle={swivelAngle} onReady={onReady} onError={onError}
-   assembly={assembly} modularParts={modularParts} moduleFabrics={moduleFabrics} controls={controls} onMoving={setMoving}/>
+   chair={assembly?undefined:chair} onChairToggle={toggleChair} onReclinerToggle={onReclinerToggle} animatedReclinerOpen={animatedReclinerOpen} swivelAngle={swivelAngle} onReady={markFinished} onError={onError} onPreviewReady={markPreview}
+   onReclinerSettled={pilotPreview?refreshReclinerShadow:undefined} assembly={assembly} modularParts={modularParts} moduleFabrics={moduleFabrics} controls={controls} onMoving={setMoving}/>
   {!moving&&selected&&selectionPart&&onModuleUpholstery&&<Html center wrapperClass="rd-calia-modular-upholstery-overlay"
    position={[selectionPart.offset[0],selected.module.height/1000+.12,selectionPart.offset[1]]}
    calculatePosition={modularControlsPosition} zIndexRange={[15,10]}>
    <div className="rd-calia-modular-controls" data-calia-modular-controls onPointerDown={event=>event.stopPropagation()}>
     <button type="button" className="rd-calia-modular-upholstery" onClick={()=>onModuleUpholstery(selected.id)}>
-     {selected.fabricId?'Изменить обивку':'Добавить обивку'}
+     {selected.fabricId?t('Изменить обивку'):t('Добавить обивку')}
     </button>
     {onModuleRemove&&<button type="button" className="rd-calia-modular-remove"
-     aria-label="Удалить модуль" onClick={()=>onModuleRemove(selected.id)}>×</button>}
+     aria-label={t("Удалить модуль")} onClick={()=>onModuleRemove(selected.id)}>×</button>}
    </div>
   </Html>}
   {measurements&&<group name="cabinet-measurements"><CabinetDimensions dimensions={dimensions}/></group>}
   <CaliaCamera dimensions={dimensions} mobile={matchMedia('(max-width: 680px)').matches}
    controls={controls} center={assembly?.layout.center} geometryKey={moduleCodes??geometryKey} assemblyLabel={modularSofa?.label}/>
-  {!moving&&<ContactShadows key={`${geometryKey}:${width}:${mirrored}:${seatMotion?.kind}`} position={[0,-.004,0]} opacity={.23}
+  {showDetailedLighting&&!moving&&<ContactShadows key={`${geometryKey}:${width}:${mirrored}:${seatMotion?.kind}:${shadowRevision}`} position={[0,-.004,0]} opacity={.23}
    scale={assembly?Math.max(5,...dimensions):5} blur={2.4} far={.65} frames={1}/>}
   <CabinetPhoto capture={capture} onReady={photoMounted}/>
  </Canvas>;

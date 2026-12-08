@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import {useEffect,useRef,useState} from 'react';
 import {CALIA_PRODUCTS,CALIA_VARIANTS} from '../public/calia-configurator/calia-assets.mjs';
 import {caliaSofaArticle,caliaSofaConfigurations,caliaSofaGroups,taylorReclinerDepthMm,taylorSlideTravelMm,type CaliaSofaConfiguration,
@@ -17,7 +18,7 @@ import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CaliaBaseFinishPicker} from './calia-base-finish-picker';
 import {useCaliaQuote} from './use-calia-quote';
 import {CabinetSelect} from './cabinet-select';
-import {catalogSpecificationScope} from './cabinet-specification';
+import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {useFurnitureSpecification} from './use-furniture-specification';
@@ -69,6 +70,7 @@ export function CaliaConfigurator({initialType,initialModelId}:{initialType:Prod
 function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  initialType:ProductType;initialModelId:string;onSelectModel:(id:string)=>void;
 }){
+ const {t}=useFurnitureLanguage();
  const dialog=useRef<HTMLDialogElement>(null);
  const capture=useRef<CaptureCabinet|null>(null);
  const type=initialType;
@@ -117,7 +119,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  const quoteKey=!baseFinish?.onRequest?`${product}?${quoteQuery}`:'';
  const quoteSummary=baseFinish?.onRequest?`Фабрика уточнит доступность отделки и стоимость ${puella?'кресла':'дивана'}.`
   :'Цена выбранной комплектации уточняется.';
- const {display:price,pending,failed,priceLabel}=useCaliaQuote(quoteKey,quoteSummary);
+ const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents}=useCaliaQuote(quoteKey,quoteSummary);
  const size={width:width*10,depth:variant.depth*10,height:product==='elisir'?710:variant.height*10};
  const dimensions:[number,number,number]=[width/100,variant.height/100,variant.depth/100];
  const sizeLabel=`${size.width} × ${size.depth} × ${size.height} мм`;
@@ -144,7 +146,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  const title=`${type==='sofa'?'Диван':'Кресло'} ${family.label} · Calia Italia`;
  const fingerprint=JSON.stringify(['calia',draft.shape,width,draft.mirrored,draft.fabric,draft.removable,
   ...(sofaOption?[sofaOption.id]:[]),...(baseFinish&&baseFinish.id!==defaultBaseFinish?[baseFinish.id]:[])]);
- const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError);
+ const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError,'room-design');
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
 
  useEffect(()=>{
@@ -227,38 +229,38 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
   }catch(cause){setError(cause instanceof Error?cause.message:'Не удалось открыть форму заказа.');}
   finally{setOpening(false);}
  }
- async function prepareSpecification(){
+ async function prepareSpecification():Promise<CabinetSpecification>{
   const finishes=[{surface:'Обивка',material:finish}];
   if(baseFinish)finishes.push({surface:'Опора',material:baseFinish.label});
-  return {scope:catalogSpecificationScope,fingerprint,createdAt:Date.now(),name:title,size,price:priceLabel,
+  return {scope:catalogSpecificationScope,fingerprint,createdAt:Date.now(),name:title,factory:'calia-italia',size,price:rublePriceLabel,priceInCents,
    modules:[{article:article??family.label,type:configuration,size,finishes}],
    photos:await photograph()};
  }
 
 
  return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-calia-editor rd-table-editor"
-  aria-label="Конфигуратор мебели Calia Italia" onCancel={event=>event.preventDefault()}>
+  aria-label={t('Конфигуратор мебели Calia Italia')} onCancel={event=>event.preventDefault()}>
   <FurnitureConfiguratorHeader factory="calia-italia" productType={type} onProductTypeChange={changeProductType}
+   saveAction={<button type="button" disabled={!ready} onClick={save}>{t(saved?'Сохранено':'Сохранить')}</button>}
    inMyRoom={{ready,capture:async()=>({
     name:title,image:(await photograph()).view,
     size:activeSides.some(side=>extendedSeats[side])
      ?{...size,depth:slidingSofa?size.depth+taylorSlideTravelMm:taylorReclinerDepthMm}:size,
     description:[configuration,finish,baseFinish?.label].filter(Boolean).join(' · '),
    })}}>
-   <button type="button" onClick={()=>window.top?.location.assign('/catalog/brands/calia-italia')}>Назад в каталог</button>
-   <CabinetFavorites items={specification.items} rate={null} busy={specification.busy} onRemove={specification.remove}/>
-   <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
-   <button type="button" disabled={!ready} onClick={save}>{saved?'Сохранено':'Сохранить'}</button>
+   <button type="button" onClick={()=>window.top?.location.assign('/catalog/brands/calia-italia')}>{t('Назад в каталог')}</button>
+   <CabinetFavorites items={specification.items} rate={null} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
+   <FurnitureProposalButton ready={ready&&!pending&&!failed} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
-    <nav className="rd-cabinet-tabs" aria-label="Настройки Calia Italia">
-     {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>setPanel(id)}>{label}</button>)}
+    <nav className="rd-cabinet-tabs" aria-label={t('Настройки Calia Italia')}>
+     {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>setPanel(id)}>{t(label)}</button>)}
     </nav>
     <div className="rd-cabinet-panel rd-calia-panel">
-     {error&&<p role="alert">{error}</p>}
+     {error&&<p role="alert">{t(error)}</p>}
      {panel==='models'?<section>
-      <h3>{type==='sofa'?'Диваны':'Кресла'}</h3>
+      <h3>{t(type==='sofa'?'Диваны':'Кресла')}</h3>
       <CaliaModels type={type} selected={product} onSelect={id=>{
        if(id===product)return;
        if(id==='taylor'||id==='elisir')changeShape(CALIA_PRODUCTS[id].variants[0] as CaliaShape);
@@ -266,38 +268,38 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
       }}/>
      </section>:<section>
       <p className="rd-cabinet-model-code">{family.label}</p>
-      <h3>{panel==='shape'?'Комплектация':'Обивка'}</h3>
+      <h3>{t(panel==='shape'?'Комплектация':'Обивка')}</h3>
       {panel==='shape'?<>
        {sofaOption?<div className="rd-table-model-list">{groupOptions.map(group=><button type="button"
         key={group} aria-pressed={sofaOption.group===group} onClick={()=>selectSofaGroup(group)}>
-        {caliaSofaGroups[group]}
+        {t(caliaSofaGroups[group])}
        </button>)}</div>
        :<div className="rd-table-model-list">{family.variants.map(id=><button type="button" key={id}
         aria-pressed={draft.shape===id} onClick={()=>changeShape(id as CaliaShape)}>
-        {CALIA_VARIANTS[id as CaliaShape].label}
+        {t(CALIA_VARIANTS[id as CaliaShape].label)}
        </button>)}</div>}
        {baseFinish&&<CaliaBaseFinishPicker current={baseFinish} options={swivel?standardMetalFinishes:[...standardMetalFinishes,...specialMetalFinishes]}
         onSelect={id=>{if(id!==baseFinish.id)update({baseFinish:resolveCaliaMetalFinish(id,defaultBaseFinish,!swivel).id});}}/>}
        {sofaOption&&<div className={`rd-cabinet-finish-field rd-calia-field${sectional?' rd-calia-sectional-version':''}`}>
-        <span>Версия</span><CabinetSelect label="Версия" value={sectional?sofaOption.id:String(width)}
+        <span>{t('Версия')}</span><CabinetSelect label="Версия" value={sectional?sofaOption.id:String(width)}
          options={versions} onChange={selectSofaVersion}/>
        </div>}
        {sofaOption?.group==='recliner'&&sameWidth.length>1&&<div className="rd-cabinet-finish-field rd-calia-field">
-        <span>Реклайнер</span><CabinetSelect label="Реклайнер" value={sofaOption.id}
+        <span>{t('Реклайнер')}</span><CabinetSelect label="Реклайнер" value={sofaOption.id}
          options={sameWidth.map(option=>({value:option.id,label:option.mechanism??''}))}
          onChange={id=>{const option=sameWidth.find(candidate=>candidate.id===id);if(option)selectSofaOption(option);}}/>
        </div>}
        {interactiveKind&&<div className="rd-calia-seat-motion">
-        <p>{slidingSofa?'Нажмите на сиденье в 3D, чтобы выдвинуть или задвинуть его.'
-         :'Нажмите на сиденье в 3D, чтобы открыть или закрыть реклайнер.'}</p>
+        <p>{t(slidingSofa?'Нажмите на сиденье в 3D, чтобы выдвинуть или задвинуть его.'
+         :'Нажмите на сиденье в 3D, чтобы открыть или закрыть реклайнер.')}</p>
         <div className="rd-table-model-list" role="group"
-         aria-label={slidingSofa?'Управление функцией Motion':'Реклайнеры Taylor'}>
+         aria-label={t(slidingSofa?'Управление функцией Motion':'Реклайнеры Taylor')}>
          {activeSides.map(side=><button type="button" key={side} disabled={!ready}
-          aria-pressed={extendedSeats[side]} onClick={()=>toggleSeat(side)}>{seatNames[side]}</button>)}
+          aria-pressed={extendedSeats[side]} onClick={()=>toggleSeat(side)}>{t(seatNames[side])}</button>)}
         </div>
        </div>}
        {corner&&<div className="rd-cabinet-finish-field rd-calia-field">
-        <span>Сторона угла</span><CabinetSelect label="Сторона угла" value={draft.mirrored?'mirror':'original'}
+        <span>{t('Сторона угла')}</span><CabinetSelect label="Сторона угла" value={draft.mirrored?'mirror':'original'}
          options={[{value:'original',label:'Справа'},{value:'mirror',label:'Слева'}]}
          onChange={value=>{
           const mirrored=value==='mirror';
@@ -306,12 +308,12 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
           update({mirrored});
          }}/>
        </div>}
-       <p>{sizeLabel}</p>
-       {puella&&<p>Артикул {article}</p>}
-       <a className="rd-calia-link" href={productTechnical} target="_blank" rel="noreferrer">Технический паспорт ↗</a>
+       <p>{t(sizeLabel)}</p>
+       {puella&&<p>{t('Артикул')} {article}</p>}
+       <a className="rd-calia-link" href={productTechnical} target="_blank" rel="noreferrer">{t('Технический паспорт ↗')}</a>
       </>:<>
        {product!=='taylor'&&<div className="rd-cabinet-finish-field rd-calia-field">
-        <span>Чехол</span><CabinetSelect label="Чехол" value={draft.removable?'removable':'standard'}
+        <span>{t('Чехол')}</span><CabinetSelect label="Чехол" value={draft.removable?'removable':'standard'}
          options={[{value:'standard',label:'Стандартная обивка'},{value:'removable',label:'Съёмная обивка'}]}
          onChange={value=>{
           const removable=value==='removable';
@@ -330,14 +332,14 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
      onMeasure={()=>setShowDimensions(value=>!value)} selected={!!favorite}
      canFavorite={!!specification.items&&!specification.busy&&(!!favorite||ready&&!pending&&!failed)}
      onFavorite={()=>void specification.toggle(favorite,prepareSpecification)} count={specification.items?.length||0}>
-     {puella&&showDimensions&&<p>{sizeLabel}</p>}
+     {puella&&showDimensions&&<p>{t(sizeLabel)}</p>}
     </FurnitureViewTools>
-    {measurements&&<div className="rd-calia-measurements" tabIndex={0} role="region" aria-label="Размеры дивана">
+    {measurements&&<div className="rd-calia-measurements" tabIndex={0} role="region" aria-label={t('Размеры дивана')}>
      <table>
-      <caption>Размеры</caption>
-      <tbody>{measurements.map(({label,value})=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+      <caption>{t('Размеры')}</caption>
+      <tbody>{measurements.map(({label,value})=><tr key={label}><th scope="row">{t(label)}</th><td>{t(value)}</td></tr>)}</tbody>
      </table>
-     <small>≈ по 3D-модели</small>
+     <small>{t('≈ по 3D-модели')}</small>
     </div>}
     <CaliaScene shape={draft.shape} width={width} mirrored={draft.mirrored} fabric={fabric} baseFinish={baseFinish} measurements={puella&&showDimensions}
      onChairToggle={swivel?turnChair:undefined} swivelAngle={swivel?swivelAngle:undefined}
@@ -346,7 +348,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
       openDepth:(slidingSofa?size.depth+taylorSlideTravelMm:taylorReclinerDepthMm)/1000,
      }:undefined}
      onReady={setReady} onError={setAssetError} capture={capture}/>
-    {!ready&&<p className="rd-calia-loading" role={assetError?'alert':'status'}>{assetError||'Загружаем 3D-модель…'}</p>}
+    {!ready&&<p className="rd-calia-loading" role={assetError?'alert':'status'}>{t(assetError||'Загружаем 3D-модель…')}</p>}
     <CabinetPriceFooter price={price} rate={null} opening={opening} disabled={!ready}
      onOrder={()=>void openOrder()}/>
    </div>

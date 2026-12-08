@@ -204,8 +204,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 62px 32px 0; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 main { padding-bottom: 62px; }
-.room-page-links { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+.room-page-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
 .room-page-links a { font-size: 13px; color: var(--olive-dark); text-underline-offset: 3px; }
+.room-language { margin-left: auto; }
 .ai-intro h2, .ai-intro h2.long-product-name { white-space: normal; }
 .plan-catalog-panel > a.primary-button { text-decoration: none; }
 .upload-control { position: relative; }

@@ -9,6 +9,14 @@ export const PROPOSAL_BRAND = {
   managerThanks: "СПАСИБО ЗА ВАШ ВЫБОР",
 } as const;
 
+export type ProposalFactoryProfile = {
+  name: string;
+  logo: string;
+  origin: string[];
+  intro: string;
+  hero?: { src: string; alt: string; caption: string };
+};
+
 export const PROPOSAL_SELECTION_MODULE = {
   pdf: {
     x: 44.5,

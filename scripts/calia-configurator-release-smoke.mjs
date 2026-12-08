@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {request as httpRequest} from 'node:http';
+import {caliaFirstPreviewGeometryUrl} from '../lib/calia-preview-geometry.mjs';
 
 const [base, norrBase] = process.argv.slice(2);
 assert.ok(base, 'Supply the candidate or Room Design URL');
@@ -37,6 +38,16 @@ const norrPageInRoomDesign = await (await request(base, tablePath)).text();
 assert.match(norrPageInRoomDesign, /calia=1/);
 await request(base, '/room-design-planner/view?calia=1&type=sofa&model=fox-trot-relax');
 await request(base, '/calia-configurator/assets/sofas/fox-trot-relax-230.3ds', {method:'HEAD'});
+await Promise.all(['art-nouveau', 'matheola', 'romeo-relax'].map(async model => {
+  const frame = await (await request(base, `/room-design-planner/view?calia=1&type=sofa&model=${model}`)).text();
+  const preview = caliaFirstPreviewGeometryUrl(model);
+  assert.ok(preview && frame.includes(preview), `${model} should preload its preview GLB`);
+  assert.match(frame, /data-calia-preview3d="1"/);
+  const geometry = Buffer.from(await (await request(base, preview)).arrayBuffer());
+  assert.ok(geometry.length >= 12 && geometry.length <= 128 * 1024, `${model} preview must stay under 128 KiB`);
+  assert.equal(geometry.toString('ascii', 0, 4), 'glTF');
+  assert.equal(geometry.readUInt32LE(8), geometry.length);
+}));
 const {price} = await (await request(base, quotePath)).json();
 assert.ok(Number.isSafeInteger(price) && price > 0, 'Foxtrot Relax has a calculated price');
 
