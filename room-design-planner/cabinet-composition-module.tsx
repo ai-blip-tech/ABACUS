@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import React, {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 
 export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,children,label,style}:{
@@ -9,6 +10,7 @@ export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,ch
  label?:string;
  style?:CSSProperties;
 }){
+ const {t}=useFurnitureLanguage();
  const [showRemove,setShowRemove]=useState(false);
  const root=useRef<HTMLDivElement>(null);
  const card=useRef<HTMLButtonElement>(null);
@@ -41,7 +43,7 @@ export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,ch
   setShowRemove(false);
   card.current?.focus();
  }}>
-  <button type="button" ref={card} className="rd-cabinet-composition-card" aria-pressed={selected} aria-label={label} disabled={disabled}
+  <button type="button" ref={card} className="rd-cabinet-composition-card" aria-pressed={selected} aria-label={t(label)} disabled={disabled}
    onClick={onSelect}
    onPointerDown={event=>{
     if(!selected||!event.isPrimary||event.button!==0)return;
@@ -67,11 +69,11 @@ export function CabinetCompositionModule({selected,disabled,onSelect,onRemove,ch
    {children}
   </button>
   <button type="button" className="rd-cabinet-remove-module" data-revealed={selected&&showRemove}
-   aria-label="Удалить модуль" disabled={disabled} onClick={onRemove}>
+   aria-label={t("Удалить модуль")} disabled={disabled} onClick={onRemove}>
    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
     <path d="m4 4 8 8m0-8-8 8"/>
    </svg>
-   <span>Удалить модуль</span>
+   <span>{t("Удалить модуль")}</span>
   </button>
  </div>;
 }

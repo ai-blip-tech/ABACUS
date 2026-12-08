@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import {plannerFurnitureNode} from '../lib/planning-plan/planner-adapter';
 import type {FurnitureViewPose} from '../lib/planning-plan/furniture-view-placement';
 import type {FurnitureItem} from '../lib/planning-plan/furniture';
@@ -21,7 +22,7 @@ import {CabinetDimensions} from './cabinet-dimensions';
 import {CabinetCompositionModule} from './cabinet-composition-module';
 import {CabinetOrder} from './cabinet-order';
 import type {CabinetOrderProduct} from '../lib/cabinet-order';
-import {cabinetEuro,cabinetRubles,useCabinetEuroRate} from './cabinet-currency';
+import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
 import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CabinetFavorites} from './cabinet-favorites';
 import {CabinetPhoto} from './cabinet-photo';
@@ -94,6 +95,7 @@ export function StandaloneCabinetConfigurator({kind}:{kind:CabinetConfiguratorKi
 }
 
 function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,requestCatalog,onClose,specificationScope}:{id:string;creation?:CabinetCreation;catalogSession?:StandaloneCabinet;resolvePlacement?:FurniturePlacement;requestCatalog?:CatalogRequest;onClose:()=>void;specificationScope:string}) {
+ const {t,language}=useFurnitureLanguage();
  const createKind=creation?.kind;
  const dialog=useRef<HTMLDialogElement>(null);
  const node=(createKind||catalogSession?{name:createKind==='tv_stand'||catalogSession?.category==='tv'?'Индивидуальная ТВ-тумба':'Индивидуальный комод',metadata:{catalogProductId:CABINET_PRODUCT}}:useScene.getState().nodes[id as any]) as any;
@@ -540,7 +542,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const ceramicGroups=[2,3,4].map(group=>({group,samples:visibleSamples.filter(sample=>sample.priceGroup===group)}));
  const price=cabinetData&&!emptyCabinet&&cabinetRetailPrice(configuration,cabinetData);
  const hasSoundbarDoor=configuration.modules.some(module=>cabinetData?.models.find(item=>item.id===module.model)?.perforatedSoundbarDoor);
- const rublePrice=price&&'priceInCents' in price?cabinetRubles(price.priceInCents,euroRate):undefined;
+ const rublePrice=language==='ru'&&price&&'priceInCents' in price?cabinetRubles(price.priceInCents,euroRate):undefined;
  const replacing=!emptyCabinet&&(moduleAction==='replace'||standalone||browsingStandalone);
  const catalogCards=cabinetPanel==='modules'?shownModels.map(item=>{
   const replacedWidth=replacing?(activeModel?.widthMm||0):0;
@@ -591,7 +593,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     dimensions:[dimensions[0],dimensions[2],dimensions[1]].map(value=>Math.round(value*1000).toLocaleString('ru-RU')).join(' × ')+' мм',
     finish:[...new Set(finishes)].join(' / ')||'Заводская отделка',
     construction:'Модули '+configuration.modules.map(module=>module.model).join(' и ')+(supportLabel?' · опора '+supportLabel:''),
-    price:'priceInCents' in price?(rublePrice||cabinetEuro.format(price.priceInCents!/100)):'Цена по запросу',
+    price:'priceInCents' in price?(rublePrice||formatCabinetEuro(price.priceInCents!,language)):'Цена по запросу',
    }});
   }catch(cause){
    setError(cause instanceof Error?cause.message:'Не удалось открыть форму заказа.');
@@ -625,8 +627,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   const glassFinish=cabinetPart==='front'?currentFront?.finish:selectedGlass.finish;
   const label=cabinet&&sample.kind==='glass'?sample.label+' · '+glassCabinetArticle(sample.id,glassFinish):sample.label;
   return <button key={sample.id} type="button" disabled={(!cabinet&&!selected)||pending||assembling||missingSlab}
-   title={missingSlab?'Размер слэба не подтверждён':undefined} aria-pressed={chosen===sample.id}
-   onClick={()=>applySample(sample.id)}><img src={sample.image} alt="" loading="lazy"/><span>{label}</span></button>;
+   title={missingSlab?t('Размер слэба не подтверждён'):undefined} aria-pressed={chosen===sample.id}
+   onClick={()=>applySample(sample.id)}><img src={sample.image} alt="" loading="lazy"/><span>{t(label)}</span></button>;
  }
  const max=Math.max(...aspect);
  function toggleDimensions(){
@@ -644,11 +646,11 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   }
   setShowDimensions(value=>!value);
  }
- const closeButton=<button type="button" disabled={pending} onClick={onClose}>{catalogSession?'Назад в каталог':'Назад к плану'}</button>;
+ const closeButton=<button type="button" disabled={pending} onClick={onClose}>{catalogSession?t('Назад в каталог'):t('Назад к плану')}</button>;
  const confirmButton=<button type="button" disabled={pending||assembling||(emptyCabinet?!!creation||!!noCategoryModels:!model)} onClick={()=>void confirm()}>
-  {emptyCabinet&&!creation&&!catalogSession?'Удалить изделие':cabinet?'Сохранить':'ОК'}
+  {emptyCabinet&&!creation&&!catalogSession?t('Удалить изделие'):cabinet?t('Сохранить'):t('ОК')}
  </button>;
- return <dialog ref={dialog} className={'rd-furniture-surface-editor'+(cabinet?' rd-cabinet-editor':'')} aria-label="Редактор текстур мебели" onKeyDownCapture={event=>{
+ return <dialog ref={dialog} className={'rd-furniture-surface-editor'+(cabinet?' rd-cabinet-editor':'')} aria-label={t("Редактор текстур мебели")} onKeyDownCapture={event=>{
   const deleteKey=event.key==='Delete'||event.key==='Backspace';
   if(!cabinet||!deleteKey||event.altKey||event.ctrlKey||event.metaKey||(event.target instanceof Element&&event.target.closest('.rd-order-page,.rd-cabinet-favorites,.rd-cabinet-remove-module,input,textarea,select,[role="combobox"],[role="listbox"],[contenteditable="true"]')))return;
   event.preventDefault();
@@ -656,12 +658,11 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   if(!event.repeat)removeModule(activeModule);
  }} onCancel={event=>{event.preventDefault();if(!pending)onClose();}}>
   {cabinet ? (
-   <FurnitureConfiguratorHeader productType={category} onProductTypeChange={browseCategory} planner={!catalogSession}
+   <FurnitureConfiguratorHeader productType={category} onProductTypeChange={browseCategory} planner={!catalogSession} saveAction={confirmButton}
     inMyRoom={catalogSession?{ready:!!model&&photoReady&&!assembling&&!emptyCabinet&&!pending,capture:captureRoomReference}:undefined}>
     {closeButton}
-    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>
-    <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
-    {confirmButton}
+    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
+    <FurnitureProposalButton ready={!!(model&&photoReady&&!pending&&!assembling&&cabinetData&&firstModel&&price)} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
    </FurnitureConfiguratorHeader>
   ) : (
    <header>
@@ -672,16 +673,16 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
   )}
   <div className={cabinet?'rd-cabinet-workspace':'rd-furniture-texture-workspace'}>
   <aside className={cabinet?'rd-cabinet-sidebar':undefined}>
-  {cabinet&&<nav className="rd-cabinet-tabs" aria-label="Настройки комода">
+  {cabinet&&<nav className="rd-cabinet-tabs" aria-label={t("Настройки комода")}>
    {cabinetPanels.filter(([panel])=>panel!=='support'||supportsAvailable).map(([panel,label])=>
-    <button type="button" key={panel} aria-pressed={cabinetPanel===panel} disabled={emptyCabinet&&panel!=='modules'} onClick={()=>openCabinetPanel(panel)}>{label}</button>)}
+    <button type="button" key={panel} aria-pressed={cabinetPanel===panel} disabled={emptyCabinet&&panel!=='modules'} onClick={()=>openCabinetPanel(panel)}>{t(label)}</button>)}
   </nav>}
   <div className={cabinet?'rd-cabinet-panel':undefined} ref={cabinet?cabinetPanelContent:undefined}>
-  {cabinet&&<div className="rd-furniture-texture-status">{error?<span role="alert">{error}</span>:<span role="status">{cabinetStatus}</span>}</div>}
-  {cabinet&&cabinetPanel==='modules'&&<section className="rd-cabinet-controls" aria-label="Состав и каталог модулей">
+  {cabinet&&<div className="rd-furniture-texture-status">{error?<span role="alert">{t(error)}</span>:<span role="status">{t(cabinetStatus)}</span>}</div>}
+  {cabinet&&cabinetPanel==='modules'&&<section className="rd-cabinet-controls" aria-label={t("Состав и каталог модулей")}>
    <div className="rd-cabinet-module-heading">
-    <h3>Состав</h3>
-    {cabinetData&&<small>{emptyCabinet?'Добавьте модуль из каталога':`Общая ширина ${width/10}${standalone?'':' / 260'} см`}</small>}
+    <h3>{t("Состав")}</h3>
+    {cabinetData&&<small>{emptyCabinet?t('Добавьте модуль из каталога'):t(`Общая ширина ${width/10}${standalone?'':' / 260'} см`)}</small>}
    </div>
    <div className="rd-cabinet-modules">
     {configuration.modules.map((module,index)=>{
@@ -689,114 +690,114 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
      return <CabinetCompositionModule key={module.id} selected={module.id===activeModule} disabled={pending} onRemove={()=>removeModule(module.id)}
       onSelect={()=>{setActiveModule(module.id);setFrontIndex(null);setSelected(null);setAllModules(false);}}>
       {dimensions?.thumbnail&&<img src={cabinetURL(dimensions.thumbnail)} alt="" draggable={false}/>}
-      <b>Модуль {index+1}</b><small>{dimensions?dimensions.widthMm/10+' см · ':''}арт. {module.model}</small>
+      <b>{t("Модуль ")}{index+1}</b><small>{dimensions?t(`${dimensions.widthMm/10} см · `):''}{t("арт. ")}{module.model}</small>
      </CabinetCompositionModule>;
     })}
    </div>
    <div className="rd-cabinet-library">
    <div className="rd-cabinet-size-filters">
-    <div className="rd-cabinet-height-filter"><span>Высота корпуса</span><CabinetSelect label="Высота корпуса" value={String(catalogHeight)}
+    <div className="rd-cabinet-height-filter"><span>{t("Высота корпуса")}</span><CabinetSelect label={t("Высота корпуса")} value={String(catalogHeight)}
      options={heights.map(height=>({value:String(height),label:height/10+' см'}))} onChange={value=>{
       const height=Number(value);setCatalogHeight(height);setCatalogDepth(catalogueModels.find(item=>item.heightMm===height)?.depthMm||450);setCatalogWidth('all');
      }}/></div>
-    <div><span>Ширина</span><CabinetSelect label="Ширина модуля" value={catalogWidth} onChange={setCatalogWidth}
+    <div><span>{t("Ширина")}</span><CabinetSelect label={t("Ширина модуля")} value={catalogWidth} onChange={setCatalogWidth}
      options={[{value:'all',label:'Все размеры'},...widths.map(width=>({value:String(width),label:width/10+' см'}))]}/></div>
-    <div><span>Глубина</span><CabinetSelect label="Глубина модуля" value={String(catalogDepth)}
+    <div><span>{t("Глубина")}</span><CabinetSelect label={t("Глубина модуля")} value={String(catalogDepth)}
      options={depths.map(depth=>({value:String(depth),label:depth/10+' см'}))}
      onChange={value=>{setCatalogDepth(Number(value));setCatalogWidth('all');}}/></div>
    </div>
    {!emptyCabinet&&!standalone&&!browsingStandalone&&<div className="rd-cabinet-catalog-actions">
-    <button type="button" aria-pressed={moduleAction==='replace'} onClick={()=>setModuleAction('replace')}>Заменить</button>
-    <button type="button" aria-pressed={moduleAction==='add'} onClick={()=>setModuleAction('add')}>Добавить</button>
+    <button type="button" aria-pressed={moduleAction==='replace'} onClick={()=>setModuleAction('replace')}>{t("Заменить")}</button>
+    <button type="button" aria-pressed={moduleAction==='add'} onClick={()=>setModuleAction('add')}>{t("Добавить")}</button>
    </div>}
-   {browsingStandalone&&configuration.modules.length>1&&<p>Оставьте один модуль, чтобы заменить его настенным шкафом или баром.</p>}
+   {browsingStandalone&&configuration.modules.length>1&&<p>{t("Оставьте один модуль, чтобы заменить его настенным шкафом или баром.")}</p>}
    {showSizeWarning&&<div className="rd-cabinet-size-warning" id={sizeWarningId} role="alert">
-    <strong>{CABINET_SIZE_CONFLICT}</strong>
-    <span className="rd-cabinet-size-warning-keyboard">В разделе «Состав» по очереди выделите текущие модули и нажмите <kbd>Delete</kbd>.</span>
-    <span className="rd-cabinet-size-warning-touch">В разделе «Состав» выделите модуль, удерживайте его и нажмите «Удалить модуль». Повторите для остальных модулей.</span>
+    <strong>{t(CABINET_SIZE_CONFLICT)}</strong>
+    <span className="rd-cabinet-size-warning-keyboard">{t("В разделе «Состав» по очереди выделите текущие модули и нажмите ")}<kbd>Delete</kbd>.</span>
+    <span className="rd-cabinet-size-warning-touch">{t("В разделе «Состав» выделите модуль, удерживайте его и нажмите «Удалить модуль». Повторите для остальных модулей.")}</span>
    </div>}
    <div className="rd-cabinet-model-cards">
     {catalogCards.map(({item,tooWide,conflict,missing,sizeConflict})=>(
      <button type="button" key={item.id} disabled={pending||tooWide||!!conflict||missing}
       className={sizeConflict?'rd-cabinet-size-blocked':undefined} aria-describedby={sizeConflict?sizeWarningId:undefined}
-      aria-label={(!replacing?'Добавить':'Заменить на')+' модуль '+item.id}
-      title={conflict||(missing?'Ожидается 3D-модель по этой схеме':tooWide?'Достигнута максимальная ширина композиции':undefined)} onClick={()=>chooseModule(item.id)}>
+      aria-label={t((replacing?'Заменить на модуль':'Добавить модуль')+' '+item.id)}
+      title={conflict?t(conflict):missing?t('Ожидается 3D-модель по этой схеме'):tooWide?t('Достигнута максимальная ширина композиции'):undefined} onClick={()=>chooseModule(item.id)}>
       {item.thumbnail&&<img src={cabinetURL(item.thumbnail)} alt="" loading="lazy"/>}
-      <b>{item.fixedFront==='transparent-glass'?'Прозрачная дверца':'Модуль '+item.widthMm/10+' см'}</b><small>{item.widthMm/10} × {item.heightMm/10} × {item.depthMm/10} см</small><small>арт. {item.id}</small>
-      {category==='tv'&&<small>{item.categories?.includes('tv')?'ТВ-модуль':'Модуль комода'}</small>}
-      {missing&&<small>Ожидается 3D</small>}
+      <b>{item.fixedFront==='transparent-glass'?t('Прозрачная дверца'):t(`Модуль ${item.widthMm/10} см`)}</b><small>{item.widthMm/10} × {item.heightMm/10} × {item.depthMm/10}{t(" см")}</small><small>{t("арт. ")}{item.id}</small>
+      {category==='tv'&&<small>{item.categories?.includes('tv')?t('ТВ-модуль'):t('Модуль комода')}</small>}
+      {missing&&<small>{t("Ожидается 3D")}</small>}
      </button>
     ))}
    </div>
    </div>
   </section>}
-  {cabinet&&cabinetPanel==='finish'&&!emptyCabinet&&<section className="rd-cabinet-finish" aria-label="Отделка изделия">
-   <h3>Отделка</h3>
+  {cabinet&&cabinetPanel==='finish'&&!emptyCabinet&&<section className="rd-cabinet-finish" aria-label={t("Отделка изделия")}>
+   <h3>{t("Отделка")}</h3>
    <div className="rd-cabinet-settings">
     {([['front','Фасад'],['body','Корпус']] as const).map(([part,label])=><button type="button" key={part} aria-pressed={part==='body'?glassSelected:cabinetPart===part} onClick={()=>{
      setCabinetPart(part);
      if(part!=='front'){setPartialFront(false);setFrontIndex(null);setSelected(null);}
-    }}>{label}</button>)}
+    }}>{t(label)}</button>)}
    </div>
     {cabinetPart==='front'&&canReplaceFront&&<button type="button" aria-pressed={partialFront} disabled={pending||assembling}
-     onClick={togglePartialFront}>{partialFront?'Завершить частичную замену':'Частично заменить отделку'}</button>}
+     onClick={togglePartialFront}>{partialFront?t('Завершить частичную замену'):t('Частично заменить отделку')}</button>}
     {cabinetPart==='front'&&partialFront&&<p className="rd-cabinet-front-target" role="status">
-     {waitingForFront?'Нажмите на фасад ящика или дверцы в 3D.':'Модуль '+(configuration.modules.findIndex(module=>module.id===activeModule)+1)+', фасад '+(frontIndex!+1)}
+     {waitingForFront?t('Нажмите на фасад ящика или дверцы в 3D.'):t('Модуль ') +(configuration.modules.findIndex(module=>module.id===activeModule)+1)+t(', фасад ')+(frontIndex!+1)}
     </p>}
-    {cabinetPart==='front'&&fixedFront&&<p className="rd-cabinet-fixed-front">{activeModel?.fixedFront?'Прозрачное стекло · заводской фасад':'Заводской фасад'}</p>}
+    {cabinetPart==='front'&&fixedFront&&<p className="rd-cabinet-fixed-front">{activeModel?.fixedFront?t('Прозрачное стекло · заводской фасад'):t('Заводской фасад')}</p>}
     {cabinetPart==='front'&&!fixedFront&&!waitingForFront&&<div className="rd-cabinet-front-material">
-     <button type="button" aria-pressed={!frontIsGlass} onClick={()=>chooseFrontType('ceramic')}>Керамогранит</button>
-     <button type="button" aria-pressed={frontIsGlass} onClick={()=>chooseFrontType('glass')}>Стекло</button>
-     {frontGlassSelected&&<><button type="button" aria-pressed={currentFront?.finish==='gloss'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'gloss'})}>Глянцевое</button><button type="button" aria-pressed={currentFront?.finish==='matte'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'matte'})}>Матовое</button></>}
+     <button type="button" aria-pressed={!frontIsGlass} onClick={()=>chooseFrontType('ceramic')}>{t("Керамогранит")}</button>
+     <button type="button" aria-pressed={frontIsGlass} onClick={()=>chooseFrontType('glass')}>{t("Стекло")}</button>
+     {frontGlassSelected&&<><button type="button" aria-pressed={currentFront?.finish==='gloss'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'gloss'})}>{t("Глянцевое")}</button><button type="button" aria-pressed={currentFront?.finish==='matte'} onClick={()=>chooseFrontFinish({type:'glass',sample:currentFront?.sample||'WHT',finish:'matte'})}>{t("Матовое")}</button></>}
     </div>}
     {glassSelected&&<>
-     <div className="rd-cabinet-finish-field"><span>Часть корпуса</span><CabinetSelect label="Часть корпуса" value={cabinetPart}
+     <div className="rd-cabinet-finish-field"><span>{t("Часть корпуса")}</span><CabinetSelect label={t("Часть корпуса")} value={cabinetPart}
       onChange={value=>setCabinetPart(value as GlassPart)} options={[
        {value:'body',label:'Весь корпус'},{value:'top',label:'Общая столешница'},
        {value:'left',label:'Левая боковина'},{value:'right',label:'Правая боковина'},
       ]}/></div>
-     {(cabinetPart==='left'||cabinetPart==='right')&&moduleCount>1&&<div className="rd-cabinet-finish-field"><span>Модуль</span>
-      <CabinetSelect label="Модуль" value={allModules?'all':activeModule||''}
+     {(cabinetPart==='left'||cabinetPart==='right')&&configuration.modules.length>1&&<div className="rd-cabinet-finish-field"><span>{t("Модуль")}</span>
+      <CabinetSelect label={t("Модуль")} value={allModules?'all':activeModule||''}
        options={[{value:'all',label:'Все модули'},...configuration.modules.map((module,index)=>({value:module.id,label:'Модуль '+(index+1)+' · '+module.model}))]}
        onChange={id=>{setAllModules(id==='all');if(id!=='all')setActiveModule(id);setSelected(null);}}/></div>}
-     <div className="rd-cabinet-front-material"><button type="button" aria-pressed={selectedGlass.finish==='gloss'} onClick={()=>changeGlass({finish:'gloss'})}>Глянцевое</button>{!transparentWall&&<button type="button" aria-pressed={selectedGlass.finish==='matte'} onClick={()=>changeGlass({finish:'matte'})}>Матовое</button>}</div>
+     <div className="rd-cabinet-front-material"><button type="button" aria-pressed={selectedGlass.finish==='gloss'} onClick={()=>changeGlass({finish:'gloss'})}>{t("Глянцевое")}</button>{!transparentWall&&<button type="button" aria-pressed={selectedGlass.finish==='matte'} onClick={()=>changeGlass({finish:'matte'})}>{t("Матовое")}</button>}</div>
     </>}
    {ceramicFrontChosen
     ?ceramicGroups.map(({group,samples})=>samples.length>0&&<section key={group} className="rd-cabinet-ceramic-group">
-     <h4>Ценовая группа {group}</h4>
+     <h4>{t("Ценовая группа ")}{group}</h4>
      <div className="rd-furniture-texture-samples">{samples.map(renderSample)}</div>
     </section>)
-    :<div className="rd-furniture-texture-samples" role="group" aria-label="Образцы отделки">{visibleSamples.map(renderSample)}</div>}
+    :<div className="rd-furniture-texture-samples" role="group" aria-label={t("Образцы отделки")}>{visibleSamples.map(renderSample)}</div>}
   </section>}
-  {cabinet&&cabinetPanel==='support'&&!emptyCabinet&&supportsAvailable&&<section aria-label="Опора изделия">
-    <h3>Опора</h3>
+  {cabinet&&cabinetPanel==='support'&&!emptyCabinet&&supportsAvailable&&<section aria-label={t("Опора изделия")}>
+    <h3>{t("Опора")}</h3>
     <div className="rd-cabinet-support">
      {bar&&<button type="button" aria-pressed={configuration.support?.kind==='none'} disabled={pending}
-      onClick={()=>setCabinetConfiguration({...configuration,support:{kind:'none'}})}>Без опоры</button>}
+      onClick={()=>setCabinetConfiguration({...configuration,support:{kind:'none'}})}>{t("Без опоры")}</button>}
      {cabinetData?.supports?.map(support=>{
       const models=configuration.modules.map(module=>cabinetData.models.find(item=>item.id===module.model)!);
       const amount=cabinetSupportPrice(support.id,width,models);
       const available=amount!==null&&(support.id==='BS'||support.id==='WL'||cabinetData.legs?.some(leg=>leg.id===support.id));
       const chosen=support.id==='BS'?configuration.support?.kind==='base':support.id==='WL'?configuration.support?.kind==='WL':configuration.support?.kind==='legs'&&configuration.support?.legId===support.id;
       return <button type="button" key={support.id} className="rd-cabinet-support-card" disabled={!available} aria-pressed={chosen} onClick={()=>setCabinetConfiguration({...configuration,support:support.id==='BS'?{kind:'base'}:support.id==='WL'?{kind:'WL'}:{kind:'legs',legId:support.id,color:metalFinish}})}>
-       <img src={cabinetURL(support.thumbnail)} alt="" loading="lazy"/><b>{support.label}</b><span>{support.heightMm? support.heightMm/10+' см':'Настенное крепление'}</span>
-       {support.id==='BS'&&<span><i style={{background:'#45464a'}}/>Тёмно-серая</span>}
-       {!available&&<small>Для этой ширины по запросу</small>}
+       <img src={cabinetURL(support.thumbnail)} alt="" loading="lazy"/><b>{t(support.label)}</b><span>{support.heightMm? support.heightMm/10+t(' см'):t('Настенное крепление')}</span>
+       {support.id==='BS'&&<span><i style={{background:'#45464a'}}/>{t("Тёмно-серая")}</span>}
+       {!available&&<small>{t("Для этой ширины по запросу")}</small>}
       </button>;
      })}
      {configuration.support?.kind==='legs'&&configuration.support.legId!=='GPLN'&&<fieldset className="rd-cabinet-metal-finishes" disabled={pending}>
-      <legend>Отделка металла</legend>
+      <legend>{t("Отделка металла")}</legend>
       {cabinetData?.metalFinishes?.map(finish=><button type="button" key={finish.id} aria-pressed={metalFinish===finish.id} onClick={()=>setCabinetConfiguration({...configuration,support:{...configuration.support!,color:finish.id}})}>
-       <img src={finish.image} alt=""/><span>{finish.label}</span><small>{finish.id}</small>
+       <img src={finish.image} alt=""/><span>{t(finish.label)}</span><small>{finish.id}</small>
       </button>)}
      </fieldset>}
     </div>
   </section>}
-  {!cabinet&&<><div className="rd-furniture-texture-samples" role="group" aria-label="Образцы отделки">{visibleSamples.map(renderSample)}</div>
+  {!cabinet&&<><div className="rd-furniture-texture-samples" role="group" aria-label={t("Образцы отделки")}>{visibleSamples.map(renderSample)}</div>
   <div className="rd-furniture-texture-status">
-   <button type="button" aria-pressed={wholeModel} disabled={!surfaces.length||pending} onClick={()=>setSelected(wholeModel?null:'all')}>Выделить всё</button>
-   {error?<span role="alert">{error}</span>:<span role="status">{pending?'Применяем текстуры…':!model?'Загружаем модель и образцы…':wholeModel?'Выбрана вся модель. Нажмите на образец.':selected?'Поверхность выбрана. Нажмите на образец.':'Кликните по поверхности. Перетаскивайте модель, чтобы посмотреть с другой стороны.'}</span>}
-   {selection.some(surface=>draft[surface])&&<button type="button" disabled={pending} onClick={resetSelection}>{wholeModel?'Сбросить отделку модели':'Сбросить поверхность'}</button>}
+   <button type="button" aria-pressed={wholeModel} disabled={!surfaces.length||pending} onClick={()=>setSelected(wholeModel?null:'all')}>{t("Выделить всё")}</button>
+   {error?<span role="alert">{t(error)}</span>:<span role="status">{pending?t('Применяем текстуры…'):!model?t('Загружаем модель и образцы…'):wholeModel?t('Выбрана вся модель. Нажмите на образец.'):selected?t('Поверхность выбрана. Нажмите на образец.'):t('Кликните по поверхности. Перетаскивайте модель, чтобы посмотреть с другой стороны.')}</span>}
+   {selection.some(surface=>draft[surface])&&<button type="button" disabled={pending} onClick={resetSelection}>{wholeModel?t('Сбросить отделку модели'):t('Сбросить поверхность')}</button>}
   </div></>}
   </div>
   </aside>
@@ -805,7 +806,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     <FurnitureViewTools product="комод" showDimensions={showDimensions} canMeasure={!!model} onMeasure={toggleDimensions}
      selected={!!favoriteItem} canFavorite={!!specification.items&&!pending&&!specification.busy&&(!!favoriteItem||!!model&&photoReady&&!assembling)}
      onFavorite={()=>void specification.toggle(favoriteItem,prepareSpecification)} count={specification.items?.length||0}>
-     {firstModel&&<p>Ширина {width/10} см · Корпус {firstModel.heightMm/10} см · Глубина {firstModel.depthMm/10} см</p>}
+     {firstModel&&<p>{t("Ширина ")}{width/10}{t(" см · Корпус ")}{firstModel.heightMm/10}{t(" см · Глубина ")}{firstModel.depthMm/10}{t(" см")}</p>}
     </FurnitureViewTools>}
    {model&&<Canvas camera={{position:[1.65,1.18,1.9],fov:33}} dpr={[1,1.5]} onPointerMissed={()=>setSelected(null)}>
     {!cabinet&&<color attach="background" args={['white']}/>}<ambientLight intensity={1.9}/><directionalLight position={[3,4,2]} intensity={2}/>
@@ -815,8 +816,8 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     <OrbitControls ref={dimensionControls} makeDefault target={[0,aspect[1]/max/2,0]} minDistance={.65} maxDistance={5}/>
    </Canvas>}
    {cabinet&&<CabinetPriceFooter price={price} rate={euroRate} opening={openingOrder} disabled={assembling||!photoReady}
-    onOrder={()=>void openOrder()} note={hasSoundbarDoor&&'Перфорированная дверца для саундбара. Отделка дверцы фиксирована.'}
-    estimateNote="Корпус рассчитан по более дорогой группе отделки"/>}
+    onOrder={()=>void openOrder()} note={hasSoundbarDoor&&t('Перфорированная дверца для саундбара. Отделка дверцы фиксирована.')}
+    estimateNote={t("Корпус рассчитан по более дорогой группе отделки")}/>}
   </div>
   </div>
   {order&&<CabinetOrder product={order.product} photo={order.photo} onClose={()=>setOrder(null)}/>}

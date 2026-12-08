@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="1182" viewBox="0 0 1672 1182">
+  <rect width="1672" height="1182" fill="#f6f2ea"/>
+  <g transform="translate(0 129)">
+    <g fill="none" stroke="#5c4d45" stroke-width=".65" stroke-dasharray="3 3">
+      <path d="M140 623H1205M445 272V710M720 316V846M390 316H742"/>
+      <path d="M181 604V645M416 604V645M946 604V645M1205 604V645"/>
+    </g>
+    <path d="m175 620 6 3 6-3m223 0 6 3 6-3m518 0 6 3 6-3m247 0 6 3 6-3" fill="none" stroke="#5c4d45" stroke-width=".65"/>
+    <circle cx="653" cy="675" r="517" fill="none" stroke="#8f061f" stroke-width="1.7"/>
+    <g fill="#2e1b14" font-family="Georgia,serif">
+      <text x="62" y="82" font-size="27" letter-spacing="5">ROOM DESIGN</text>
+      <text x="382" y="650" font-size="480">R</text>
+      <text x="625" y="812" font-size="460">D</text>
+    </g>
+    <g fill="#5c4d45" font-family="Arial,sans-serif" font-size="13">
+      <text x="270" y="612">3 050 мм</text>
+      <text x="787" y="612">3 542 мм</text>
+      <text x="1036" y="612">2 537 мм</text>
+      <text x="709" y="455" transform="rotate(90 709 455)">2 697 мм</text>
+    </g>
+    <path d="M1202 450h56m-56 339h36" fill="none" stroke="#8f061f" stroke-width="2"/>
+    <text x="692" y="904" fill="#2e1b14" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">www.roomdesign.com.ru</text>
+  </g>
+</svg>

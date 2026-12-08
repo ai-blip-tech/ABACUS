@@ -95,7 +95,7 @@
   gap: 24px;
 }
 
-.rd-cabinet-editor .rd-cabinet-bar button,
+.rd-cabinet-editor .rd-cabinet-bar button:where(:not(.rd-language-option)),
 .rd-cabinet-editor .rd-cabinet-context button,
 .rd-cabinet-editor .rd-cabinet-panel button {
   border: 1px solid var(--cabinet-ruby);
@@ -280,6 +280,12 @@
 .rd-cabinet-editor .rd-cabinet-bar button.rd-cabinet-favorites-remove[aria-disabled='true'] {
   opacity: .58;
   cursor: default;
+}
+
+.rd-cabinet-editor .rd-cabinet-bar button.rd-cabinet-favorites-print {
+  width: 100%;
+  margin-top: 8px;
+  white-space: normal;
 }
 
 .rd-cabinet-category {

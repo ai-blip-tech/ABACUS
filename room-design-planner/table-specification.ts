@@ -20,17 +20,17 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
  if(model==='oklahoma'||model==='mushroom'){
   const article=model==='mushroom'?mushroomVariants[mushroomVariant].article:oklahomaVariants.find(variant=>variant.diameterMm===size.width)?.article;
   const factoryCode=article&&decor?`${article}-${decor}-${metal.id}`:undefined;
-  return {article,shape:{code:'C',label:'Circular'},factoryCode,finishes};
+  return {article,shape:{code:'C',label:'Круглая'},factoryCode,finishes};
  }
  if(isFixedCoffeeModel(model)){
   const table=fixedCoffeeTables[model];
   const {article,widthMm,depthMm}=table;
-  const shape='circular' in table?{code:'C',label:'Circular'}:
-   widthMm===depthMm?{code:'S',label:'Square'}:{code:'R',label:'Rectangular'};
+  const shape='circular' in table?{code:'C',label:'Круглая'}:
+   widthMm===depthMm?{code:'S',label:'Квадратная'}:{code:'R',label:'Прямоугольная'};
   return {article,shape,finishes};
  }
  const {name:supportName,article}=tableSupports[model];
- const shape=model==='monaco'?{code:'C',label:'Circular'}:{
+ const shape=model==='monaco'?{code:'C',label:'Круглая'}:{
   code:selectedShape,label:fixedTableShapes.find(([code])=>code===selectedShape)![1],
  };
  // Sonorous fixed-table code (pp. 87–89), using the flat edge shown in the configurator.

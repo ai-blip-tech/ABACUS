@@ -38,6 +38,16 @@ const products: CaliaProduct[] = publicProducts;
 const productsById = new Map(products.map(item => [item.id, item]));
 export const caliaItaliaListPriceMultiplier = 0.55 * 1.4 * 2;
 
+export function caliaItaliaRetailQuote(cents: unknown, rate: number | undefined) {
+  if (typeof cents !== "number" || !Number.isSafeInteger(cents) || cents <= 0) {
+    return { price: null, priceInCents: null };
+  }
+  return {
+    price: rate ? rublesWithCurrencyMarkup(cents, rate, caliaItaliaListPriceMultiplier) : null,
+    priceInCents: Math.round(cents * caliaItaliaListPriceMultiplier),
+  };
+}
+
 export function caliaItaliaProduct(id: string) {
   return caliaItaliaCatalogEnabled() ? productsById.get(id) : undefined;
 }
@@ -87,6 +97,8 @@ export async function loadCaliaItaliaSelection(id: string, variantId?: string) {
   const variant = variantId === undefined ? item?.variants[0] : item?.variants.find(option => option.id === variantId);
   if (!item || !variant) return null;
   const [prices, { quote, stale }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
-  return { item, variant, product: furnitureProduct(item, variant, prices[`${id}/${variant.id}`], quote?.rublesPerEuro),
+  const cents = prices[`${id}/${variant.id}`];
+  return { item, variant, product: furnitureProduct(item, variant, cents, quote?.rublesPerEuro),
+    priceInCents: caliaItaliaRetailQuote(cents, undefined).priceInCents,
     effectiveDate: quote?.effectiveDate, stale };
 }

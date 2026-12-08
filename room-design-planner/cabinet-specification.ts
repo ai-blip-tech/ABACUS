@@ -11,6 +11,7 @@ export type CabinetSpecification = {
   fingerprint: string;
   createdAt: number;
   name: string;
+  factory?: 'calia-italia';
   size: {width: number; height: number; depth: number};
   modules: {article: string; type: string; size: CabinetSpecification['size']; finishes?: ModuleFinish[]}[];
   support?: string;
@@ -26,6 +27,16 @@ export type CabinetSpecification = {
   priceNote?: string;
   photos: {front: Blob; view: Blob};
 };
+
+export function isCaliaSpecification(item:CabinetSpecification):boolean {
+  if (item.factory === 'calia-italia') return true;
+  // Favorites saved before the factory field was introduced already carry a model fingerprint.
+  try {
+    const fingerprint:unknown = JSON.parse(item.fingerprint);
+    if (Array.isArray(fingerprint) && ['calia','calia-chair','calia-factory-sofa'].includes(fingerprint[0])) return true;
+  } catch { /* Older records can have an opaque fingerprint. */ }
+  return / · Calia Italia$/i.test(item.name);
+}
 
 type StoredPhoto = {bytes: ArrayBuffer; type: string};
 type StoredCabinetSpecification = Omit<CabinetSpecification, 'photos'> & {

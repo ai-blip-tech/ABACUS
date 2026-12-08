@@ -1,7 +1,26 @@
-import React, { type ReactNode } from 'react';
+import React, { useEffect, useRef, type ReactNode } from 'react';
 import { caliaFurnitureFactory, furnitureConfiguratorFactories } from '../lib/planning-plan/furniture-configurator-factories';
+import { mountFurnitureLanguagePicker } from '../public/in-my-room/language-picker.mjs';
 import { CabinetSelect } from './cabinet-select';
 import { FurnitureInMyRoom, type FurnitureRoomAction } from './furniture-in-my-room';
+import { useFurnitureLanguage, type FurnitureLanguage } from './furniture-language';
+import '../public/in-my-room/language-picker.css';
+
+function FurnitureLanguagePicker(){
+  const {language,setLanguage}=useFurnitureLanguage();
+  const host=useRef<HTMLDivElement>(null);
+  const picker=useRef<ReturnType<typeof mountFurnitureLanguagePicker>|null>(null);
+
+  useEffect(()=>{
+    if(!host.current)return;
+    const control=mountFurnitureLanguagePicker(host.current,'ru',(code:FurnitureLanguage)=>setLanguage(code));
+    picker.current=control;
+    return ()=>{control.dispose();picker.current=null;};
+  },[setLanguage]);
+
+  useEffect(()=>{picker.current?.setLanguage(language);},[language]);
+  return <div ref={host}/>;
+}
 
 export function FurnitureConfiguratorHeader({
   productType,
@@ -9,6 +28,7 @@ export function FurnitureConfiguratorHeader({
   planner = false,
   factory = 'norr-mobler',
   inMyRoom,
+  saveAction,
   children,
 }: {
   productType: string;
@@ -16,8 +36,10 @@ export function FurnitureConfiguratorHeader({
   planner?: boolean;
   factory?: 'norr-mobler' | 'calia-italia';
   inMyRoom?: FurnitureRoomAction;
+  saveAction: ReactNode;
   children: ReactNode;
 }) {
+  const {t}=useFurnitureLanguage();
   const norr = furnitureConfiguratorFactories[0];
   const caliaAvailable = !planner && new URLSearchParams(location.search).get('calia') === '1';
   const factories = caliaAvailable ? [norr, caliaFurnitureFactory] : [norr];
@@ -32,19 +54,23 @@ export function FurnitureConfiguratorHeader({
     <header className="rd-cabinet-header">
       <div className="rd-cabinet-bar">
         <span className="rd-cabinet-wordmark">ROOM DESIGN</span>
-        <div className="rd-cabinet-actions">{children}</div>
+        <div className="rd-cabinet-actions">
+          {children}
+          {!planner&&<FurnitureLanguagePicker/>}
+          {saveAction}
+        </div>
       </div>
       <div className="rd-cabinet-context">
-        <h2>Конфигуратор мебели</h2>
+        <h2>{t('Конфигуратор мебели')}</h2>
         {!planner && inMyRoom && <FurnitureInMyRoom action={inMyRoom} />}
         <div className="rd-cabinet-filters">
           <div className="rd-cabinet-category">
-            <span>Фабрика</span>
-            <CabinetSelect label="Фабрика" value={factory} options={factories} onChange={changeFactory} />
+            <span>{t('Фабрика')}</span>
+            <CabinetSelect label={t('Фабрика')} value={factory} options={factories} onChange={changeFactory} />
           </div>
           <div className="rd-cabinet-category">
-            <span>Тип товара</span>
-            <CabinetSelect label="Тип товара" value={productType} options={productTypes} onChange={onProductTypeChange} />
+            <span>{t('Тип товара')}</span>
+            <CabinetSelect label={t('Тип товара')} value={productType} options={productTypes} onChange={onProductTypeChange} />
           </div>
         </div>
       </div>
