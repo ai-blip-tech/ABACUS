@@ -1,7 +1,7 @@
 import {Shape} from 'three';
 
 export const fixedTableDepthMm=1000;
-export const fixedTableShapes=[['R','Rectangular'],['BR','Both Edge Round'],['SR','Short Edge Round'],['E','Elliptical']] as const;
+export const fixedTableShapes=[['R','Прямоугольная'],['BR','Две скруглённые стороны'],['SR','Скруглённые торцы'],['E','Эллиптическая']] as const;
 export type FixedTableShape=typeof fixedTableShapes[number][0];
 
 export function tabletopOutline(code:FixedTableShape,widthMm:number) {

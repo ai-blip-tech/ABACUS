@@ -1,3 +1,4 @@
+import {useFurnitureLanguage} from './furniture-language';
 import React,{useEffect,useId,useRef,useState,type KeyboardEvent} from 'react';
 import {createPortal} from 'react-dom';
 
@@ -7,6 +8,7 @@ type Position = {left:number; width:number; top?:number; bottom?:number; maxHeig
 export function CabinetSelect({label,value,options,onChange}:{
  label:string;value:string;options:Option[];onChange:(value:string)=>void;
 }){
+ const {t}=useFurnitureLanguage();
  const menuId=useId();
  const trigger=useRef<HTMLButtonElement>(null);
  const list=useRef<HTMLDivElement>(null);
@@ -86,7 +88,7 @@ export function CabinetSelect({label,value,options,onChange}:{
   }
   if(event.key.length===1&&event.key.trim()&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
    const prefix=event.key.toLocaleLowerCase();
-   const match=options.findIndex(option=>option.label.toLocaleLowerCase().startsWith(prefix));
+   const match=options.findIndex(option=>t(option.label).toLocaleLowerCase().startsWith(prefix));
    if(match>=0){event.preventDefault();if(!open)locate();setActive(match);}
   }
  }
@@ -94,18 +96,18 @@ export function CabinetSelect({label,value,options,onChange}:{
  const dialog=trigger.current?.closest('dialog');
  return <div className="rd-cabinet-select">
   <button type="button" ref={trigger} className="rd-cabinet-select-trigger" role="combobox"
-   aria-label={label} aria-haspopup="listbox" aria-expanded={open}
+   aria-label={t(label)} aria-haspopup="listbox" aria-expanded={open}
    aria-controls={open?menuId:undefined} aria-activedescendant={open&&active>=0?menuId+'-'+active:undefined}
    disabled={!options.length}
    onClick={()=>{if(open)setPosition(null);else{setActive(-1);locate();}}} onKeyDown={keyDown}>
-   <span>{options[selected]?.label??'—'}</span>
+   <span>{t(options[selected]?.label??'—')}</span>
   </button>
   {position&&dialog&&createPortal(<div ref={list} id={menuId} className="rd-cabinet-select-menu"
-   style={position} role="listbox" aria-label={label}>
+   style={position} role="listbox" aria-label={t(label)}>
    {options.map((option,index)=><div id={menuId+'-'+index} role="option" key={option.value}
-    aria-label={option.label} aria-selected={index===selected} data-keyboard-active={index===active||undefined}
+    aria-label={t(option.label)} aria-selected={index===selected} data-keyboard-active={index===active||undefined}
     onPointerMove={()=>{if(active>=0)setActive(-1);}}
-    onMouseDown={event=>event.preventDefault()} onClick={()=>choose(index)}>{option.label}</div>)}
+    onMouseDown={event=>event.preventDefault()} onClick={()=>choose(index)}>{t(option.label)}</div>)}
   </div>,dialog)}
  </div>;
 }

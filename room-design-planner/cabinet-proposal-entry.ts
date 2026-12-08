@@ -1,18 +1,38 @@
 import {cabinetProposalData,cabinetProposalReady} from './cabinet-proposal-window';
-import {createCabinetSpecification} from './cabinet-specification-pptx';
+import {createCabinetSpecification,roomDesignProposalBrand} from './cabinet-specification-pptx';
+import {PROPOSAL_BRAND,type ProposalFactoryProfile} from '../lib/proposal-brand';
 import {fetchCabinetEuroRate,type CabinetEuroRate} from './cabinet-currency';
 import type {CabinetSpecification} from './cabinet-specification';
+import {restoreCaliaSpecificationEuroPrice} from './calia-specification-price';
+import {readFurnitureLanguage} from '../public/in-my-room/furniture-locale.mjs';
+import {translateFurnitureText} from '../public/in-my-room/furniture-text.mjs';
 import './cabinet-proposal.css';
 
 const status=document.querySelector<HTMLParagraphElement>('.proposal-status')!;
 const slides=document.querySelector<HTMLDivElement>('.proposal-slides')!;
 const download=document.querySelector<HTMLAnchorElement>('.proposal-download')!;
+const print=document.querySelector<HTMLButtonElement>('.proposal-print')!;
 const opener=window.opener as Window|null;
 const origin=location.origin;
-const noSelection='Вернитесь в конфигуратор, добавьте товары в избранное и снова откройте PowerPoint.';
+const language=readFurnitureLanguage();
+const roomDesign=new URLSearchParams(location.search).get('template')==='room-design';
+const brand=roomDesign?roomDesignProposalBrand.name:PROPOSAL_BRAND.officialName;
+const t=(text:string)=>translateFurnitureText(text,language);
+const noSelection='Вернитесь в конфигуратор и снова нажмите кнопку печати.';
+
+document.documentElement.lang=language;
+document.title=t('Коммерческое предложение')+' · '+brand;
+if(roomDesign)document.body.dataset.proposalTemplate='room-design';
+const heading=document.querySelector('h1')!;
+heading.textContent=t(heading.textContent!);
+status.textContent=t(status.textContent!);
+download.textContent=t(download.textContent!);
+print.textContent=t(print.textContent!);
+print.onclick=()=>window.print();
+slides.setAttribute('aria-label',t(slides.getAttribute('aria-label')!));
 
 function showError(message:string){
-  status.textContent=message;
+  status.textContent=t(message);
   status.setAttribute('role','alert');
 }
 
@@ -29,13 +49,22 @@ if(!opener){
       return;
     }
     try{
-      const rate=await fetchCabinetEuroRate().catch(()=>event.data.rate?{...event.data.rate,stale:true}:null);
-      const proposal=await createCabinetSpecification(event.data.items,rate);
+      const euroProposal=language!=='ru';
+      const [rate,items]=await Promise.all([
+        euroProposal?null:fetchCabinetEuroRate().catch(()=>event.data.rate?{...event.data.rate,stale:true}:null),
+        euroProposal?Promise.all(event.data.items.map(restoreCaliaSpecificationEuroPrice)):event.data.items,
+      ]);
+      const profile=document.getElementById('proposal-factory-profile')?.textContent;
+      if(roomDesign&&!profile)throw Error('Не удалось загрузить страницу фабрики.');
+      const factory=roomDesign&&profile?JSON.parse(profile) as ProposalFactoryProfile:null;
+      const proposal=await createCabinetSpecification(items,rate,language,factory);
       slides.append(...proposal.slides);
       const file=await proposal.write();
       const url=URL.createObjectURL(file);
       download.href=url;
-      download.download='NORR_Mobler_Спецификация_мебели.pptx';
+      const prefix=roomDesign?roomDesignProposalBrand.prefix:'NORR_Mobler';
+      download.download=prefix+'_'+t('Спецификация мебели').replaceAll(' ','_')+'.pptx';
+      print.hidden=!roomDesign;
       download.hidden=false;
       status.remove();
       window.addEventListener('pagehide',event=>{if(!event.persisted)URL.revokeObjectURL(url);});
