@@ -16,6 +16,5 @@ export default async function CaliaConfiguratorPage({searchParams}: {searchParam
   if (model) query.set('model',model);
   return <iframe src={`/room-design-planner/view?${query}`}
     title="Конфигуратор мебели Calia Italia"
-    suppressHydrationWarning
     style={{display:'block',width:'100%',height:'100dvh',border:0}} />;
 }

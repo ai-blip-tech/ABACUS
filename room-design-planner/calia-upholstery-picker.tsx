@@ -1,4 +1,3 @@
-import {useFurnitureLanguage} from './furniture-language';
 import {useState} from 'react';
 import source from './puella-upholstery.json';
 import type {CaliaFabric} from './calia-configurator-scene';
@@ -28,7 +27,6 @@ export function caliaArmchairUpholstery(categories:readonly string[],removable:b
 export function CaliaUpholstery({current,removable,onSelect,allowed}:{
  current:CaliaFabric;removable:boolean;onSelect:(id:string)=>void;allowed?:readonly UpholsterySample[];
 }){
- const {t}=useFurnitureLanguage();
  const [kind,setKind]=useState<FinishKind>(current.kind==='leather'?'leather':'fabric');
  const available=allowed??samples;
  const hasFabric=available.some(sample=>sample.kind==='fabric');
@@ -44,24 +42,24 @@ export function CaliaUpholstery({current,removable,onSelect,allowed}:{
  }
 
  return <>
-  {hasFabric&&hasLeather&&<div className="rd-table-material-types rd-puella-material-types" role="group" aria-label={t("Материал обивки")}>
-   <button type="button" aria-pressed={visibleKind==='fabric'} onClick={()=>setKind('fabric')}>{t("Ткани")}</button>
-   <button type="button" aria-pressed={visibleKind==='leather'} onClick={()=>setKind('leather')}>{t("Кожа")}</button>
+  {hasFabric&&hasLeather&&<div className="rd-table-material-types rd-puella-material-types" role="group" aria-label="Материал обивки">
+   <button type="button" aria-pressed={visibleKind==='fabric'} onClick={()=>setKind('fabric')}>Ткани</button>
+   <button type="button" aria-pressed={visibleKind==='leather'} onClick={()=>setKind('leather')}>Кожа</button>
   </div>}
-  <p className="rd-puella-current" aria-live="polite">{[current.collection,current.code,t(current.label)].filter(Boolean).join(' · ')}</p>
+  <p className="rd-puella-current" aria-live="polite">{[current.collection,current.code,current.label].filter(Boolean).join(' · ')}</p>
   <div className="rd-puella-collections" key={visibleKind}>
    {categoryOrder.map(category=>{
     const collections=grouped.get(category);
     if(!collections?.size)return null;
-    return <section className="rd-puella-category" key={category} aria-label={t(`Ценовая категория ${category}`)}>
-     <h4>{t("Категория ")}{category}</h4>
+    return <section className="rd-puella-category" key={category} aria-label={`Ценовая категория ${category}`}>
+     <h4>Категория {category}</h4>
      {[...collections].map(([collection,colors])=><details key={collection} name="puella-upholstery">
       <summary><span>{collection}</span><small>{colors.length}</small></summary>
       <div className="rd-furniture-texture-samples rd-puella-swatches" role="group" aria-label={collection}>
        {colors.map(sample=><button key={sample.id} type="button" aria-pressed={sample.id===current.id}
-        aria-label={[collection,sample.code,t(sample.label)].filter(Boolean).join(' ')} onClick={()=>onSelect(sample.id)}>
+        aria-label={[collection,sample.code,sample.label].filter(Boolean).join(' ')} onClick={()=>onSelect(sample.id)}>
         <img src={sample.file} alt="" loading="lazy" decoding="async"/>
-        <span>{sample.code} {t(sample.label)}</span>
+        <span>{sample.code} {sample.label}</span>
        </button>)}
       </div>
      </details>)}

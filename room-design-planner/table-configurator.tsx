@@ -1,4 +1,3 @@
-import {useFurnitureLanguage} from './furniture-language';
 import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {ContactShadows,Environment,Lightformer,OrbitControls} from '@react-three/drei';
@@ -20,7 +19,7 @@ import {CabinetFavorites} from './cabinet-favorites';
 import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
-import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
+import {cabinetEuro,cabinetRubles,useCabinetEuroRate} from './cabinet-currency';
 import {tableMetalMaterial} from './table-metal-finish';
 import {defaultMushroomVariant,fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isFixedCoffeeModel,isMushroomVariant,isSixMmTableCeramic,mushroomVariants,
  oklahomaHeightMm,oklahomaVariants,tableRetailPrice,type FixedCoffeeModel,type FixedDiningModel,type MushroomVariant,type TableModel} from './table-pricing';
@@ -276,7 +275,6 @@ function TabletopShapeIcon({code}:{code:FixedTableShape}){
 }
 
 export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
- const {t,language}=useFurnitureLanguage();
  const dialog=useRef<HTMLDialogElement>(null);
  const capturePhoto=useRef<CaptureCabinet|null>(null);
  const sizeId=useId();
@@ -343,7 +341,6 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const metal=metalSamples?.find(sample=>sample.id===draft.metal)||metalSamples?.find(sample=>sample.id===DEFAULT_CABINET_METAL);
  const glossy=draft.top==='glass'?draft.glassFinish==='gloss':!!top?.label.endsWith('-SHN');
  const selectedTable=tables[kind].find(table=>table.id===cardId);
- const categoryTitle=t(tableConfiguratorKinds[kind]);
  const variantName=mushroom?mushroom.article??'80×80':family&&coffee?.name;
  const productName=selectedTable&&variantName?`${selectedTable.name} · ${variantName}`:selectedTable?.name;
  const price=catalog?tableRetailPrice(draft.model,sizeValue,draft.diningShape,top,draft.glassFinish,draft.mushroomVariant):undefined;
@@ -409,7 +406,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      support&&`опора ${support.name} (${support.article})`,
      factoryCode&&`код комплектации Sonorous ${factoryCode}`,
     ].filter(Boolean).join(' · '),
-    price:priceInCents===undefined?euroPrice:(language==='ru'&&cabinetRubles(priceInCents,euroRate))||formatCabinetEuro(priceInCents,language),
+    price:cabinetRubles(priceInCents,euroRate)||euroPrice,
    }});
   }catch(cause){
    setError(cause instanceof Error?cause.message:'Не удалось открыть форму заказа.');
@@ -420,76 +417,76 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const renderSample=(sample:CabinetSample)=><button key={sample.id} type="button" aria-pressed={sample.id===(panel==='top'?top?.id:metal?.id)}
   onClick={()=>update(panel==='support'?{metal:sample.id}:{[draft.top]:sample.id})}>
   <img src={sample.image} alt="" loading="lazy"/>
-  <span>{sample.kind==='glass'?`${t(sample.label)} · ${glassCabinetArticle(sample.id,draft.glassFinish)}`:sample.kind==='metal'?`${t(sample.label)} · ${sample.id}`:t(sample.label)}</span>
+  <span>{sample.kind==='glass'?`${sample.label} · ${glassCabinetArticle(sample.id,draft.glassFinish)}`:sample.kind==='metal'?`${sample.label} · ${sample.id}`:sample.label}</span>
  </button>;
- return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-table-editor" aria-label={categoryTitle} onCancel={event=>event.preventDefault()}>
+ return <dialog ref={dialog} className="rd-furniture-surface-editor rd-cabinet-editor rd-table-editor" aria-label={tableConfiguratorKinds[kind]} onCancel={event=>event.preventDefault()}>
   <FurnitureConfiguratorHeader productType={kind}
-   saveAction={<button type="button" disabled={!source||!catalog} onClick={save}>{saved?t('Сохранено'):t('Сохранить')}</button>}
-   inMyRoom={{ready:!!(photoAvailable&&size&&productName),capture:async()=>{
-    if(!size||!productName)throw Error('Дождитесь загрузки 3D-модели.');
-    return {name:`${productName} · NORR Møbler`,image:(await photograph()).view,size,
+   inMyRoom={{ready:!!(photoAvailable&&size&&selectedTable),capture:async()=>{
+    if(!size||!selectedTable)throw Error('Дождитесь загрузки 3D-модели.');
+    return {name:`${selectedTable.name} · NORR Møbler`,image:(await photograph()).view,size,
      description:details?.finishes.map(finish=>finish.material).filter(Boolean).join(' / ')};
    }}}
    onProductTypeChange={value=>window.top?.location.assign('/catalog/configurator/'+(cabinetConfiguratorOptions.find(option=>option.value===value)?.kind??value))}>
-   <button type="button" onClick={()=>window.top?.location.assign('/catalog?type='+kind)}>{t("Назад в каталог")}</button>
-   <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
-   <FurnitureProposalButton ready={!!(photoAvailable&&size&&details&&productName&&price&&!unavailable)} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
+   <button type="button" onClick={()=>window.top?.location.assign('/catalog?type='+kind)}>Назад в каталог</button>
+   <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove}/>
+   <FurnitureProposalButton count={specification.items?.length||0} busy={specification.busy} onPrint={()=>void specification.print()}/>
+   <button type="button" disabled={!source||!catalog} onClick={save}>{saved?'Сохранено':'Сохранить'}</button>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
-    <nav className="rd-cabinet-tabs" aria-label={t("Настройки стола")}>
-     {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>setPanel(id)}>{t(label)}</button>)}
+    <nav className="rd-cabinet-tabs" aria-label="Настройки стола">
+     {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>setPanel(id)}>{label}</button>)}
     </nav>
     <div className="rd-cabinet-panel" key={panel}>
-     {error?<p role="alert">{t(error)}</p>:specification.operation==='save'?<p role="status">{t("Добавляем в спецификацию…")}</p>
-      :specification.operation==='print'?<p role="status">{t("Готовим PowerPoint…")}</p>:null}
-     {panel==='models'?<section aria-label={categoryTitle}>
-      <h3>{categoryTitle}</h3>
+     {error?<p role="alert">{error}</p>:specification.operation==='save'?<p role="status">Добавляем в спецификацию…</p>
+      :specification.operation==='print'?<p role="status">Готовим PowerPoint…</p>:null}
+     {panel==='models'?<section aria-label={tableConfiguratorKinds[kind]}>
+      <h3>{tableConfiguratorKinds[kind]}</h3>
       <div className="rd-table-model-list">{tables[kind].map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
        onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></button>)}</div>
-     </section>:<section aria-label={panel==='top'?t('Отделка столешницы'):t('Отделка опоры')}>
-      <h3>{panel==='top'?t('Столешница'):draft.model==='neo'?t('Металл пятки опоры'):t('Металл опоры')}</h3>
+     </section>:<section aria-label={panel==='top'?'Отделка столешницы':'Отделка опоры'}>
+      <h3>{panel==='top'?'Столешница':draft.model==='neo'?'Металл пятки опоры':'Металл опоры'}</h3>
       {panel==='top'&&<>
        {isOklahoma?<div className="rd-cabinet-finish-field">
-        <span>{t("Диаметр столешницы")}</span>
-        <CabinetSelect label={t("Диаметр столешницы")} value={String(diameterMm)} options={oklahomaDiameterOptions}
+        <span>Диаметр столешницы</span>
+        <CabinetSelect label="Диаметр столешницы" value={String(diameterMm)} options={oklahomaDiameterOptions}
          onChange={value=>update({oklahomaDiameterMm:Number(value)})}/>
        </div>:variantOptions?<div className="rd-cabinet-finish-field">
-        <span>{t("Вариант стола")}</span>
-        <CabinetSelect label={t("Вариант стола")} value={mushroom?draft.mushroomVariant:draft.model} options={variantOptions}
+        <span>Вариант стола</span>
+        <CabinetSelect label="Вариант стола" value={mushroom?draft.mushroomVariant:draft.model} options={variantOptions}
          onChange={chooseVariant}/>
        </div>:!coffee&&sizeValue!==undefined&&<div className="rd-table-size">
-        <div className="rd-table-size-label"><label htmlFor={sizeId}>{dining?t('Ширина столешницы'):t('Диаметр столешницы')}</label><strong>{sizeValue}{t(" мм")}</strong></div>
+        <div className="rd-table-size-label"><label htmlFor={sizeId}>{dining?'Ширина столешницы':'Диаметр столешницы'}</label><strong>{sizeValue} мм</strong></div>
         <input id={sizeId} type="range" min={sizeRange.min} max={sizeRange.max} step={sizeRange.step}
-         value={sizeValue} aria-valuetext={`${sizeValue}{t(" мм")}`} onChange={event=>update(dining
+         value={sizeValue} aria-valuetext={`${sizeValue} мм`} onChange={event=>update(dining
           ?{diningWidthMm:event.currentTarget.valueAsNumber}:{monacoDiameterMm:event.currentTarget.valueAsNumber})}/>
-        <div className="rd-table-size-limits" aria-hidden="true"><span>{sizeRange.min}{t(" мм")}</span><span>{sizeRange.max}{t(" мм")}</span></div>
+        <div className="rd-table-size-limits" aria-hidden="true"><span>{sizeRange.min} мм</span><span>{sizeRange.max} мм</span></div>
        </div>}
        {coffee&&<div className="rd-cabinet-finish-field">
-        {'circular' in coffee?<span>{t("Диаметр столешницы")}</span>:<span>{t("Размер столешницы")}</span>}
-        <strong>{'circular' in coffee?coffee.widthMm:`${coffee.widthMm} × ${coffee.depthMm}`}{t(" мм · ")}{coffee.article}</strong>
+        {'circular' in coffee?<span>Диаметр столешницы</span>:<span>Размер столешницы</span>}
+        <strong>{'circular' in coffee?coffee.widthMm:`${coffee.widthMm} × ${coffee.depthMm}`} мм · {coffee.article}</strong>
        </div>}
-       {dining&&<div className="rd-table-shapes" role="group" aria-label={t("Форма столешницы")}>
+       {dining&&<div className="rd-table-shapes" role="group" aria-label="Форма столешницы">
         {fixedTableShapes.filter(([code])=>dining.shapes.includes(code)).map(([code,name])=>
          <button key={code} type="button" aria-pressed={draft.diningShape===code}
-          onClick={()=>update({diningShape:code})}><TabletopShapeIcon code={code}/><span>{code} · {t(name)}</span></button>)}
+          onClick={()=>update({diningShape:code})}><TabletopShapeIcon code={code}/><span>{code} · {name}</span></button>)}
        </div>}
        <div className="rd-table-material-types">
-        <button type="button" aria-pressed={draft.top==='ceramic'} onClick={()=>update({top:'ceramic'})}>{t("Керамогранит")}</button>
-        {!dining?.onlySixMmCeramic&&<button type="button" aria-pressed={draft.top==='glass'} onClick={()=>update({top:'glass'})}>{t("Стекло")}</button>}
+        <button type="button" aria-pressed={draft.top==='ceramic'} onClick={()=>update({top:'ceramic'})}>Керамогранит</button>
+        {!dining?.onlySixMmCeramic&&<button type="button" aria-pressed={draft.top==='glass'} onClick={()=>update({top:'glass'})}>Стекло</button>}
        </div>
-       {dining?.onlySixMmCeramic&&<p>{t("Только керамогранит толщиной 6 мм")}</p>}
-       {draft.top==='glass'&&<div className="rd-table-material-types" aria-label={t("Фактура стекла")}>
-        <button type="button" aria-pressed={draft.glassFinish==='gloss'} onClick={()=>update({glassFinish:'gloss'})}>{t("Глянцевое")}</button>
-        <button type="button" aria-pressed={draft.glassFinish==='matte'} onClick={()=>update({glassFinish:'matte'})}>{t("Матовое")}</button>
+       {dining?.onlySixMmCeramic&&<p>Только керамогранит толщиной 6 мм</p>}
+       {draft.top==='glass'&&<div className="rd-table-material-types" aria-label="Фактура стекла">
+        <button type="button" aria-pressed={draft.glassFinish==='gloss'} onClick={()=>update({glassFinish:'gloss'})}>Глянцевое</button>
+        <button type="button" aria-pressed={draft.glassFinish==='matte'} onClick={()=>update({glassFinish:'matte'})}>Матовое</button>
        </div>}
       </>}
       {panel==='top'&&draft.top==='ceramic'
        ?ceramicGroups.map(({group,samples})=>samples.length>0&&<section key={group} className="rd-cabinet-ceramic-group">
-        <h4>{t("Ценовая группа ")}{group}</h4>
+        <h4>Ценовая группа {group}</h4>
         <div className="rd-furniture-texture-samples">{samples.map(renderSample)}</div>
        </section>)
-       :<div className="rd-furniture-texture-samples" role="group" aria-label={t("Образцы отделки")}>{visibleSamples?.map(renderSample)}</div>}
+       :<div className="rd-furniture-texture-samples" role="group" aria-label="Образцы отделки">{visibleSamples?.map(renderSample)}</div>}
      </section>}
     </div>
    </aside>
@@ -497,7 +494,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
     <FurnitureViewTools product="стол" showDimensions={showDimensions} canMeasure={!!size} onMeasure={()=>setShowDimensions(value=>!value)}
      selected={!!favorite} canFavorite={!!specification.items&&!specification.busy&&(!!favorite||!unavailable&&photoAvailable&&!!details)}
      onFavorite={()=>void specification.toggle(favorite,prepareSpecification)} count={specification.items?.length||0}>
-     {size&&<p>{diameterMm===undefined?t(`Ширина ${size.width} мм · Глубина ${size.depth} мм`):t(`Диаметр ${diameterMm} мм`)}{t(" · Высота ")}{size.height}{t(" мм")}</p>}
+     {size&&<p>{diameterMm===undefined?`Ширина ${size.width} мм · Глубина ${size.depth} мм`:`Диаметр ${diameterMm} мм`} · Высота {size.height} мм</p>}
     </FurnitureViewTools>
     {source&&bounds?<Canvas camera={{fov:33,position:[1.5,1.2,1.8]}} dpr={[1,1.5]}>
      <ambientLight intensity={1.25}/><directionalLight position={[3,5,2]} intensity={2}/>
@@ -505,7 +502,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      <TableScene source={source} bounds={bounds} top={top} metal={metal} gloss={glossy} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions?dimensions:undefined}
       widthMm={widthMm} onMaterialsReady={setMaterialsReady}/>
      <CabinetPhoto capture={capturePhoto} onReady={setPhotoReady}/>
-    </Canvas>:<div className="rd-table-model-status" role={assetError?'alert':'status'}>{t(assetError)||t('Загружаем 3D-модель…')}</div>}
+    </Canvas>:<div className="rd-table-model-status" role={assetError?'alert':'status'}>{assetError||'Загружаем 3D-модель…'}</div>}
     <CabinetPriceFooter price={price} rate={euroRate} opening={openingOrder} disabled={!photoAvailable||!details}
      onOrder={()=>void openOrder()}/>
    </div>

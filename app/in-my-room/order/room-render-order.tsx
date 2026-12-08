@@ -2,19 +2,16 @@
 
 import {useEffect,useState} from 'react';
 import {CabinetOrder} from '../../../room-design-planner/cabinet-order';
-import {FurnitureLanguageProvider,type FurnitureLanguage} from '../../../room-design-planner/furniture-language';
-import {translateFurnitureText} from '../../../public/in-my-room/furniture-text.mjs';
 import {isRoomId,readRoomRecord} from '../../../public/in-my-room/project-store.mjs';
 import {imageSourceToJpeg} from '../../../lib/client-image-download';
 
 type RenderItem={name:string;size:{width:number;depth:number;height:number};description?:string};
 type OrderRender={id:string;source:string;items:RenderItem[]};
 
-export function RoomRenderOrder({room,transfer,render,language}:{room?:string;transfer?:string;render?:string;language:FurnitureLanguage}) {
+export function RoomRenderOrder({room,transfer,render}:{room?:string;transfer?:string;render?:string}) {
   const [entry,setEntry]=useState<{items:RenderItem[];photo:Blob}>();
   const [unavailable,setUnavailable]=useState(false);
-  const back=isRoomId(room)&&isRoomId(transfer)?`/in-my-room/index.html?lang=${language}#${room}/${transfer}`:'/catalog/configurator';
-  const t=(text:string)=>translateFurnitureText(text,language);
+  const back=isRoomId(room)&&isRoomId(transfer)?`/in-my-room/index.html#${room}/${transfer}`:'/catalog/configurator';
 
   useEffect(()=>{
     let active=true;
@@ -31,12 +28,12 @@ export function RoomRenderOrder({room,transfer,render,language}:{room?:string;tr
   },[room,render]);
 
   if(!entry)return <main>
-    <p role="status">{t(unavailable?'Рендер для заказа недоступен.':'Загружаем рендер…')}</p>
-    <a href={back}>{t('Вернуться в In My Room')}</a>
+    <p role="status">{unavailable?'Рендер для заказа недоступен.':'Загружаем рендер…'}</p>
+    <a href={back}>Вернуться в In My Room</a>
   </main>;
 
   const first=entry.items[0];
-  return <FurnitureLanguageProvider initialLanguage={language}><CabinetOrder
+  return <CabinetOrder
     photo={entry.photo}
     onClose={()=>location.assign(back)}
     product={{
@@ -46,5 +43,5 @@ export function RoomRenderOrder({room,transfer,render,language}:{room?:string;tr
       construction:entry.items.map(item=>item.name).join(' + '),
       price:'Уточняется при заказе',
     }}
-  /></FurnitureLanguageProvider>;
+  />;
 }

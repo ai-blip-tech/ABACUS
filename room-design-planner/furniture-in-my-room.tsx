@@ -1,7 +1,6 @@
 import {useRef,useState} from 'react';
 import {isRoomId,writeRoomRecord} from '../public/in-my-room/project-store.mjs';
 import {norrConfiguratorOrigin,roomDesignOrigin,roomReadyMessage,roomTransferMessage} from '../public/in-my-room/handoff.mjs';
-import {useFurnitureLanguage} from './furniture-language';
 import './furniture-in-my-room.css';
 
 export type FurnitureRoomReference={
@@ -34,7 +33,6 @@ function waitForRoomTab(tab:Window,transfer:string){
 }
 
 export function FurnitureInMyRoom({action}:{action:FurnitureRoomAction}){
- const {language,t}=useFurnitureLanguage();
  const capturing=useRef(false);
  const [preparing,setPreparing]=useState(false);
  const [error,setError]=useState('');
@@ -47,7 +45,7 @@ export function FurnitureInMyRoom({action}:{action:FurnitureRoomAction}){
   const room=isRoomId(previousRoom)?previousRoom:transfer;
   configurator.searchParams.delete('inMyRoom');
 
-  const workspace=`/in-my-room/index.html?lang=${language}#${room}/${transfer}`;
+  const workspace=`/in-my-room/index.html#${room}/${transfer}`;
   const crossOrigin=configurator.origin===norrConfiguratorOrigin;
   const tab=crossOrigin?window.open(roomDesignOrigin+workspace,'_blank'):null;
   if(crossOrigin&&!tab){
@@ -79,6 +77,6 @@ export function FurnitureInMyRoom({action}:{action:FurnitureRoomAction}){
    aria-busy={preparing} disabled={!action.ready||preparing} onClick={()=>void open()}>
    In My Room
   </button>
-  {error&&<p role="alert" className="rd-in-my-room-capture-error">{t(error)}</p>}
+  {error&&<p role="alert" className="rd-in-my-room-capture-error">{error}</p>}
  </div>;
 }

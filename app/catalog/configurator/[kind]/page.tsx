@@ -17,7 +17,6 @@ export default async function CabinetConfiguratorPage({ params }: { params: Prom
   return <iframe
     src={`/room-design-planner/view?cabinet=${kind}${caliaConfiguratorEnabled((await headers()).get('host')) ? '&calia=1' : ''}`}
     title={title}
-    suppressHydrationWarning
     style={{ display: "block", width: "100%", height: "100dvh", border: 0 }}
   />;
 }
