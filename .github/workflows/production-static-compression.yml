@@ -1,14 +1,14 @@
-name: Configure Room Design static compression
+name: Restore Room Design verified pre-release snapshot
 
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: "Type CONFIGURE_ROOM_DESIGN_STATIC_COMPRESSION"
+        description: "Type RESTORE_ROOM_DESIGN_PRE_RELEASE"
         required: true
         type: string
       expected_production_sha:
-        description: "Full SHA that must already be running in production"
+        description: "Full SHA of the verified rollback commit at origin/main"
         required: true
         type: string
 
@@ -21,12 +21,12 @@ concurrency:
 
 jobs:
   configure:
-    if: ${{ inputs.confirmation == 'CONFIGURE_ROOM_DESIGN_STATIC_COMPRESSION' }}
+    if: ${{ inputs.confirmation == 'RESTORE_ROOM_DESIGN_PRE_RELEASE' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production-backup
     steps:
-      - name: Configure Nginx compression atomically
+      - name: Restore previous build, environment and Nginx settings
         uses: appleboy/ssh-action@v1.2.0
         env:
           EXPECTED_PRODUCTION_SHA: ${{ inputs.expected_production_sha }}
@@ -40,71 +40,78 @@ jobs:
           script: |
             set -eu
             umask 077
+            live="$HOME/ABACUS"
+            release=7ca53bdfbaa6e2217c20b2e2406d5506b08415bb
+            original=8c35883e770c2aaa00d05242ba10a1dea35e71f5
+            target_sha="$EXPECTED_PRODUCTION_SHA"
+            old_build="$live/.next.rollback-8c35883e770c2aaa00d05242ba10a1dea35e71f5-20261208210656"
+            old_env="$HOME/room-design-env-backups/env-pre-ono-8c35883e770c2aaa00d05242ba10a1dea35e71f5-20261208205823"
+            old_nginx="$HOME/room-design-server-backups/static-compression-48157948844/roomdesign-compression.conf"
+            nginx_target=/etc/nginx/conf.d/roomdesign-compression.conf
+            backup_report="$HOME/room-design-backups/predeploy-48157368479-1/REPORT.txt"
+            recovery="$HOME/room-design-server-backups/configurator-restore-$CONFIGURATION_RUN_ID"
 
-            app_dir="$HOME/ABACUS"
-            target="/etc/nginx/conf.d/roomdesign-compression.conf"
-            backup_dir="$HOME/room-design-server-backups/static-compression-${CONFIGURATION_RUN_ID}"
-            previous="absent"
-            committed="0"
+            cd "$live"
+            test "$(git rev-parse HEAD)" = "$release"
+            grep -qx 'status=PASSED' "$backup_report"
+            grep -qx "production_sha=$original" "$backup_report"
+            test "$(cat "$old_build/room-design-planner-tools/SOURCE_SHA")" = "$original"
+            test "$(cat .next/room-design-planner-tools/SOURCE_SHA)" = "$release"
+            test -s "$old_env"
+            test -s "$old_nginx"
+            sudo test -s "$nginx_target"
+            test -z "$(git status --porcelain --untracked-files=no -- . ':(exclude)package-lock.json' ':(exclude)next-env.d.ts')"
+            curl --fail --silent --show-error --max-time 10 http://127.0.0.1:3000/api/health >/dev/null
+            git fetch origin main
+            test "$(git rev-parse origin/main)" = "$target_sha"
+            test "$(git rev-parse "$target_sha^")" = "$release"
+            test "$(git rev-parse "$target_sha^{tree}")" = "$(git rev-parse "$original^{tree}")"
+            mkdir "$recovery"
+            test "$(stat -c %d .next)" = "$(stat -c %d "$recovery")"
+            cp -p .env "$recovery/environment"
+            sudo cp -p "$nginx_target" "$recovery/compression.conf"
+            nginx_changed=0
 
-            rollback() {
+            restore_failed() {
               result=$?
               trap - EXIT INT TERM
-              if [ "$committed" != "1" ]; then
-                if [ "$previous" = "present" ]; then
-                  sudo install -m 0644 "$backup_dir/roomdesign-compression.conf" "$target"
-                else
-                  sudo rm -f "$target"
+              if [ "$result" -ne 0 ]; then
+                cd "$live"
+                if [ "$nginx_changed" = 1 ]; then
+                  sudo install -m 0644 "$recovery/compression.conf" "$nginx_target"
+                  sudo nginx -t && sudo systemctl reload nginx
                 fi
-                sudo nginx -t
-                sudo systemctl reload nginx
-                echo "ROLLBACK=nginx-compression-restored"
+                if [ -d "$recovery/current-build" ]; then
+                  if [ -d .next ]; then mv .next "$old_build"; fi
+                  mv "$recovery/current-build" .next
+                fi
+                git reset --keep "$release"
+                cp -p "$recovery/environment" .env
+                pm2 restart roomdesign --update-env
+                echo 'PREVIOUS_RUNTIME_RECOVERED=1'
               fi
               exit "$result"
             }
-            trap rollback EXIT INT TERM
+            trap restore_failed EXIT
+            trap 'exit 130' INT
+            trap 'exit 143' TERM
 
-            sudo -n true
-            test "$(git -C "$app_dir" rev-parse HEAD)" = "$EXPECTED_PRODUCTION_SHA"
-            curl --fail --silent --show-error --max-time 15 http://127.0.0.1:3000/api/health >/dev/null
-            mkdir -p "$backup_dir"
-            if sudo test -f "$target"; then
-              sudo cp "$target" "$backup_dir/roomdesign-compression.conf"
-              sudo chown "$(id -u):$(id -g)" "$backup_dir/roomdesign-compression.conf"
-              previous="present"
-            fi
-
-            config_file="$(mktemp)"
-            cat > "$config_file" <<'EOF'
-            # Room Design static asset compression. Included inside nginx http {}.
-            gzip_vary on;
-            gzip_proxied any;
-            gzip_comp_level 6;
-            gzip_min_length 1024;
-            gzip_types text/plain text/css application/json application/javascript application/x-javascript text/xml application/xml application/xml+rss image/svg+xml text/javascript;
-            EOF
-            sudo install -m 0644 "$config_file" "$target"
-            rm -f "$config_file"
+            git restore --source=HEAD -- package-lock.json next-env.d.ts
+            git merge --ff-only "$target_sha"
+            mv .next "$recovery/current-build"
+            mv "$old_build" .next
+            cp -p "$old_env" .env
+            nginx_changed=1
+            sudo install -m 0644 "$old_nginx" "$nginx_target"
+            sudo cmp "$old_nginx" "$nginx_target"
             sudo nginx -t
             sudo systemctl reload nginx
-
-            curl --fail --silent --show-error --max-time 20 https://roomdesign.norrmobler.ru/api/health >/dev/null
-            html="$(curl --fail --silent --show-error --max-time 20 https://roomdesign.norrmobler.ru/)"
-            asset="$(printf '%s' "$html" | grep -oE '/_next/static/[^\" ]+\.js' | head -n 1)"
-            test -n "$asset"
-            curl --fail --silent --show-error --max-time 30 --compressed --dump-header /tmp/roomdesign-compression-headers.txt --output /dev/null "https://roomdesign.norrmobler.ru${asset}"
-            grep -qi '^content-encoding: gzip' /tmp/roomdesign-compression-headers.txt
-            test "$(git -C "$app_dir" rev-parse HEAD)" = "$EXPECTED_PRODUCTION_SHA"
-
-            committed="1"
+            pm2 restart roomdesign --update-env
+            curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 2 --max-time 8 http://127.0.0.1:3000/api/health >/dev/null
+            curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 12 https://roomdesign.com.ru/api/health >/dev/null
+            frame=$(curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 12 'https://roomdesign.com.ru/room-design-planner/view?calia=1&type=sofa')
+            printf '%s\n' "$frame" | grep -q 'src="/_next/static/room-design-planner/assets/planning-bridge-'
+            test "$(git rev-parse HEAD)" = "$target_sha"
+            test "$(cat .next/room-design-planner-tools/SOURCE_SHA)" = "$original"
             trap - EXIT INT TERM
-            {
-              echo "status=PASSED"
-              echo "production_sha=$EXPECTED_PRODUCTION_SHA"
-              echo "nginx_config=$target"
-              echo "content_encoding=gzip"
-              echo "application_restarted=no"
-              echo "application_data_modified=no"
-            } > "$backup_dir/REPORT.txt"
-            echo "STATIC_COMPRESSION_STATUS=PASSED"
-            echo "SERVER_CONFIGURATION_REPORT=$backup_dir/REPORT.txt"
+            printf '%s\n' "PRODUCTION_SHA_RESTORED=$target_sha" "RUNTIME_BUILD_RESTORED=$original" 'STATIC_COMPRESSION_RESTORED=48157948844'
