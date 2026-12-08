@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {CabinetEuroRate} from './cabinet-currency';
-import {cabinetCatalog,type CabinetCatalog} from './modular-cabinets';
+import type {CabinetCatalog} from './modular-cabinets';
 import {openCabinetProposal} from './cabinet-proposal-window';
 import {useFurnitureLanguage} from './furniture-language';
 import {isCaliaSpecification,loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
@@ -72,7 +72,7 @@ export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEur
    await openCabinetProposal(language,roomDesign,async()=>{
     if(prepareCurrent)return {items:[await prepareCurrent()],rate};
     const legacy=savedProposalItems.some(item=>item.modules.some(module=>!module.finishes));
-    const finishes=legacy?(catalog||await cabinetCatalog().catch(()=>null)):null;
+    const finishes=legacy?(catalog||await import('./modular-cabinets').then(module=>module.cabinetCatalog()).catch(()=>null)):null;
     return {items:finishes?savedProposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):savedProposalItems,rate};
    });
   }catch(cause){

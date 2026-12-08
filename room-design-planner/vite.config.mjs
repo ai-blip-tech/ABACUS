@@ -39,6 +39,14 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'esnext',
     license: {fileName: 'THIRD-PARTY-LICENSES.md'},
-    rollupOptions: {input: [path('./planning-bridge.html'), path('./cabinet-proposal.html')]},
+    rollupOptions: {
+      input: [path('./planning-bridge.html'), path('./cabinet-proposal.html'), path('./calia-configurator.html')],
+      output: {
+        manualChunks(id) {
+          if (/\/node_modules\/three\/build\/three\.(?:core|module)\.js$/.test(id)) return 'furniture-three';
+          if (/\/node_modules\/(?:react|react-dom|scheduler)\//.test(id)) return 'furniture-react';
+        },
+      },
+    },
   },
 });

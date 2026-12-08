@@ -11,7 +11,6 @@ import {FurnitureSurfaceMenu,StandaloneCabinetConfigurator} from './furniture-su
 import {isCabinetConfiguratorKind} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {isTableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
 import {TableConfigurator} from './table-configurator';
-import {CaliaConfigurator} from './calia-configurator';
 import {FurnitureLanguageProvider} from './furniture-language';
 import {WallRegionIndicator} from './wall-region-indicator.tsx';
 import {FloorSurfaces} from './floor-surfaces.tsx';
@@ -188,9 +187,7 @@ function App(){const [wallWorkspace,setWallWorkspace]=useState(false);const [wal
  return <div className={`linked-room-planner ${viewMode==='eye'?'is-walkthrough':''} ${wallWork?'rd-wall-work-mode':''} ${wallWorkspace?'rd-wall-docked':''}`}>{demo&&scene&&<div className="rd-cabinet-preview-tools"><button type="button" onClick={openCabinet}>Настроить комоды</button></div>}{warnings.length>0&&<details className="linked-room-planner-assumptions"><summary>Особенности 3D · {warnings.length}</summary>{warnings.map((w,i)=><p key={i}>{w}</p>)}<p>Исходные размеры в 2D сохраняются. Временное значение станет размером плана только при его изменении в 3D.</p></details>}{error&&<p role="alert">{error}</p>}{scene?<><FurnitureSurfaceMenu specificationScope={cabinetSpecificationScope} resolvePlacement={resolveFurniturePlacement} requestCatalog={requestCatalogModel} onOpenChange={textureEditorChanged}/><EditorShortcuts/>{!wallWork&&<DragControls keyboard={viewMode==='3d'}/>}{viewMode==='eye'&&<WalkHud/>}<WallRegionIndicator/><WallFinishPanel docked={wallWorkspace} active={viewMode==='eye'||!!wallWork}/><MouldingPaintBadge active={viewMode==='eye'||!!wallWork}/><div className="rd-editor-viewport"><Editor disablePostFx={!!wallWork} viewerSceneSlot={<><FurnitureViewCamera readPose={readFurniturePose} mode={viewMode}/><CameraCapture/><FloorSurfaces/>{viewMode==='3d'&&!wallWork&&<WallProximity/>}<WallFinishScene active={viewMode==='eye'||!!wallWork} plan={document}/>{wallWork&&<WallWorkCamera context={wallWork} handoff={cameraHandoff}/>}<WalkCamera active={viewMode==='eye'&&!wallWork} plan={document} onError={setError} onPose={wallWorkspace?sendWalkPose:undefined} handoff={wallWorkspace?cameraHandoff:undefined}/></>} key={key} viewBar={false} layoutVersion="v2" projectId={'linked:'+session} onLoad={onLoad} onSave={onSave} onLoaderChange={ready} actionMenuPlacement="top"/></div></>:!error&&<p className="linked-room-planner-wait">Подготавливаем текущий лист…</p>}</div>;
 }
 const cabinetKind=params.get('cabinet');
-const configurator=params.get('calia')==='1'&&!cabinetKind
- ?<CaliaConfigurator initialType={params.get('type')==='armchair'?'armchair':'sofa'} initialModelId={params.get('model')??undefined}/>
- :isCabinetConfiguratorKind(cabinetKind)?<StandaloneCabinetConfigurator kind={cabinetKind}/>
+const configurator=isCabinetConfiguratorKind(cabinetKind)?<StandaloneCabinetConfigurator kind={cabinetKind}/>
  :isTableConfiguratorKind(cabinetKind)?<TableConfigurator kind={cabinetKind}/>:null;
 createRoot(document.getElementById('root')!,{
  onUncaughtError(error){

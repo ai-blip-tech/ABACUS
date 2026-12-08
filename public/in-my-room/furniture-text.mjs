@@ -8,16 +8,19 @@ function compileCopy(copy) {
       .map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\p{N}])',
     'giu',
   );
-  return { copy, fragments, pattern };
+  return { fragments, pattern };
 }
 
-const translations = { en: compileCopy(englishFurnitureCopy), it: compileCopy(italianFurnitureCopy) };
+const copies = { en: englishFurnitureCopy, it: italianFurnitureCopy };
+const translations = new Map();
 
 export function translateFurnitureText(text, language) {
-  if (!Object.hasOwn(translations, language) || typeof text !== 'string' || !/[А-Яа-яЁё]/.test(text)) return text;
-  const { copy, fragments, pattern } = translations[language];
+  if (!Object.hasOwn(copies, language) || typeof text !== 'string' || !/[А-Яа-яЁё]/.test(text)) return text;
+  const copy = copies[language];
   const trimmed = text.trim();
-  if (Object.hasOwn(copy, trimmed)) return text.replace(trimmed, copy[trimmed]);
+  if (Object.hasOwn(copy, trimmed)) return text.replace(trimmed, () => copy[trimmed]);
+  if (!translations.has(language)) translations.set(language, compileCopy(copy));
+  const { fragments, pattern } = translations.get(language);
   return text.replace(pattern, match => {
     const translation = fragments.get(match.toLowerCase());
     return match[0] === match[0].toLowerCase()

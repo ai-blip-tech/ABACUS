@@ -383,11 +383,11 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
 
  if(!object)return null;
  if(assembly){
-  if(object.children.length!==assembly.layout.modules.length||modularFinish?.object!==object)return null;
+  if(object.children.length!==assembly.layout.modules.length)return null;
   return <>
    <primitive object={object}/>
-   <CaliaModularSofaDrag object={object} materials={modularFinish.materials} interaction={assembly}
-    controls={controls} seatGlow={seatGlow} onMoving={onMoving}/>
+   {modularFinish?.object===object&&<CaliaModularSofaDrag object={object} materials={modularFinish.materials} interaction={assembly}
+    controls={controls} seatGlow={seatGlow} onMoving={onMoving}/>}
   </>;
  }
  const movablePartOnly=!!chair?.animatedRecliner||(chair?.parts?.some(part=>part.moves)??false);

@@ -81,7 +81,7 @@ jobs:
             gzip_proxied any;
             gzip_comp_level 6;
             gzip_min_length 1024;
-            gzip_types text/plain text/css application/json application/javascript application/x-javascript text/xml application/xml application/xml+rss image/svg+xml text/javascript;
+            gzip_types text/plain text/css application/json application/javascript application/x-javascript text/xml application/xml application/xml+rss image/svg+xml text/javascript image/x-3ds;
             EOF
             sudo install -m 0644 "$config_file" "$target"
             rm -f "$config_file"
@@ -94,6 +94,13 @@ jobs:
             test -n "$asset"
             curl --fail --silent --show-error --max-time 30 --compressed --dump-header /tmp/roomdesign-compression-headers.txt --output /dev/null "https://roomdesign.norrmobler.ru${asset}"
             grep -qi '^content-encoding: gzip' /tmp/roomdesign-compression-headers.txt
+            model_path='/calia-configurator/assets/calia-test/scene.3ds'
+            curl --fail --silent --show-error --max-time 45 --compressed \
+              --dump-header "$backup_dir/calia-model-headers.txt" --output "$backup_dir/calia-model.3ds" \
+              "https://roomdesign.com.ru${model_path}"
+            grep -qi '^content-encoding: gzip' "$backup_dir/calia-model-headers.txt"
+            cmp "$backup_dir/calia-model.3ds" "$app_dir/public${model_path}"
+            rm -f "$backup_dir/calia-model.3ds"
             test "$(git -C "$app_dir" rev-parse HEAD)" = "$EXPECTED_PRODUCTION_SHA"
 
             committed="1"
@@ -103,6 +110,7 @@ jobs:
               echo "production_sha=$EXPECTED_PRODUCTION_SHA"
               echo "nginx_config=$target"
               echo "content_encoding=gzip"
+              echo "calia_3ds_gzip=verified"
               echo "application_restarted=no"
               echo "application_data_modified=no"
             } > "$backup_dir/REPORT.txt"

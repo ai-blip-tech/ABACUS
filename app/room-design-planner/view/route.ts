@@ -7,10 +7,13 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
-  const filename = query.get('proposal') === '1' && query.get('cabinet') === 'dresser'
-    ? 'cabinet-proposal.html' : 'planning-bridge.html';
+  const cabinet = query.get('cabinet');
+  const calia = query.get('calia') === '1';
+  const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
+  const filename = proposal ? 'cabinet-proposal.html'
+    : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
   const caliaProposal = filename === 'cabinet-proposal.html' && query.get('template') === 'room-design';
-  if ((query.get('calia') === '1' || caliaProposal) && !caliaConfiguratorEnabled(request.headers.get('host'))) {
+  if ((calia || caliaProposal) && !caliaConfiguratorEnabled(request.headers.get('host'))) {
     return new Response(null, {status:404});
   }
   try {
