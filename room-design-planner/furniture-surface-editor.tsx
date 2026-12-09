@@ -27,7 +27,7 @@ import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CabinetFavorites} from './cabinet-favorites';
 import {CabinetPhoto} from './cabinet-photo';
 import {cabinetFingerprint,cabinetSpecificationFinishes,catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
-import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureViewTools} from './cabinet-specification-controls';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
@@ -662,7 +662,6 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
     inMyRoom={catalogSession?{ready:!!model&&photoReady&&!assembling&&!emptyCabinet&&!pending,capture:captureRoomReference}:undefined}>
     {closeButton}
     <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
-    <FurnitureProposalButton ready={!!(model&&photoReady&&!pending&&!assembling&&cabinetData&&firstModel&&price)} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
    </FurnitureConfiguratorHeader>
   ) : (
    <header>

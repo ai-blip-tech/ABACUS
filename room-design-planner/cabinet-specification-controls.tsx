@@ -1,17 +1,6 @@
 import {useFurnitureLanguage} from './furniture-language';
 import type {ReactNode} from 'react';
 
-export function FurnitureProposalButton({ready,busy,onPrint}:{ready:boolean;busy:boolean;onPrint:()=>void}){
- const {t}=useFurnitureLanguage();
- return <button type="button" className="rd-cabinet-print" aria-label={t("Печать спецификации")}
-  title={ready?t('Печать спецификации · предпросмотр PowerPoint'):t('Спецификация станет доступна после загрузки комплектации.')} disabled={!ready||busy} onClick={onPrint}>
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-   <path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
-   <path d="M6 14h12v7H6zM17 12h2"/>
-  </svg>
- </button>;
-}
-
 export function FurnitureViewTools({product,showDimensions,canMeasure,onMeasure,selected,canFavorite,onFavorite,count,children}:{
  product:'стол'|'комод'|'диван'|'кресло'|'товар';showDimensions:boolean;canMeasure:boolean;onMeasure:()=>void;
  selected:boolean;canFavorite:boolean;onFavorite:()=>void;count:number;children?:ReactNode;

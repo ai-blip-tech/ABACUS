@@ -17,7 +17,7 @@ import {CabinetPhoto,type CaptureCabinet} from './cabinet-photo';
 import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CabinetDimensions} from './cabinet-dimensions';
 import {CabinetFavorites} from './cabinet-favorites';
-import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureViewTools} from './cabinet-specification-controls';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
@@ -578,7 +578,6 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
    onProductTypeChange={value=>window.top?.location.assign('/catalog/configurator/'+(cabinetConfiguratorOptions.find(option=>option.value===value)?.kind??value))}>
    <button type="button" onClick={()=>window.top?.location.assign('/catalog?type='+kind)}>{t("Назад в каталог")}</button>
    <CabinetFavorites items={specification.items} rate={euroRate} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
-   <FurnitureProposalButton ready={!!(photoAvailable&&size&&details&&productName&&price&&!unavailable)} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">

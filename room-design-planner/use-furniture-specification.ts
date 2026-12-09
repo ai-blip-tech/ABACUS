@@ -64,13 +64,12 @@ export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEur
  }
  const roomDesign=template==='room-design';
  const savedProposalItems=items?.filter(item=>isCaliaSpecification(item)===roomDesign)??[];
- async function print(prepareCurrent?:()=>Promise<CabinetSpecification>){
-  if(operation||(!prepareCurrent&&!savedProposalItems.length))return;
+ async function print(){
+  if(operation||!savedProposalItems.length)return;
   onError('');
   setOperation('print');
   try{
    await openCabinetProposal(language,roomDesign,async()=>{
-    if(prepareCurrent)return {items:[await prepareCurrent()],rate};
     const legacy=savedProposalItems.some(item=>item.modules.some(module=>!module.finishes));
     const finishes=legacy?(catalog||await import('./modular-cabinets').then(module=>module.cabinetCatalog()).catch(()=>null)):null;
     return {items:finishes?savedProposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):savedProposalItems,rate};

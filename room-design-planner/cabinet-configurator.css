@@ -198,15 +198,6 @@
   white-space: nowrap;
 }
 
-.rd-cabinet-editor .rd-cabinet-bar .rd-cabinet-print {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-}
-
 .rd-cabinet-editor .rd-cabinet-actions > button:last-of-type {
   border-color: var(--cabinet-ruby);
   background: var(--cabinet-ruby);

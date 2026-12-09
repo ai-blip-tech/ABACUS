@@ -13,7 +13,7 @@ import {CaliaBaseFinishPicker} from './calia-base-finish-picker';
 import {caliaArmchairBaseFinishes,caliaBaseFinishes} from './calia-metal-finishes';
 import {useCaliaQuote} from './use-calia-quote';
 import {CabinetSelect} from './cabinet-select';
-import {FurnitureProposalButton,FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureViewTools} from './cabinet-specification-controls';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
@@ -296,7 +296,6 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
   }}>
    <button type="button" onClick={()=>window.top?.location.assign('/catalog/brands/calia-italia')}>{t("Назад в каталог")}</button>
    <CabinetFavorites items={specification.items} rate={null} busy={specification.busy} onRemove={specification.remove} printCount={specification.savedProposalCount} onPrint={()=>void specification.print()}/>
-   <FurnitureProposalButton ready={ready&&!pending&&!failed} busy={specification.busy} onPrint={()=>void specification.print(prepareSpecification)}/>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
