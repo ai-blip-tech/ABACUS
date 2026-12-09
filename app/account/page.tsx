@@ -76,7 +76,15 @@ export default function AccountPage() {
   }, [menuOpen]);
 
   const homeHref = configuratorHref ?? "/";
-  const logout = async () => { await fetch("/api/auth/logout", { method: "POST" }); router.replace(homeHref); };
+  const logout = async () => {
+    const response = await fetch("/api/auth/logout", { method: "POST" });
+    if (!response.ok) {
+      setError("Не удалось выйти. Попробуйте ещё раз.");
+      return;
+    }
+    if (configuratorHref) window.location.replace(configuratorHref);
+    else router.replace("/");
+  };
   const profileName = [data.profile?.first_name, data.profile?.last_name].filter(Boolean).join(" ");
   const current = nav.find((item) => item.id === active) || nav[0];
   const title = active === "profile" ? `Здравствуйте${data.profile?.first_name ? `, ${data.profile.first_name}` : ""}` : current.title;
