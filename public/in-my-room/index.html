@@ -64,6 +64,14 @@
           <div class="workspace-bar"><span id="roomWorkspaceTitle">Click the image to place a point</span><button id="resetRoom" type="button">Clear point</button></div>
           <div class="room-canvas" id="roomCanvas">
             <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
+            <svg class="room-filter-definitions" width="0" height="0" aria-hidden="true">
+              <defs>
+                <filter id="roomTemperatureFilter" color-interpolation-filters="sRGB">
+                  <feColorMatrix id="roomTemperatureMatrix" type="matrix" />
+                </filter>
+              </defs>
+            </svg>
+            <span class="room-light-preview" id="roomLightPreview" hidden>Light preview</span>
             <button class="room-start-hint" id="roomStartHint" type="button" data-product-label="Click to place your {product}" aria-label="Click to place your product">
               <span class="room-start-icon" aria-hidden="true"><span class="room-target"></span></span>
               <strong data-product-copy="Click to place your {product}">Click to place your product</strong>

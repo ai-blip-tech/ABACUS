@@ -84,6 +84,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 62px 32px 0; }
 .workspace-bar > div { display: flex; gap: 8px; align-items: center; }
 .room-canvas { position: relative; min-height: 570px; flex: 1; overflow: hidden; background: var(--panel); cursor: crosshair; }
 .room-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.room-filter-definitions { position: absolute; pointer-events: none; }
+.room-light-preview { position: absolute; z-index: 2; top: 14px; left: 14px; padding: 5px 9px; border-radius: 99px; background: var(--paper); color: var(--olive-dark); font-size: 11px; pointer-events: none; }
 .room-demo-button { margin-top: 12px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--olive-dark); font-size: 12px; }
 .room-demo-button:hover { background: var(--olive); color: #fff; }
 .room-light-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }

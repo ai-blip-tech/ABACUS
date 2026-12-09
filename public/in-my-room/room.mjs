@@ -19,6 +19,8 @@ const startHint = $("#roomStartHint");
 const roomPrompt = $("#roomPrompt");
 const generate = $("#generateRoom");
 const temperature = $("#roomLightTemperature");
+const temperatureMatrix = $("#roomTemperatureMatrix");
+const lightPreview = $("#roomLightPreview");
 const historyList = $("#renderHistoryList");
 const defaultLighting = { timeOfDay: "day", cctK: 3500 };
 let reference, returnUrl, room, point, action, busy = false, uploading = false, version = 0, toastTimer;
@@ -176,7 +178,24 @@ function updateAvailability() {
     !(point && action || lightingChanged && !room.isDemo);
 }
 
+function syncLightPreview() {
+  const selected = room.lighting.cctK;
+  const baseline = room.appliedLighting.cctK;
+  const active = selected !== baseline;
+  if (active) {
+    // Inverse temperature gives smaller color shifts at the cool end of the slider.
+    const shift = 1000 / selected - 1000 / baseline;
+    const red = 1 + shift * .62;
+    const green = 1 - Math.abs(shift) * .10;
+    const blue = 1 - shift * 1.28;
+    temperatureMatrix.setAttribute("values", `${red} 0 0 0 0  0 ${green} 0 0 0  0 0 ${blue} 0 0  0 0 0 1 0`);
+  }
+  background.style.filter = active ? "url(#roomTemperatureFilter)" : "";
+  lightPreview.hidden = !active;
+}
+
 function syncLighting() {
+  syncLightPreview();
   temperature.value = room.lighting.cctK;
   temperature.setAttribute("aria-valuetext", `${room.lighting.cctK} ${roomCopy("Kelvin")}`);
   $("#roomLightTemperatureValue").value = `${room.lighting.cctK} ${roomCopy("K")}`;
@@ -192,7 +211,6 @@ function updateLighting(change) {
       generate.disabled ? "Click the image to add or replace a product, or change the lighting." :
         "Lighting updated. Click Create Render to apply it to this room.");
   }
-  void save();
 }
 
 function clearPoint() {
@@ -212,6 +230,7 @@ function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
   room.isDemo = isDemo;
   room.uploadLabel = uploadLabel;
   background.src = source;
+  syncLightPreview();
   background.hidden = false;
   $("#roomEmptyState").hidden = true;
   $("#roomWorkspace").hidden = false;
@@ -501,7 +520,11 @@ $$("[data-point-action]").forEach(button => button.addEventListener("click", () 
 $("#resetRoom").addEventListener("click", () => { if (!busy) clearPoint(); });
 background.addEventListener("load", updateAvailability);
 temperature.addEventListener("input", () => updateLighting({ cctK: Number(temperature.value) }));
-$$("[data-room-time]").forEach(button => button.addEventListener("click", () => updateLighting({ timeOfDay: button.dataset.roomTime })));
+temperature.addEventListener("change", () => { void save(); });
+$$("[data-room-time]").forEach(button => button.addEventListener("click", () => {
+  updateLighting({ timeOfDay: button.dataset.roomTime });
+  void save();
+}));
 roomPrompt.addEventListener("input", () => {
   room.prompt = roomPrompt.value;
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
@@ -510,7 +533,7 @@ roomPrompt.addEventListener("input", () => {
 $("#useDemoRoom").addEventListener("click", () => {
   if (busy || uploading) return;
   version++;
-  room.appliedLighting = { ...room.lighting };
+  room.appliedLighting = { ...room.lighting, cctK: defaultLighting.cctK };
   setPhoto(demoRoom, true, [], "Upload your own room");
   void save();
 });
@@ -526,7 +549,7 @@ $("#roomUpload").addEventListener("change", async event => {
   try {
     const photo = await preparePhoto(file);
     if (uploadVersion !== version) return;
-    room.appliedLighting = { ...room.lighting };
+    room.appliedLighting = { ...room.lighting, cctK: defaultLighting.cctK };
     setPhoto(photo, false, [], file.name);
     setStatus("New room photo loaded. Click the image, then choose Add or Replace.");
     void save();
