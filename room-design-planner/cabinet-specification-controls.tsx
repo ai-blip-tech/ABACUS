@@ -13,11 +13,11 @@ export function FurnitureProposalButton({ready,busy,onPrint}:{ready:boolean;busy
 }
 
 export function FurnitureViewTools({product,showDimensions,canMeasure,onMeasure,selected,canFavorite,onFavorite,count,children}:{
- product:'стол'|'комод'|'диван'|'кресло';showDimensions:boolean;canMeasure:boolean;onMeasure:()=>void;
+ product:'стол'|'комод'|'диван'|'кресло'|'товар';showDimensions:boolean;canMeasure:boolean;onMeasure:()=>void;
  selected:boolean;canFavorite:boolean;onFavorite:()=>void;count:number;children?:ReactNode;
 }){
  const {t,language}=useFurnitureLanguage();
- const productGenitive={стол:'стола',комод:'комода',диван:'дивана',кресло:'кресла'}[product];
+ const productGenitive={стол:'стола',комод:'комода',диван:'дивана',кресло:'кресла',товар:'товара'}[product];
  const dimensionsLabel=language==='en'? `${showDimensions?'Hide':'Show'} ${t(product).toLowerCase()} dimensions`
   :language==='it'?(showDimensions?'Nascondi le ':'Mostra le ')+t('Размеры '+productGenitive).toLowerCase()
   :(showDimensions?'Скрыть размеры ':'Показать размеры ')+productGenitive;

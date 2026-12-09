@@ -1,6 +1,7 @@
 import type {FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
 import type {FurnitureQuote} from './cabinet-price-footer';
+import {sonorousFurniture,type CatalogFurniture} from './sonorous-furniture';
 import {cabinetFinishPriceGroup,furnitureRetailCents} from './cabinet-pricing.mjs';
 
 type TableTopPrice=[group1:number,group2:number,group3:number|null,group4:number];
@@ -27,16 +28,6 @@ export function isMushroomVariant(value:unknown):value is MushroomVariant{
  return typeof value==='string'&&Object.hasOwn(mushroomVariants,value);
 }
 
-type FixedCoffeeTable={
- name:string;
- article:string;
- widthMm:number;
- depthMm:number;
- heightMm:number;
- circular?:true;
- prices:readonly [number,number,number,number];
-};
-
 // Sonorous price list, pp. 70–75. The price includes the tabletop and the support.
 export const fixedCoffeeTables={
  'ct-set1-bmr-a':{name:'CT-SET1-BMR-A',article:'CT-SET1-BMR-A',widthMm:1000,depthMm:1000,heightMm:350,prices:[191,212,257,296]},
@@ -51,12 +42,17 @@ export const fixedCoffeeTables={
  'ct-drm':{name:'Drum · CT-DRM',article:'CT-DRM',widthMm:1060,depthMm:1060,heightMm:330,circular:true,prices:[249,273,350,418]},
  'ct-set4-a':{name:'CT-SET4-A',article:'CT-SET4-A',widthMm:700,depthMm:700,heightMm:420,circular:true,prices:[145,163,200,233]},
  'ct-set4-b':{name:'CT-SET4-B',article:'CT-SET4-B',widthMm:400,depthMm:400,heightMm:510,circular:true,prices:[119,129,151,169]},
-} satisfies Record<string,FixedCoffeeTable>;
+ ...sonorousFurniture,
+} satisfies Record<string,CatalogFurniture>;
 
 export type FixedCoffeeModel=keyof typeof fixedCoffeeTables;
 
 export function isFixedCoffeeModel(model:string):model is FixedCoffeeModel{
  return Object.hasOwn(fixedCoffeeTables,model);
+}
+
+export function fixedCatalogFurniture(model:string):CatalogFurniture|undefined{
+ return isFixedCoffeeModel(model)?fixedCoffeeTables[model]:undefined;
 }
 
 // Sonorous price list, pp. 80–81. The amounts are ex works in euros.
@@ -142,10 +138,12 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  if(dining?.onlySixMmCeramic&&sample&&!isSixMmTableCeramic(sample)){
   return {reason:'Для этой модели доступен только керамогранит 6 мм',unavailable:true};
  }
+ const fixed=fixedCatalogFurniture(model);
+ if(fixed?.priceEuro!==undefined)return {priceInCents:furnitureRetailCents(fixed.priceEuro*100)};
+ if(fixed&&!fixed.prices)return {reason:'Цена уточняется по комплектации'};
  const group=cabinetFinishPriceGroup(sample,glassFinish);
  if(group==null)return {reason:'В прайсе нет ценовой группы для выбранной отделки'};
- const coffee:FixedCoffeeTable|undefined=isFixedCoffeeModel(model)?fixedCoffeeTables[model]:undefined;
- const circularSize=coffee?.circular?coffee.widthMm:model==='mushroom'?mushroomVariants[mushroomVariant].diameterMm:
+ const circularSize=fixed?.circular?fixed.widthMm:model==='mushroom'?mushroomVariants[mushroomVariant].diameterMm:
   model==='monaco'||model==='oklahoma'?sizeMm:undefined;
  // Sonorous lists PG2 prices above Ø1000 for matte glass (p. 80).
  if(sample?.kind==='ceramic'&&circularSize!==undefined){
@@ -163,7 +161,8 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
   return {priceInCents:furnitureRetailCents(variant.prices[group-1]*100)};
  }
  if(isFixedCoffeeModel(model)){
-  return {priceInCents:furnitureRetailCents(fixedCoffeeTables[model].prices[group-1]*100)};
+  const amount=fixed?.prices?.[group-1];
+  return amount==null?{reason:'В прайсе нет цены для выбранной отделки'}:{priceInCents:furnitureRetailCents(amount*100)};
  }
  if(sizeMm===undefined)return {reason:'Выберите размер столешницы'};
  if(model==='oklahoma'){

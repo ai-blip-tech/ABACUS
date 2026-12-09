@@ -279,13 +279,15 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
  const data=items.map(item=>{
   const calia=isCaliaSpecification(item);
   const finishes=item.table?.finishes??item.modules.flatMap(module=>module.finishes??[]);
-  const material=[...new Set(finishes.filter(finish=>finish.surface===(calia?'Обивка':'Столешница')).map(finish=>finish.material))];
+  const materialSurface=calia?'Обивка':finishes.some(finish=>finish.surface==='Рама')?'Рама':'Столешница';
+  const material=[...new Set(finishes.filter(finish=>finish.surface===materialSurface).map(finish=>finish.material))];
+  const materialLabel=materialSurface==='Рама'?'Отделка рамы':calia?'Обивка':'Отделка столешницы';
   return {
    item,name:calia?item.name.replace(/ · Calia Italia$/i,''):item.name,
    factory:calia?profile.name:PROPOSAL_BRAND.officialName,
    version:item.table?.shape?.label??(item.modules.length===1?item.modules[0].type:''),
    article:item.table?.factoryCode??item.table?.article??(item.modules.length===1?item.modules[0].article:''),
-   price:roomDesignFigures(item,rate,language),material,
+   price:roomDesignFigures(item,rate,language),material,materialLabel,
   };
  });
  const photo=(blob:Blob)=>photoData(blob).then(fittedImage);
@@ -322,17 +324,20 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
 
  const slides=[cover.preview,factory.preview];
  for(const entry of data){
-  const {item,name,factory,version,article,material,price}=entry;
+  const {item,name,factory,version,article,material,materialLabel,price}=entry;
   const details=new CabinetSlide(pptx,t,ESCAPADE.paper,'Комплектация',ESCAPADE.ink);
   roomDesignChrome(details,'Комплектация',factory,t);
   details.addText('01 / '+uppercase('Комплектация'),.33,1.12,9.8,.17,sectionStyle);
   details.addText(name,.33,1.41,11.02,.65,titleStyle);
   details.addBackground(.33,2.3,6.99,4.64,ESCAPADE.panel,.21);
   placeProduct(details,await photo(item.photos.view),.6,2.57,6.45,4.1,name);
-  const support=item.support||item.table?.support?.name||item.modules[0]?.finishes?.find(finish=>finish.surface==='Опора')?.material;
+  const frame=item.table?.finishes.find(finish=>finish.surface==='Каркас');
+  const support=item.support||item.table?.support?.name||frame?.material||
+   item.table?.finishes.find(finish=>finish.surface==='Опора')?.material||
+   item.modules[0]?.finishes?.find(finish=>finish.surface==='Опора')?.material;
   const facts=[
    ['Версия',version],['Артикул',article],['Ширина × высота × глубина',sizeText(item.size)],
-   [isCaliaSpecification(item)?'Обивка':'Отделка столешницы',material.join(' / ')],['Опора',support],
+   [materialLabel,material.join(' / ')],[frame?'Каркас':'Опора',support],
   ].filter((pair):pair is [string,string]=>Boolean(pair[1]));
   facts.forEach(([label,value],index)=>{
    const y=2.3+index*.75;

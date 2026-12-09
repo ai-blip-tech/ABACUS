@@ -2,7 +2,7 @@ import {useFurnitureLanguage} from './furniture-language';
 import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {ContactShadows,Environment,Lightformer,OrbitControls} from '@react-three/drei';
-import {Box3,DoubleSide,Group,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
+import {BackSide,Box3,DoubleSide,Group,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
 import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
@@ -22,7 +22,7 @@ import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-spe
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
 import {tableMetalMaterial} from './table-metal-finish';
-import {defaultMushroomVariant,fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isFixedCoffeeModel,isMushroomVariant,isSixMmTableCeramic,mushroomVariants,
+import {defaultMushroomVariant,fixedCatalogFurniture,fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isMushroomVariant,isSixMmTableCeramic,mushroomVariants,
  oklahomaHeightMm,oklahomaVariants,tableRetailPrice,type FixedCoffeeModel,type FixedDiningModel,type MushroomVariant,type TableModel} from './table-pricing';
 import {tableSpecificationDetails} from './table-specification';
 import {fixedTableDepthMm,fixedTableShapes,tabletopOutline,type FixedTableShape} from './tabletop-shapes';
@@ -36,17 +36,26 @@ type TableCardId=TableModel|keyof typeof coffeeFamilies;
 const coffeeFamilyIds=Object.keys(coffeeFamilies) as (keyof typeof coffeeFamilies)[];
 const coffeeFamilyFor=(model:string)=>coffeeFamilyIds.find(id=>coffeeFamilies[id].models.some(variant=>variant===model));
 
+const fixedCards=(kind:TableConfiguratorKind)=>(Object.keys(fixedCoffeeTables) as FixedCoffeeModel[])
+ .filter(id=>(fixedCatalogFurniture(id)?.category??'coffee_table')===kind&&!coffeeFamilyFor(id))
+ .map(id=>({id,name:fixedCoffeeTables[id].name}));
+
 const tables={
  dining_table:[
   {id:'crescend',name:'Crescend Dining Table'},{id:'monaco',name:'Monaco Dining Table'},
   ...(Object.keys(fixedDiningTables) as FixedDiningModel[]).filter(id=>id!=='crescend')
    .map(id=>({id,name:fixedDiningTables[id].name+' Dining Table'})),
+  ...fixedCards('dining_table'),
  ],
  coffee_table:[
   {id:'mushroom',name:'Mushroom Side Table'},{id:'oklahoma',name:'Oklahoma Coffee Table'},{id:'neo',name:'Neo Side Table'},
-  ...(Object.keys(fixedCoffeeTables) as FixedCoffeeModel[]).filter(id=>!coffeeFamilyFor(id)).map(id=>({id,name:fixedCoffeeTables[id].name})),
+  ...fixedCards('coffee_table'),
   ...coffeeFamilyIds.map(id=>({id,name:coffeeFamilies[id].name})),
  ],
+ mirror:fixedCards('mirror'),
+ nightstand:fixedCards('nightstand'),
+ console:fixedCards('console'),
+ shelving:fixedCards('shelving'),
 } satisfies Record<TableConfiguratorKind,{id:TableCardId;name:string}[]>;
 const panels=[['models','Модели'],['top','Столешница'],['support','Опора']] as const;
 type Panel=typeof panels[number][0];
@@ -124,15 +133,16 @@ function fitSlabMap({texture,widthMm,heightMm}:SlabMap,size:TopSize){
  texture.offset.set((1-u)/2,(1-v)/2);
 }
 
-function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady}:{
+function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish}:{
  source:Group;bounds:Vector3;top?:CabinetSample;metal?:CabinetSample;gloss:boolean;diameterMm?:number;widthMm?:number;
- modelId:TableModel;heightMm?:number;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
+ needsTop:boolean;needsMetal:boolean;verticalFinish:boolean;modelId:TableModel;heightMm?:number;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
  const {camera,size}=useThree();
  const model=useMemo(()=>source.clone(true),[source]);
  const isOklahoma=modelId==='oklahoma';
  const isMushroom=modelId==='mushroom';
  const dining=fixedDiningTable(modelId);
  const height=heightMm===undefined?bounds.y:heightMm/1000;
+ const finishDepth=verticalFinish?bounds.y:bounds.z;
  const frameBounds=useMemo(()=>{
   if(diameterMm!==undefined){
    const maxDiameter=(isMushroom?mushroomMaxDiameterMm:isOklahoma?oklahomaMaxDiameterMm:monacoDiameter.max)/1000;
@@ -143,7 +153,7 @@ function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,he
  },[bounds,height,diameterMm!==undefined,isOklahoma,isMushroom,dining]);
  const scale=1/Math.max(bounds.x,bounds.y,bounds.z);
  const focus=height*scale/2;
- const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:bounds.z*1000});
+ const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
  const slabMap=useRef<SlabMap|null>(null);
  const fixedParts=useMemo(()=>{
   if(!dining)return;
@@ -196,18 +206,18 @@ function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,he
    }
    topSize.current={widthMm,depthMm:fixedTableDepthMm};
   }else{
-   topSize.current={widthMm:bounds.x*1000,depthMm:bounds.z*1000};
+   topSize.current={widthMm:bounds.x*1000,depthMm:finishDepth*1000};
   }
   if(slabMap.current)fitSlabMap(slabMap.current,topSize.current);
- },[model,modelId,bounds,diameterMm,height,isOklahoma,isMushroom,fixedParts,dining,widthMm]);
+ },[model,modelId,bounds,diameterMm,height,isOklahoma,isMushroom,fixedParts,dining,widthMm,finishDepth]);
  useEffect(()=>{
   if(!(camera instanceof PerspectiveCamera))return;
   const vertical=camera.fov*Math.PI/180;
   const horizontal=2*Math.atan(Math.tan(vertical/2)*size.width/Math.max(1,size.height));
   const distance=frameBounds.length()*scale*.53/Math.sin(Math.min(vertical,horizontal)/2);
-  camera.position.copy(new Vector3(.82,.55,1).normalize().multiplyScalar(distance)).add(new Vector3(0,focus,0));
+  camera.position.copy((verticalFinish?new Vector3(.21,.1,1):new Vector3(.82,.55,1)).normalize().multiplyScalar(distance)).add(new Vector3(0,focus,0));
   camera.lookAt(0,focus,0);
- },[camera,frameBounds,focus,scale,size.width,size.height]);
+ },[camera,frameBounds,focus,scale,size.width,size.height,verticalFinish]);
  const showingMeasurements=!!measurements;
  useEffect(()=>{
   if(!showingMeasurements||!(camera instanceof PerspectiveCamera))return;
@@ -239,10 +249,10 @@ function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,he
     if(part.userData.tableSurface==='top'&&topMap)part.material=topMaterial;
     if(part.userData.tableSurface==='support'&&metalMaterial)part.material=metalMaterial;
    });
-   onMaterialsReady(!!topMap&&!!metalMap);
+   onMaterialsReady((!needsTop||!!topMap)&&(!needsMetal||!!metalMap));
   }).catch(error=>console.warn('Не удалось загрузить материал стола',error));
   return()=>{current=false;slabMap.current=null;topMaterial.dispose();metalMaterial?.dispose();mappedTop?.dispose();};
- },[model,bounds,top,metal,gloss,isOklahoma,onMaterialsReady]);
+ },[model,bounds,top,metal,gloss,isOklahoma,onMaterialsReady,needsTop,needsMetal]);
  return <>
   <group scale={scale}>
    <primitive object={model}/>
@@ -307,7 +317,14 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const source=loadedModel?.asset===modelAsset?loadedModel.group:undefined;
  const sizeValue=diameterMm??widthMm;
  const sizeRange=dining?.width??monacoDiameter;
- const coffee=isFixedCoffeeModel(draft.model)?fixedCoffeeTables[draft.model]:undefined;
+ const coffee=fixedCatalogFurniture(draft.model);
+ const frameFinish=coffee?.surfaces==='frame';
+ const allowTop=coffee?.surfaces!=='metal'&&coffee?.surfaces!=='fixed';
+ const allowMetal=coffee?.surfaces!=='frame'&&coffee?.surfaces!=='fixed';
+ const topKind=frameFinish?'ceramic':draft.top;
+ const tabletopLabel=frameFinish?'Рама':'Столешница';
+ const metalLabel=coffee?.surfaces==='metal'&&kind==='shelving'?'Металл каркаса':'Металл опоры';
+ const activePanel=panel==='top'&&!allowTop||panel==='support'&&!allowMetal?'models':panel;
  const familyId=coffeeFamilyFor(draft.model);
  const family=familyId?coffeeFamilies[familyId]:undefined;
  const variantOptions=mushroom?mushroomOptions:family?.models.map(value=>({value,label:fixedCoffeeTables[value].name}));
@@ -335,13 +352,13 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
    .catch(()=>{if(current)setAssetError('Не удалось загрузить 3D-модель.');});
   return()=>{current=false;};
  },[assetId,shape,modelAsset]);
- const metalSamples=isOklahoma?catalog?.metalFinishes?.filter(sample=>texturedMetalIds.has(sample.id)):catalog?.metalFinishes;
- const topSamples=catalog?.samples.filter(sample=>sample.kind===draft.top&&(!dining?.onlySixMmCeramic||isSixMmTableCeramic(sample)));
- const visibleSamples=panel==='support'?metalSamples:topSamples;
+ const metalSamples=allowMetal?catalog?.metalFinishes?.filter(sample=>!(isOklahoma||coffee?.texturedMetalOnly)||texturedMetalIds.has(sample.id)):undefined;
+ const topSamples=allowTop?catalog?.samples.filter(sample=>sample.kind===topKind&&(!dining?.onlySixMmCeramic||isSixMmTableCeramic(sample))&&(!frameFinish||sample.priceGroup===3||sample.priceGroup===4)):undefined;
+ const visibleSamples=activePanel==='support'?metalSamples:topSamples;
  const ceramicGroups=[2,3,4].map(group=>({group,samples:visibleSamples?.filter(sample=>sample.priceGroup===group)||[]}));
- const top=topSamples?.find(sample=>sample.id===draft[draft.top])||topSamples?.find(sample=>sample.id===defaultDraft[draft.top]);
+ const top=topSamples?.find(sample=>sample.id===draft[topKind])||topSamples?.find(sample=>sample.id===defaultDraft[topKind])||topSamples?.[0];
  const metal=metalSamples?.find(sample=>sample.id===draft.metal)||metalSamples?.find(sample=>sample.id===DEFAULT_CABINET_METAL);
- const glossy=draft.top==='glass'?draft.glassFinish==='gloss':!!top?.label.endsWith('-SHN');
+ const glossy=topKind==='glass'?draft.glassFinish==='gloss':!!top?.label.endsWith('-SHN');
  const selectedTable=tables[kind].find(table=>table.id===cardId);
  const categoryTitle=t(tableConfiguratorKinds[kind]);
  const variantName=mushroom?mushroom.article??'80×80':family&&coffee?.name;
@@ -349,12 +366,12 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const price=catalog?tableRetailPrice(draft.model,sizeValue,draft.diningShape,top,draft.glassFinish,draft.mushroomVariant):undefined;
  const unavailable=!!price&&'reason' in price&&price.unavailable===true;
  const size=dimensions&&{width:Math.round(dimensions[0]*1000),height:Math.round(dimensions[1]*1000),depth:Math.round(dimensions[2]*1000)};
- const details=size&&top&&metal?tableSpecificationDetails(draft.model,size,draft.diningShape,top,draft.glassFinish,metal,
+ const details=size&&catalog&&(!allowTop||top)&&(!allowMetal||metal)?tableSpecificationDetails(draft.model,size,draft.diningShape,top,draft.glassFinish,metal,
   !!price&&'priceInCents' in price,draft.mushroomVariant):undefined;
  // Keep each variant's existing favorites separate, including the formerly standalone cards.
  const fingerprintSize=mushroom&&assetId!==defaultMushroomVariant?null:sizeValue;
  const fingerprint=JSON.stringify(['table',assetId,fingerprintSize,shape??null,top?.id,
-  draft.top==='glass'?draft.glassFinish:null,metal?.id]);
+  topKind==='glass'?draft.glassFinish:null,metal?.id]);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
  const photoAvailable=!!dimensions&&photoReady&&materialsReady;
  const priceInCents=price&&'priceInCents' in price?price.priceInCents:undefined;
@@ -405,7 +422,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
     article:factoryCode||article||support?.article,articleLabel:factoryCode?'Код комплектации Sonorous':article?'Артикул модели':'Артикул опоры',
     construction:[
      article&&`артикул модели ${article}`,
-     shape?`Столешница ${shape.code} · ${shape.label}`:'Журнальный стол',
+     shape?`Столешница ${shape.code} · ${shape.label}`:tableConfiguratorKinds[kind],
      support&&`опора ${support.name} (${support.article})`,
      factoryCode&&`код комплектации Sonorous ${factoryCode}`,
     ].filter(Boolean).join(' · '),
@@ -417,8 +434,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
    setOpeningOrder(false);
   }
  }
- const renderSample=(sample:CabinetSample)=><button key={sample.id} type="button" aria-pressed={sample.id===(panel==='top'?top?.id:metal?.id)}
-  onClick={()=>update(panel==='support'?{metal:sample.id}:{[draft.top]:sample.id})}>
+ const renderSample=(sample:CabinetSample)=><button key={sample.id} type="button" aria-pressed={sample.id===(activePanel==='top'?top?.id:metal?.id)}
+  onClick={()=>update(activePanel==='support'?{metal:sample.id}:{[topKind]:sample.id})}>
   <img src={sample.image} alt="" loading="lazy"/>
   <span>{sample.kind==='glass'?`${t(sample.label)} · ${glassCabinetArticle(sample.id,draft.glassFinish)}`:sample.kind==='metal'?`${t(sample.label)} · ${sample.id}`:t(sample.label)}</span>
  </button>;
@@ -437,19 +454,22 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
-    <nav className="rd-cabinet-tabs" aria-label={t("Настройки стола")}>
-     {panels.map(([id,label])=><button type="button" key={id} aria-pressed={id===panel} onClick={()=>setPanel(id)}>{t(label)}</button>)}
+    <nav className="rd-cabinet-tabs" aria-label={t("Настройки товара")}>
+     {panels.filter(([id])=>id==='models'||(id==='top'?allowTop:allowMetal)).map(([id,label])=>
+      <button type="button" key={id} aria-pressed={id===activePanel} onClick={()=>setPanel(id)}>
+       {t(id==='top'?tabletopLabel:id==='support'&&kind==='shelving'?'Каркас':label)}
+      </button>)}
     </nav>
-    <div className="rd-cabinet-panel" key={panel}>
+    <div className="rd-cabinet-panel" key={activePanel}>
      {error?<p role="alert">{t(error)}</p>:specification.operation==='save'?<p role="status">{t("Добавляем в спецификацию…")}</p>
       :specification.operation==='print'?<p role="status">{t("Готовим PowerPoint…")}</p>:null}
-     {panel==='models'?<section aria-label={categoryTitle}>
+     {activePanel==='models'?<section aria-label={categoryTitle}>
       <h3>{categoryTitle}</h3>
       <div className="rd-table-model-list">{tables[kind].map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
        onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></button>)}</div>
-     </section>:<section aria-label={panel==='top'?t('Отделка столешницы'):t('Отделка опоры')}>
-      <h3>{panel==='top'?t('Столешница'):draft.model==='neo'?t('Металл пятки опоры'):t('Металл опоры')}</h3>
-      {panel==='top'&&<>
+     </section>:<section aria-label={t(activePanel==='top'?(frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
+      <h3>{t(activePanel==='top'?tabletopLabel:draft.model==='neo'?'Металл пятки опоры':metalLabel)}</h3>
+      {activePanel==='top'&&!frameFinish&&<>
        {isOklahoma?<div className="rd-cabinet-finish-field">
         <span>{t("Диаметр столешницы")}</span>
         <CabinetSelect label={t("Диаметр столешницы")} value={String(diameterMm)} options={oklahomaDiameterOptions}
@@ -466,8 +486,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
         <div className="rd-table-size-limits" aria-hidden="true"><span>{sizeRange.min}{t(" мм")}</span><span>{sizeRange.max}{t(" мм")}</span></div>
        </div>}
        {coffee&&<div className="rd-cabinet-finish-field">
-        {'circular' in coffee?<span>{t("Диаметр столешницы")}</span>:<span>{t("Размер столешницы")}</span>}
-        <strong>{'circular' in coffee?coffee.widthMm:`${coffee.widthMm} × ${coffee.depthMm}`}{t(" мм · ")}{coffee.article}</strong>
+        {coffee.circular?<span>{t("Диаметр столешницы")}</span>:<span>{t("Размер столешницы")}</span>}
+        <strong>{coffee.circular?coffee.widthMm:`${coffee.widthMm} × ${coffee.depthMm}`}{t(" мм · ")}{coffee.article}</strong>
        </div>}
        {dining&&<div className="rd-table-shapes" role="group" aria-label={t("Форма столешницы")}>
         {fixedTableShapes.filter(([code])=>dining.shapes.includes(code)).map(([code,name])=>
@@ -484,7 +504,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
         <button type="button" aria-pressed={draft.glassFinish==='matte'} onClick={()=>update({glassFinish:'matte'})}>{t("Матовое")}</button>
        </div>}
       </>}
-      {panel==='top'&&draft.top==='ceramic'
+      {activePanel==='top'&&topKind==='ceramic'
        ?ceramicGroups.map(({group,samples})=>samples.length>0&&<section key={group} className="rd-cabinet-ceramic-group">
         <h4>{t("Ценовая группа ")}{group}</h4>
         <div className="rd-furniture-texture-samples">{samples.map(renderSample)}</div>
@@ -494,16 +514,23 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
     </div>
    </aside>
    <div className="rd-cabinet-viewport">
-    <FurnitureViewTools product="стол" showDimensions={showDimensions} canMeasure={!!size} onMeasure={()=>setShowDimensions(value=>!value)}
+    <FurnitureViewTools product={kind==='dining_table'||kind==='coffee_table'?'стол':'товар'} showDimensions={showDimensions} canMeasure={!!size} onMeasure={()=>setShowDimensions(value=>!value)}
      selected={!!favorite} canFavorite={!!specification.items&&!specification.busy&&(!!favorite||!unavailable&&photoAvailable&&!!details)}
      onFavorite={()=>void specification.toggle(favorite,prepareSpecification)} count={specification.items?.length||0}>
      {size&&<p>{diameterMm===undefined?t(`Ширина ${size.width} мм · Глубина ${size.depth} мм`):t(`Диаметр ${diameterMm} мм`)}{t(" · Высота ")}{size.height}{t(" мм")}</p>}
     </FurnitureViewTools>
     {source&&bounds?<Canvas camera={{fov:33,position:[1.5,1.2,1.8]}} dpr={[1,1.5]}>
      <ambientLight intensity={1.25}/><directionalLight position={[3,5,2]} intensity={2}/>
-     <Environment resolution={128}><Lightformer intensity={2} position={[0,3,1]} rotation={[Math.PI/2,0,0]} scale={[4,3,1]}/><Lightformer intensity={1.2} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[4,3,1]}/></Environment>
+     <Environment resolution={128}>
+      {frameFinish&&<>
+       <mesh><sphereGeometry args={[12,32,16]}/><meshBasicMaterial color="#a7b3bc" side={BackSide}/></mesh>
+       <Lightformer intensity={1.8} position={[-2,2,5]} scale={[3,7,1]}/>
+      </>}
+      <Lightformer intensity={2} position={[0,3,1]} rotation={[Math.PI/2,0,0]} scale={[4,3,1]}/>
+      <Lightformer intensity={1.2} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[4,3,1]}/>
+     </Environment>
      <TableScene source={source} bounds={bounds} top={top} metal={metal} gloss={glossy} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions?dimensions:undefined}
-      widthMm={widthMm} onMaterialsReady={setMaterialsReady}/>
+      widthMm={widthMm} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>
      <CabinetPhoto capture={capturePhoto} onReady={setPhotoReady}/>
     </Canvas>:<div className="rd-table-model-status" role={assetError?'alert':'status'}>{t(assetError)||t('Загружаем 3D-модель…')}</div>}
     <CabinetPriceFooter price={price} rate={euroRate} opening={openingOrder} disabled={!photoAvailable||!details}
