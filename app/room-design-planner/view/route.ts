@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {caliaConfiguratorEnabled} from '@/lib/calia-configurator';
+import {caliaConfiguratorEnabled, isNorrConfiguratorHost} from '@/lib/calia-configurator';
 import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
 import type {ProposalFactoryProfile} from '@/lib/proposal-brand';
 
@@ -14,8 +14,9 @@ export async function GET(request: Request) {
   const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
   const filename = proposal ? 'cabinet-proposal.html'
     : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
-  const caliaProposal = filename === 'cabinet-proposal.html' && query.get('template') === 'room-design';
-  if ((calia || caliaProposal) && !caliaConfiguratorEnabled(request.headers.get('host'))) {
+  const host = request.headers.get('host');
+  const roomDesignProposal = proposal && !isNorrConfiguratorHost(host);
+  if (calia && !caliaConfiguratorEnabled(host)) {
     return new Response(null, {status:404});
   }
   try {
@@ -34,7 +35,8 @@ export async function GET(request: Request) {
         content = content.replace('</head>', `<script>try{if(!localStorage.getItem(${draftKey})){const hint=document.createElement('link');hint.rel='preload';hint.as='fetch';hint.crossOrigin='anonymous';hint.fetchPriority='high';hint.href=${url};document.head.append(hint)}}catch{}</script></head>`);
       }
     }
-    if (caliaProposal) {
+    if (roomDesignProposal) content = file.toString('utf8').replace('<html ', '<html data-proposal-template="room-design" ');
+    if (roomDesignProposal && caliaConfiguratorEnabled(host)) {
       const {caliaItaliaLogoSrc,caliaItaliaProfile} = await import('@/lib/calia-italia-profile');
       const factory:ProposalFactoryProfile = {
         name:caliaItaliaProfile.displayName??'Calia Italia',
@@ -44,7 +46,7 @@ export async function GET(request: Request) {
         hero:caliaItaliaProfile.hero,
       };
       const profile=JSON.stringify(factory).replaceAll('<','\\u003c');
-      content = file.toString('utf8').replace('</body>',()=>`<script type="application/json" id="proposal-factory-profile">${profile}</script></body>`);
+      content = String(content).replace('</body>',()=>`<script type="application/json" id="proposal-factory-profile">${profile}</script></body>`);
     }
     return new Response(content, {headers: {
       'Content-Type':'text/html; charset=utf-8',

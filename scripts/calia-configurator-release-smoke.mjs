@@ -68,6 +68,12 @@ for (const path of [caliaPath, '/catalog/brands/calia-italia', quotePath, '/room
   await request(norrOrigin, path, {...norrOptions,status:404});
 }
 
+const proposalPath = '/room-design-planner/view?cabinet=dresser&proposal=1';
+const roomDesignProposal = await (await request(base, proposalPath)).text();
+assert.match(roomDesignProposal, /<html data-proposal-template="room-design"/);
+const norrProposal = await (await request(norrOrigin, proposalPath, norrOptions)).text();
+assert.doesNotMatch(norrProposal, /data-proposal-template="room-design"/);
+
 const workspace = await (await request(base, '/in-my-room/index.html')).text();
 assert.match(workspace, /id="roomPanel"/);
 assert.match(workspace, /id="renderHistory"/);

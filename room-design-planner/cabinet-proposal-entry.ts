@@ -15,10 +15,10 @@ const print=document.querySelector<HTMLButtonElement>('.proposal-print')!;
 const opener=window.opener as Window|null;
 const origin=location.origin;
 const language=readFurnitureLanguage();
-const roomDesign=new URLSearchParams(location.search).get('template')==='room-design';
+const roomDesign=document.documentElement.dataset.proposalTemplate==='room-design';
 const brand=roomDesign?roomDesignProposalBrand.name:PROPOSAL_BRAND.officialName;
 const t=(text:string)=>translateFurnitureText(text,language);
-const noSelection='Вернитесь в конфигуратор и снова нажмите кнопку печати.';
+const noSelection='Вернитесь в конфигуратор, откройте «Избранное» и нажмите «Печать избранного».';
 
 document.documentElement.lang=language;
 document.title=t('Коммерческое предложение')+' · '+brand;
@@ -55,9 +55,8 @@ if(!opener){
         euroProposal?Promise.all(event.data.items.map(restoreCaliaSpecificationEuroPrice)):event.data.items,
       ]);
       const profile=document.getElementById('proposal-factory-profile')?.textContent;
-      if(roomDesign&&!profile)throw Error('Не удалось загрузить страницу фабрики.');
       const factory=roomDesign&&profile?JSON.parse(profile) as ProposalFactoryProfile:null;
-      const proposal=await createCabinetSpecification(items,rate,language,factory);
+      const proposal=await createCabinetSpecification(items,rate,language,roomDesign,factory);
       slides.append(...proposal.slides);
       const file=await proposal.write();
       const url=URL.createObjectURL(file);

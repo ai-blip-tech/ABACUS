@@ -112,7 +112,7 @@ export function CabinetFavorites({items,rate,busy,onRemove,printCount,onPrint}:{
     setOpen(false);
     trigger.current?.focus();
     onPrint();
-   }}>{t('Печать избранного этой фабрики')}</button>}
+   }}>{t('Печать избранного')}</button>}
   </div>}
  </div>;
 }

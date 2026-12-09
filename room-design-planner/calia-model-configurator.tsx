@@ -124,7 +124,7 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
   composition?composition.modules.map(({code,left,top,turn},index)=>[
    code,left,top,turn,...(moduleFabrics?.[index].id!==fabric.id?[moduleFabrics?.[index].id]:[]),
   ]):option.id,sample?.id??null,baseFinish?.id??null]);
- const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError,'room-design');
+ const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
  const groups=sofa?[...new Set(model.options.map(variant=>variant.group))]:[];
  const versions=sofa?model.options.filter(variant=>variant.group===option.group):[];

@@ -146,7 +146,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  const title=`${type==='sofa'?'Диван':'Кресло'} ${family.label} · Calia Italia`;
  const fingerprint=JSON.stringify(['calia',draft.shape,width,draft.mirrored,draft.fabric,draft.removable,
   ...(sofaOption?[sofaOption.id]:[]),...(baseFinish&&baseFinish.id!==defaultBaseFinish?[baseFinish.id]:[])]);
- const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError,'room-design');
+ const specification=useFurnitureSpecification(catalogSpecificationScope,null,null,setError);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
 
  useEffect(()=>{

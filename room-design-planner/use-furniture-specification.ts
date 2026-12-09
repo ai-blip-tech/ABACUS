@@ -3,9 +3,9 @@ import type {CabinetEuroRate} from './cabinet-currency';
 import type {CabinetCatalog} from './modular-cabinets';
 import {openCabinetProposal} from './cabinet-proposal-window';
 import {useFurnitureLanguage} from './furniture-language';
-import {isCaliaSpecification,loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
+import {loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
 
-export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void,template:'norr-mobler'|'room-design'='norr-mobler'){
+export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void){
  const {language}=useFurnitureLanguage();
  const [items,setItems]=useState<CabinetSpecification[]|null>(null);
  const [operation,setOperation]=useState<'save'|'remove'|'print'|null>(null);
@@ -62,14 +62,13 @@ export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEur
   try{await remove(item);}
   catch{onError('Не удалось удалить товар из избранного. Попробуйте ещё раз.');}
  }
- const roomDesign=template==='room-design';
- const savedProposalItems=items?.filter(item=>isCaliaSpecification(item)===roomDesign)??[];
+ const savedProposalItems=items??[];
  async function print(){
   if(operation||!savedProposalItems.length)return;
   onError('');
   setOperation('print');
   try{
-   await openCabinetProposal(language,roomDesign,async()=>{
+   await openCabinetProposal(language,async()=>{
     const legacy=savedProposalItems.some(item=>item.modules.some(module=>!module.finishes));
     const finishes=legacy?(catalog||await import('./modular-cabinets').then(module=>module.cabinetCatalog()).catch(()=>null)):null;
     return {items:finishes?savedProposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):savedProposalItems,rate};

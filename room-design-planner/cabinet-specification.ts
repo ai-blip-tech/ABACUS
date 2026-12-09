@@ -11,7 +11,8 @@ export type CabinetSpecification = {
   fingerprint: string;
   createdAt: number;
   name: string;
-  factory?: 'calia-italia';
+  factory?: string;
+  factoryName?: string;
   size: {width: number; height: number; depth: number};
   modules: {article: string; type: string; size: CabinetSpecification['size']; finishes?: ModuleFinish[]}[];
   support?: string;
@@ -29,7 +30,7 @@ export type CabinetSpecification = {
 };
 
 export function isCaliaSpecification(item:CabinetSpecification):boolean {
-  if (item.factory === 'calia-italia') return true;
+  if (item.factory) return item.factory === 'calia-italia';
   // Favorites saved before the factory field was introduced already carry a model fingerprint.
   try {
     const fingerprint:unknown = JSON.parse(item.fingerprint);
