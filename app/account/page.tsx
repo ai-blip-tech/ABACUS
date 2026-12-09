@@ -4,6 +4,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import AccountDropdown from "../account-dropdown";
+import { useAccountPlacement } from "../account-placement";
 import { SiteAccountControl } from "../site-account";
 import { configuratorAccountReturnPath, isNorrConfiguratorHost } from "@/lib/configurator-account";
 import "../account-dropdown.css";
@@ -29,6 +30,7 @@ const roleName = (role?: string) => ({ member: "Участник", admin: "Ад�
 const operationName = (type?: string) => ({ purchase: "Пополнение", generation: "AI-операция", refund: "Возврат", transfer_in: "Перевод получен", transfer_out: "Перевод отправлен", subscription_credit: "Тарифное начисление", correction: "Корректировка", generate: "Создание визуализации" }[type || ""] || "Операция");
 
 export default function AccountPage() {
+  useAccountPlacement();
   const router = useRouter();
   const [data, setData] = useState<Data>({});
   const [error, setError] = useState("");
@@ -121,7 +123,7 @@ export default function AccountPage() {
 
     <div className="account-content">
       <header className="account-masthead">
-        <div className="account-masthead-top"><a href={homeHref}>{configuratorHref ? "← В конфигуратор" : "← К проектам"}</a><span>СОЗДАЁМ ПРОСТРАНСТВА, В КОТОРЫХ ЖИВЁТ ЖИЗНЬ</span>{!norr && userForDropdown && <AccountDropdown user={userForDropdown} studio/>}</div>
+        <div className="account-masthead-top"><a href={homeHref}>{configuratorHref ? "← В конфигуратор" : "← К проектам"}</a><span>СОЗДАЁМ ПРОСТРАНСТВА, В КОТОРЫХ ЖИВЁТ ЖИЗНЬ</span>{!norr && userForDropdown && <AccountDropdown user={userForDropdown} studio reservePlacement={false}/>}</div>
         <div className="account-masthead-grid"><div className="account-heading"><span className="account-kicker">{current.eyebrow}</span><h1>{title}</h1><p>{current.subtitle}</p></div><div className="account-masthead-art"><img src="/images/room-design/room-design-projects-dashboard-hero-reference.avif" alt=""/><p><i/>Good<br/>Rooms<br/>Better<br/>Lives<i/></p></div></div>
       </header>
 
