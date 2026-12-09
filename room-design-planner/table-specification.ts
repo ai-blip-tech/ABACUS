@@ -2,24 +2,34 @@ import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
 import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
-import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableModel} from './table-pricing';
+import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableFinish,type TableModel} from './table-pricing';
 
 export function hasFixedBlackTube(model: TableModel) {
  return model==='neo'||model==='bistro-lift';
 }
 
+function specificationFinish(surface:string,sample:CabinetSample,finish:TableFinish['glassFinish']){
+ const [name,ceramicArticle]=sample.label.split(' · ');
+ const glass=sample.kind==='glass';
+ return {
+  surface,
+  material:(glass?(finish==='matte'?'Матовое стекло':'Глянцевое стекло'):'Керамогранит')+' · '+name,
+  article:glass?glassCabinetArticle(sample.id,finish):ceramicArticle,
+ };
+}
+
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample|undefined,glassFinish:'gloss'|'matte',metal:CabinetSample|undefined,hasPrice:boolean,
- mushroomVariant:MushroomVariant=defaultMushroomVariant):NonNullable<CabinetSpecification['table']>{
+ mushroomVariant:MushroomVariant=defaultMushroomVariant,frontFinish?:TableFinish):NonNullable<CabinetSpecification['table']>{
  const furniture=fixedCatalogFurniture(model);
- const [name,ceramicArticle]=top?.label.split(' · ')??[];
- const glass=top?.kind==='glass';
- const glassCode=glass?glassCabinetArticle(top.id,glassFinish):undefined;
- const decor=glassCode||top?.decor;
+ const decor=(top?.kind==='glass'?glassCabinetArticle(top.id,glassFinish):undefined)||top?.decor;
  const finishes:NonNullable<CabinetSpecification['table']>['finishes']=[];
- if(top)finishes.push({surface:furniture?.surfaces==='cladding'?'Корпус и фасады':furniture?.surfaces==='frame'?'Рама':'Столешница',
-  material:(glass?(glassFinish==='matte'?'Матовое стекло':'Глянцевое стекло'):'Керамогранит')+' · '+name,
-  article:glassCode||ceramicArticle});
+ if(top){
+  const surface=furniture?.frontSurcharge?'Корпус':furniture?.surfaces==='cladding'?'Корпус и фасады':
+   furniture?.surfaces==='frame'?'Рама':'Столешница';
+  finishes.push(specificationFinish(surface,top,glassFinish));
+ }
+ if(frontFinish)finishes.push(specificationFinish('Фасад',frontFinish.sample,frontFinish.glassFinish));
  const fixedTube=hasFixedBlackTube(model);
  if(metal)finishes.push({surface:fixedTube?'Пятка опоры':furniture?.category==='shelving'?'Каркас':'Опора',
   material:metal.label,article:metal.id});

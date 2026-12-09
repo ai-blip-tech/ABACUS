@@ -22,6 +22,7 @@ loader.manager.addHandler(/./,{setPath(){return this;},load:()=>new Texture()});
 const materials={
  top:new MeshStandardMaterial({name:'Finish',color:'#d6cabc',roughness:.58}),
  cladding:new MeshStandardMaterial({name:'Cladding',color:'#d6cabc',roughness:.58}),
+ facade:new MeshStandardMaterial({name:'Drawer front',color:'#d4cac2',roughness:.3}),
  fixedBlack:new MeshStandardMaterial(fixedBlackTubeFinish),
  support:new MeshStandardMaterial({name:'Metal',color:'#484643',roughness:.48,metalness:.45}),
  connector:new MeshStandardMaterial({name:'Mounting plate',color:'#393838',roughness:.58}),
@@ -103,7 +104,7 @@ function boxParts(parts) {
  });
 }
 
-function addBoxCladdingUvs(geometry,size) {
+function addCladdingUvs(geometry,size) {
  const position=geometry.getAttribute('position');
  const a=new Vector3(),b=new Vector3(),c=new Vector3();
  const uv=[];
@@ -136,7 +137,7 @@ async function emit(id,parts,{verticalFinish=false}={}){
  scene.name=id;
  for(const {geometry,name,role} of parts){
   geometry.translate(-center.x,-bounds.min.y,-center.z);
-  if(role==='cladding')addBoxCladdingUvs(geometry,size);
+  if(role==='cladding'||role==='facade')addCladdingUvs(geometry,size);
   else if(role==='top'||!geometry.getAttribute('uv')){
    const position=geometry.getAttribute('position');
    const uv=[];
@@ -172,11 +173,17 @@ for(const [id,path,upperName] of casework){
  const shells=connectedTableGeometry(upper.geometry,.001);
  for(const shell of shells)shell.computeBoundingBox();
  const topHeight=upper.geometry.boundingBox.max.y;
+ const top=shells.find(shell=>Math.abs(shell.boundingBox.max.y-topHeight)<.001);
+ if(!top)throw Error('Не удалось выделить столешницу тумбы '+id);
+ const {max}=top.boundingBox;
+ const sides=shells.filter(({boundingBox})=>boundingBox.max.y-boundingBox.min.y>30);
+ // The drawer front is the vertical shell proud of the top outline, across the gap at positive X.
+ const drawer=sides.find(({boundingBox})=>boundingBox.min.x>max.x&&boundingBox.max.x>max.x+1);
+ if(!drawer)throw Error('Не удалось выделить фасад ящика '+id);
  const partsWithFinishes=shells.map((geometry,index)=>({
   geometry,name:`${upper.name} ${index+1}`,
-  role:Math.abs(geometry.boundingBox.max.y-topHeight)<.001?'top':'front',
+  role:geometry===top?'top':geometry===drawer?'facade':sides.includes(geometry)?'cladding':'front',
  }));
- if(!partsWithFinishes.some(part=>part.role==='top'))throw Error('Не удалось выделить столешницу тумбы '+id);
  await emit(id,[...frame,...partsWithFinishes]);
 }
 for(const id of shelves)await emit(id.toLowerCase(),as(await meshes('Shelves/models/'+id+'.fbx'),'support'));

@@ -150,8 +150,11 @@ export function isSixMmTableCeramic(sample:CabinetSample|undefined){
 
 export type TableModel=FixedDiningModel|RoundDiningModel|FixedCoffeeModel|'oklahoma'|'neo'|'mushroom';
 
+export type TableFinish={sample:CabinetSample;glassFinish:'gloss'|'matte'};
+
 export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:FixedTableShape,
- sample:CabinetSample|undefined,glassFinish:'gloss'|'matte',mushroomVariant:MushroomVariant=defaultMushroomVariant):FurnitureQuote{
+ sample:CabinetSample|undefined,glassFinish:'gloss'|'matte',mushroomVariant:MushroomVariant=defaultMushroomVariant,
+ frontFinish?:TableFinish):FurnitureQuote{
  const dining=fixedDiningTable(model);
  const roundDining=roundDiningTable(model);
  if(dining&&(!dining.shapes.includes(shape)||sizeMm!==undefined&&(sizeMm<dining.width.min||sizeMm>dining.width.max))){
@@ -191,7 +194,11 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  }
  if(isFixedCoffeeModel(model)){
   const amount=fixed?.prices?.[group-1];
-  return amount==null?{reason:'В прайсе нет цены для выбранной отделки'}:{priceInCents:furnitureRetailCents(amount*100)};
+  const frontGroup=frontFinish?cabinetFinishPriceGroup(frontFinish.sample,frontFinish.glassFinish):1;
+  const surcharge=fixed?.frontSurcharge?(frontGroup==null?undefined:fixed.frontSurcharge[frontGroup-1]):0;
+  return amount==null||surcharge===undefined
+   ?{reason:'В прайсе нет цены для выбранной отделки'}
+   :{priceInCents:furnitureRetailCents((amount+surcharge)*100)};
  }
  if(sizeMm===undefined)return {reason:'Выберите размер столешницы'};
  if(model==='oklahoma'){
