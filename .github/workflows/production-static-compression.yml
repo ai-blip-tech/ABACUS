@@ -1,4 +1,4 @@
-name: Inspect NORR production furniture routes
+name: Publish new NORR furniture routes
 
 on:
   workflow_dispatch:
@@ -10,43 +10,92 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: roomdesign-production
+  cancel-in-progress: false
+
 jobs:
-  inspect:
-    if: ${{ inputs.confirmation == 'INSPECT_NORR_FURNITURE_ROUTES' }}
+  publish:
+    if: ${{ inputs.confirmation == 'PUBLISH_NORR_FURNITURE_ROUTES' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     environment: production-backup
     steps:
-      - name: Read only NORR route locations
+      - name: Back up and extend the NORR route allowlist
         uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
+        env:
+          NORR_ROUTE_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          command_timeout: 2m
+          envs: NORR_ROUTE_RUN
+          command_timeout: 5m
           script: |
             set -eu
-            dump="$(mktemp)"
-            trap 'rm -f "$dump"' EXIT
-            sudo -n nginx -T > "$dump" 2>/dev/null
-            python3 - "$dump" <<'PY'
+            umask 077
+            domain="configurator.norrmobler.ru"
+            release="85213490979286eb14e53e542a61ed92dcd86d45"
+            target="$(readlink -f /etc/nginx/sites-enabled/roomdesign-norr-configurator)"
+            case "$target" in
+              /etc/nginx/sites-available/roomdesign-norr-configurator|/etc/nginx/sites-enabled/roomdesign-norr-configurator) ;;
+              *) echo "Unexpected NORR configuration path" >&2; exit 1 ;;
+            esac
+            test "$(git -C "$HOME/ABACUS" rev-parse HEAD)" = "$release"
+            sudo -n nginx -t
+            for kind in mirror nightstand console shelving; do
+              html="$(curl --fail --silent --show-error --max-time 12 -H "Host: $domain" "http://127.0.0.1:3000/catalog/configurator/$kind")"
+              printf '%s' "$html" | grep -Fq "cabinet=$kind"
+            done
+
+            backup="$(mktemp -d "$HOME/room-design-server-backups/norr-routes-$NORR_ROUTE_RUN.XXXXXX")"
+            sudo -n cat "$target" > "$backup/roomdesign-norr-configurator.conf"
+            permissions="$(sudo -n stat -c %a "$target")"
+            owner="$(sudo -n stat -c %u "$target")"
+            group="$(sudo -n stat -c %g "$target")"
+            staged="$(sudo -n mktemp /etc/nginx/.roomdesign-norr-routes.XXXXXX)"
+            changed=0
+            cleanup() {
+              result=$?
+              trap - EXIT INT TERM
+              if [ "$changed" = 1 ]; then
+                sudo -n install -m "$permissions" -o "$owner" -g "$group" "$backup/roomdesign-norr-configurator.conf" "$staged"
+                sudo -n mv -T "$staged" "$target"
+                sudo -n nginx -t
+                sudo -n systemctl reload nginx
+                echo "NORR_ROUTES_ROLLBACK=restored"
+              fi
+              sudo -n rm -f "$staged"
+              exit "$result"
+            }
+            trap cleanup EXIT
+            trap 'exit 1' INT TERM
+
+            python3 - "$backup/roomdesign-norr-configurator.conf" "$backup/candidate.conf" <<'PY'
             from pathlib import Path
-            import re
             import sys
 
-            content = Path(sys.argv[1]).read_text()
-            matched = 0
-            for filename, config in re.findall(
-                r"^# configuration file ([^:\n]+):\n(.*?)(?=^# configuration file |\Z)", content, re.M | re.S
-            ):
-                if not re.search(r"^\s*server_name\s+[^;]*\bconfigurator\.norrmobler\.ru\b[^;]*;", config, re.M):
-                    continue
-                matched += 1
-                print("NORR_CONFIG=" + filename)
-                for line in config.splitlines():
-                    if re.match(r"^\s*(?:listen|server_name|include|location)\s", line):
-                        print(line.strip())
-                    elif re.match(r"^\s*proxy_pass\s+http://(?:127\.0\.0\.1|localhost):[0-9]+(?:/[^;\s]*)?;", line):
-                        print(line.strip())
-            assert matched == 1, f"Expected one active NORR configuration file, got {matched}"
+            text = Path(sys.argv[1]).read_text()
+            route = "location ~ ^/catalog/configurator/(dresser|tv_stand|wall|transparent-wall|bars|dining_table|coffee_table)$ {"
+            updated = route.replace("coffee_table)", "coffee_table|mirror|nightstand|console|shelving)")
+            assert "server_name configurator.norrmobler.ru;" in text
+            assert text.count(route) == 1, "Unexpected existing furniture route rule"
+            Path(sys.argv[2]).write_text(text.replace(route, updated, 1))
             PY
+            sudo -n install -m "$permissions" -o "$owner" -g "$group" "$backup/candidate.conf" "$staged"
+            sudo -n cmp -s "$target" "$backup/roomdesign-norr-configurator.conf"
+            changed=1
+            sudo -n mv -T "$staged" "$target"
+            sudo -n nginx -t
+            sudo -n systemctl reload nginx
+
+            for kind in dresser dining_table coffee_table mirror nightstand console shelving; do
+              html="$(curl --retry 3 --retry-delay 1 --fail --silent --show-error --max-time 15 "https://$domain/catalog/configurator/$kind")"
+              printf '%s' "$html" | grep -Fq "cabinet=$kind"
+              echo "NORR_FURNITURE_ROUTE=$kind:ok"
+            done
+            calia_status="$(curl --silent --show-error --max-time 12 --output /dev/null --write-out '%{http_code}' "https://$domain/catalog/configurator/calia-italia")"
+            test "$calia_status" = 404
+            changed=0
+            echo "NORR_ROUTES_BACKUP=$backup"
+            echo "NORR_ROUTES_STATUS=PASSED"
