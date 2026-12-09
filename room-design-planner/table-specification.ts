@@ -4,6 +4,10 @@ import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
 import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableModel} from './table-pricing';
 
+export function hasFixedBlackTube(model: TableModel) {
+ return model==='neo'||model==='bistro-lift';
+}
+
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample|undefined,glassFinish:'gloss'|'matte',metal:CabinetSample|undefined,hasPrice:boolean,
  mushroomVariant:MushroomVariant=defaultMushroomVariant):NonNullable<CabinetSpecification['table']>{
@@ -13,12 +17,14 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
  const glassCode=glass?glassCabinetArticle(top.id,glassFinish):undefined;
  const decor=glassCode||top?.decor;
  const finishes:NonNullable<CabinetSpecification['table']>['finishes']=[];
- if(top)finishes.push({surface:furniture?.surfaces==='frame'?'Рама':'Столешница',
+ if(top)finishes.push({surface:furniture?.surfaces==='cladding'?'Корпус и фасады':furniture?.surfaces==='frame'?'Рама':'Столешница',
   material:(glass?(glassFinish==='matte'?'Матовое стекло':'Глянцевое стекло'):'Керамогранит')+' · '+name,
   article:glassCode||ceramicArticle});
- if(metal)finishes.push({surface:model==='neo'?'Пятка опоры':furniture?.category==='shelving'?'Каркас':'Опора',
+ const fixedTube=hasFixedBlackTube(model);
+ if(metal)finishes.push({surface:fixedTube?'Пятка опоры':furniture?.category==='shelving'?'Каркас':'Опора',
   material:metal.label,article:metal.id});
- if(model==='neo')return {article:neoArticle,finishes:[...finishes,{surface:'Труба',material:'Чёрный металл'}]};
+ if(fixedTube)finishes.push({surface:'Труба',material:'Чёрный металл'});
+ if(model==='neo')return {article:neoArticle,finishes};
  if(model==='oklahoma'||model==='mushroom'){
   const article=model==='mushroom'?mushroomVariants[mushroomVariant].article:oklahomaVariants.find(variant=>variant.diameterMm===size.width)?.article;
   const factoryCode=article&&decor&&metal?`${article}-${decor}-${metal.id}`:undefined;

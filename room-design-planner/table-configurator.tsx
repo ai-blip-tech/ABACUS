@@ -26,7 +26,7 @@ import {defaultMushroomVariant,fixedCatalogFurniture,fixedCoffeeTables,fixedDini
  isRoundDiningModel,oklahomaHeightMm,oklahomaVariants,roundDiningTable,roundDiningTables,tableRetailPrice,
  type FixedCoffeeModel,type FixedDiningModel,type MushroomVariant,type RoundDiningModel,type TableModel} from './table-pricing';
 import type {CatalogFurniture} from './sonorous-furniture';
-import {tableSpecificationDetails} from './table-specification';
+import {hasFixedBlackTube,tableSpecificationDetails} from './table-specification';
 import {fixedTableDepthMm,fixedTableShapes,tabletopOutline,type FixedTableShape} from './tabletop-shapes';
 import './table-configurator.css';
 
@@ -35,6 +35,7 @@ const coffeeFamilies={
  maxi:{name:'Maxi',models:['maxi-triple-a','maxi-triple-b']},
  plato:{name:'Plato',models:['ct-plt-set-a','ct-plt-set-b']},
  box:{name:'Box',models:['es80d','es90d','es91d']},
+ pebble:{name:'Pebble',models:['ct-set-pebble-a','ct-set-pebble-b','ct-set-pebble-c']},
 } satisfies Record<string,{name:string;models:[FixedCoffeeModel,...FixedCoffeeModel[]]}>;
 type TableCardId=TableModel|keyof typeof coffeeFamilies;
 const coffeeFamilyIds=Object.keys(coffeeFamilies) as (keyof typeof coffeeFamilies)[];
@@ -113,7 +114,8 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
 }
 
 type TableAsset=TableModel|MushroomVariant;
-const modelVersions:Partial<Record<TableAsset,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:3,neo:3,boomerang:2,stripe:2,lama:2};
+const modelVersions:Partial<Record<TableAsset,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:3,neo:3,boomerang:2,stripe:2,lama:2,
+ 'bistro-lift':2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':2,'klbs-42s':2};
 
 function loadModel(id:TableAsset,shape?:FixedTableShape) {
  const version=modelVersions[id];
@@ -270,7 +272,7 @@ function TableScene({source,bounds,top,metal,gloss,diameterMm,modelId,widthMm,he
    if(metal&&metalMap)metalMaterial=tableMetalMaterial(metal.id,metalMap,isOklahoma||metal.id.endsWith('T'));
    model.traverse(part=>{
     if(!(part instanceof Mesh))return;
-    if(part.userData.tableSurface==='top'&&topMap)part.material=topMaterial;
+    if((part.userData.tableSurface==='top'||part.userData.tableSurface==='cladding')&&topMap)part.material=topMaterial;
     if(part.userData.tableSurface==='support'&&metalMaterial)part.material=metalMaterial;
    });
    onMaterialsReady((!needsTop||!!topMap)&&(!needsMetal||!!metalMap));
@@ -352,15 +354,18 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const sizeRange=dining?.width??roundDining?.diameter;
  const coffee=fixedCatalogFurniture(draft.model);
  const frameFinish=coffee?.surfaces==='frame';
- const allowTop=coffee?.surfaces!=='metal'&&coffee?.surfaces!=='fixed';
- const allowMetal=coffee?.surfaces!=='frame'&&coffee?.surfaces!=='fixed';
+ const cladding=coffee?.surfaces==='cladding';
+ const allowTop=coffee?.surfaces!=='metal';
+ const allowMetal=!frameFinish&&!cladding;
  const topKind=frameFinish?'ceramic':draft.top;
- const tabletopLabel=frameFinish?'Рама':'Столешница';
- const metalLabel=coffee?.surfaces==='metal'&&kind==='shelving'?'Металл каркаса':'Металл опоры';
+ const tabletopLabel=cladding?'Фасад':frameFinish?'Рама':'Столешница';
+ const metalLabel=hasFixedBlackTube(draft.model)?'Металл пятки опоры':kind==='shelving'?'Металл каркаса':
+  kind==='nightstand'?'Цвет опоры':'Металл опоры';
  const activePanel=panel==='top'&&!allowTop||panel==='support'&&!allowMetal?'models':panel;
  const familyId=coffeeFamilyFor(draft.model);
  const family=familyId?coffeeFamilies[familyId]:undefined;
- const variantsInModels=familyId==='plato'||familyId==='box';
+ const variantsInModels=familyId==='plato'||familyId==='box'||familyId==='pebble';
+ const modelVariantLabel=familyId==='plato'?'Диаметр столешницы':familyId==='box'?'Размер столешницы':'Вариант стола';
  const variantOptions=mushroom?mushroomOptions:family?.models.map(value=>{
   const item=fixedCoffeeTables[value];
   const label=familyId==='plato'?`Ø${item.widthMm} мм · ${item.article}`:
@@ -392,7 +397,12 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   return()=>{current=false;};
  },[assetId,shape,modelAsset]);
  const metalSamples=allowMetal?catalog?.metalFinishes?.filter(sample=>!(isOklahoma||coffee?.texturedMetalOnly)||texturedMetalIds.has(sample.id)):undefined;
- const topSamples=allowTop?catalog?.samples.filter(sample=>sample.kind===topKind&&(!dining?.onlySixMmCeramic||isSixMmTableCeramic(sample))&&(!frameFinish||sample.priceGroup===3||sample.priceGroup===4)):undefined;
+ // The factory excludes 3 mm Anthracite from nightstand tops (Sonorous p. 42).
+ const ceramicGroups34Only=frameFinish||kind==='nightstand';
+ const topSamples=allowTop?catalog?.samples.filter(sample=>
+  sample.kind===topKind&&(!dining?.onlySixMmCeramic||isSixMmTableCeramic(sample))&&
+  (!ceramicGroups34Only||sample.kind!=='ceramic'||sample.priceGroup===3||sample.priceGroup===4)
+ ):undefined;
  const visibleSamples=activePanel==='support'?metalSamples:topSamples;
  const ceramicGroups=[2,3,4].map(group=>({group,samples:visibleSamples?.filter(sample=>sample.priceGroup===group)||[]}));
  const top=topSamples?.find(sample=>sample.id===draft[topKind])||topSamples?.find(sample=>sample.id===defaultDraft[topKind])||topSamples?.[0];
@@ -440,7 +450,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   if(model)update({model});
  }
  function chooseModel(card:TableCardId){
-  const model=card==='gio'||card==='maxi'||card==='plato'||card==='box'?coffeeFamilies[card].models[0]:card;
+  const model=card==='gio'||card==='maxi'||card==='plato'||card==='box'||card==='pebble'?coffeeFamilies[card].models[0]:card;
   const next=fixedDiningTable(model);
   if(!next){update({model});return;}
   update({model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
@@ -509,14 +519,14 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      {activePanel==='models'?<section aria-label={categoryTitle}>
       <h3>{categoryTitle}</h3>
       {variantsInModels&&variantOptions&&<div className="rd-cabinet-finish-field">
-       <span>{t(familyId==='plato'?'Диаметр столешницы':'Размер столешницы')}</span>
-       <CabinetSelect label={t(familyId==='plato'?'Диаметр столешницы':'Размер столешницы')} value={draft.model}
+       <span>{t(modelVariantLabel)}</span>
+       <CabinetSelect label={t(modelVariantLabel)} value={draft.model}
         options={variantOptions} onChange={chooseVariant}/>
       </div>}
       <div className="rd-table-model-list">{modelCards.map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
        onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></button>)}</div>
-     </section>:<section aria-label={t(activePanel==='top'?(frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
-      <h3>{t(activePanel==='top'?tabletopLabel:draft.model==='neo'?'Металл пятки опоры':metalLabel)}</h3>
+     </section>:<section aria-label={t(activePanel==='top'?(cladding?'Корпус и фасады':frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
+      <h3>{t(activePanel==='top'?tabletopLabel:metalLabel)}</h3>
       {activePanel==='top'&&!frameFinish&&<>
        {isOklahoma?<div className="rd-cabinet-finish-field">
         <span>{t("Диаметр столешницы")}</span>

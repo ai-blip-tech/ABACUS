@@ -410,6 +410,7 @@ export const englishFurnitureCopy = {
   "Бук под палисандр": "Rosewood-stained beech",
   "Чёрный бук": "Black beech",
   "Серебристый бук": "Silver beech",
+  "Корпус и фасады": "Body and fronts",
   "Фасад": "Front",
 
   "Положение": "Position",

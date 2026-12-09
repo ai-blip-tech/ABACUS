@@ -1,9 +1,11 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import JSZip from 'jszip';
-import {Box3,BufferGeometry,Float32BufferAttribute,Group,Matrix4,Mesh,MeshPhysicalMaterial,MeshStandardMaterial,Texture,Vector3} from 'three';
+import {Box3,Float32BufferAttribute,Group,Matrix4,Mesh,MeshPhysicalMaterial,MeshStandardMaterial,Texture,Vector3} from 'three';
 import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+
+import {connectedTableGeometry,copyTriangles,fixedBlackTubeFinish} from './table-supplier-geometry.mjs';
 
 const archivePath=process.argv[2];
 if(!archivePath)throw Error('Укажите путь к архиву Tables.zip.');
@@ -64,7 +66,7 @@ const materials={
  }),
  support:new MeshStandardMaterial({name:'support',color:'#423b36',roughness:.5,metalness:.5}),
  connector:new MeshStandardMaterial({name:'connector',color:'#4b4540',roughness:.62}),
- fixedBlack:new MeshStandardMaterial({name:'fixed black tube',color:'#101010',roughness:.72,metalness:.1}),
+ fixedBlack:new MeshStandardMaterial(fixedBlackTubeFinish),
 };
 async function readPart(file) {
  const entry=archive.file(`Tables/${file}`);
@@ -94,42 +96,12 @@ function baseSurfaceRole(id,name){
  return 'support';
 }
 
-function copyTriangles(source,points){
- const part=new BufferGeometry();
- for(const [name,attribute] of Object.entries(source.attributes)){
-  const values=new Float32Array(points.length*attribute.itemSize);
-  points.forEach((index,i)=>values.set(attribute.array.subarray(index*attribute.itemSize,(index+1)*attribute.itemSize),i*attribute.itemSize));
-  part.setAttribute(name,new Float32BufferAttribute(values,attribute.itemSize));
- }
- return part;
-}
-
 function splitPoseTabletop(geometry){
- const source=geometry.index?geometry.toNonIndexed():geometry;
  // The rectangular Pose FBX combines two disconnected shells: its slab and a narrow mounting plate.
- const positions=new BufferGeometry().setAttribute('position',source.getAttribute('position'));
- const index=mergeVertices(positions,1e-6).getIndex();
- const parent=Array.from({length:index.count},(_,i)=>i);
- function component(i){
-  while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}
-  return i;
- }
- for(let i=0;i<index.count;i+=3){
-  const a=component(index.getX(i));
-  parent[component(index.getX(i+1))]=a;
-  parent[component(index.getX(i+2))]=a;
- }
- const parts=new Map();
- for(let i=0;i<index.count;i++){
-  const key=component(index.getX(i));
-  if(!parts.has(key))parts.set(key,[]);
-  parts.get(key).push(i);
- }
- if(parts.size!==2)throw Error('Не удалось выделить столешницу и монтажную пластину Pose.');
- return [...parts.values()].map(points=>copyTriangles(source,points)).sort((a,b)=>{
-  a.computeBoundingBox();b.computeBoundingBox();
-  return b.boundingBox.max.y-a.boundingBox.max.y;
- });
+ const parts=connectedTableGeometry(geometry,1e-6);
+ if(parts.length!==2)throw Error('Не удалось выделить столешницу и монтажную пластину Pose.');
+ for(const part of parts)part.computeBoundingBox();
+ return parts.sort((a,b)=>b.boundingBox.max.y-a.boundingBox.max.y);
 }
 
 function splitCrescendSupport(geometry){

@@ -5,6 +5,8 @@ import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 
+import {connectedTableGeometry,copyTriangles,fixedBlackTubeFinish} from './table-supplier-geometry.mjs';
+
 const archivePath=process.argv[2];
 if(!archivePath)throw Error('Укажите архив sonorous.zip.');
 const archive=await JSZip.loadAsync(await readFile(archivePath));
@@ -19,6 +21,8 @@ const loader=new FBXLoader();
 loader.manager.addHandler(/./,{setPath(){return this;},load:()=>new Texture()});
 const materials={
  top:new MeshStandardMaterial({name:'Finish',color:'#d6cabc',roughness:.58}),
+ cladding:new MeshStandardMaterial({name:'Cladding',color:'#d6cabc',roughness:.58}),
+ fixedBlack:new MeshStandardMaterial(fixedBlackTubeFinish),
  support:new MeshStandardMaterial({name:'Metal',color:'#484643',roughness:.48,metalness:.45}),
  connector:new MeshStandardMaterial({name:'Mounting plate',color:'#393838',roughness:.58}),
  glassBacking:new MeshStandardMaterial({name:'Glass backing',color:'#315d3d',roughness:.16,metalness:.16,emissive:'#1d3b28',emissiveIntensity:.4}),
@@ -27,9 +31,9 @@ const materials={
  front:new MeshStandardMaterial({name:'Front',color:'#d4cac2',roughness:.3}),
 };
 const casework=[
- ['bs-rnd','Bedsides/BS-RND/models/model.fbx',['Object2029365822']],
- ['klbs-42','Bedsides/KLBS-42/models/models.fbx',['Object2029365820']],
- ['klbs-42s','Bedsides/KLBS-42S/models/model.fbx',['Object2029365821']],
+ ['bs-rnd','Bedsides/BS-RND/models/model.fbx','Object2029365822'],
+ ['klbs-42','Bedsides/KLBS-42/models/models.fbx','Object2029365820'],
+ ['klbs-42s','Bedsides/KLBS-42S/models/model.fbx','Object2029365821'],
 ];
 const shelves=['SS-ATL','SS-ATL-XL','SS-NX100150','SS-NX120205','SS-NX150150','SS-NX150250','SS-NX40200'];
 const tables=[
@@ -62,9 +66,69 @@ async function meshes(path,transform=new Matrix4()){
  });
 }
 
+function bistroSupport(parts) {
+ const shells=parts.flatMap(({geometry})=>connectedTableGeometry(geometry,.001));
+ for(const shell of shells)shell.computeBoundingBox();
+ const area=geometry=>{
+  const {min,max}=geometry.boundingBox;
+  return (max.x-min.x)*(max.z-min.z);
+ };
+ const ordered=shells.sort((a,b)=>area(b)-area(a));
+ const [foot,...fixed]=ordered;
+ if(!foot||!fixed.some(shell=>shell.boundingBox.max.y>foot.boundingBox.max.y)){
+  throw Error('Не удалось выделить нижнюю пятку и трубу Bistro Lift.');
+ }
+ return [
+  {geometry:foot,name:'Foot plate',role:'support'},
+  ...fixed.map((geometry,index)=>({geometry,name:`Fixed support ${index+1}`,role:'fixedBlack'})),
+ ];
+}
+
+function boxParts(parts) {
+ return parts.flatMap(({geometry,name})=>{
+  const source=geometry.index?geometry.toNonIndexed():geometry;
+  const position=source.getAttribute('position');
+  const underside=[];
+  const cladding=[];
+  for(let i=0;i<position.count;i+=3){
+   const y=Math.max(position.getY(i),position.getY(i+1),position.getY(i+2));
+   const faces=y<geometry.boundingBox.min.y+.001?underside:cladding;
+   faces.push(i,i+1,i+2);
+  }
+  if(!underside.length||!cladding.length)throw Error('Не удалось выделить обшивку и дно Box: '+name);
+  return [
+   {geometry:copyTriangles(source,cladding),name:`${name} cladding`,role:'cladding'},
+   {geometry:copyTriangles(source,underside),name:`${name} underside`,role:'body'},
+  ];
+ });
+}
+
+function addBoxCladdingUvs(geometry,size) {
+ const position=geometry.getAttribute('position');
+ const a=new Vector3(),b=new Vector3(),c=new Vector3();
+ const uv=[];
+ for(let i=0;i<position.count;i+=3){
+  a.fromBufferAttribute(position,i);
+  b.fromBufferAttribute(position,i+1).sub(a);
+  c.fromBufferAttribute(position,i+2).sub(a);
+  b.cross(c);
+  const nx=Math.abs(b.x),ny=Math.abs(b.y),nz=Math.abs(b.z);
+  for(let vertex=i;vertex<i+3;vertex++){
+   const x=position.getX(vertex),y=position.getY(vertex)-size.y/2,z=position.getZ(vertex);
+   if(ny>=nx&&ny>=nz)uv.push(.5+z/size.z,.5-x/size.x);
+   else if(nx>=nz)uv.push(.5+z/size.z,.5+y/size.x);
+   else uv.push(.5+y/size.z,.5-x/size.x);
+  }
+ }
+ geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
+}
+
 async function emit(id,parts,{verticalFinish=false}={}){
  const bounds=new Box3();
- for(const {geometry} of parts)bounds.union(geometry.boundingBox);
+ for(const {geometry} of parts){
+  if(!geometry.boundingBox)geometry.computeBoundingBox();
+  bounds.union(geometry.boundingBox);
+ }
  const center=bounds.getCenter(new Vector3());
  const size=bounds.getSize(new Vector3());
  if(!parts.length||size.toArray().some(value=>!(value>0)))throw Error('Некорректные размеры '+id);
@@ -72,7 +136,8 @@ async function emit(id,parts,{verticalFinish=false}={}){
  scene.name=id;
  for(const {geometry,name,role} of parts){
   geometry.translate(-center.x,-bounds.min.y,-center.z);
-  if(role==='top'||!geometry.getAttribute('uv')){
+  if(role==='cladding')addBoxCladdingUvs(geometry,size);
+  else if(role==='top'||!geometry.getAttribute('uv')){
    const position=geometry.getAttribute('position');
    const uv=[];
    for(let i=0;i<position.count;i++){
@@ -94,8 +159,25 @@ async function emit(id,parts,{verticalFinish=false}={}){
 }
 
 const as=(parts,role)=>parts.map(part=>({...part,role}));
-for(const [id,path,front] of casework){
- await emit(id,(await meshes(path)).map(part=>({...part,role:front.includes(part.name)?'front':'body'})));
+for(const [id,path,upperName] of casework){
+ const parts=await meshes(path);
+ const upper=parts.find(part=>part.name===upperName);
+ if(!upper)throw Error('Не найдена верхняя часть тумбы '+id);
+ const frame=as(parts.filter(part=>part!==upper),'support');
+ if(id==='bs-rnd'){
+  await emit(id,[...frame,{...upper,role:'top'}]);
+  continue;
+ }
+ // The Klee exporter joins the top, drawer enclosure, and optional lower shelf in one mesh.
+ const shells=connectedTableGeometry(upper.geometry,.001);
+ for(const shell of shells)shell.computeBoundingBox();
+ const topHeight=upper.geometry.boundingBox.max.y;
+ const partsWithFinishes=shells.map((geometry,index)=>({
+  geometry,name:`${upper.name} ${index+1}`,
+  role:Math.abs(geometry.boundingBox.max.y-topHeight)<.001?'top':'front',
+ }));
+ if(!partsWithFinishes.some(part=>part.role==='top'))throw Error('Не удалось выделить столешницу тумбы '+id);
+ await emit(id,[...frame,...partsWithFinishes]);
 }
 for(const id of shelves)await emit(id.toLowerCase(),as(await meshes('Shelves/models/'+id+'.fbx'),'support'));
 for(const [id,path,names] of [
@@ -113,7 +195,10 @@ for(const [id,top,base,finished,backing=[],fixed=[]] of tables){
  if(finished?.some(name=>!upper.some(part=>part.name===name)))throw Error('Не найдена отделываемая поверхность '+id);
  const parts=upper.map(part=>({...part,role:backing.includes(part.name)?'glassBacking':
   fixed.includes(part.name)?'connector':!finished||finished.includes(part.name)?'top':'support'}));
- if(base)parts.push(...as(await meshes('tables/'+base),'support'));
+ if(base){
+  const support=await meshes('tables/'+base);
+  parts.push(...(id==='bistro-lift'?bistroSupport(support):as(support,'support')));
+ }
  await emit(id,parts);
 }
-for(const article of ['ES80D','ES90D','ES91D'])await emit(article.toLowerCase(),as(await meshes('tables/'+article+'/models/main.fbx'),'body'));
+for(const article of ['ES80D','ES90D','ES91D'])await emit(article.toLowerCase(),boxParts(await meshes('tables/'+article+'/models/main.fbx')));

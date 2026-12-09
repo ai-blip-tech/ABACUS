@@ -169,6 +169,9 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  if(fixed&&!fixed.prices)return {reason:'Цена уточняется по комплектации'};
  const group=cabinetFinishPriceGroup(sample,glassFinish);
  if(group==null)return {reason:'В прайсе нет ценовой группы для выбранной отделки'};
+ if(fixed?.category==='nightstand'&&sample?.kind==='ceramic'&&group===2){
+  return {reason:'Изготовление невозможно',unavailable:true};
+ }
  const circularSize=fixed?.circular?fixed.widthMm:model==='mushroom'?mushroomVariants[mushroomVariant].diameterMm:
   roundDining||model==='oklahoma'?sizeMm:undefined;
  // Sonorous lists PG2 prices above Ø1000 for matte glass (p. 80).
