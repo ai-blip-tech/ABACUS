@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound,permanentRedirect} from "next/navigation";
@@ -155,7 +156,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  ].filter(([,value]) => Boolean(value));
  const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte||matrixProduct?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!unitedAlabaster&&!matrixProduct&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
-  <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav></header>
+  <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav></header>
   <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
     {collectionReturn ? <CollectionBackLink href={collectionReturn}/> : <Link href={from}><span aria-hidden="true">← </span>{`Вернуться в каталог ${product.brand}`}</Link>}
   </nav>

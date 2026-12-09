@@ -1,5 +1,7 @@
 "use client";
 
+import { SiteAccountControl } from "./site-account";
+
 import type { CatalogProduct } from "@/lib/furniture-catalog-product";
 
 import Link from "next/link";
@@ -118,7 +120,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <h1 id="room-catalog-title">{onClose?"Каталог брендов партнеров":"Каталог мебели"}</h1>
       </div>
       {onClose&&<button className="room-catalog-close" type="button" onClick={onClose} aria-label="Закрыть каталог">×</button>}
-      {browseOnly && headerAction}
+      {!onClose && <div className="room-catalog-header-actions">{headerAction}<SiteAccountControl /></div>}
     </header>
     <section className="room-catalog-brands" aria-label="Выбор бренда">
       <button type="button" className={(browseOnly?filters.type==="all":!filters.brands.length)?"active":""} aria-pressed={browseOnly?filters.type==="all":!filters.brands.length} onClick={()=>browseOnly?showAllFurniture():update({brands:[]})}><i>RD</i><span><b>Все бренды</b>{!browseOnly&&<small>Вся мебель</small>}</span></button>

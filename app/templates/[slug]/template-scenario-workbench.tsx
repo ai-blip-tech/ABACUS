@@ -1,4 +1,6 @@
 "use client";
+
+import { accountSignedInEvent } from "@/app/site-account";
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions -- horizontal histories are keyboard-scrollable */
 
 import Link from "next/link";
@@ -284,11 +286,13 @@ export default function TemplateScenarioWorkbench({ template, onGenerated }: { t
 
   useEffect(() => {
     let active = true;
+    let loadVersion = 0;
     const load = async () => {
+      const version = ++loadVersion;
       const [meResponse, healthResponse] = await Promise.all([fetch("/api/auth/me"), fetch("/api/health")]);
       const me = await meResponse.json().catch(() => ({ user: null }));
       const health = await healthResponse.json().catch(() => ({}));
-      if (!active) return;
+      if (!active || version !== loadVersion) return;
       setUser(me.user || null);
       setAuthChecked(true);
       setGenerationConfigured(Boolean(health.imageGeneration?.configured));
@@ -299,7 +303,7 @@ export default function TemplateScenarioWorkbench({ template, onGenerated }: { t
       ]);
       const assetsPayload = await assetsResponse.json().catch(() => ({ assets: [] }));
       const generationsPayload = await generationsResponse.json().catch(() => ({ generations: [] }));
-      if (!active) return;
+      if (!active || version !== loadVersion) return;
       if (assetsResponse.ok) setAssetHistory((assetsPayload.assets || []).map((asset: UploadedFile & { contentType: string; sourceUrl: string }) => ({ ...asset, type: asset.contentType, dataUrl: asset.sourceUrl })));
       if (generationsResponse.ok) {
         const prefix = `[template:${template.slug};`;
@@ -318,10 +322,12 @@ export default function TemplateScenarioWorkbench({ template, onGenerated }: { t
     void load().catch(() => { if (active) setAuthChecked(true); });
     const refreshOnFocus = () => { void load().catch(() => undefined); };
     const refreshOnVisibility = () => { if (document.visibilityState === "visible") refreshOnFocus(); };
+    window.addEventListener(accountSignedInEvent, refreshOnFocus);
     window.addEventListener("focus", refreshOnFocus);
     document.addEventListener("visibilitychange", refreshOnVisibility);
     return () => {
       active = false;
+      window.removeEventListener(accountSignedInEvent, refreshOnFocus);
       window.removeEventListener("focus", refreshOnFocus);
       document.removeEventListener("visibilitychange", refreshOnVisibility);
     };

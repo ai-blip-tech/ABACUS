@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
@@ -37,6 +38,7 @@ export default async function DesignersPage({ searchParams }: { searchParams: Pr
             <Link href="/designers" aria-current="page">Дизайнеры</Link>
             <Link href="/templates">Шаблоны</Link>
             <Link className="rd-designers-start" href="/#новый-проект">Начать проект</Link>
+            <SiteAccountControl />
           </nav>
         </div>
       </header>

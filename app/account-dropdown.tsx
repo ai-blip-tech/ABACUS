@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 
+import { useAccountPlacement } from "./account-placement";
+
 type AccountSection = "profile" | "plan" | "purchase" | "tokens" | "renders" | "payments" | "settings" | "security";
 type AccountLink = { label: string; href: string; anchor?: AccountSection; feature?: "purchase" | "payments" };
 
@@ -30,15 +32,17 @@ const sectionFromLocation = (): AccountSection => {
 };
 
 export default function AccountDropdown({
-  user, studio = false, dashboard = false, linkTarget, onSignedOut, t = (text) => text,
+  user, studio = false, dashboard = false, linkTarget, onSignedOut, reservePlacement = true, t = (text) => text,
 }: {
   user: AccountUser;
   studio?: boolean;
   dashboard?: boolean;
   linkTarget?: "_top";
   onSignedOut?: () => void;
+  reservePlacement?: boolean;
   t?: (text: string) => string;
 }) {
+  useAccountPlacement(reservePlacement);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<AccountSection>("profile");
   const rootRef = useRef<HTMLDivElement>(null);

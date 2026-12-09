@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import EmbeddedStageChrome from "./embedded-stage-chrome";
 import SitewideIt from "./sitewide-it";
+import { SiteAccountProvider } from "./site-account";
 import "./globals.css";
 import "./concept-d.css";
 import "./home-override.css";
@@ -16,6 +17,7 @@ import "./templates-foundation.css";
 import "./templates-home-v2.css";
 import "./wordmark.css";
 import "./account-dropdown.css";
+import "./site-account.css";
 
 const cormorantGaramond = localFont({
   src: [
@@ -85,7 +87,7 @@ export default function RootLayout({
     <html lang="ru">
       <body className={`${cormorantGaramond.variable} ${manrope.variable} antialiased`}>
         <EmbeddedStageChrome/>
-        {children}
+        <SiteAccountProvider>{children}</SiteAccountProvider>
         <Suspense fallback={null}><SitewideIt/></Suspense>
       </body>
     </html>

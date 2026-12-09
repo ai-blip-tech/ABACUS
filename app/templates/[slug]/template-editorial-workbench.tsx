@@ -1,4 +1,6 @@
 "use client";
+
+import { accountSignedInEvent } from "@/app/site-account";
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions -- scrollable history regions are intentionally keyboard-focusable */
 
 import Link from "next/link";
@@ -234,11 +236,13 @@ export default function TemplateEditorialWorkbench({ template }: { template: Tem
 
   useEffect(() => {
     let active = true;
-    const load = async () => {
+    let loadVersion = 0;
+    const load = async (preserveDraft = false) => {
+      const version = ++loadVersion;
       const [meResponse, healthResponse] = await Promise.all([fetch("/api/auth/me"), fetch("/api/health")]);
       const me = await meResponse.json().catch(() => ({ user: null }));
       const health = await healthResponse.json().catch(() => ({}));
-      if (!active) return;
+      if (!active || version !== loadVersion) return;
       setUser(me.user || null);
       setAuthChecked(true);
       setGenerationConfigured(Boolean(health.imageGeneration?.configured));
@@ -250,7 +254,7 @@ export default function TemplateEditorialWorkbench({ template }: { template: Tem
       ]);
       const assetPayload = await assetResponse.json().catch(() => ({ assets: [] }));
       const generationPayload = await generationResponse.json().catch(() => ({ generations: [] }));
-      if (!active) return;
+      if (!active || version !== loadVersion) return;
       const storedAssets = assetResponse.ok ? (assetPayload.assets || []).map((asset: SourceImage & { sourceUrl: string }) => ({ ...asset, dataUrl: asset.sourceUrl })) : [];
       const knownIds = new Set(storedAssets.map((asset: SourceImage) => asset.id));
       const legacyMissing = legacyAssets.filter((asset) => !knownIds.has(asset.id));
@@ -258,7 +262,13 @@ export default function TemplateEditorialWorkbench({ template }: { template: Tem
       for (const asset of legacyMissing) {
         try { migrated.push(await saveSourceImage(template.slug, asset)); } catch { migrated.push(asset); }
       }
-      if (active) setSourceHistory([...storedAssets, ...migrated].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+      if (!active || version !== loadVersion) return;
+      const loadedAssets = [...storedAssets, ...migrated].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      setSourceHistory((current) => {
+        if (!preserveDraft) return loadedAssets;
+        const loadedIds = new Set(loadedAssets.map((asset) => asset.id));
+        return [...current.filter((asset) => !loadedIds.has(asset.id)), ...loadedAssets];
+      });
       if (!generationResponse.ok || template.slug !== LIVE_PLACEMENT_TEMPLATE) return;
       const storedGenerations = (generationPayload.generations || [])
         .filter((generation: { operation?: string; prompt?: string; image_deleted_at?: string | null }) => !generation.image_deleted_at && generation.operation === "place" && generation.prompt?.startsWith(LIVE_PLACEMENT_PROMPT) && generation.prompt.includes(FINAL_RENDER_MARKER))
@@ -270,10 +280,15 @@ export default function TemplateEditorialWorkbench({ template }: { template: Tem
           productCount: Number(generation.prompt.match(/items:(\d+)/)?.[1] || 1),
         }));
       setGenerationHistory(storedGenerations);
-      if (storedGenerations[0]) setLatestResult(storedGenerations[0]);
+      if (storedGenerations[0]) setLatestResult((current) => preserveDraft ? current ?? storedGenerations[0] : storedGenerations[0]);
     };
     void load().catch(() => { if (active) setAuthChecked(true); });
-    return () => { active = false; };
+    const refreshSession = () => { void load(true).catch(() => undefined); };
+    window.addEventListener(accountSignedInEvent, refreshSession);
+    return () => {
+      active = false;
+      window.removeEventListener(accountSignedInEvent, refreshSession);
+    };
   }, [template.slug, template.title]);
 
   useEffect(() => {

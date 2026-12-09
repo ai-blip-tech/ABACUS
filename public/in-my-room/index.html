@@ -65,7 +65,7 @@
           <div class="room-canvas" id="roomCanvas">
             <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
             <button class="room-start-hint" id="roomStartHint" type="button" data-product-label="Click to place your {product}" aria-label="Click to place your product">
-              <span class="room-start-plus" aria-hidden="true">+</span>
+              <span class="room-start-icon" aria-hidden="true"><span class="room-target"></span></span>
               <strong data-product-copy="Click to place your {product}">Click to place your product</strong>
               <small>Choose a point, then Create Render</small>
             </button>
@@ -77,7 +77,7 @@
               <button class="point-action point-action-replace" data-point-action="replace" data-label="Replace" type="button" aria-label="Replace the item at this point with the configured product">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.5A7 7 0 0 1 18 7l2 5M17.9 15.5A7 7 0 0 1 6 17l-2-5"/></svg>
               </button>
-              <button class="point-marker" type="button" aria-label="Selected point"><span></span></button>
+              <button class="point-marker" type="button" aria-label="Selected point"><span class="room-target" aria-hidden="true"></span></button>
             </div>
             <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
             <span class="result-label" id="roomResultLabel">AI result · Your product</span>

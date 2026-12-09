@@ -4,6 +4,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import AccountDropdown from "../account-dropdown";
+import { SiteAccountControl } from "../site-account";
 import "../account-dropdown.css";
 import "./account.css";
 
@@ -94,7 +95,7 @@ export default function AccountPage() {
   };
 
   if (!data.profile && !error) return <AccountLoading/>;
-  if (!data.profile) return <main className="account-shell account-solo"><section className="account-signin"><span className="account-kicker">ROOM DESIGN</span><h1>Личный кабинет</h1><p>{error}</p><a href="/">Войти по email и паролю</a>{google && <a className="secondary" href="/api/auth/google">Продолжить с Google</a>}</section></main>;
+  if (!data.profile) return <main className="account-shell account-solo"><section className="account-signin"><span className="account-kicker">ROOM DESIGN</span><h1>Личный кабинет</h1><p>{error}</p><SiteAccountControl onSignedIn={()=>void load().catch((reason)=>setError(reason instanceof Error?reason.message:"Не удалось загрузить кабинет."))}/>{google && <a className="secondary" href="/api/auth/google">Продолжить с Google</a>}</section></main>;
 
   return <main className="account-shell">
     <div className="account-menu-trigger"><a className="room-design-wordmark" href="/" aria-label="ROOM DESIGN — на главную" style={{color:"inherit",fontSize:23,textDecoration:"none"}}>ROOM DESIGN</a><button ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="account-sidebar" onClick={() => setMenuOpen((value) => !value)} style={{height:"100%",padding:0,border:0,background:"transparent",color:"inherit"}}><b>{menuOpen ? "Закрыть" : "Меню"}</b></button></div>

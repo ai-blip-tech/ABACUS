@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -77,7 +78,7 @@ export default async function CollectionPage(props: CollectionPageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }} />
       <header className="public-catalog-nav">
         <Link href="/" className="room-design-wordmark">ROOM DESIGN</Link>
-        <nav aria-label="Каталог"><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav>
+        <nav aria-label="Каталог"><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
       </header>
       <nav className="public-product-breadcrumb editorial-collection-breadcrumb" aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link><span aria-hidden="true">›</span>

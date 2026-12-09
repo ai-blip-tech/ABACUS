@@ -1,0 +1,99 @@
+.site-account {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-manrope, sans-serif);
+}
+
+.site-account > button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #92142d;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #92142d;
+  font: 600 12px/1.25 var(--font-manrope, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-account > button:hover {
+  background: #f8e7ec;
+}
+
+.site-account > button:focus-visible {
+  outline: 2px solid #92142d;
+  outline-offset: 2px;
+}
+
+.site-account-floating {
+  position: fixed;
+  z-index: 75;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  padding: 4px;
+  border: 1px solid #e0d5c7;
+  border-radius: 26px;
+  background: #fffdf9;
+  box-shadow: 0 5px 18px #30251f18;
+}
+
+.site-account-floating .account-dropdown-card {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 8px);
+  left: 0;
+}
+
+.site-account-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.site-account-dialog::backdrop {
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  .site-account-floating .account-dropdown-card {
+    position: absolute;
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+@media print {
+  .site-account, .site-account-dialog {
+    display: none !important;
+  }
+}
+
+.room-catalog-browse .room-catalog-header {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+}
+
+.room-catalog-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .room-catalog-browse .room-catalog-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .room-catalog-header-actions {
+    grid-column: 1 / -1;
+  }
+}

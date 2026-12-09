@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export default async function DesignerPage({ params }: DesignerPageProps) {
     <main className="public-catalog-shell">
       <header className="public-catalog-nav">
         <Link href="/" className="room-design-wordmark">ROOM DESIGN</Link>
-        <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav>
+        <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
       </header>
       <nav className="public-product-breadcrumb lumen-designer-backlinks" aria-label="Навигация профиля">
         <Link href="/designers"><span aria-hidden="true">← </span>Все дизайнеры</Link>

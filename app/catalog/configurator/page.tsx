@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Конфигуратор мебел�
 export default async function FurnitureConfigurators() {
   const caliaAvailable = caliaConfiguratorEnabled((await headers()).get('host'));
   return <main className="public-catalog-shell">
-    <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link></nav></header>
+    <header className="public-catalog-nav"><Link href="/" className="room-design-wordmark">ROOM DESIGN</Link><nav><Link href="/catalog">Каталог</Link><SiteAccountControl /></nav></header>
     <section className="public-product-breadcrumb" aria-labelledby="configurators-title">
       <h1 id="configurators-title">Конфигуратор мебели</h1>
       <ul>

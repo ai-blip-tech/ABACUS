@@ -11,6 +11,7 @@ export const englishFurnitureCopy = {
   "Безопасность": "Security",
   "Админ-панель": "Admin panel",
   "Выйти": "Log out",
+  "Регистрация": "Register",
   "Войти": "Log in",
   "Создайте аккаунт": "Create an account",
   "Войдите в аккаунт": "Log in to your account",

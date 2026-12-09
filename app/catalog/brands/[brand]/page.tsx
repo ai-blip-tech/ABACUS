@@ -1,3 +1,4 @@
+import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -131,7 +132,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       <header className="brand-masthead">
         <div className="brand-container">
           <Link href="/" className="brand-wordmark">ROOM DESIGN</Link>
-          <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link></nav>
+          <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
         </div>
       </header>
       <div className="brand-container">
