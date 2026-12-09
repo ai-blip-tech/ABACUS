@@ -139,7 +139,7 @@ export default function TechnicalLighting(){
   }catch(e){if(attempt&&generationAttempt.current?.operationId===attempt.operationId&&!recoveryAttempted){try{recoveryAttempted=true;await recoverGenerationAttempt(attempt,historyLabel||"Восстановленный рендер",nextImageProducts);return}catch(recoveryError){const message=recoveryError instanceof Error?recoveryError.message:"Не удалось восстановить результат.";setError(message);if(/завершилась ошибкой|был удалён/i.test(message))clearGenerationAttempt();return}}setError(e instanceof Error?e.message:"Не удалось создать визуализацию.")}finally{setBusy(false)}
  };
  return <main className="folio-app">
-<EditorHeader user={user} projectName={projectName} onHome={()=>window.location.assign("/")} onProjectMenu={()=>window.location.assign(projectId?`/?project=${encodeURIComponent(projectId)}#меню-проекта`:"/#кабинет")} onLogin={()=>window.location.assign("/#кабинет")}/>
+<EditorHeader user={user} projectName={projectName} onHome={()=>window.location.assign("/")} onProjectMenu={()=>window.location.assign(projectId?`/?project=${encodeURIComponent(projectId)}#меню-проекта`:"/#кабинет")}/>
 <header className="folio-header folio-editor-toolbar">
 <span className="folio-crumb">Технический свет</span>
 <nav className="folio-mode">

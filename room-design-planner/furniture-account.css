@@ -3,13 +3,6 @@
   font-family: var(--rd-ui, 'RD Manrope', system-ui, sans-serif);
 }
 
-.furniture-account-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
 .furniture-account .furniture-account-entry {
   display: inline-flex;
   align-items: center;

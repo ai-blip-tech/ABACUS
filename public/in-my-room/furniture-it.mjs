@@ -11,7 +11,6 @@ export const italianFurnitureCopy = {
   "Безопасность": "Sicurezza",
   "Админ-панель": "Pannello di amministrazione",
   "Выйти": "Esci",
-  "Регистрация": "Registrati",
   "Войти": "Accedi",
   "Создайте аккаунт": "Crea un account",
   "Войдите в аккаунт": "Accedi al tuo account",

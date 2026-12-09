@@ -72,10 +72,7 @@ export function FurnitureAccount({
           setUser(null);
         }} />
       ) : (
-        <div className="furniture-account-actions">
-          <button className="furniture-account-entry" type="button" onClick={() => setMode('login')}>{t('Войти')}</button>
-          <button className="furniture-account-entry" type="button" onClick={() => setMode('register')}>{t('Регистрация')}</button>
-        </div>
+        <button className="furniture-account-entry" type="button" onClick={() => setMode('login')}>{t('Войти')}</button>
       )}
       {mode && (
         <dialog

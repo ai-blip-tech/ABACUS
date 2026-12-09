@@ -102,10 +102,18 @@ main { max-width: 1180px; margin: 0 auto; padding: 62px 32px 0; }
 .room-light-temperature small { font-size: 10px; }
 .room-start-hint { position: absolute; z-index: 5; left: 50%; top: 55%; transform: translate(-50%,-50%); display: flex; align-items: center; flex-direction: column; gap: 12px; width: min(310px, 86%); padding: 22px 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 24px; background: rgba(250,249,245,.88); backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(30,36,30,.14); color: var(--ink); text-align: center; }
 .room-start-hint .room-start-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--olive-dark); color: #fff; }
-.room-target { display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; }
-.room-target::before, .room-target::after { content: ""; grid-area: 1 / 1; border-radius: 50%; }
-.room-target::before { width: 16px; height: 16px; border: 1.5px solid currentColor; }
-.room-target::after { width: 5px; height: 5px; background: currentColor; }
+.room-target {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background:
+    linear-gradient(currentColor, currentColor) center top / 1.5px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) center bottom / 1.5px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) left center / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) right center / 10px 1.5px no-repeat;
+}
+.room-target::before { content: ""; width: 20px; height: 20px; border: 1.5px solid currentColor; border-radius: 50%; }
 .room-start-hint strong { font-size: 17px; font-weight: 500; }
 .room-start-hint small { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .room-start-hint:hover { background: rgba(250,249,245,.97); }

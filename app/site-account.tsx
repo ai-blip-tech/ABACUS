@@ -11,11 +11,10 @@ import { AuthModal, type AuthMode, type SignedInUser } from "./auth-modal";
 export const accountSignedInEvent = "roomdesign:account-signed-in";
 
 export function SiteAccountControl({
-  floating = false, guestAction, onLogin, onSignedIn,
+  floating = false, guestAction, onSignedIn,
 }: {
   floating?: boolean;
   guestAction?: ReactNode;
-  onLogin?: () => void;
   onSignedIn?: (user: SignedInUser) => void;
 }) {
   useAccountPlacement(!floating);
@@ -73,8 +72,7 @@ export function SiteAccountControl({
   return (
     <div className={floating ? "site-account site-account-floating" : "site-account"}>
       {user ? <AccountDropdown user={user} reservePlacement={false} /> : user === null ? <>
-        <button type="button" className="site-account-login" onClick={onLogin ?? (() => setMode("login"))}>Войти</button>
-        <button type="button" className="site-account-register" onClick={() => setMode("register")}>Регистрация</button>
+        <button type="button" className="site-account-login" onClick={() => setMode("login")}>Войти</button>
         {guestAction}
       </> : null}
       {mode && createPortal(
