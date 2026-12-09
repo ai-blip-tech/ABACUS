@@ -138,7 +138,7 @@ async function emit(id,parts,{verticalFinish=false}={}){
  for(const {geometry,name,role} of parts){
   geometry.translate(-center.x,-bounds.min.y,-center.z);
   if(role==='cladding'||role==='facade')addCladdingUvs(geometry,size);
-  else if(role==='top'||!geometry.getAttribute('uv')){
+  else if(role==='top'||role==='shelf'||!geometry.getAttribute('uv')){
    const position=geometry.getAttribute('position');
    const uv=[];
    for(let i=0;i<position.count;i++){
@@ -149,7 +149,7 @@ async function emit(id,parts,{verticalFinish=false}={}){
    geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
   }
   geometry.scale(.001,.001,.001);
-  const mesh=new Mesh(mergeVertices(geometry),materials[role]);
+  const mesh=new Mesh(mergeVertices(geometry),materials[role==='shelf'?'front':role]);
   mesh.name=name;
   mesh.userData.tableSurface=role;
   scene.add(mesh);
@@ -181,9 +181,14 @@ for(const [id,path,upperName] of casework){
  const drawer=sides.find(({boundingBox})=>boundingBox.min.x>max.x&&boundingBox.max.x>max.x+1);
  const rear=sides.find(({boundingBox})=>boundingBox.max.x<(min.x+max.x)/2);
  if(!drawer||!rear)throw Error('Не удалось выделить фасад и заднюю панель тумбы '+id);
+ const shelf=id==='klbs-42s'
+  ?shells.find(({boundingBox})=>boundingBox.max.y<drawer.boundingBox.min.y-20)
+  :undefined;
+ if(id==='klbs-42s'&&!shelf)throw Error('Не удалось выделить нижнюю полку Klee S.');
  const partsWithFinishes=shells.map((geometry,index)=>({
   geometry,name:`${upper.name} ${index+1}`,
-  role:geometry===top?'top':geometry===drawer?'facade':geometry===rear?'body':sides.includes(geometry)?'cladding':'front',
+  role:geometry===top?'top':geometry===drawer?'facade':geometry===rear?'body':geometry===shelf?'shelf':
+   sides.includes(geometry)?'cladding':'front',
  }));
  await emit(id,[...frame,...partsWithFinishes]);
 }

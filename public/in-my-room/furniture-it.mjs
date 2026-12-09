@@ -412,6 +412,7 @@ export const italianFurnitureCopy = {
   "Чёрный бук": "Faggio nero",
   "Серебристый бук": "Faggio argentato",
   "Корпус и фасады": "Struttura e frontali",
+  "Полка": "Ripiano",
   "Фасад": "Frontale",
   "Положение": "Posizione",
   "Фабрика уточнит доступность отделки и стоимость кресла.": "Il produttore confermerà la disponibilità della finitura e il prezzo della poltrona.",

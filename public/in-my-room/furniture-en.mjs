@@ -412,6 +412,7 @@ export const englishFurnitureCopy = {
   "Чёрный бук": "Black beech",
   "Серебристый бук": "Silver beech",
   "Корпус и фасады": "Body and fronts",
+  "Полка": "Shelf",
   "Фасад": "Front",
 
   "Положение": "Position",

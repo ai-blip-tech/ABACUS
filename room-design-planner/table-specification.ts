@@ -20,7 +20,7 @@ function specificationFinish(surface:string,sample:CabinetSample,finish:TableFin
 
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample|undefined,glassFinish:'gloss'|'matte',metal:CabinetSample|undefined,hasPrice:boolean,
- mushroomVariant:MushroomVariant=defaultMushroomVariant,frontFinish?:TableFinish):NonNullable<CabinetSpecification['table']>{
+ mushroomVariant:MushroomVariant=defaultMushroomVariant,frontFinish?:TableFinish,shelfFinish?:TableFinish):NonNullable<CabinetSpecification['table']>{
  const furniture=fixedCatalogFurniture(model);
  const decor=(top?.kind==='glass'?glassCabinetArticle(top.id,glassFinish):undefined)||top?.decor;
  const finishes:NonNullable<CabinetSpecification['table']>['finishes']=[];
@@ -30,6 +30,7 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
   finishes.push(specificationFinish(surface,top,glassFinish));
  }
  if(frontFinish)finishes.push(specificationFinish('Фасад',frontFinish.sample,frontFinish.glassFinish));
+ if(shelfFinish)finishes.push(specificationFinish('Полка',shelfFinish.sample,shelfFinish.glassFinish));
  const fixedTube=hasFixedBlackTube(model);
  if(metal)finishes.push({surface:fixedTube?'Пятка опоры':furniture?.category==='shelving'?'Каркас':'Опора',
   material:metal.label,article:metal.id});

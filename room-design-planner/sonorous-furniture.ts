@@ -13,6 +13,7 @@ export type CatalogFurniture = {
  priceEuro?:number;
  prices?:readonly [number|null,number|null,number|null,number|null];
  frontSurcharge?:PriceGroups;
+ lowerGlassShelf?:true;
 };
 
 // Dimensions are kept in the order shown by the configurator. Prices are ex works in euros.
@@ -36,7 +37,7 @@ export const sonorousFurniture={
  // Sonorous p. 42. The Body price already includes the factory PG1 drawer front.
  'bs-rnd':{...product('Ronda','BS-RND',489,369,501),category:'nightstand',prices:[148,150,154,160]},
  'klbs-42':{...product('Klee','KLBS-42',422,406,553),category:'nightstand',prices:[147,154,169,183],frontSurcharge:[0,2,6,9]},
- 'klbs-42s':{...product('Klee S','KLBS-42S',422,406,553),category:'nightstand',prices:[161,172,194,213],frontSurcharge:[0,2,6,9]},
+ 'klbs-42s':{...product('Klee S','KLBS-42S',422,406,553),category:'nightstand',prices:[161,172,194,213],frontSurcharge:[0,2,6,9],lowerGlassShelf:true},
  anchor:{...product('Anchor','DR-ANC',1601,376,746),category:'console',prices:[274,285,309,330]},
  'axis-duo':{...product('Axis Duo','DR-AXD',1212,264,789),category:'console',prices:[233,244,267,286]},
  swing:{...product('Swing','DR-SWN',1509,450,851),category:'console',prices:[542,579,659,729]},

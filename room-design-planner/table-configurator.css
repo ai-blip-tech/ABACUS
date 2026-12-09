@@ -82,6 +82,10 @@
   margin-bottom: 10px;
 }
 
+.rd-table-material-types.rd-table-finish-targets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .rd-table-editor :is(.rd-table-material-types, .rd-table-model-list) button[aria-pressed='true'] {
   background: var(--cabinet-ruby);
   color: white;
