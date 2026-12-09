@@ -74,7 +74,7 @@ export function FurnitureAccount({
       {user ? (
         <a className="furniture-account-entry furniture-account-avatar"
           href={`/account${accountQuery}#profile`} target="_top" aria-label={t('Личный кабинет')} title={t('Личный кабинет')}>
-          {accountInitial(user.firstName, user.lastName, user.email)}
+          {accountInitial(user.firstName)}
         </a>
       ) : (
         <button className="furniture-account-entry" type="button" onClick={() => setMode('login')}>{t('Войти')}</button>

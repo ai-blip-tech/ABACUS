@@ -16,7 +16,7 @@ test('external addresses and routes outside the active configurator are rejected
 });
 
 test('the avatar uses the first letter of the first name, including Cyrillic', () => {
-  assert.equal(accountInitial(' кирилл', 'Администратор', 'guest@example.test'), 'К');
-  assert.equal(accountInitial('', 'Иванов', 'guest@example.test'), 'И');
-  assert.equal(accountInitial('', '', 'guest@example.test'), 'G');
+  assert.equal(accountInitial(' кирилл'), 'К');
+  assert.equal(accountInitial('Ёлка'), 'Ё');
+  assert.equal(accountInitial(''), '?');
 });

@@ -25,6 +25,6 @@ export function configuratorAccountReturnPath(value: string | null, norr: boolea
   return null;
 }
 
-export function accountInitial(firstName: string, lastName: string, email: string) {
-  return Array.from(firstName.trim() || lastName.trim() || email.trim())[0]?.toLocaleUpperCase() || '?';
+export function accountInitial(firstName: string) {
+  return Array.from(firstName.trim().toLocaleUpperCase())[0] || '?';
 }
