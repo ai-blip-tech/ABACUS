@@ -22,15 +22,22 @@
   background: var(--cabinet-rose, #f8e7ec);
 }
 
-.rd-cabinet-editor .rd-cabinet-bar .account-dropdown-logout {
-  padding: 0 18px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+.furniture-account .furniture-account-avatar {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--cabinet-ruby, #92142d);
+  color: #fff;
+  font-weight: 700;
 }
 
-.rd-cabinet-editor .rd-cabinet-bar .account-dropdown-logout:hover {
-  background: #f1ebe3;
+.furniture-account .furniture-account-avatar:hover {
+  background: #701023;
+}
+
+.furniture-account-entry:focus-visible {
+  outline: 2px solid var(--cabinet-ruby, #92142d);
+  outline-offset: 3px;
 }
 
 .furniture-auth-dialog {

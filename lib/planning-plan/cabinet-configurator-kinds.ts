@@ -1,4 +1,4 @@
-import {tableConfiguratorOptions} from './table-configurator-kinds';
+import {tableConfiguratorOptions} from './table-configurator-kinds.ts';
 
 export const cabinetConfiguratorKinds={
  dresser:{category:'sideboards',label:'Комоды'},

@@ -59,7 +59,7 @@ export function FurnitureConfiguratorHeader({
           {children}
           {!planner&&<FurnitureLanguagePicker/>}
           {saveAction}
-          {!planner && <FurnitureAccount t={t} />}
+          {!planner && <FurnitureAccount t={t} configurator />}
         </div>
       </div>
       <div className="rd-cabinet-context">

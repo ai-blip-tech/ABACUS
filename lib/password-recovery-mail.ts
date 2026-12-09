@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import nodemailer from "nodemailer";
+import { isNorrConfiguratorHost } from "./configurator-account";
 import { runtimeDataRoot } from "./server-runtime";
 
 export function passwordMailSettings() {
@@ -16,7 +17,7 @@ export function passwordResetLink(request: Request, token: string) {
   const url = new URL(request.url);
   const productionHosts = ["roomdesign.com.ru", "www.roomdesign.com.ru", "roomdesign.norrmobler.ru"];
   let origin = "https://roomdesign.com.ru";
-  if (productionHosts.includes(url.hostname)) origin = `https://${url.hostname}`;
+  if (productionHosts.includes(url.hostname) || isNorrConfiguratorHost(url.hostname)) origin = `https://${url.hostname}`;
   if (process.env.NODE_ENV === "development" && ["localhost", "127.0.0.1", "[::1]", "norr.localhost"].includes(url.hostname)) {
     origin = url.origin;
   }

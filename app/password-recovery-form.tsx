@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 
-const loginHref = "/?auth=login";
+import { configuratorAccountReturnPath, isNorrConfiguratorHost } from "@/lib/configurator-account";
+
+const roomDesignLogin = "/?auth=login";
+const configuratorReturn = () => {
+  const norr = isNorrConfiguratorHost(location.host);
+  return configuratorAccountReturnPath(new URLSearchParams(location.search).get("returnTo"), norr) ?? (norr ? "/" : "");
+};
 const subscribeToHash = (listener: () => void) => {
   window.addEventListener("hashchange", listener);
   return () => window.removeEventListener("hashchange", listener);
@@ -16,6 +22,8 @@ export default function PasswordRecoveryForm({ mode }: { mode: "request" | "rese
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const token = useSyncExternalStore(subscribeToHash, getToken, serverToken);
+  const returnTo = useSyncExternalStore(subscribeToHash, configuratorReturn, serverToken);
+  const loginHref = returnTo || roomDesignLogin;
   const resetting = mode === "reset";
   const validLink = /^[\w-]{43}$/.test(token);
   const title = resetting
@@ -85,8 +93,8 @@ export default function PasswordRecoveryForm({ mode }: { mode: "request" | "rese
             </button>
           </form>
         )}
-        {resetting && !done && <Link className="auth-switch" href="/forgot-password">Запросить новую ссылку</Link>}
-        <Link className="auth-switch" href={loginHref}>{done && resetting ? "Войти с новым паролем" : "Вернуться ко входу"}</Link>
+        {resetting && !done && <Link className="auth-switch" href={returnTo ? `/forgot-password?returnTo=${encodeURIComponent(returnTo)}` : "/forgot-password"}>Запросить новую ссылку</Link>}
+        <Link className="auth-switch" href={loginHref}>{returnTo ? "← В конфигуратор" : done && resetting ? "Войти с новым паролем" : "Вернуться ко входу"}</Link>
       </section>
     </main>
   );

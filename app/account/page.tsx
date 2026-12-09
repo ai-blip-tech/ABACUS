@@ -5,6 +5,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import AccountDropdown from "../account-dropdown";
 import { SiteAccountControl } from "../site-account";
+import { configuratorAccountReturnPath, isNorrConfiguratorHost } from "@/lib/configurator-account";
 import "../account-dropdown.css";
 import "./account.css";
 
@@ -33,6 +34,8 @@ export default function AccountPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [google, setGoogle] = useState(false);
+  const [norr, setNorr] = useState(false);
+  const [configuratorHref, setConfiguratorHref] = useState<string | null>(null);
   const [active, setActive] = useState<SectionId>("profile");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -46,6 +49,10 @@ export default function AccountPage() {
   };
 
   useEffect(() => {
+    const isNorr = isNorrConfiguratorHost(location.host);
+    setNorr(isNorr);
+    const returnTo = new URLSearchParams(location.search).get("returnTo");
+    setConfiguratorHref(configuratorAccountReturnPath(returnTo, isNorr) ?? (isNorr ? "/" : null));
     const syncHash = () => {
       const id = window.location.hash.slice(1) as SectionId;
       setActive(nav.some((item) => item.id === id) ? id : "profile");
@@ -53,7 +60,7 @@ export default function AccountPage() {
     syncHash();
     window.addEventListener("hashchange", syncHash);
     void load().catch((reason) => setError(reason instanceof Error ? reason.message : "Не удалось загрузить кабинет."));
-    void fetch("/api/auth/google/status").then((r) => r.json()).then((v) => setGoogle(Boolean(v.enabled))).catch(() => undefined);
+    if (!isNorr) void fetch("/api/auth/google/status").then((r) => r.json()).then((v) => setGoogle(Boolean(v.enabled))).catch(() => undefined);
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
@@ -66,7 +73,8 @@ export default function AccountPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const logout = async () => { await fetch("/api/auth/logout", { method: "POST" }); router.replace("/"); };
+  const homeHref = configuratorHref ?? "/";
+  const logout = async () => { await fetch("/api/auth/logout", { method: "POST" }); router.replace(homeHref); };
   const profileName = [data.profile?.first_name, data.profile?.last_name].filter(Boolean).join(" ");
   const current = nav.find((item) => item.id === active) || nav[0];
   const title = active === "profile" ? `Здравствуйте${data.profile?.first_name ? `, ${data.profile.first_name}` : ""}` : current.title;
@@ -94,18 +102,18 @@ export default function AccountPage() {
     event.currentTarget.reset(); setNotice("Пароль изменён.");
   };
 
-  if (!data.profile && !error) return <AccountLoading/>;
-  if (!data.profile) return <main className="account-shell account-solo"><section className="account-signin"><span className="account-kicker">ROOM DESIGN</span><h1>Личный кабинет</h1><p>{error}</p><SiteAccountControl onSignedIn={()=>void load().catch((reason)=>setError(reason instanceof Error?reason.message:"Не удалось загрузить кабинет."))}/>{google && <a className="secondary" href="/api/auth/google">Продолжить с Google</a>}</section></main>;
+  if (!data.profile && !error) return <AccountLoading homeHref={homeHref}/>;
+  if (!data.profile) return <main className="account-shell account-solo"><section className="account-signin"><span className="account-kicker">ROOM DESIGN</span><h1>Личный кабинет</h1><p>{error}</p><SiteAccountControl onSignedIn={()=>void load().catch((reason)=>setError(reason instanceof Error?reason.message:"Не удалось загрузить кабинет."))}/>{google && <a className="secondary" href="/api/auth/google">Продолжить с Google</a>}{configuratorHref && <a className="secondary" href={configuratorHref}>← В конфигуратор</a>}</section></main>;
 
   return <main className="account-shell">
-    <div className="account-menu-trigger"><a className="room-design-wordmark" href="/" aria-label="ROOM DESIGN — на главную" style={{color:"inherit",fontSize:23,textDecoration:"none"}}>ROOM DESIGN</a><button ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="account-sidebar" onClick={() => setMenuOpen((value) => !value)} style={{height:"100%",padding:0,border:0,background:"transparent",color:"inherit"}}><b>{menuOpen ? "Закрыть" : "Меню"}</b></button></div>
+    <div className="account-menu-trigger"><a className="room-design-wordmark" href={homeHref} aria-label={configuratorHref ? "В конфигуратор" : "ROOM DESIGN — на главную"} style={{color:"inherit",fontSize:23,textDecoration:"none"}}>ROOM DESIGN</a><button ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="account-sidebar" onClick={() => setMenuOpen((value) => !value)} style={{height:"100%",padding:0,border:0,background:"transparent",color:"inherit"}}><b>{menuOpen ? "Закрыть" : "Меню"}</b></button></div>
     {menuOpen && <button
       className="account-menu-backdrop"
       aria-label="Закрыть меню"
       onClick={() => { setMenuOpen(false); menuButton.current?.focus(); }}
     />}
     <aside id="account-sidebar" className={menuOpen ? "is-open" : ""}>
-      <a className="account-logo room-design-wordmark" href="/">ROOM DESIGN</a>
+      <a className="account-logo room-design-wordmark" href={homeHref}>ROOM DESIGN</a>
       <p className="account-sidebar-tagline">БОЛЬШЕ, ЧЕМ ИНТЕРЬЕР</p>
       <nav aria-label="Разделы личного кабинета">{nav.map((item) => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "page" : undefined} onClick={(event) => { event.preventDefault(); choose(item.id); }}>{item.label}</a>)}</nav>
       <div className="account-sidebar-bottom"><p>ПРОСТРАНСТВО<br/>ДЛЯ ЛУЧШИХ ИДЕЙ</p><button type="button" onClick={() => void logout()}>Выйти</button></div>
@@ -113,7 +121,7 @@ export default function AccountPage() {
 
     <div className="account-content">
       <header className="account-masthead">
-        <div className="account-masthead-top"><a href="/">← К проектам</a><span>СОЗДАЁМ ПРОСТРАНСТВА, В КОТОРЫХ ЖИВЁТ ЖИЗНЬ</span>{userForDropdown && <AccountDropdown user={userForDropdown} studio/>}</div>
+        <div className="account-masthead-top"><a href={homeHref}>{configuratorHref ? "← В конфигуратор" : "← К проектам"}</a><span>СОЗДАЁМ ПРОСТРАНСТВА, В КОТОРЫХ ЖИВЁТ ЖИЗНЬ</span>{!norr && userForDropdown && <AccountDropdown user={userForDropdown} studio/>}</div>
         <div className="account-masthead-grid"><div className="account-heading"><span className="account-kicker">{current.eyebrow}</span><h1>{title}</h1><p>{current.subtitle}</p></div><div className="account-masthead-art"><img src="/images/room-design/room-design-projects-dashboard-hero-reference.avif" alt=""/><p><i/>Good<br/>Rooms<br/>Better<br/>Lives<i/></p></div></div>
       </header>
 
@@ -152,4 +160,4 @@ function RenderHistory({rows}:{rows:any[]}) { return <AccountSection number="04"
 function PaymentHistory({rows}:{rows:any[]}) { const visible = rows.filter((item) => item.provider !== "mock"); return <AccountSection number="04" title="Платежи" aside="ИСТОРИЯ ОПЕРАЦИЙ">{visible.length ? <div className="account-table-wrap"><table><thead><tr><th>Дата</th><th>Сумма</th><th>Статус</th><th>Токены</th></tr></thead><tbody>{visible.map((item)=><tr key={item.id}><td data-label="Дата">{when(item.created_at,true)}</td><td data-label="Сумма">{(item.amount/100).toLocaleString("ru-RU")} {item.currency}</td><td data-label="Статус"><span className="account-status">{item.status === "paid" ? "Оплачен" : "Обрабатывается"}</span></td><td data-label="Токены" className="is-number">{nf.format(Number(item.token_amount || 0))}</td></tr>)}</tbody></table></div> : <Empty>Платежей пока нет.</Empty>}</AccountSection>; }
 function SettingsSection({profile,onSubmit}:{profile:any;onSubmit:(event:FormEvent<HTMLFormElement>)=>void}) { return <AccountSection number="04" title="Настройки аккаунта" aside="ЛИЧНЫЕ ДАННЫЕ"><form className="account-form" onSubmit={onSubmit}><label>Имя<input name="firstName" defaultValue={profile.first_name || ""}/></label><label>Фамилия<input name="lastName" defaultValue={profile.last_name || ""}/></label><label>Телефон<input name="phone" defaultValue={profile.phone || ""}/></label><label>Компания / должность<input name="companyRole" defaultValue={profile.company_role || ""}/></label><div className="account-form-actions"><button className="account-primary" type="submit">Сохранить изменения</button></div></form></AccountSection>; }
 function SecuritySection({identities,onSubmit}:{identities:any[];onSubmit:(event:FormEvent<HTMLFormElement>)=>void}) { const hasPassword = identities.some((item) => item.provider === "password"); return <><AccountSection number="04" title="Способы входа" aside="ЗАЩИТА АККАУНТА"><div className="account-identities">{identities.map((item)=><article key={item.provider}><span>{item.provider === "google" ? "Google" : "Email + пароль"}</span><small>Подключено {when(item.created_at)}</small></article>)}</div></AccountSection>{hasPassword && <AccountSection number="05" title="Изменить пароль" aside="БЕЗОПАСНОСТЬ"><form className="account-form account-password-form" onSubmit={onSubmit}><label>Текущий пароль<input name="currentPassword" type="password" autoComplete="current-password" required/></label><label>Новый пароль<input name="newPassword" type="password" autoComplete="new-password" minLength={12} required/></label><label>Повторите новый пароль<input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} required/></label><div className="account-form-actions"><button className="account-primary" type="submit">Изменить пароль</button></div></form></AccountSection>}</>; }
-function AccountLoading() { return <main className="account-loading" aria-busy="true"><aside><a className="room-design-wordmark" href="/" aria-label="ROOM DESIGN — на главную">ROOM DESIGN</a></aside><div><i/><i/><i/><i/></div><span className="sr-only">Загружаем личный кабинет</span></main>; }
+function AccountLoading({ homeHref }: { homeHref: string }) { return <main className="account-loading" aria-busy="true"><aside><a className="room-design-wordmark" href={homeHref} aria-label="ROOM DESIGN">ROOM DESIGN</a></aside><div><i/><i/><i/><i/></div><span className="sr-only">Загружаем личный кабинет</span></main>; }

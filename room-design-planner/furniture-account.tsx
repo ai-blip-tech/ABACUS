@@ -1,18 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import AccountDropdown from '../app/account-dropdown';
 import { AuthModal, type AuthMode, type SignedInUser } from '../app/auth-modal';
-import { norrConfiguratorOrigin, roomDesignOrigin } from '../public/in-my-room/handoff.mjs';
-import '../app/account-dropdown.css';
+import { accountInitial, configuratorAccountReturnPath, isNorrConfiguratorHost } from '../lib/configurator-account';
 import './furniture-account.css';
 
 export function FurnitureAccount({
   t,
   registrationRequest = 0,
+  configurator = false,
 }: {
   t: (text: string) => string;
   registrationRequest?: number;
+  configurator?: boolean;
 }) {
-  const externalAccount = location.origin === norrConfiguratorOrigin;
+  const norr = isNorrConfiguratorHost(location.host);
+  let returnTo: string | null = null;
+  if (configurator) {
+    try {
+      const page = window.top?.location ?? location;
+      returnTo = configuratorAccountReturnPath(page.pathname + page.search + page.hash, norr);
+    } catch {
+      // An external embed cannot supply a same-origin return address.
+    }
+  }
+  const accountQuery = returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : '';
   const [user, setUser] = useState<SignedInUser | null>(null);
   const [mode, setMode] = useState<AuthMode | null>(null);
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null);
@@ -20,7 +30,6 @@ export function FurnitureAccount({
   const lastRegistrationRequest = useRef(0);
 
   useEffect(() => {
-    if (externalAccount) return;
     async function refreshSession() {
       const version = ++sessionVersion.current;
       try {
@@ -41,7 +50,7 @@ export function FurnitureAccount({
       window.removeEventListener('pageshow', refreshSession);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [externalAccount]);
+  }, []);
 
   useEffect(() => {
     if (registrationRequest <= lastRegistrationRequest.current) return;
@@ -62,15 +71,11 @@ export function FurnitureAccount({
 
   return (
     <div className="furniture-account">
-      {externalAccount ? (
-        <a className="furniture-account-entry" href={`${roomDesignOrigin}/account#profile`} target="_top">
-          {t('Личный кабинет')}
+      {user ? (
+        <a className="furniture-account-entry furniture-account-avatar"
+          href={`/account${accountQuery}#profile`} target="_top" aria-label={t('Личный кабинет')} title={t('Личный кабинет')}>
+          {accountInitial(user.firstName, user.lastName, user.email)}
         </a>
-      ) : user ? (
-        <AccountDropdown user={user} t={t} linkTarget="_top" onSignedOut={() => {
-          ++sessionVersion.current;
-          setUser(null);
-        }} />
       ) : (
         <button className="furniture-account-entry" type="button" onClick={() => setMode('login')}>{t('Войти')}</button>
       )}
@@ -91,6 +96,7 @@ export function FurnitureAccount({
             onClose={closeAuth}
             nativeDialog
             linkTarget="_top"
+            recoveryHref={`/forgot-password${accountQuery}`}
             t={t}
             onSignedIn={(nextUser) => {
               ++sessionVersion.current;

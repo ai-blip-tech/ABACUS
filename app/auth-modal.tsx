@@ -18,7 +18,7 @@ export type SignedInUser = {
 
 export function AuthModal({
   mode, onMode, onClose, onSignedIn, context = "default", required = false,
-  nativeDialog = false, linkTarget, t = (text) => text,
+  nativeDialog = false, linkTarget, recoveryHref = "/forgot-password", t = (text) => text,
 }: {
   mode: AuthMode;
   onMode: (mode: AuthMode) => void;
@@ -28,6 +28,7 @@ export function AuthModal({
   required?: boolean;
   nativeDialog?: boolean;
   linkTarget?: "_top";
+  recoveryHref?: string;
   t?: (text: string) => string;
 }) {
   const [email, setEmail] = useState("");
@@ -87,7 +88,7 @@ export function AuthModal({
         <label>{t("Пароль")}<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} autoComplete={registering ? "new-password" : "current-password"} /></label>
         {error && <p className="auth-error" role="alert">{t(error)}</p>}
         <button className="auth-submit" disabled={busy}>{t(busy ? "Подождите…" : registering ? "Зарегистрироваться" : "Войти")}</button>
-        {!registering && <Link className="auth-switch auth-recovery-link" href="/forgot-password" target={linkTarget}>{t("Забыл пароль")}</Link>}
+        {!registering && <Link className="auth-switch auth-recovery-link" href={recoveryHref} target={linkTarget}>{t("Забыл пароль")}</Link>}
         <button className="auth-switch" type="button" disabled={busy} onClick={switchMode}>{t(registering ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться")}</button>
       </form>
     </div>
