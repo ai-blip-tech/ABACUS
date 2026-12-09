@@ -311,6 +311,12 @@ function TabletopShapeIcon({code}:{code:FixedTableShape}){
 
 export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const {t,language}=useFurnitureLanguage();
+ const modelCards=useMemo(()=>{
+  const cards=tables[kind];
+  if(kind!=='dining_table'&&kind!=='coffee_table')return cards;
+  const byName=new Intl.Collator('en',{numeric:true});
+  return [...cards].sort((a,b)=>byName.compare(a.name,b.name));
+ },[kind]);
  const dialog=useRef<HTMLDialogElement>(null);
  const capturePhoto=useRef<CaptureCabinet|null>(null);
  const sizeId=useId();
@@ -507,7 +513,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
        <CabinetSelect label={t(familyId==='plato'?'Диаметр столешницы':'Размер столешницы')} value={draft.model}
         options={variantOptions} onChange={chooseVariant}/>
       </div>}
-      <div className="rd-table-model-list">{tables[kind].map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
+      <div className="rd-table-model-list">{modelCards.map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
        onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></button>)}</div>
      </section>:<section aria-label={t(activePanel==='top'?(frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
       <h3>{t(activePanel==='top'?tabletopLabel:draft.model==='neo'?'Металл пятки опоры':metalLabel)}</h3>

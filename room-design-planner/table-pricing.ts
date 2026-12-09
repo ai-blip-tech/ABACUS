@@ -127,10 +127,10 @@ type RoundDiningTable = {
  heightMm?: number;
 };
 
-// Sonorous price list, pp. 80 and 84. Showroom limits: Jetty Ø800–1200 and Bistro Lift fixed at Ø800.
+// Sonorous price list, pp. 80 and 84. The showroom caps Jetty at Ø1200.
 export const roundDiningTables = {
  monaco: {name:'Ronda',article:'RN',priceEuro:290,diameter:{min:1000,max:1500,step:100,original:1200}},
- 'bistro-lift': {name:'Bistro Lift',article:'BL',priceEuro:399,diameter:{min:800,max:800,step:100,original:800},heightMm:800},
+ 'bistro-lift': {name:'Bistro Lift',article:'BL',priceEuro:399,diameter:{min:800,max:1200,step:100,original:800},heightMm:800},
  'cone-1': {name:'Cone 1',article:'CN1',priceEuro:151,diameter:{min:1100,max:1500,step:100,original:1200},heightMm:746},
  'cone-2': {name:'Cone 2',article:'CN2',priceEuro:137,diameter:{min:800,max:1000,step:100,original:1000},heightMm:746},
  jetty: {name:'Jetty',article:'JT',priceEuro:168,diameter:{min:800,max:1200,step:100,original:1000},heightMm:739},
