@@ -196,7 +196,6 @@ export const englishFurnitureCopy = {
   "Цвет опоры": "Base finish",
   "Стандартные отделки": "Standard finishes",
   "Специальные отделки": "Special finishes",
-  "Вся отделка": "Entire finish",
   "Выбор поверхности": "Choose a surface",
   "Отделка": "Finish",
   "Отделка изделия": "Furniture finish",

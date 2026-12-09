@@ -65,7 +65,7 @@ const tables={
 } satisfies Record<TableConfiguratorKind,{id:TableCardId;name:string}[]>;
 const panels=[['models','Модели'],['top','Столешница'],['support','Опора']] as const;
 type Panel=typeof panels[number][0];
-const finishTargets=[['all','Вся отделка'],['front','Фасад'],['body','Корпус']] as const;
+const finishTargets=[['front','Фасад'],['body','Корпус']] as const;
 type FinishTarget=typeof finishTargets[number][0];
 type FinishDraft={top:'ceramic'|'glass';ceramic:string;glass:string;glassFinish:'gloss'|'matte'};
 type Draft=FinishDraft&{model:TableModel;frontFinish:FinishDraft;metal:string;
@@ -122,7 +122,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
 
 type TableAsset=TableModel|MushroomVariant;
 const modelVersions:Partial<Record<TableAsset,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:3,neo:3,boomerang:2,stripe:2,lama:2,
- 'bistro-lift':2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':3,'klbs-42s':3};
+ 'bistro-lift':2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':4,'klbs-42s':4};
 
 function loadModel(id:TableAsset,shape?:FixedTableShape) {
  const version=modelVersions[id];
@@ -359,7 +359,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const storageKey='roomdesign:catalog-table:'+kind;
  const [draft,setDraft]=useState(()=>readDraft(kind,storageKey));
  const [panel,setPanel]=useState<Panel>('models');
- const [finishTarget,setFinishTarget]=useState<FinishTarget>('all');
+ const [finishTarget,setFinishTarget]=useState<FinishTarget>('front');
  const [catalog,setCatalog]=useState<CabinetCatalog>();
  const [loadedModel,setLoadedModel]=useState<{asset:string;group:Group}>();
  const [error,setError]=useState('');
@@ -392,7 +392,6 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const cladding=coffee?.surfaces==='cladding';
  const separateFront=!!coffee?.frontSurcharge;
  const editFront=separateFront&&finishTarget==='front';
- const editBoth=separateFront&&finishTarget==='all';
  const allowTop=coffee?.surfaces!=='metal';
  const allowMetal=!frameFinish&&!cladding;
  const topKind=frameFinish?'ceramic':draft.top;
@@ -448,9 +447,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   frontSamples?.find(sample=>sample.id===defaultDraft.frontFinish[frontDraft.top])||frontSamples?.[0];
  const selectedFinish=editFront?frontDraft:draft;
  const selectedKind=editFront?frontDraft.top:topKind;
- const jointFinish=top?.id===front?.id&&(topKind!=='glass'||draft.glassFinish===frontDraft.glassFinish);
  const metal=metalSamples?.find(sample=>sample.id===draft.metal)||metalSamples?.find(sample=>sample.id===DEFAULT_CABINET_METAL);
- const selectedSample=activePanel==='support'?metal:editFront?front:editBoth&&!jointFinish?undefined:top;
+ const selectedSample=activePanel==='support'?metal:editFront?front:top;
  const visibleSamples=activePanel==='support'?metalSamples:editFront?frontSamples:topSamples;
  const ceramicGroups=[2,3,4].map(group=>({group,samples:visibleSamples?.filter(sample=>sample.priceGroup===group)||[]}));
  const frontFinish=front&&{sample:front,glassFinish:frontDraft.glassFinish};
@@ -490,9 +488,6 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  function updateFinish(change:Partial<FinishDraft>){
   if(editFront){
    update({frontFinish:{...frontDraft,...change}});
-  }else if(editBoth){
-   const finish={top:draft.top,ceramic:draft.ceramic,glass:draft.glass,glassFinish:draft.glassFinish,...change};
-   update({...finish,frontFinish:finish});
   }else update(change);
  }
  function changeTopSize(sizeMm:number){
@@ -583,7 +578,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      </section>:<section aria-label={t(activePanel==='top'?(separateFront?'Отделка':cladding?'Корпус и фасады':frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
       <h3>{t(activePanel==='top'?tabletopLabel:metalLabel)}</h3>
       {activePanel==='top'&&!frameFinish&&<>
-       {separateFront&&<div className="rd-table-material-types rd-table-finish-targets" role="group" aria-label={t('Выбор поверхности')}>
+       {separateFront&&<div className="rd-table-material-types" role="group" aria-label={t('Выбор поверхности')}>
         {finishTargets.map(([target,label])=><button key={target} type="button" aria-pressed={target===finishTarget}
          onClick={()=>setFinishTarget(target)}>{t(label)}</button>)}
        </div>}
@@ -604,7 +599,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
        {roundDining&&sizeRange?.min===sizeRange?.max&&<div className="rd-cabinet-finish-field">
         <span>{t("Диаметр столешницы")}</span><strong>{roundDiameter}{t(" мм · ")}{roundDining.article}</strong>
        </div>}
-       {coffee&&<div className="rd-cabinet-finish-field">
+       {coffee&&!separateFront&&<div className="rd-cabinet-finish-field">
         {coffee.circular?<span>{t("Диаметр столешницы")}</span>:<span>{t("Размер столешницы")}</span>}
         <strong>{coffee.circular?coffee.widthMm:`${coffee.widthMm} × ${coffee.depthMm}`}{t(" мм · ")}{coffee.article}</strong>
        </div>}

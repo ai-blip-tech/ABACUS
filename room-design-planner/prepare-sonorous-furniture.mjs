@@ -175,14 +175,15 @@ for(const [id,path,upperName] of casework){
  const topHeight=upper.geometry.boundingBox.max.y;
  const top=shells.find(shell=>Math.abs(shell.boundingBox.max.y-topHeight)<.001);
  if(!top)throw Error('Не удалось выделить столешницу тумбы '+id);
- const {max}=top.boundingBox;
+ const {min,max}=top.boundingBox;
  const sides=shells.filter(({boundingBox})=>boundingBox.max.y-boundingBox.min.y>30);
  // The drawer front is the vertical shell proud of the top outline, across the gap at positive X.
  const drawer=sides.find(({boundingBox})=>boundingBox.min.x>max.x&&boundingBox.max.x>max.x+1);
- if(!drawer)throw Error('Не удалось выделить фасад ящика '+id);
+ const rear=sides.find(({boundingBox})=>boundingBox.max.x<(min.x+max.x)/2);
+ if(!drawer||!rear)throw Error('Не удалось выделить фасад и заднюю панель тумбы '+id);
  const partsWithFinishes=shells.map((geometry,index)=>({
   geometry,name:`${upper.name} ${index+1}`,
-  role:geometry===top?'top':geometry===drawer?'facade':sides.includes(geometry)?'cladding':'front',
+  role:geometry===top?'top':geometry===drawer?'facade':geometry===rear?'body':sides.includes(geometry)?'cladding':'front',
  }));
  await emit(id,[...frame,...partsWithFinishes]);
 }

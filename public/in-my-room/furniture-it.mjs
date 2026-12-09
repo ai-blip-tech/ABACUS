@@ -196,7 +196,6 @@ export const italianFurnitureCopy = {
   "Цвет опоры": "Finitura della base",
   "Стандартные отделки": "Finiture standard",
   "Специальные отделки": "Finiture speciali",
-  "Вся отделка": "Tutta la finitura",
   "Выбор поверхности": "Scegli la superficie",
   "Отделка": "Finitura",
   "Отделка изделия": "Finitura del mobile",
