@@ -1,9 +1,12 @@
-name: Allow new NORR furniture in the 3D viewer
+name: Enable account navigation on the NORR configurator
 
 on:
   workflow_dispatch:
     inputs:
       confirmation:
+        required: true
+        type: string
+      expected_production_sha:
         required: true
         type: string
 
@@ -16,26 +19,28 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ inputs.confirmation == 'PUBLISH_NORR_FURNITURE_VIEWER' }}
+    if: ${{ inputs.confirmation == 'ENABLE_NORR_CONFIGURATOR_ACCOUNT' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: production-backup
     steps:
-      - name: Back up and extend the NORR 3D viewer allowlist
+      - name: Back up NORR and allow same-origin account routes
         uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
         env:
           NORR_ROUTE_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+          EXPECTED_PRODUCTION_SHA: ${{ inputs.expected_production_sha }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: NORR_ROUTE_RUN
+          envs: NORR_ROUTE_RUN,EXPECTED_PRODUCTION_SHA
           command_timeout: 5m
           script: |
             set -eu
             umask 077
             domain="configurator.norrmobler.ru"
-            release="85213490979286eb14e53e542a61ed92dcd86d45"
+            printf '%s\n' "$EXPECTED_PRODUCTION_SHA" | grep -Eq '^[a-f0-9]{40}$'
+            release="$EXPECTED_PRODUCTION_SHA"
             target="$(readlink -f /etc/nginx/sites-enabled/roomdesign-norr-configurator)"
             case "$target" in
               /etc/nginx/sites-available/roomdesign-norr-configurator|/etc/nginx/sites-enabled/roomdesign-norr-configurator) ;;
@@ -43,12 +48,11 @@ jobs:
             esac
             test "$(git -C "$HOME/ABACUS" rev-parse HEAD)" = "$release"
             sudo -n nginx -t
-            for kind in mirror nightstand console shelving; do
-              html="$(curl --fail --silent --show-error --max-time 12 -H "Host: $domain" "http://127.0.0.1:3000/catalog/configurator/$kind")"
-              printf '%s' "$html" | grep -Fq "cabinet=$kind"
+            for path in /account /forgot-password /reset-password /api/auth/me; do
+              curl --fail --silent --show-error --max-time 15 -H "Host: $domain" "http://127.0.0.1:3000$path" >/dev/null
             done
 
-            backup="$(mktemp -d "$HOME/room-design-server-backups/norr-routes-$NORR_ROUTE_RUN.XXXXXX")"
+            backup="$(mktemp -d "$HOME/room-design-server-backups/norr-account-$NORR_ROUTE_RUN.XXXXXX")"
             sudo -n cat "$target" > "$backup/roomdesign-norr-configurator.conf"
             permissions="$(sudo -n stat -c %a "$target")"
             owner="$(sudo -n stat -c %u "$target")"
@@ -76,13 +80,21 @@ jobs:
             import sys
 
             text = Path(sys.argv[1]).read_text()
-            route = "location ~ ^/catalog/configurator/(dresser|tv_stand|wall|transparent-wall|bars|dining_table|coffee_table|mirror|nightstand|console|shelving)$ {"
-            viewer = 'if ($arg_cabinet !~ "^(dresser|tv_stand|wall|transparent-wall|bars|dining_table|coffee_table)$") { return 404; }'
-            updated = viewer.replace("coffee_table)", "coffee_table|mirror|nightstand|console|shelving)")
+            route = "location = /room-design-planner/view {"
+            start = "# NORR configurator account"
             assert "server_name configurator.norrmobler.ru;" in text
-            assert text.count(route) == 1, "Unexpected existing furniture route rule"
-            assert text.count(viewer) == 1, "Unexpected existing 3D viewer rule"
-            Path(sys.argv[2]).write_text(text.replace(viewer, updated, 1))
+            assert text.count(route) == 1 and start not in text, "Unexpected active NORR account configuration"
+            proxy = """        proxy_set_header Host $host;
+                    proxy_set_header X-Forwarded-Host $host;
+                    proxy_set_header X-Forwarded-Proto $scheme;
+                    proxy_set_header X-Real-IP $remote_addr;
+                    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                    proxy_pass http://127.0.0.1:3000;"""
+            view = r"location ~ ^/(account|forgot-password|reset-password|images/room-design/room-design-projects-dashboard-hero-reference[.]avif)$ {"
+            api = r"location ~ ^/api/(auth/(me|login|logout|register|forgot-password|reset-password)|account/(profile|plan|tokens|token-history|payments|password|generations(/[a-zA-Z0-9_-]+)?))$ {"
+            origin = '        if ($http_origin !~ "^(|https://configurator[.]norrmobler[.]ru)$") { return 403; }'
+            section = f"{start}\n    {view}\n{proxy}\n    }}\n\n    {api}\n{origin}\n{proxy}\n    }}\n\n    "
+            Path(sys.argv[2]).write_text(text.replace(route, section+route, 1))
             PY
             sudo -n install -m "$permissions" -o "$owner" -g "$group" "$backup/candidate.conf" "$staged"
             sudo -n cmp -s "$target" "$backup/roomdesign-norr-configurator.conf"
@@ -91,17 +103,18 @@ jobs:
             sudo -n nginx -t
             sudo -n systemctl reload nginx
 
-            for kind in dresser dining_table coffee_table mirror nightstand console shelving; do
-              html="$(curl --retry 3 --retry-delay 1 --fail --silent --show-error --max-time 15 "https://$domain/catalog/configurator/$kind")"
-              printf '%s' "$html" | grep -Fq "cabinet=$kind"
-              viewer="$(curl --retry 3 --retry-delay 1 --fail --silent --show-error --max-time 15 "https://$domain/room-design-planner/view?cabinet=$kind")"
-              printf '%s' "$viewer" | grep -Fq '<script type="module"'
-              echo "NORR_FURNITURE_ROUTE_AND_VIEWER=$kind:ok"
+            for path in /account /forgot-password /reset-password /api/auth/me /catalog/configurator/nightstand; do
+              curl --fail --silent --show-error --max-time 20 "https://$domain$path" >/dev/null
+              echo "NORR_ACCOUNT_ROUTE=$path:ok"
             done
-            calia_status="$(curl --silent --show-error --max-time 12 --output /dev/null --write-out '%{http_code}' "https://$domain/catalog/configurator/calia-italia")"
-            test "$calia_status" = 404
-            internal_status="$(curl --silent --show-error --max-time 12 --output /dev/null --write-out '%{http_code}' "https://$domain/room-design-planner/view?cabinet=calia-italia")"
-            test "$internal_status" = 404
+            me="$(curl --fail --silent --show-error --max-time 15 "https://$domain/api/auth/me")"
+            printf '%s' "$me" | python3 -c 'import json,sys; assert json.load(sys.stdin)["user"] is None'
+            profile_status="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "https://$domain/api/account/profile")"
+            test "$profile_status" = 401
+            origin_status="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' -H 'Origin: https://unrelated.example' "https://$domain/api/auth/me")"
+            test "$origin_status" = 403
+            admin_status="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "https://$domain/admin")"
+            test "$admin_status" = 404
             changed=0
             echo "NORR_ROUTES_BACKUP=$backup"
             echo "NORR_ROUTES_STATUS=PASSED"
