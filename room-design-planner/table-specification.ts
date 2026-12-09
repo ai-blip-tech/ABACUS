@@ -2,7 +2,7 @@ import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
 import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
-import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,tableSupports,type MushroomVariant,type TableModel} from './table-pricing';
+import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableModel} from './table-pricing';
 
 export function tableSpecificationDetails(model:TableModel,size:CabinetSpecification['size'],selectedShape:FixedTableShape,
  top:CabinetSample|undefined,glassFinish:'gloss'|'matte',metal:CabinetSample|undefined,hasPrice:boolean,
@@ -31,12 +31,15 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
    widthMm===depthMm?{code:'S',label:'Квадратная'}:{code:'R',label:'Прямоугольная'};
   return {article,shape,finishes};
  }
- const {name:supportName,article}=tableSupports[model];
- const shape=model==='monaco'?{code:'C',label:'Круглая'}:{
+ const roundDining=roundDiningTable(model);
+ const support=roundDining??fixedDiningTable(model);
+ if(!support)return {finishes};
+ const {name:supportName,article}=support;
+ const shape=roundDining?{code:'C',label:'Круглая'}:{
   code:selectedShape,label:fixedTableShapes.find(([code])=>code===selectedShape)![1],
  };
  // Sonorous fixed-table code (pp. 87–89), using the flat edge shown in the configurator.
- const sizeCode=`${size.width/100}${model==='monaco'?'':size.depth/100}`;
+ const sizeCode=`${size.width/100}${roundDining?'':size.depth/100}`;
  // The Ronda support starts at Ø1100 in the factory list. Keep its Ø1000 selection explicit.
  const factoryCode=hasPrice&&decor&&metal&&(model!=='monaco'||size.width>=1100)
   ?`TF-${shape.code}${sizeCode}F-${decor}-${article}${metal.id}`

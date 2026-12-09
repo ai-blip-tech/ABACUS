@@ -77,6 +77,7 @@ const rounded:TablePriceRow[]=[
  [2800,[377,407,548,875]],
 ];
 const round:TablePriceRow[]=[
+ [800,[103,129,176,231]],
  [1100,[143,150,250,306]], // The € rate for Ø1000 also applies to Ø1100.
  [1200,[192,222,275,331]],
  [1500,[279,327,null,484]],
@@ -118,20 +119,41 @@ export function fixedDiningTable(model:string):FixedDiningTable|undefined{
  return Object.hasOwn(fixedDiningTables,model)?fixedDiningTables[model as FixedDiningModel]:undefined;
 }
 
-export const tableSupports={
- ...fixedDiningTables,
- monaco:{name:'Ronda',article:'RN',priceEuro:290},
+type RoundDiningTable = {
+ name: string;
+ article: string;
+ priceEuro: number;
+ diameter: { min: number; max: number; step: number; original: number };
+ heightMm?: number;
 };
+
+// Sonorous price list, pp. 80 and 84. The showroom keeps Bistro Lift fixed at Ø800.
+export const roundDiningTables = {
+ monaco: {name:'Ronda',article:'RN',priceEuro:290,diameter:{min:1000,max:1500,step:100,original:1200}},
+ 'bistro-lift': {name:'Bistro Lift',article:'BL',priceEuro:399,diameter:{min:800,max:800,step:100,original:800},heightMm:800},
+ 'cone-1': {name:'Cone 1',article:'CN1',priceEuro:151,diameter:{min:1100,max:1500,step:100,original:1200},heightMm:746},
+ 'cone-2': {name:'Cone 2',article:'CN2',priceEuro:137,diameter:{min:800,max:1000,step:100,original:1000},heightMm:746},
+ jetty: {name:'Jetty',article:'JT',priceEuro:168,diameter:{min:800,max:1500,step:100,original:1000},heightMm:739},
+} satisfies Record<string,RoundDiningTable>;
+
+export type RoundDiningModel = keyof typeof roundDiningTables;
+export function isRoundDiningModel(model: string): model is RoundDiningModel {
+ return Object.hasOwn(roundDiningTables, model);
+}
+export function roundDiningTable(model: string): RoundDiningTable | undefined {
+ return isRoundDiningModel(model) ? roundDiningTables[model] : undefined;
+}
 
 export function isSixMmTableCeramic(sample:CabinetSample|undefined){
  return sample?.kind==='ceramic'&&/^SP[A-Z]6-/i.test(sample.label.split(' · ')[1]||'');
 }
 
-export type TableModel=keyof typeof tableSupports|FixedCoffeeModel|'oklahoma'|'neo'|'mushroom';
+export type TableModel=FixedDiningModel|RoundDiningModel|FixedCoffeeModel|'oklahoma'|'neo'|'mushroom';
 
 export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:FixedTableShape,
  sample:CabinetSample|undefined,glassFinish:'gloss'|'matte',mushroomVariant:MushroomVariant=defaultMushroomVariant):FurnitureQuote{
  const dining=fixedDiningTable(model);
+ const roundDining=roundDiningTable(model);
  if(dining&&(!dining.shapes.includes(shape)||sizeMm!==undefined&&(sizeMm<dining.width.min||sizeMm>dining.width.max))){
   return {reason:'Изготовление невозможно',unavailable:true};
  }
@@ -144,7 +166,7 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
  const group=cabinetFinishPriceGroup(sample,glassFinish);
  if(group==null)return {reason:'В прайсе нет ценовой группы для выбранной отделки'};
  const circularSize=fixed?.circular?fixed.widthMm:model==='mushroom'?mushroomVariants[mushroomVariant].diameterMm:
-  model==='monaco'||model==='oklahoma'?sizeMm:undefined;
+  roundDining||model==='oklahoma'?sizeMm:undefined;
  // Sonorous lists PG2 prices above Ø1000 for matte glass (p. 80).
  if(sample?.kind==='ceramic'&&circularSize!==undefined){
   if(group===2&&circularSize>1000){
@@ -170,9 +192,15 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
   return amount===undefined?{reason:'В прайсе нет цены для выбранного размера и отделки'}
    :{priceInCents:furnitureRetailCents(amount*100)};
  }
- const rows=model==='monaco'?round:shape==='R'?rectangular:rounded;
+ if(roundDining&&(sizeMm<roundDining.diameter.min||sizeMm>roundDining.diameter.max||
+    (sizeMm-roundDining.diameter.min)%roundDining.diameter.step!==0)){
+  return {reason:'Изготовление невозможно',unavailable:true};
+ }
+ const support=roundDining??dining;
+ if(!support)return {reason:'В прайсе нет цены для выбранного размера и отделки'};
+ const rows=roundDining?round:shape==='R'?rectangular:rounded;
  const row=rows.find(([listedSize])=>listedSize>=sizeMm);
  const topPrice=row?.[1][group-1];
  if(topPrice==null)return {reason:'В прайсе нет цены для выбранного размера и отделки'};
- return {priceInCents:furnitureRetailCents((topPrice+tableSupports[model].priceEuro)*100)};
+ return {priceInCents:furnitureRetailCents((topPrice+support.priceEuro)*100)};
 }
