@@ -95,6 +95,7 @@ export const italianRoomCopy = {
   "Choose a JPG, PNG or WebP image up to 15 MB.": "Scegli un’immagine JPG, PNG o WebP di massimo 15 MB.",
   "Unable to open the room photo.": "Impossibile aprire la foto della stanza.",
   "Log in to Room Design to create a render.": "Accedi a Room Design per creare un render.",
+  "Unable to verify your Room Design session.": "Impossibile verificare la sessione di Room Design.",
   "Unable to create the render.": "Impossibile creare il render.",
   "The render service did not return an image.": "Il servizio di rendering non ha restituito un’immagine.",
   "Open In My Room from a furniture configurator.": "Apri In My Room dal configuratore di mobili.",

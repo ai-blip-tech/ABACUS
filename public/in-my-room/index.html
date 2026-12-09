@@ -12,8 +12,8 @@
   <main>
     <div class="room-page-links">
       <a id="backToConfigurator" href="/catalog/configurator">← Configuration</a>
-      <a id="signIn" href="/?auth=login" target="_blank" rel="noopener" hidden>Log in to Room Design ↗</a>
       <div id="roomLanguage" class="room-language"></div>
+      <div id="roomAccount" class="room-account"><a href="/?auth=login" target="_blank" rel="noopener">Log in to Room Design ↗</a></div>
     </div>
     <p id="roomLoadingStatus" role="status">Loading your configuration…</p>
     <section class="mode-panel" id="roomPanel" aria-labelledby="roomTitle" hidden>
@@ -128,5 +128,6 @@
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./room.mjs"></script>
+  <script type="module" src="/room-design-planner/view?account=1"></script>
 </body>
 </html>

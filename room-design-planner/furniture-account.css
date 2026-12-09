@@ -1,0 +1,156 @@
+.furniture-account {
+  flex: none;
+  font-family: var(--rd-ui, 'RD Manrope', system-ui, sans-serif);
+}
+
+.furniture-account .furniture-account-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--cabinet-ruby, #92142d);
+  border-radius: 24px;
+  background: var(--cabinet-paper, #fffdf9);
+  color: var(--cabinet-ink, #30251f);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.furniture-account .furniture-account-entry:hover {
+  background: var(--cabinet-rose, #f8e7ec);
+}
+
+.rd-cabinet-editor .rd-cabinet-bar .account-dropdown-logout {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.rd-cabinet-editor .rd-cabinet-bar .account-dropdown-logout:hover {
+  background: #f1ebe3;
+}
+
+.furniture-auth-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.furniture-auth-dialog::backdrop {
+  background: rgba(35, 24, 17, .45);
+}
+
+.furniture-auth-dialog .auth-overlay {
+  display: grid;
+  min-height: 100%;
+  padding: 20px;
+  place-items: center;
+}
+
+.furniture-auth-dialog .auth-card {
+  position: relative;
+  width: min(100%, 410px);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 32px clamp(20px, 6vw, 34px);
+  border: 1px solid #e0d5c7;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #2b1d14;
+  box-shadow: 0 24px 70px rgba(43, 29, 20, .28);
+}
+
+.furniture-auth-dialog .auth-card > span {
+  color: #7b1020;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.furniture-auth-dialog .auth-card h2 {
+  margin: 9px 0;
+  font-size: 28px;
+  line-height: 1.12;
+}
+
+.furniture-auth-dialog .auth-card p {
+  margin: 0 0 23px;
+  color: #795f4d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.furniture-auth-dialog .auth-card label {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+  color: #5c3d2e;
+  font-size: 12px;
+}
+
+.furniture-auth-dialog .auth-card input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e0d5c7;
+  border-radius: 5px;
+  color: #2b1d14;
+  font-size: 16px;
+}
+
+.rd-cabinet-editor .rd-cabinet-bar .furniture-auth-dialog button,
+.furniture-auth-dialog button {
+  border: 0;
+  background: transparent;
+  white-space: normal;
+}
+
+.furniture-auth-dialog .auth-close {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  padding: 2px 6px;
+  color: #5c3d2e;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.rd-cabinet-editor .rd-cabinet-bar .furniture-auth-dialog .auth-submit,
+.furniture-auth-dialog .auth-submit {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 5px;
+  background: #7b1020;
+  color: #fff;
+  font-weight: 700;
+}
+
+.furniture-auth-dialog .auth-submit:disabled {
+  opacity: .6;
+}
+
+.furniture-auth-dialog .auth-switch {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 3px;
+  color: #7b1020;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.furniture-auth-dialog .auth-card .auth-error {
+  margin: 10px 0;
+  color: #b64035;
+}

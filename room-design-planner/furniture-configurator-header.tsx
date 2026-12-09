@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
 import { caliaFurnitureFactory, furnitureConfiguratorFactories } from '../lib/planning-plan/furniture-configurator-factories';
 import { mountFurnitureLanguagePicker } from '../public/in-my-room/language-picker.mjs';
+import { FurnitureAccount } from './furniture-account';
 import { CabinetSelect } from './cabinet-select';
 import { FurnitureInMyRoom, type FurnitureRoomAction } from './furniture-in-my-room';
 import { useFurnitureLanguage, type FurnitureLanguage } from './furniture-language';
@@ -58,6 +59,7 @@ export function FurnitureConfiguratorHeader({
           {children}
           {!planner&&<FurnitureLanguagePicker/>}
           {saveAction}
+          {!planner && <FurnitureAccount t={t} />}
         </div>
       </div>
       <div className="rd-cabinet-context">

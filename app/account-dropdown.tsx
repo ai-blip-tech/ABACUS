@@ -29,7 +29,16 @@ const sectionFromLocation = (): AccountSection => {
   return accountLinks.some((item) => item.anchor === hash) ? hash : "profile";
 };
 
-export default function AccountDropdown({ user, studio = false, dashboard = false }: { user: AccountUser; studio?: boolean; dashboard?: boolean }) {
+export default function AccountDropdown({
+  user, studio = false, dashboard = false, linkTarget, onSignedOut, t = (text) => text,
+}: {
+  user: AccountUser;
+  studio?: boolean;
+  dashboard?: boolean;
+  linkTarget?: "_top";
+  onSignedOut?: () => void;
+  t?: (text: string) => string;
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<AccountSection>("profile");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -89,8 +98,10 @@ export default function AccountDropdown({ user, studio = false, dashboard = fals
   };
 
   const logout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.replace("/");
+    const response = await fetch("/api/auth/logout", { method: "POST" });
+    if (!response.ok) return;
+    if (onSignedOut) onSignedOut();
+    else window.location.replace("/");
   };
 
   const rootClassName = studio ? "account-dropdown studio-account-dropdown" : dashboard ? "account-dropdown dashboard-account-dropdown" : "account-dropdown";
@@ -101,7 +112,7 @@ export default function AccountDropdown({ user, studio = false, dashboard = fals
       ref={triggerRef}
       className={triggerClassName}
       type="button"
-      aria-label={`Меню пользователя: ${displayName}`}
+      aria-label={`${t("Меню пользователя")}: ${displayName}`}
       aria-haspopup="true"
       aria-controls="account-profile-menu"
       aria-expanded={open}
@@ -112,22 +123,23 @@ export default function AccountDropdown({ user, studio = false, dashboard = fals
       {!studio && <span className="account-trigger-copy"><b title={displayName}>{displayName}</b></span>}
       {!studio && <span className="account-trigger-chevron" aria-hidden="true">⌄</span>}
     </button>
-    {open && <section id="account-profile-menu" className="account-dropdown-card" aria-label="Навигация по аккаунту">
+    {open && <section id="account-profile-menu" className="account-dropdown-card" aria-label={t("Навигация по аккаунту")}>
       <div className="account-dropdown-user">
         <span aria-hidden="true">{initials}</span>
         <div><b title={displayName}>{displayName}</b><small title={user.email}>{user.email}</small></div>
       </div>
       <div className="account-dropdown-divider"/>
-      <nav aria-label="Разделы аккаунта">{visibleLinks.map((item, index) => <a
+      <nav aria-label={t("Разделы аккаунта")}>{visibleLinks.map((item, index) => <a
         key={item.href}
         ref={index === 0 ? firstLinkRef : undefined}
         href={item.href}
+        target={linkTarget}
         aria-current={item.anchor && active === item.anchor ? "page" : undefined}
         onClick={() => { if (item.anchor) setActive(item.anchor); setOpen(false); }}
-      ><b>{item.label}</b></a>)}</nav>
-      {user.role === "admin" && <><div className="account-dropdown-divider account-dropdown-admin-divider"/><a className="account-dropdown-admin" href="/admin" onClick={() => setOpen(false)}>Админ-панель</a></>}
+      ><b>{t(item.label)}</b></a>)}</nav>
+      {user.role === "admin" && <><div className="account-dropdown-divider account-dropdown-admin-divider"/><a className="account-dropdown-admin" href="/admin" target={linkTarget} onClick={() => setOpen(false)}>{t("Админ-панель")}</a></>}
       <div className="account-dropdown-divider account-dropdown-logout-divider"/>
-      <button className="account-dropdown-logout" type="button" onClick={() => void logout()}><b>Выйти</b></button>
+      <button className="account-dropdown-logout" type="button" onClick={() => void logout()}><b>{t("Выйти")}</b></button>
     </section>}
   </div>;
 }

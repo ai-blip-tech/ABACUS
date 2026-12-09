@@ -312,6 +312,17 @@ function renderHistory() {
   }));
 }
 
+async function openRegistration() {
+  try {
+    await import("/room-design-planner/view?account=1");
+    const unhandled = window.dispatchEvent(new Event("room-design:room-registration", { cancelable: true }));
+    if (unhandled) throw new Error();
+  } catch {
+    $("#roomAccount a")?.focus();
+    throw new Error("Log in to Room Design to create a render.");
+  }
+}
+
 async function renderRoom() {
   updateAvailability();
   if (generate.disabled) return;
@@ -333,10 +344,16 @@ async function renderRoom() {
   ].filter(Boolean).join(" ");
   busy = true;
   updateAvailability();
-  $("#signIn").hidden = true;
-  $("#roomProcessing").classList.add("show");
-  setCopy("#roomProcessingTitle", lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…");
   try {
+    const session = await fetch("/api/auth/me", { cache: "no-store" });
+    if (session.status === 401 || (session.ok && !(await session.json()).user)) {
+      if (thisVersion === version) await openRegistration();
+      return;
+    }
+    if (!session.ok) throw new Error("Unable to verify your Room Design session.");
+    if (thisVersion !== version) return;
+    $("#roomProcessing").classList.add("show");
+    setCopy("#roomProcessingTitle", lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…");
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
     const prompt = lightingOnly ? lightInstruction : replace
@@ -364,10 +381,13 @@ async function renderRoom() {
       method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
       body: JSON.stringify(payload),
     });
+    if (response.status === 401) {
+      if (thisVersion === version) await openRegistration();
+      return;
+    }
     if (!response.ok) {
-      $("#signIn").hidden = response.status !== 401;
       const error = await response.json().catch(() => ({}));
-      throw new Error(response.status === 401 ? "Log in to Room Design to create a render." : error.error || "Unable to create the render.");
+      throw new Error(error.error || "Unable to create the render.");
     }
     const result = await response.blob();
     if (!result.size || !result.type.startsWith("image/")) throw new Error("The render service did not return an image.");

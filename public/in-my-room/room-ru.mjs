@@ -95,6 +95,7 @@ export const russianRoomCopy = {
   "Choose a JPG, PNG or WebP image up to 15 MB.": "Выберите изображение JPG, PNG или WebP до 15 МБ.",
   "Unable to open the room photo.": "Не удалось открыть фото комнаты.",
   "Log in to Room Design to create a render.": "Войдите в Room Design, чтобы создать рендер.",
+  "Unable to verify your Room Design session.": "Не удалось проверить вход в Room Design.",
   "Unable to create the render.": "Не удалось создать рендер.",
   "The render service did not return an image.": "Сервис не вернул изображение.",
   "Open In My Room from a furniture configurator.": "Откройте In My Room из конфигуратора мебели.",

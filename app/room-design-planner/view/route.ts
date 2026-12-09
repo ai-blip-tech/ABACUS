@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
+  if (query.get('account') === '1') return roomAccountModule();
   const cabinet = query.get('cabinet');
   const calia = query.get('calia') === '1';
   const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
@@ -54,5 +55,25 @@ export async function GET(request: Request) {
     return new Response('Room Design Planner временно недоступен', {
       status:503, headers:{'Cache-Control':'no-store'},
     });
+  }
+}
+
+async function roomAccountModule() {
+  const headers = { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' };
+  try {
+    const html = await readFile(join(process.cwd(), '.next', 'static', 'room-design-planner', 'furniture-room-account.html'), 'utf8');
+    const script = html.match(/src="(\/_next\/static\/room-design-planner\/assets\/furniture-room-account-[\w-]+\.js)"/)?.[1];
+    if (!script) return new Response(null, { status: 503, headers });
+    const styles = [...html.matchAll(/<link rel="stylesheet"[^>]*href="(\/_next\/static\/room-design-planner\/assets\/[\w-]+\.css)"/g)].map((match) => match[1]);
+    const content = `import ${JSON.stringify(script)};
+for (const href of ${JSON.stringify(styles)}) {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  document.head.append(link);
+}`;
+    return new Response(content, { headers });
+  } catch {
+    return new Response(null, { status: 503, headers });
   }
 }

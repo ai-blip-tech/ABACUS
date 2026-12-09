@@ -192,7 +192,7 @@
   padding: 0;
 }
 
-.rd-cabinet-editor .rd-cabinet-actions > button:last-child {
+.rd-cabinet-editor .rd-cabinet-actions > button:last-of-type {
   border-color: var(--cabinet-ruby);
   background: var(--cabinet-ruby);
   color: white;
@@ -685,7 +685,7 @@
   }
 
   .rd-cabinet-editor .rd-cabinet-view-footer button.rd-cabinet-order:enabled:hover,
-  .rd-cabinet-editor .rd-cabinet-actions > button:last-child:enabled:hover {
+  .rd-cabinet-editor .rd-cabinet-actions > button:last-of-type:enabled:hover {
     border-color: var(--cabinet-ruby-hover);
     background-color: var(--cabinet-ruby-hover);
     color: white;
@@ -910,6 +910,9 @@
   }
 
   .rd-cabinet-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 6px;
   }
 
