@@ -104,8 +104,16 @@ jobs:
             sudo -n systemctl reload nginx
 
             for path in /account /forgot-password /reset-password /api/auth/me /catalog/configurator/nightstand; do
-              curl --fail --silent --show-error --max-time 20 "https://$domain$path" >/dev/null
-              echo "NORR_ACCOUNT_ROUTE=$path:ok"
+              status=""
+              attempt=0
+              while [ "$attempt" -lt 12 ]; do
+                status="$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' "https://$domain$path")"
+                [ "$status" = 200 ] && break
+                attempt=$((attempt+1))
+                sleep 1
+              done
+              echo "NORR_ACCOUNT_ROUTE=$path:$status"
+              test "$status" = 200
             done
             me="$(curl --fail --silent --show-error --max-time 15 "https://$domain/api/auth/me")"
             printf '%s' "$me" | python3 -c 'import json,sys; assert json.load(sys.stdin)["user"] is None'
