@@ -72,7 +72,7 @@ export function FurnitureConfiguratorHeader({
           </div>
           <div className="rd-cabinet-category">
             <span>{t('Тип товара')}</span>
-            <CabinetSelect label={t('Тип товара')} value={productType} options={productTypes} onChange={onProductTypeChange} />
+            <CabinetSelect label={t('Тип товара')} value={productType} options={productTypes} onChange={onProductTypeChange} showAllOptions />
           </div>
         </div>
       </div>

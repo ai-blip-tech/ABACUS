@@ -163,6 +163,21 @@
   cursor: pointer;
 }
 
+.rd-cabinet-select-menu.rd-cabinet-select-all {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.rd-cabinet-select-all [role='option'] {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 22px 4px 9px;
+  line-height: 1.2;
+}
+
 .rd-cabinet-select-menu [aria-selected='true'] {
   color: var(--cabinet-ruby);
   font-weight: 700;

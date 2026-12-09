@@ -3,10 +3,10 @@ import React,{useEffect,useId,useRef,useState,type KeyboardEvent} from 'react';
 import {createPortal} from 'react-dom';
 
 type Option = {value: string; label: string};
-type Position = {left:number; width:number; top?:number; bottom?:number; maxHeight:number};
+type Position = {left:number; width:number; top?:number; bottom?:number; maxHeight?:number; gridTemplateRows?:string};
 
-export function CabinetSelect({label,value,options,onChange}:{
- label:string;value:string;options:Option[];onChange:(value:string)=>void;
+export function CabinetSelect({label,value,options,onChange,showAllOptions=false}:{
+ label:string;value:string;options:Option[];onChange:(value:string)=>void;showAllOptions?:boolean;
 }){
  const {t}=useFurnitureLanguage();
  const menuId=useId();
@@ -22,9 +22,24 @@ export function CabinetSelect({label,value,options,onChange}:{
   if(!element)return;
   const rect=element.getBoundingClientRect();
   const view=element.ownerDocument.defaultView!;
-  const width=Math.min(Math.max(rect.width,158),view.innerWidth-16);
   const below=view.innerHeight-rect.bottom-10;
   const above=rect.top-10;
+  if(showAllOptions){
+   const twoColumns=options.length>5&&(view.innerWidth<=690||Math.max(below,above)<options.length*36+10);
+   const rows=Math.ceil(options.length/(twoColumns?2:1));
+   const rowHeight=twoColumns?46:36;
+   const menuHeight=rows*rowHeight+10;
+   const width=Math.min(Math.max(rect.width,twoColumns?400:248),view.innerWidth-16);
+   const anchor=below<menuHeight&&above>below?rect.top-menuHeight-4:rect.bottom+4;
+   setPosition({
+    left:Math.max(8,Math.min(rect.left,view.innerWidth-width-8)),
+    top:Math.max(8,Math.min(anchor,view.innerHeight-menuHeight-8)),
+    width,
+    gridTemplateRows:`repeat(${rows}, ${rowHeight}px)`,
+   });
+   return;
+  }
+  const width=Math.min(Math.max(rect.width,158),view.innerWidth-16);
   const flip=below<Math.min(200,34*options.length+10)&&above>below;
   setPosition({
    left:Math.max(8,Math.min(rect.left,view.innerWidth-width-8)),width,
@@ -62,11 +77,11 @@ export function CabinetSelect({label,value,options,onChange}:{
    view.removeEventListener('resize',reposition);
    view.removeEventListener('scroll',reposition,true);
   };
- },[open,options.length]);
+ },[open,options.length,showAllOptions]);
 
  useEffect(()=>{
-  if(open&&active>=0)list.current?.children[active]?.scrollIntoView({block:'nearest'});
- },[active,open]);
+  if(open&&active>=0&&!showAllOptions)list.current?.children[active]?.scrollIntoView({block:'nearest'});
+ },[active,open,showAllOptions]);
 
  function keyDown(event:KeyboardEvent<HTMLButtonElement>){
   if(event.key==='Tab'){setPosition(null);return;}
@@ -102,7 +117,7 @@ export function CabinetSelect({label,value,options,onChange}:{
    onClick={()=>{if(open)setPosition(null);else{setActive(-1);locate();}}} onKeyDown={keyDown}>
    <span>{t(options[selected]?.label??'—')}</span>
   </button>
-  {position&&dialog&&createPortal(<div ref={list} id={menuId} className="rd-cabinet-select-menu"
+  {position&&dialog&&createPortal(<div ref={list} id={menuId} className={showAllOptions?"rd-cabinet-select-menu rd-cabinet-select-all":"rd-cabinet-select-menu"}
    style={position} role="listbox" aria-label={t(label)}>
    {options.map((option,index)=><div id={menuId+'-'+index} role="option" key={option.value}
     aria-label={t(option.label)} aria-selected={index===selected} data-keyboard-active={index===active||undefined}
