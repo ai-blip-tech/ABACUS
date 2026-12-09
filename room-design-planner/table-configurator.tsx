@@ -100,8 +100,12 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
   const dining=fixedDiningTable(model);
   const shape=draft.diningShape??draft.crescendShape;
   return {...fallback,...draft,model,mushroomVariant,top:draft.top==='glass'&&!dining?.onlySixMmCeramic?'glass':'ceramic',glassFinish:draft.glassFinish==='matte'?'matte':'gloss',
-   roundDiningDiameters:{...draft.roundDiningDiameters,monaco:
-    draft.roundDiningDiameters?.monaco??(draft.monacoDiameterMm===900?1000:draft.monacoDiameterMm)},
+   roundDiningDiameters:{
+    ...draft.roundDiningDiameters,
+    monaco:draft.roundDiningDiameters?.monaco??(draft.monacoDiameterMm===900?1000:draft.monacoDiameterMm),
+    jetty:typeof draft.roundDiningDiameters?.jetty==='number'
+     ?Math.min(draft.roundDiningDiameters.jetty,roundDiningTables.jetty.diameter.max):undefined,
+   },
    oklahomaDiameterMm:oklahomaVariants.find(({diameterMm})=>diameterMm===draft.oklahomaDiameterMm)?.diameterMm??defaultDraft.oklahomaDiameterMm,
    diningWidthMm:savedSize(draft.diningWidthMm??draft.crescendWidthMm,dining?.width??fixedDiningTables.crescend.width),
    diningShape:dining?.shapes.includes(shape)?shape:dining?.shapes[0]??defaultDraft.diningShape};
