@@ -4,6 +4,7 @@ import { cabinetConfiguratorKinds, isCabinetConfiguratorKind } from "@/lib/plann
 import { isTableConfiguratorKind, tableConfiguratorKinds } from "@/lib/planning-plan/table-configurator-kinds";
 import { headers } from "next/headers";
 import { caliaConfiguratorEnabled } from "@/lib/calia-configurator";
+import { AccountEntryPresent } from "../../../account-placement";
 
 export const metadata: Metadata = { title: "Конфигуратор мебели | Room Design" };
 
@@ -14,10 +15,13 @@ export default async function CabinetConfiguratorPage({ params }: { params: Prom
     : kind === "tv_stand" ? "Конфигуратор ТВ-тумб"
     : isCabinetConfiguratorKind(kind) ? cabinetConfiguratorKinds[kind].label : notFound();
 
-  return <iframe
-    src={`/room-design-planner/view?cabinet=${kind}${caliaConfiguratorEnabled((await headers()).get('host')) ? '&calia=1' : ''}`}
-    title={title}
-    suppressHydrationWarning
-    style={{ display: "block", width: "100%", height: "100dvh", border: 0 }}
-  />;
+  return <>
+    <AccountEntryPresent />
+    <iframe
+      src={`/room-design-planner/view?cabinet=${kind}${caliaConfiguratorEnabled((await headers()).get('host')) ? '&calia=1' : ''}`}
+      title={title}
+      suppressHydrationWarning
+      style={{ display: "block", width: "100%", height: "100dvh", border: 0 }}
+    />
+  </>;
 }
