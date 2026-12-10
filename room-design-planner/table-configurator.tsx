@@ -126,7 +126,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
 
 type TableAsset=TableModel|MushroomVariant;
 const modelVersions:Partial<Record<TableAsset,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:3,neo:3,boomerang:2,stripe:2,lama:2,
- 'bistro-lift':2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':4,'klbs-42s':5};
+ anchor:2,swing:2,'bistro-lift':3,jetty:2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':4,'klbs-42s':5};
 
 function loadModel(id:TableAsset,shape?:FixedTableShape) {
  const version=modelVersions[id];

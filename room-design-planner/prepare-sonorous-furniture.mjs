@@ -67,6 +67,57 @@ async function meshes(path,transform=new Matrix4()){
  });
 }
 
+function stackedTabletop(id, parts) {
+ // Bistro Lift exports coincident copies of both plates. Keep one mesh per plate.
+ const sameArray=(a,b)=>a.length===b.length&&a.every((value,index)=>value===b[index]);
+ const unique=parts.filter(({geometry},index)=>!parts.slice(0,index).some(({geometry:previous})=>
+  sameArray(geometry.getAttribute('position').array,previous.getAttribute('position').array)&&
+  sameArray(geometry.index?.array??[],previous.index?.array??[]),
+ ));
+ if(unique.length===1)return as(unique,'top');
+
+ const [bottom,top]=unique.sort((a,b)=>a.geometry.boundingBox.min.y-b.geometry.boundingBox.min.y);
+ if(unique.length!==2||bottom.geometry.boundingBox.max.y>top.geometry.boundingBox.min.y+.05){
+  throw Error('Не удалось разложить столешницу на слои: '+id);
+ }
+ return [{...bottom,role:'glassBacking'},{...top,role:'top'}];
+}
+
+function splitAnchorTop(part) {
+ // The two Anchor plates share a seam in one FBX mesh. Route each seam cap to its own plate.
+ const {geometry,name}=part;
+ const source=geometry.index?geometry.toNonIndexed():geometry;
+ const position=source.getAttribute('position');
+ const {min,max}=geometry.boundingBox;
+ const seam=(min.y+max.y)/2;
+ const tolerance=.01;
+ const lower=[],upper=[];
+ for(let i=0;i<position.count;i+=3){
+  const a=position.getY(i),b=position.getY(i+1),c=position.getY(i+2);
+  const bottom=Math.min(a,b,c),top=Math.max(a,b,c);
+  let layer;
+  if(bottom>=seam-tolerance&&top<=seam+tolerance){
+   const ux=position.getX(i+1)-position.getX(i);
+   const uz=position.getZ(i+1)-position.getZ(i);
+   const vx=position.getX(i+2)-position.getX(i);
+   const vz=position.getZ(i+2)-position.getZ(i);
+   layer=uz*vx-ux*vz>=0?lower:upper;
+  }else if(top<=seam+tolerance){
+   layer=lower;
+  }else if(bottom>=seam-tolerance){
+   layer=upper;
+  }else{
+   throw Error('Геометрия столешницы Anchor пересекает шов между слоями.');
+  }
+  layer.push(i,i+1,i+2);
+ }
+ if(!lower.length||!upper.length)throw Error('Не удалось выделить два слоя столешницы Anchor.');
+ return [
+  {geometry:copyTriangles(source,lower),name:name+' Glass backing',role:'glassBacking'},
+  {geometry:copyTriangles(source,upper),name:name+' Finish',role:'top'},
+ ];
+}
+
 function bistroSupport(parts) {
  const shells=parts.flatMap(({geometry})=>connectedTableGeometry(geometry,.001));
  for(const shell of shells)shell.computeBoundingBox();
@@ -194,11 +245,17 @@ for(const [id,path,upperName] of casework){
 }
 for(const id of shelves)await emit(id.toLowerCase(),as(await meshes('Shelves/models/'+id+'.fbx'),'support'));
 for(const [id,path,names] of [
- ['anchor','Anchor/models/model.fbx',['Object2029365815']],
+ ['anchor','Anchor/models/model.fbx',['Object2029365815','Shape001']],
  ['axis-duo','Axis_Duo/models/model.fbx',['Object2029365817','Object2029365818']],
- ['swing','Swing/models/soft.fbx',['Object2029365816']],
+ ['swing','Swing/models/soft.fbx',['Object2029365816','Object2029365817']],
 ]){
- await emit(id,(await meshes('console/'+path)).map(part=>({...part,role:names.includes(part.name)?'top':'support'})));
+ const parts=await meshes('console/'+path);
+ const top=parts.filter(part=>names.includes(part.name));
+ if(!top.length)throw Error('Не найдена столешница консоли '+id);
+ const support=as(parts.filter(part=>!top.includes(part)),'support');
+ const layers=id==='anchor'&&top[0].name==='Shape001'?splitAnchorTop(top[0]):
+  id==='swing'?stackedTabletop(id,top):as(top,'top');
+ await emit(id,[...support,...layers]);
 }
 await emit('core-mirror',(await meshes('mirrors/Core/models/main.fbx',new Matrix4().makeRotationX(Math.PI/2)))
  .map(part=>({...part,role:part.name==='Object214'?'reflector':'top'})),{verticalFinish:true});
@@ -206,7 +263,8 @@ for(const [id,top,base,finished,backing=[],fixed=[]] of tables){
  const rotation=id==='ct-set-dvr-b'?new Matrix4().makeRotationY(Math.PI/2):undefined;
  const upper=await meshes('tables/'+top,rotation);
  if(finished?.some(name=>!upper.some(part=>part.name===name)))throw Error('Не найдена отделываемая поверхность '+id);
- const parts=upper.map(part=>({...part,role:backing.includes(part.name)?'glassBacking':
+ const parts=id==='bistro-lift'||id==='jetty'?stackedTabletop(id,upper):
+  upper.map(part=>({...part,role:backing.includes(part.name)?'glassBacking':
   fixed.includes(part.name)?'connector':!finished||finished.includes(part.name)?'top':'support'}));
  if(base){
   const support=await meshes('tables/'+base);
