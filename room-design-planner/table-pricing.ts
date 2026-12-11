@@ -15,11 +15,13 @@ export const oklahomaVariants=[
  {diameterMm:1000,article:'CT-RN100',prices:[176,197,283,338]},
 ] as const;
 export const neoArticle='CT HYD LIFT';
-// Sonorous price list, p. 70. Mushroom Ø800 has an agreed retail price and no confirmed factory article.
+const neoPrices=[233,237,246,255] as const;
+
+// Sonorous price list, p. 70, and factory quote for Mushroom Ø800.
 export const mushroomVariants={
  mushroom:{article:'CT-SET-CN-B',diameterMm:490,heightMm:480,prices:[118,124,137,148]},
  'ct-set-cn-a':{article:'CT-SET-CN-A',diameterMm:490,heightMm:580,prices:[121,127,139,148]},
- 'mushroom-80':{article:undefined,diameterMm:800,heightMm:414,retailPriceInCents:150_000},
+ 'mushroom-80':{article:undefined,diameterMm:800,heightMm:414,prices:[230,243,302,310]},
 } as const;
 export type MushroomVariant=keyof typeof mushroomVariants;
 export const defaultMushroomVariant='mushroom';
@@ -186,12 +188,8 @@ export function tableRetailPrice(model:TableModel,sizeMm:number|undefined,shape:
    return {reason:'Изготовление невозможно, выберите столешницу ценовой группы 4',unavailable:true};
   }
  }
- if(model==='neo')return {priceInCents:furnitureRetailCents((group<=2?265:280)*100)};
- if(model==='mushroom'){
-  const variant=mushroomVariants[mushroomVariant];
-  if('retailPriceInCents' in variant)return {priceInCents:variant.retailPriceInCents};
-  return {priceInCents:furnitureRetailCents(variant.prices[group-1]*100)};
- }
+ if(model==='neo')return {priceInCents:furnitureRetailCents(neoPrices[group-1]*100)};
+ if(model==='mushroom')return {priceInCents:furnitureRetailCents(mushroomVariants[mushroomVariant].prices[group-1]*100)};
  if(isFixedCoffeeModel(model)){
   const amount=fixed?.prices?.[group-1];
   const frontGroup=frontFinish?cabinetFinishPriceGroup(frontFinish.sample,frontFinish.glassFinish):1;
