@@ -1,8 +1,8 @@
 import {useFurnitureLanguage} from './furniture-language';
-import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {Canvas,useThree} from '@react-three/fiber';
-import {ContactShadows,Environment,Lightformer,OrbitControls} from '@react-three/drei';
-import {BackSide,Box3,DoubleSide,Group,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
+import {useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {Canvas,useFrame,useThree} from '@react-three/fiber';
+import {ContactShadows,Environment,Html,Lightformer,OrbitControls} from '@react-three/drei';
+import {BackSide,Box3,DoubleSide,Group,MathUtils,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
 import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
@@ -21,6 +21,7 @@ import {FurnitureViewTools} from './cabinet-specification-controls';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
+import {neoLiftMaxMm,neoLiftMinMm,prepareNeoLift} from './neo-lift';
 import {tableMetalMaterial} from './table-metal-finish';
 import {defaultMushroomVariant,fixedCatalogFurniture,fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isMushroomVariant,isSixMmTableCeramic,mushroomVariants,
  isRoundDiningModel,oklahomaHeightMm,oklahomaVariants,roundDiningTable,roundDiningTables,tableRetailPrice,
@@ -71,7 +72,7 @@ type FinishDraft={top:'ceramic'|'glass';ceramic:string;glass:string;glassFinish:
 type GlassFinishDraft=Pick<FinishDraft,'glass'|'glassFinish'>;
 type Draft=FinishDraft&{model:TableModel;frontFinish:FinishDraft;shelfFinish:GlassFinishDraft;metal:string;
  roundDiningDiameters:Partial<Record<RoundDiningModel,number>>;oklahomaDiameterMm:number;mushroomVariant:MushroomVariant;
- diningWidthMm:number;diningShape:FixedTableShape};
+ diningWidthMm:number;diningShape:FixedTableShape;neoRaised:boolean};
 const oklahomaDiameterOptions=oklahomaVariants.map(({diameterMm,article})=>({value:String(diameterMm),label:`${diameterMm} мм · ${article}`}));
 const oklahomaMaxDiameterMm=Math.max(...oklahomaVariants.map(({diameterMm})=>diameterMm));
 const mushroomOptions=Object.entries(mushroomVariants).map(([value,{article,diameterMm,heightMm}])=>({
@@ -84,7 +85,7 @@ const defaultDraft:Omit<Draft,'model'>={top:'ceramic',ceramic:'ceramic-0',glass:
  frontFinish:{top:'glass',ceramic:'ceramic-0',glass:'WHT',glassFinish:'gloss'},
  shelfFinish:{glass:'WHT',glassFinish:'gloss'},
  roundDiningDiameters:{},oklahomaDiameterMm:900,mushroomVariant:defaultMushroomVariant,
- diningWidthMm:fixedDiningTables.crescend.width.original,diningShape:'SR'};
+ diningWidthMm:fixedDiningTables.crescend.width.original,diningShape:'SR',neoRaised:false};
 const assetUrl=(name:string)=>new URL((import.meta.env?.BASE_URL||'/')+'tables/'+name,location.origin).href;
 const models=new Map<string,Promise<Group>>();
 const textures=new Map<string,Promise<Texture>>();
@@ -120,7 +121,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
    },
    oklahomaDiameterMm:oklahomaVariants.find(({diameterMm})=>diameterMm===draft.oklahomaDiameterMm)?.diameterMm??defaultDraft.oklahomaDiameterMm,
    diningWidthMm:savedSize(draft.diningWidthMm??draft.crescendWidthMm,dining?.width??fixedDiningTables.crescend.width),
-   diningShape:dining?.shapes.includes(shape)?shape:dining?.shapes[0]??defaultDraft.diningShape};
+   diningShape:dining?.shapes.includes(shape)?shape:dining?.shapes[0]??defaultDraft.diningShape,neoRaised:draft.neoRaised===true};
  }catch{return fallback;}
 }
 
@@ -171,30 +172,68 @@ function tableFinishMaterial(sample:CabinetSample|undefined,gloss:boolean){
  });
 }
 
-function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize}:{
+function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,neoUndersideMm,onNeoLiftSettled,neoControl}:{
  source:Group;bounds:Vector3;top?:CabinetSample;front?:CabinetSample;shelf?:CabinetSample;metal?:CabinetSample;
  gloss:boolean;frontGloss:boolean;shelfGloss:boolean;diameterMm?:number;widthMm?:number;
  needsTop:boolean;needsMetal:boolean;verticalFinish:boolean;modelId:TableModel;heightMm?:number;
+ neoUndersideMm?:number;onNeoLiftSettled:(heightMm:number)=>void;neoControl?:ReactNode;
  nominalSize?:Pick<CatalogFurniture,'widthMm'|'heightMm'|'depthMm'>;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
  const {camera,size}=useThree();
  const model=useMemo(()=>source.clone(true),[source]);
+ const neoLift=useMemo(()=>modelId==='neo'?prepareNeoLift(model):undefined,[model,modelId]);
+ const neoRenderedHeight=useRef<number>(undefined);
+ const neoControlAnchor=useRef<Group>(null);
+ const cameraRight=useMemo(()=>new Vector3(),[]);
+ const moveNeoTo=useCallback((heightMm:number)=>{
+  if(!neoLift)return;
+  neoLift.moveTo(heightMm);
+  if(neoControlAnchor.current){
+   neoControlAnchor.current.position.y=(heightMm+neoLift.tabletopThicknessMm)/1000+.12;
+  }
+ },[neoLift]);
+ useLayoutEffect(()=>{
+  if(!neoLift||neoUndersideMm===undefined)return;
+  if(neoRenderedHeight.current===undefined||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   neoRenderedHeight.current=neoUndersideMm;
+  }
+  moveNeoTo(neoRenderedHeight.current);
+  if(neoRenderedHeight.current===neoUndersideMm)onNeoLiftSettled(neoUndersideMm);
+ },[neoLift,neoUndersideMm,onNeoLiftSettled,moveNeoTo]);
+ useFrame((_,delta)=>{
+  const anchor=neoControlAnchor.current;
+  if(anchor){
+   cameraRight.setFromMatrixColumn(camera.matrixWorld,0);
+   const offset=bounds.x*.29;
+   anchor.position.x=cameraRight.x*offset;
+   anchor.position.z=cameraRight.z*offset;
+  }
+  const current=neoRenderedHeight.current;
+  if(!neoLift||neoUndersideMm===undefined||current===undefined||current===neoUndersideMm)return;
+  const next=MathUtils.damp(current,neoUndersideMm,12,delta);
+  const settled=Math.abs(next-neoUndersideMm)<.5;
+  neoRenderedHeight.current=settled?neoUndersideMm:next;
+  moveNeoTo(neoRenderedHeight.current);
+  if(settled)onNeoLiftSettled(neoUndersideMm);
+ });
  const isOklahoma=modelId==='oklahoma';
  const isMushroom=modelId==='mushroom';
  const dining=fixedDiningTable(modelId);
  const maximumRoundDiameter=roundDiningTable(modelId)?.diameter.max;
  const height=(heightMm??nominalSize?.heightMm??bounds.y*1000)/1000;
  const finishDepth=verticalFinish?bounds.y:bounds.z;
+ const frameHeight=neoLift?(neoLiftMaxMm+neoLift.tabletopThicknessMm)/1000:height;
  const frameBounds=useMemo(()=>{
+  if(neoLift)return new Vector3(bounds.x,frameHeight,bounds.z);
   if(diameterMm!==undefined){
    const maxDiameter=(isMushroom?mushroomMaxDiameterMm:isOklahoma?oklahomaMaxDiameterMm:maximumRoundDiameter??bounds.x*1000)/1000;
-   return new Vector3(maxDiameter,height,maxDiameter);
+   return new Vector3(maxDiameter,frameHeight,maxDiameter);
   }
-  if(dining)return new Vector3(dining.width.max/1000,height,fixedTableDepthMm/1000);
-  if(nominalSize)return new Vector3(nominalSize.widthMm/1000,height,nominalSize.depthMm/1000);
+  if(dining)return new Vector3(dining.width.max/1000,frameHeight,fixedTableDepthMm/1000);
+  if(nominalSize)return new Vector3(nominalSize.widthMm/1000,frameHeight,nominalSize.depthMm/1000);
   return bounds;
- },[bounds,height,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
+ },[bounds,frameHeight,neoLift,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
  const scale=1/Math.max(bounds.x,bounds.y,bounds.z);
- const focus=height*scale/2;
+ const focus=frameHeight*scale/2;
  const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
  const slabMap=useRef<SlabMap|null>(null);
  const fixedParts=useMemo(()=>{
@@ -330,6 +369,9 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  return <>
   <group scale={scale}>
    <primitive object={model}/>
+   {neoControl&&<group ref={neoControlAnchor}>
+    <Html center zIndexRange={[24,21]} style={{pointerEvents:'none'}}>{neoControl}</Html>
+   </group>}
    {measurements&&<group name="cabinet-measurements"><CabinetDimensions dimensions={measurements}/></group>}
   </group>
   <ContactShadows key={`${source.uuid}:${diameterMm??widthMm??0}`} position={[0,-.002,0]} opacity={.23} scale={2.5} blur={2.4} far={.55} frames={1}/>
@@ -382,6 +424,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const [photoReady,setPhotoReady]=useState(false);
  const [materialsReady,setMaterialsReady]=useState(false);
  const [showDimensions,setShowDimensions]=useState(false);
+ const [neoSettledHeight,setNeoSettledHeight]=useState<number>();
  const [openingOrder,setOpeningOrder]=useState(false);
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
  const euroRate=useCabinetEuroRate(true);
@@ -392,13 +435,16 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const roundDining=roundModel?roundDiningTable(roundModel):undefined;
  const roundDiameter=roundDining&&roundModel?savedSize(draft.roundDiningDiameters[roundModel],roundDining.diameter):undefined;
  const diameterMm=mushroom?.diameterMm??(isOklahoma?draft.oklahomaDiameterMm:roundDiameter);
- const heightMm=mushroom?.heightMm??(isOklahoma?oklahomaHeightMm:roundDining?.heightMm);
  const dining=fixedDiningTable(draft.model);
  const widthMm=dining?draft.diningWidthMm:undefined;
  const shape=dining?draft.diningShape:undefined;
  const assetId=mushroom?draft.mushroomVariant:draft.model;
  const modelAsset=shape?`${assetId}-${shape}`:assetId;
  const source=loadedModel?.asset===modelAsset?loadedModel.group:undefined;
+ const neoLift=useMemo(()=>draft.model==='neo'&&source?prepareNeoLift(source):undefined,[draft.model,source]);
+ const neoUndersideMm=neoLift?(draft.neoRaised?neoLiftMaxMm:neoLiftMinMm):undefined;
+ const heightMm=neoLift&&neoUndersideMm!==undefined?neoUndersideMm+neoLift.tabletopThicknessMm:
+  mushroom?.heightMm??(isOklahoma?oklahomaHeightMm:roundDining?.heightMm);
  const sizeValue=diameterMm??widthMm;
  const sizeRange=dining?.width??roundDining?.diameter;
  const coffee=fixedCatalogFurniture(draft.model);
@@ -490,7 +536,10 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   ...(separateFront?[front?.id,front?.kind==='glass'?frontDraft.glassFinish:null]:[]),
   ...(hasGlassShelf?[shelf?.id,shelfDraft.glassFinish]:[])]);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
- const photoAvailable=!!dimensions&&photoReady&&materialsReady;
+ const photoAvailable=!!dimensions&&photoReady&&materialsReady&&(neoUndersideMm===undefined||neoSettledHeight===neoUndersideMm);
+ const neoLiftLabel=t(draft.neoRaised?'Опустить стол':'Поднять стол');
+ const neoHeightDescription=neoUndersideMm===undefined?undefined:
+  `${t('Высота до столешницы')} ${(neoUndersideMm/10).toLocaleString(language)} ${t('см')}`;
  const priceInCents=price&&'priceInCents' in price?price.priceInCents:undefined;
  const euroPrice=priceInCents!==undefined?cabinetEuro.format(priceInCents/100):price?'Цена по запросу':'';
  async function photograph(){
@@ -669,6 +718,16 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      </Environment>
      <TableScene source={source} bounds={bounds} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
       frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions?dimensions:undefined}
+      neoUndersideMm={neoUndersideMm} onNeoLiftSettled={setNeoSettledHeight}
+      neoControl={neoHeightDescription&&<button type="button" className="rd-cabinet-ruler"
+       title={`${neoLiftLabel} · ${neoHeightDescription}`} aria-label={neoLiftLabel} aria-description={neoHeightDescription}
+       onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()}
+       onClick={()=>{setNeoSettledHeight(undefined);update({neoRaised:!draft.neoRaised});}}>
+       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={draft.neoRaised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
+       </svg>
+      </button>}
       widthMm={widthMm} nominalSize={kind==='coffee_table'?coffee:undefined} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>
      <CabinetPhoto capture={capturePhoto} onReady={setPhotoReady}/>
     </Canvas>:<div className="rd-table-model-status" role={assetError?'alert':'status'}>{t(assetError)||t('Загружаем 3D-модель…')}</div>}
