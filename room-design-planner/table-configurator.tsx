@@ -21,7 +21,7 @@ import {FurnitureViewTools} from './cabinet-specification-controls';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
-import {neoLiftMaxMm,neoLiftMinMm,prepareNeoLift} from './neo-lift';
+import {isLiftTable,prepareTableLift} from './table-lift';
 import {tableMetalMaterial} from './table-metal-finish';
 import {defaultMushroomVariant,fixedCatalogFurniture,fixedCoffeeTables,fixedDiningTable,fixedDiningTables,isMushroomVariant,isSixMmTableCeramic,mushroomVariants,
  isRoundDiningModel,oklahomaHeightMm,oklahomaVariants,roundDiningTable,roundDiningTables,tableRetailPrice,
@@ -72,7 +72,7 @@ type FinishDraft={top:'ceramic'|'glass';ceramic:string;glass:string;glassFinish:
 type GlassFinishDraft=Pick<FinishDraft,'glass'|'glassFinish'>;
 type Draft=FinishDraft&{model:TableModel;frontFinish:FinishDraft;shelfFinish:GlassFinishDraft;metal:string;
  roundDiningDiameters:Partial<Record<RoundDiningModel,number>>;oklahomaDiameterMm:number;mushroomVariant:MushroomVariant;
- diningWidthMm:number;diningShape:FixedTableShape;neoRaised:boolean};
+ diningWidthMm:number;diningShape:FixedTableShape;neoRaised:boolean;bistroRaised:boolean};
 const oklahomaDiameterOptions=oklahomaVariants.map(({diameterMm,article})=>({value:String(diameterMm),label:`${diameterMm} мм · ${article}`}));
 const oklahomaMaxDiameterMm=Math.max(...oklahomaVariants.map(({diameterMm})=>diameterMm));
 const mushroomOptions=Object.entries(mushroomVariants).map(([value,{article,diameterMm,heightMm}])=>({
@@ -85,7 +85,7 @@ const defaultDraft:Omit<Draft,'model'>={top:'ceramic',ceramic:'ceramic-0',glass:
  frontFinish:{top:'glass',ceramic:'ceramic-0',glass:'WHT',glassFinish:'gloss'},
  shelfFinish:{glass:'WHT',glassFinish:'gloss'},
  roundDiningDiameters:{},oklahomaDiameterMm:900,mushroomVariant:defaultMushroomVariant,
- diningWidthMm:fixedDiningTables.crescend.width.original,diningShape:'SR',neoRaised:false};
+ diningWidthMm:fixedDiningTables.crescend.width.original,diningShape:'SR',neoRaised:false,bistroRaised:false};
 const assetUrl=(name:string)=>new URL((import.meta.env?.BASE_URL||'/')+'tables/'+name,location.origin).href;
 const models=new Map<string,Promise<Group>>();
 const textures=new Map<string,Promise<Texture>>();
@@ -121,7 +121,7 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
    },
    oklahomaDiameterMm:oklahomaVariants.find(({diameterMm})=>diameterMm===draft.oklahomaDiameterMm)?.diameterMm??defaultDraft.oklahomaDiameterMm,
    diningWidthMm:savedSize(draft.diningWidthMm??draft.crescendWidthMm,dining?.width??fixedDiningTables.crescend.width),
-   diningShape:dining?.shapes.includes(shape)?shape:dining?.shapes[0]??defaultDraft.diningShape,neoRaised:draft.neoRaised===true};
+   diningShape:dining?.shapes.includes(shape)?shape:dining?.shapes[0]??defaultDraft.diningShape,neoRaised:draft.neoRaised===true,bistroRaised:draft.bistroRaised===true};
  }catch{return fallback;}
 }
 
@@ -172,48 +172,49 @@ function tableFinishMaterial(sample:CabinetSample|undefined,gloss:boolean){
  });
 }
 
-function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,neoUndersideMm,onNeoLiftSettled,neoControl}:{
+function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,liftHeightMm,onLiftSettled,liftControl}:{
  source:Group;bounds:Vector3;top?:CabinetSample;front?:CabinetSample;shelf?:CabinetSample;metal?:CabinetSample;
  gloss:boolean;frontGloss:boolean;shelfGloss:boolean;diameterMm?:number;widthMm?:number;
  needsTop:boolean;needsMetal:boolean;verticalFinish:boolean;modelId:TableModel;heightMm?:number;
- neoUndersideMm?:number;onNeoLiftSettled:(heightMm:number)=>void;neoControl?:ReactNode;
+ liftHeightMm?:number;onLiftSettled:(heightMm:number)=>void;liftControl?:ReactNode;
  nominalSize?:Pick<CatalogFurniture,'widthMm'|'heightMm'|'depthMm'>;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
  const {camera,size}=useThree();
  const model=useMemo(()=>source.clone(true),[source]);
- const neoLift=useMemo(()=>modelId==='neo'?prepareNeoLift(model):undefined,[model,modelId]);
- const neoRenderedHeight=useRef<number>(undefined);
- const neoControlAnchor=useRef<Group>(null);
+ const lift=useMemo(()=>isLiftTable(modelId)?prepareTableLift(modelId,model):undefined,[model,modelId]);
+ const renderedLiftHeight=useRef<number>(undefined);
+ const liftControlAnchor=useRef<Group>(null);
  const cameraRight=useMemo(()=>new Vector3(),[]);
- const moveNeoTo=useCallback((heightMm:number)=>{
-  if(!neoLift)return;
-  neoLift.moveTo(heightMm);
-  if(neoControlAnchor.current){
-   neoControlAnchor.current.position.y=(heightMm+neoLift.tabletopThicknessMm)/1000+.12;
+ const liftControlClearance=Math.max(.12,(diameterMm===undefined?bounds.x:diameterMm/1000)*.25);
+ const moveLiftTo=useCallback((heightMm:number)=>{
+  if(!lift)return;
+  lift.moveTo(heightMm);
+  if(liftControlAnchor.current){
+   liftControlAnchor.current.position.y=lift.totalHeightMm(heightMm)/1000+liftControlClearance;
   }
- },[neoLift]);
+ },[lift,liftControlClearance]);
  useLayoutEffect(()=>{
-  if(!neoLift||neoUndersideMm===undefined)return;
-  if(neoRenderedHeight.current===undefined||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   neoRenderedHeight.current=neoUndersideMm;
+  if(!lift||liftHeightMm===undefined)return;
+  if(renderedLiftHeight.current===undefined||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   renderedLiftHeight.current=liftHeightMm;
   }
-  moveNeoTo(neoRenderedHeight.current);
-  if(neoRenderedHeight.current===neoUndersideMm)onNeoLiftSettled(neoUndersideMm);
- },[neoLift,neoUndersideMm,onNeoLiftSettled,moveNeoTo]);
+  moveLiftTo(renderedLiftHeight.current);
+  if(renderedLiftHeight.current===liftHeightMm)onLiftSettled(liftHeightMm);
+ },[lift,liftHeightMm,onLiftSettled,moveLiftTo]);
  useFrame((_,delta)=>{
-  const anchor=neoControlAnchor.current;
+  const anchor=liftControlAnchor.current;
   if(anchor){
    cameraRight.setFromMatrixColumn(camera.matrixWorld,0);
    const offset=bounds.x*.29;
    anchor.position.x=cameraRight.x*offset;
    anchor.position.z=cameraRight.z*offset;
   }
-  const current=neoRenderedHeight.current;
-  if(!neoLift||neoUndersideMm===undefined||current===undefined||current===neoUndersideMm)return;
-  const next=MathUtils.damp(current,neoUndersideMm,12,delta);
-  const settled=Math.abs(next-neoUndersideMm)<.5;
-  neoRenderedHeight.current=settled?neoUndersideMm:next;
-  moveNeoTo(neoRenderedHeight.current);
-  if(settled)onNeoLiftSettled(neoUndersideMm);
+  const current=renderedLiftHeight.current;
+  if(!lift||liftHeightMm===undefined||current===undefined||current===liftHeightMm)return;
+  const next=MathUtils.damp(current,liftHeightMm,12,delta);
+  const settled=Math.abs(next-liftHeightMm)<.5;
+  renderedLiftHeight.current=settled?liftHeightMm:next;
+  moveLiftTo(renderedLiftHeight.current);
+  if(settled)onLiftSettled(liftHeightMm);
  });
  const isOklahoma=modelId==='oklahoma';
  const isMushroom=modelId==='mushroom';
@@ -221,17 +222,17 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  const maximumRoundDiameter=roundDiningTable(modelId)?.diameter.max;
  const height=(heightMm??nominalSize?.heightMm??bounds.y*1000)/1000;
  const finishDepth=verticalFinish?bounds.y:bounds.z;
- const frameHeight=neoLift?(neoLiftMaxMm+neoLift.tabletopThicknessMm)/1000:height;
+ const frameHeight=lift?lift.totalHeightMm(lift.maxMm)/1000:height;
  const frameBounds=useMemo(()=>{
-  if(neoLift)return new Vector3(bounds.x,frameHeight,bounds.z);
   if(diameterMm!==undefined){
    const maxDiameter=(isMushroom?mushroomMaxDiameterMm:isOklahoma?oklahomaMaxDiameterMm:maximumRoundDiameter??bounds.x*1000)/1000;
    return new Vector3(maxDiameter,frameHeight,maxDiameter);
   }
+  if(lift)return new Vector3(bounds.x,frameHeight,bounds.z);
   if(dining)return new Vector3(dining.width.max/1000,frameHeight,fixedTableDepthMm/1000);
   if(nominalSize)return new Vector3(nominalSize.widthMm/1000,frameHeight,nominalSize.depthMm/1000);
   return bounds;
- },[bounds,frameHeight,neoLift,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
+ },[bounds,frameHeight,lift,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
  const scale=1/Math.max(bounds.x,bounds.y,bounds.z);
  const focus=frameHeight*scale/2;
  const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
@@ -369,8 +370,8 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  return <>
   <group scale={scale}>
    <primitive object={model}/>
-   {neoControl&&<group ref={neoControlAnchor}>
-    <Html center zIndexRange={[24,21]} style={{pointerEvents:'none'}}>{neoControl}</Html>
+   {liftControl&&<group ref={liftControlAnchor}>
+    <Html center zIndexRange={[24,21]} style={{pointerEvents:'none'}}>{liftControl}</Html>
    </group>}
    {measurements&&<group name="cabinet-measurements"><CabinetDimensions dimensions={measurements}/></group>}
   </group>
@@ -424,7 +425,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const [photoReady,setPhotoReady]=useState(false);
  const [materialsReady,setMaterialsReady]=useState(false);
  const [showDimensions,setShowDimensions]=useState(false);
- const [neoSettledHeight,setNeoSettledHeight]=useState<number>();
+ const [settledLiftHeight,setSettledLiftHeight]=useState<number>();
  const [openingOrder,setOpeningOrder]=useState(false);
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
  const euroRate=useCabinetEuroRate(true);
@@ -441,9 +442,11 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const assetId=mushroom?draft.mushroomVariant:draft.model;
  const modelAsset=shape?`${assetId}-${shape}`:assetId;
  const source=loadedModel?.asset===modelAsset?loadedModel.group:undefined;
- const neoLift=useMemo(()=>draft.model==='neo'&&source?prepareNeoLift(source):undefined,[draft.model,source]);
- const neoUndersideMm=neoLift?(draft.neoRaised?neoLiftMaxMm:neoLiftMinMm):undefined;
- const heightMm=neoLift&&neoUndersideMm!==undefined?neoUndersideMm+neoLift.tabletopThicknessMm:
+ const lift=useMemo(()=>isLiftTable(draft.model)&&source?prepareTableLift(draft.model,source):undefined,[draft.model,source]);
+ const liftDraftKey=draft.model==='neo'?'neoRaised':'bistroRaised';
+ const liftRaised=draft[liftDraftKey];
+ const liftHeightMm=lift?(liftRaised?lift.maxMm:lift.minMm):undefined;
+ const heightMm=lift&&liftHeightMm!==undefined?lift.totalHeightMm(liftHeightMm):
   mushroom?.heightMm??(isOklahoma?oklahomaHeightMm:roundDining?.heightMm);
  const sizeValue=diameterMm??widthMm;
  const sizeRange=dining?.width??roundDining?.diameter;
@@ -536,10 +539,10 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   ...(separateFront?[front?.id,front?.kind==='glass'?frontDraft.glassFinish:null]:[]),
   ...(hasGlassShelf?[shelf?.id,shelfDraft.glassFinish]:[])]);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
- const photoAvailable=!!dimensions&&photoReady&&materialsReady&&(neoUndersideMm===undefined||neoSettledHeight===neoUndersideMm);
- const neoLiftLabel=t(draft.neoRaised?'Опустить стол':'Поднять стол');
- const neoHeightDescription=neoUndersideMm===undefined?undefined:
-  `${t('Высота до столешницы')} ${(neoUndersideMm/10).toLocaleString(language)} ${t('см')}`;
+ const photoAvailable=!!dimensions&&photoReady&&materialsReady&&(liftHeightMm===undefined||settledLiftHeight===liftHeightMm);
+ const liftLabel=t(liftRaised?'Опустить стол':'Поднять стол');
+ const liftHeightDescription=liftHeightMm===undefined?undefined:
+  `${t(lift?.measureTo==='underside'?'Высота до столешницы':'Высота')} ${(liftHeightMm/10).toLocaleString(language)} ${t('см')}`;
  const priceInCents=price&&'priceInCents' in price?price.priceInCents:undefined;
  const euroPrice=priceInCents!==undefined?cabinetEuro.format(priceInCents/100):price?'Цена по запросу':'';
  async function photograph(){
@@ -718,14 +721,14 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      </Environment>
      <TableScene source={source} bounds={bounds} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
       frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions?dimensions:undefined}
-      neoUndersideMm={neoUndersideMm} onNeoLiftSettled={setNeoSettledHeight}
-      neoControl={neoHeightDescription&&<button type="button" className="rd-cabinet-ruler"
-       title={`${neoLiftLabel} · ${neoHeightDescription}`} aria-label={neoLiftLabel} aria-description={neoHeightDescription}
+      liftHeightMm={liftHeightMm} onLiftSettled={setSettledLiftHeight}
+      liftControl={liftHeightDescription&&<button type="button" className="rd-cabinet-ruler"
+       title={`${liftLabel} · ${liftHeightDescription}`} aria-label={liftLabel} aria-description={liftHeightDescription}
        onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()}
-       onClick={()=>{setNeoSettledHeight(undefined);update({neoRaised:!draft.neoRaised});}}>
+       onClick={()=>{setSettledLiftHeight(undefined);update({[liftDraftKey]:!liftRaised});}}>
        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={draft.neoRaised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
+        <path d={liftRaised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
        </svg>
       </button>}
       widthMm={widthMm} nominalSize={kind==='coffee_table'?coffee:undefined} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>

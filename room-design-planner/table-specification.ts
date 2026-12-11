@@ -5,7 +5,7 @@ import type {CabinetSample} from './modular-cabinets';
 import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableFinish,type TableModel} from './table-pricing';
 
 export function hasFixedBlackTube(model: TableModel) {
- return model==='neo'||model==='bistro-lift';
+ return model==='neo';
 }
 
 function specificationFinish(surface:string,sample:CabinetSample,finish:TableFinish['glassFinish']){
