@@ -1,0 +1,1147 @@
+{
+  "aria": [
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000055533",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000055817",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000055828",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000055812",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000055816",
+        "upholstered": true
+      },
+      {
+        "label": "Red Brown (Anthracite)",
+        "color": "#67433d",
+        "note": "Без образца",
+        "id": "100000056887",
+        "upholstered": true
+      },
+      {
+        "key": "greige",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "100000056889",
+        "upholstered": true
+      },
+      {
+        "label": "W19 (Walnut Veneer)",
+        "color": "#785b40",
+        "note": "Без образца",
+        "id": "100000056813",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000051690",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000055843",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000055852",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000055831",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000055836",
+        "upholstered": true
+      },
+      {
+        "label": "Red Brown (Anthracite)",
+        "color": "#67433d",
+        "note": "Без образца",
+        "id": "100000056891",
+        "upholstered": true
+      },
+      {
+        "key": "greige",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "100000056894",
+        "upholstered": true
+      },
+      {
+        "label": "W19 (Walnut Veneer)",
+        "color": "#785b40",
+        "note": "Без образца",
+        "id": "100000056899",
+        "upholstered": true
+      }
+    ]
+  ],
+  "bon-bon": [
+    [
+      {
+        "id": "100000052026",
+        "label": "Чёрный",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-black.webp",
+        "color": "#2c2a29"
+      },
+      {
+        "id": "100000052028",
+        "label": "Красно-коричневый (Anthracite)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-anthracite.webp",
+        "color": "#493c36"
+      },
+      {
+        "id": "100000052015",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56"
+      },
+      {
+        "id": "100000052020",
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346"
+      },
+      {
+        "id": "100000052022",
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c"
+      }
+    ]
+  ],
+  "cubic": [
+    [
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043735"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000031815"
+      },
+      {
+        "label": "Anthracite",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-anthracite.webp",
+        "color": "#493c36",
+        "id": "cubic-100000043735-anthracite",
+        "priceOnRequest": true
+      },
+      {
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "cubic-100000043735-greige",
+        "priceOnRequest": true
+      }
+    ],
+    [
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043738"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000031813"
+      },
+      {
+        "label": "Anthracite",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-anthracite.webp",
+        "color": "#493c36",
+        "id": "cubic-100000043738-anthracite",
+        "priceOnRequest": true
+      },
+      {
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "cubic-100000043738-greige",
+        "priceOnRequest": true
+      }
+    ],
+    [
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043745"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000031814"
+      },
+      {
+        "label": "Anthracite",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-anthracite.webp",
+        "color": "#493c36",
+        "id": "cubic-100000043745-anthracite",
+        "priceOnRequest": true
+      },
+      {
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "cubic-100000043745-greige",
+        "priceOnRequest": true
+      }
+    ],
+    [
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043750"
+      },
+      {
+        "id": "100000031816",
+        "label": "Базовая отделка",
+        "color": "#493c33",
+        "note": "Название отделки уточняется"
+      }
+    ]
+  ],
+  "fox-modular-sofa": [
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000004484",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000052966",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000052967",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000052963",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000052964",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000004448",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000052915",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000052920",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000052848",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000052910",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000004449",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000052951",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000052956",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000052940",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000052946",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000060430",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060456",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060457",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060455",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060454",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000059113",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060420",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060421",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060419",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060418",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000059114",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060426",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060427",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060425",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060424",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000060350",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060416",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060417",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060415",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060410",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000058833",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060367",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060368",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060363",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060301",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000058834",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060371",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000060372",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000060370",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000060369",
+        "upholstered": true
+      }
+    ]
+  ],
+  "icona-modular-sofa": [
+    [
+      {
+        "id": "100000031817",
+        "label": "Moonstone",
+        "color": "#756f69",
+        "note": "Без образца",
+        "upholstered": true
+      },
+      {
+        "id": "100000037966",
+        "label": "Beige (Sophia Lake)",
+        "color": "#c5b39a",
+        "note": "Без образца",
+        "upholstered": true
+      },
+      {
+        "key": "greige",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "100000043991",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000043995",
+        "upholstered": true
+      },
+      {
+        "id": "100000031818",
+        "label": "Red Brown",
+        "color": "#784d3c",
+        "note": "Без образца",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000043997",
+        "upholstered": true
+      },
+      {
+        "id": "100000042163",
+        "label": "Moonstone · кожа",
+        "color": "#756f69",
+        "note": "Без образца",
+        "upholstered": true
+      }
+    ]
+  ],
+  "loft-bold-modular-sofa": [
+    [
+      {
+        "id": "100000060880",
+        "label": "Beige",
+        "color": "#b5a28a",
+        "note": "Без образца"
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000060878"
+      },
+      {
+        "id": "100000059546",
+        "label": "Cocoon Brown",
+        "color": "#584236",
+        "note": "Без образца"
+      }
+    ]
+  ],
+  "air-cavalli-modular-sofa": [
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000004144",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000053720",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000053730",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000053714",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000053715",
+        "upholstered": true
+      }
+    ]
+  ],
+  "cavalli-modular-sofa": [
+    [
+      {
+        "label": "Базовая отделка",
+        "color": "#5e5144",
+        "note": "Название отделки уточняется",
+        "id": "100000004289",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000053712",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000053713",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000053710",
+        "upholstered": true
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000053711",
+        "upholstered": true
+      }
+    ]
+  ],
+  "kyoto-modular-sofa": [
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000004647"
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000044028"
+      }
+    ],
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000033602"
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000044031"
+      }
+    ]
+  ],
+  "loft-floral-reverie-modular-sofa": [
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000037043"
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000044058"
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000044060"
+      },
+      {
+        "id": "100000044061",
+        "label": "Nevada",
+        "color": "#8a7f6d",
+        "note": "Без образца"
+      },
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000044054"
+      }
+    ]
+  ],
+  "lugano-modular-sofa": [
+    [
+      {
+        "key": "greige",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "100000043988",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000044009",
+        "upholstered": true
+      },
+      {
+        "label": "Smoked Red",
+        "color": "#67433d",
+        "note": "Без образца",
+        "id": "100000004789",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000044012",
+        "upholstered": true
+      },
+      {
+        "label": "Black Matte",
+        "color": "#262425",
+        "id": "100000004790",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "key": "greige",
+        "label": "Greige (RAL 7006)",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-greige.webp",
+        "color": "#776a56",
+        "id": "100000044015",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000044022",
+        "upholstered": true
+      },
+      {
+        "label": "Smoked Red",
+        "color": "#67433d",
+        "note": "Без образца",
+        "id": "100000004784",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000044025",
+        "upholstered": true
+      },
+      {
+        "label": "Black Matte",
+        "color": "#262425",
+        "id": "100000004785",
+        "upholstered": true
+      }
+    ]
+  ],
+  "panamera-comfort-modular-sofa": [
+    [
+      {
+        "id": "100000004351",
+        "label": "Walnut 1",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-1.webp",
+        "color": "#76533a"
+      },
+      {
+        "id": "100000004352",
+        "label": "Black Matte",
+        "image": "/saloni-configurator/swatches/kit/bon-bon-table-black.webp",
+        "color": "#262425"
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000043981"
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000043984"
+      },
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043916"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000043919"
+      }
+    ]
+  ],
+  "plus-poufy-modular-sofa": [
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000004973",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "plus-poufy-100000004973-picasso",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "plus-poufy-100000004973-hiro-anthracite",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "plus-poufy-100000004973-light-gray",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "AK 001 Walnut",
+        "color": "#76533a",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-001-walnut.webp",
+        "id": "plus-poufy-100000004973-ak-001-walnut",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "AK 003 Matt Black",
+        "color": "#262425",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-003-matt-black.webp",
+        "id": "plus-poufy-100000004973-ak-003-matt-black",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "AK 005 Crimson Fume",
+        "color": "#67433d",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-005-crimson-fume.webp",
+        "id": "plus-poufy-100000004973-ak-005-crimson-fume",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "AK 014 Smoke Oak",
+        "color": "#837464",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-014-smoke-oak.webp",
+        "id": "plus-poufy-100000004973-ak-014-smoke-oak",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      },
+      {
+        "label": "AK 022 Aral",
+        "color": "#928470",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-022-aral.webp",
+        "id": "plus-poufy-100000004973-ak-022-aral",
+        "baseArticle": "100000004973",
+        "upholstered": true
+      }
+    ],
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000004978",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "plus-poufy-100000004978-picasso",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "plus-poufy-100000004978-hiro-anthracite",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "plus-poufy-100000004978-light-gray",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "AK 001 Walnut",
+        "color": "#76533a",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-001-walnut.webp",
+        "id": "plus-poufy-100000004978-ak-001-walnut",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "AK 003 Matt Black",
+        "color": "#262425",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-003-matt-black.webp",
+        "id": "plus-poufy-100000004978-ak-003-matt-black",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "AK 005 Crimson Fume",
+        "color": "#67433d",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-005-crimson-fume.webp",
+        "id": "plus-poufy-100000004978-ak-005-crimson-fume",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "AK 014 Smoke Oak",
+        "color": "#837464",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-014-smoke-oak.webp",
+        "id": "plus-poufy-100000004978-ak-014-smoke-oak",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      },
+      {
+        "label": "AK 022 Aral",
+        "color": "#928470",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-022-aral.webp",
+        "id": "plus-poufy-100000004978-ak-022-aral",
+        "baseArticle": "100000004978",
+        "upholstered": true
+      }
+    ]
+  ],
+  "morocco-modular-sofa": [
+    [
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043673"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000043675"
+      },
+      {
+        "id": "100000043671",
+        "label": "Walnut 7",
+        "color": "#785e48",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-7.webp"
+      }
+    ]
+  ],
+  "le-mans-comfort-sofa": [
+    [
+      {
+        "id": "100000043677",
+        "label": "Walnut 1",
+        "color": "#76533a",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-1.webp"
+      },
+      {
+        "label": "Hiro Anthracite",
+        "color": "#29292d",
+        "image": "/saloni-configurator/swatches/kit/fox-table-hiro.webp",
+        "id": "100000043724"
+      },
+      {
+        "id": "100000043670",
+        "label": "Smoked Oak",
+        "color": "#514239",
+        "image": "/saloni-configurator/swatches/kit/kit-painted-wood-ak-014-smoke-oak.webp"
+      },
+      {
+        "label": "Light Gray",
+        "color": "#9da3a5",
+        "image": "/saloni-configurator/swatches/kit/fox-table-light-gray.webp",
+        "id": "100000043733"
+      },
+      {
+        "label": "Picasso Chestnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp",
+        "color": "#655346",
+        "id": "100000043679"
+      },
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000040419"
+      }
+    ]
+  ],
+  "heritage-modular-sofa": [
+    [
+      {
+        "label": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+        "color": "#70523c",
+        "id": "100000056037"
+      }
+    ]
+  ]
+}

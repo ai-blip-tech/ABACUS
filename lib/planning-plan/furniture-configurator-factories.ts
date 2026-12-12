@@ -19,3 +19,10 @@ export const caliaFurnitureFactory = {
   href: '/catalog/configurator/calia-italia',
   productTypes: [{value: 'sofa', label: 'Диваны'}, {value: 'armchair', label: 'Кресла'}],
 };
+
+export const saloniFurnitureFactory = {
+  value: 'saloni',
+  label: 'Saloni',
+  href: '/catalog/configurator/saloni',
+  productTypes: [{value: 'sofa', label: 'Диваны'}, {value: 'armchair', label: 'Кресла'}, {value: 'chair', label: 'Стулья'}, {value: 'bed', label: 'Спальни'}],
+};

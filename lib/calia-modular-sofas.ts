@@ -1,12 +1,25 @@
+type SofaJoint={x:number;z:number;turn:number;contactTurn?:number;front?:number;back?:number};
+export type ModularSofaDocking={
+  outline:readonly (readonly [number,number])[];
+  left?:SofaJoint;
+  right?:SofaJoint;
+  preferredSide?:'left'|'right';
+  preferLeftPlacement?:boolean;
+  seamAllowance?:number;
+};
+
 export type ModularSofaModule={
   code:string;label:string;width:number;depth:number;height:number;
   assetYaw:number|null;kind?:'corner'|'pouf';
-  mirrorOf?:string;terminal?:'left'|'right';basePartHeight?:number;
+  mirrorOf?:string;terminal?:'left'|'right';basePartHeight?:number;alignFront?:boolean;alignBack?:boolean;freestanding?:boolean;
+  docking?:ModularSofaDocking;seatHeight?:number;sideTable?:boolean;tableTopHeight?:number;
+  cornerTableNotch?:readonly [number,number];
 };
 
 export type ModularSofaDefinition={
   id:string;label:string;articlePrefix:string;baseMaterials:readonly string[];
   categories:readonly string[];modules:readonly ModularSofaModule[];
+  recentModuleFirst?:boolean;
 };
 
 const banjoModules = [

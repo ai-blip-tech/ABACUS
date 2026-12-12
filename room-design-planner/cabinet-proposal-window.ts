@@ -6,8 +6,8 @@ type CabinetProposal = {items:CabinetSpecification[];rate:CabinetEuroRate|null};
 export const cabinetProposalReady = 'roomdesign:cabinet-proposal-ready';
 export const cabinetProposalData = 'roomdesign:cabinet-proposal-data';
 
-export async function openCabinetProposal(language:FurnitureLanguage,prepare:()=>Promise<CabinetProposal>) {
-  const popup=window.open(`/room-design-planner/view?cabinet=dresser&proposal=1&lang=${language}`,'_blank');
+export async function openCabinetProposal(language:FurnitureLanguage,prepare:()=>Promise<CabinetProposal>,factory?:'saloni') {
+  const popup=window.open(`/room-design-planner/view?cabinet=dresser&proposal=1&lang=${language}${factory ? `&factory=${factory}` : ''}`,'_blank');
   if(!popup)throw Error('Разрешите открытие новых вкладок для этого сайта и попробуйте снова.');
   const origin=location.origin;
   let cleanup=()=>{};

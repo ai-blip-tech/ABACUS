@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
+import { loadSaloniCatalog } from "./saloni-source.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
@@ -57,6 +58,7 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
   const provenance = {
     naturedesign: "naturedesign_price_list",
     "calia-italia": "calia_italia_price_list",
+    saloni: "saloni_manufacturer_catalog",
     "united-alabaster": "united_alabaster_price_list",
     laudarte: "laudarte_price_list",
     "lumen-center": "lumen_center_price_list",
@@ -96,7 +98,8 @@ async function readSnapshot() {
       && Array.isArray(saved.products)
       && saved.products.every(product => product && typeof product.id === "string" && typeof product.image === "string")
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
-      const products = [...saved.products.filter(product => product.source !== "calia-italia"), ...await loadCaliaItaliaCatalog()];
+      const products = [...saved.products.filter(product => product.source !== "calia-italia" && product.source !== "saloni"),
+        ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog()];
       state.snapshot = { ...saved, products, firstPage: buildFirstPage(products, []) };
     }
   } catch {

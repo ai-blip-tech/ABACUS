@@ -1,0 +1,309 @@
+{
+  "cubic": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "aria": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Oak",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-oak.webp"
+      },
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "W-19 Walnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-w-19-walnut.webp"
+      }
+    ]
+  },
+  "bon-bon": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "domino": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Oak",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-oak.webp"
+      },
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "W-19 Walnut",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-w-19-walnut.webp"
+      }
+    ]
+  },
+  "kyoto-etrenne-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "marseille-blaze-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "le-mans-comfort-eclipse-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "cubic-terra-loom-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Oak 2",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-oak-2.webp"
+      }
+    ]
+  },
+  "loft-floral-reverie-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "valencia-floral-reverie-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "le-mans-motif": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "da-vinci-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      }
+    ]
+  },
+  "kyoto-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      }
+    ]
+  },
+  "le-mans-comfort-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Walnut 1",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-1.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Smoked Wood",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-smoked-wood.webp"
+      }
+    ]
+  },
+  "morocco-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "Walnut 7",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-7.webp"
+      }
+    ]
+  },
+  "panamera-comfort-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 1",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-1.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "heritage-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 1",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-1.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "fox-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "cavalli-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "plus-poufy-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "gallardo-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      },
+      {
+        "name": "Walnut 7",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-7.webp"
+      }
+    ]
+  },
+  "air-cavalli-modular-sofa": {
+    "surface": "Столик в составе дивана",
+    "samples": [
+      {
+        "name": "Picasso",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-picasso.webp"
+      },
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  },
+  "indiana-dresser": {
+    "surface": "Корпус",
+    "samples": [
+      {
+        "name": "Walnut 3",
+        "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp"
+      }
+    ]
+  }
+}

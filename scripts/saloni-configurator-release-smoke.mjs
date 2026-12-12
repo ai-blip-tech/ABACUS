@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import {request as httpRequest} from 'node:http';
+
+const [origin, norrOrigin] = process.argv.slice(2);
+assert.ok(origin, 'Pass the candidate site origin');
+
+async function request(path, {norr = false, method = 'GET', body} = {}) {
+  const url = new URL(path, norr && norrOrigin ? norrOrigin : origin);
+  const headers = body ? {'content-type': 'application/json'} : {};
+  const signal = AbortSignal.timeout(25_000);
+  // Preserve the production hostname on the isolated HTTP candidate.
+  const response = norr && !norrOrigin ? await new Promise((resolve, reject) => {
+    const connection = httpRequest(url, {headers: {
+      ...headers, host: 'configurator.norrmobler.ru',
+      ...(body && {'content-length': Buffer.byteLength(body)}),
+    }, method, signal}, incoming => {
+      const chunks = [];
+      incoming.on('data', chunk => chunks.push(chunk));
+      incoming.on('error', reject);
+      incoming.on('end', () => resolve(new Response(method === 'HEAD' ? null : Buffer.concat(chunks), {
+        status: incoming.statusCode,
+      })));
+    });
+    connection.on('error', reject);
+    connection.end(body);
+  }) : await fetch(url, {method, signal, headers, body});
+  assert.equal(response.status, 200, url.href);
+  return response;
+}
+
+async function quote(model, articles, options = {}) {
+  const lines = articles.map(article => ({article, category: options.category ?? 'Standard'}));
+  const response = await request('/api/saloni-configurator/quote', {
+    norr: options.norr, method: 'POST',
+    body: JSON.stringify({model, lines, nightstands: options.nightstands}),
+  });
+  assert.equal(response.status, 200, model);
+  const result = await response.json();
+  assert.ok(Number.isSafeInteger(result.priceInCents) && result.priceInCents > 0, `Missing Saloni price for ${model}`);
+  assert.ok(result.rate?.quote?.rublesPerEuro > 0, 'Saloni needs a rate to show the price in rubles');
+  return result.priceInCents;
+}
+
+const modelQuery = 'type=sofa&model=cubic';
+for (const norr of [false, true]) {
+  const brand = norr ? 'MEGA' : 'Saloni';
+  const page = await (await request(`/catalog/configurator/saloni?${modelQuery}`, {norr})).text();
+  assert.ok(page.includes(`title="Конфигуратор мебели ${brand}"`), brand);
+  const view = norr ? '/room-design-planner/saloni' : '/room-design-planner/view';
+  assert.ok(page.includes(`src="${view}?`), view);
+  const planner = await (await request(`${view}?saloni=1&${modelQuery}`, {norr})).text();
+  assert.ok(planner.includes(`<title>Конфигуратор мебели ${brand}`), brand);
+  assert.match(planner, /data-saloni-configurator="1"/);
+  assert.ok(planner.includes(`data-saloni-brand="${brand.toLowerCase()}"`), brand);
+  const entry = planner.match(/src="(\/_next\/static\/room-design-planner\/assets\/[^"]+\.js)"/)?.[1];
+  assert.ok(entry, `Missing ${brand} planner bundle`);
+  await request(entry, {norr, method: 'HEAD'});
+  await request('/saloni-configurator/models/cubic/1.glb', {norr, method: 'HEAD'});
+  const product = await (await request('/catalog/products/saloni/cubic', {norr})).text();
+  const modelName = norr ? 'Cube' : 'Cubic';
+  assert.match(product, new RegExp(`<h1[^>]*>[^<]*\\b${modelName}\\b`, 'i'));
+}
+
+const base = await quote('cubic', ['100000004385']);
+const extra = await quote('cubic', ['100000031762']);
+const composition = await quote('cubic', ['100000004385', '100000031762']);
+assert.equal(composition, base + extra, 'Cubic must price both modules');
+assert.equal(await quote('cubic', ['100000004385', '100000031762'], {norr: true}), composition);
+assert.ok(await quote('cubic', ['100000004385'], {category: 'Elite'}) > base, 'Cubic fabric category must affect pricing');
+await quote('soho-armchair', ['100000005105']);
+
+const alfa = ['100000006576', '100000006560', '100000006560'];
+const bed = await quote('alfa-bedstead', alfa);
+const nightstand = await quote('tulsa-nightstand', ['100000006531']);
+const bedWithNightstand = await quote('alfa-bedstead', alfa, {
+  nightstands: [{model: 'tulsa-nightstand', variant: '65-sandstone-sandstone-perla'}],
+});
+assert.equal(bedWithNightstand, bed + nightstand, 'Alfa must include the selected nightstand');
+
+console.log('Saloni and NORR MEGA verified: pages, branding, shared prices, planner and 3D assets, fabric markup and bedside option.');

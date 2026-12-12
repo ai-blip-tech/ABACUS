@@ -16,12 +16,13 @@ import { caliaItaliaLogoSrc, caliaItaliaProfile } from "./calia-italia-profile";
 import { caliaItaliaCatalogEnabled, caliaItaliaSlug } from "./calia-italia";
 import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign";
 import { publicBrandSlug } from "./public-catalog";
+import { saloniLogo, saloniPreview, saloniProfile, saloniPublished, saloniSlug } from "./saloni-brand";
 import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog";
 import unitedAlabasterPanels from "@/assets/brands/united-alabaster/projects/panels.webp";
 import unitedAlabasterWavyDesk from "@/assets/brands/united-alabaster/projects/wavy-desk.webp";
 import unitedAlabasterSolaris from "@/assets/brands/united-alabaster/projects/solaris.webp";
 
-type BrandImage = { src: string; alt: string };
+type BrandImage = { src: string; alt: string; mobileSrc?: string };
 export type BrandGalleryPhoto = BrandImage & { title: string; caption?: string };
 type BrandResource = { title: string; description: string; href: string; image?: BrandImage & { fit?: "contain" } };
 type BrandArticleSection = {
@@ -38,15 +39,19 @@ export type PublicBrandProfile = {
   previewOnly?: boolean;
   officialUrl: string;
   manufacturer?: string;
+  heading?: string;
   titleInLogo?: boolean;
-  origin: [country: string, note: string];
+  logoInset?: boolean;
+  origin: [country: string, ...notes: string[]];
   intro: string;
   hero: BrandImage & { caption: string };
   featuredSourceIds: string[];
   catalogIntro?: string;
+  emptyCatalogText?: string;
   metadata?: { title: string; description: string };
   aboutHeadline: string;
   aboutText: string | readonly string[];
+  aboutEmphasis?: string;
   factsSource?: string;
   aboutSections?: BrandArticleSection[];
   timeline?: { year: string; text: string }[];
@@ -70,6 +75,7 @@ const publicBrandLogos: Record<string, string> = {
   "united-alabaster": unitedAlabasterLogo.src,
   naturedesign: naturedesignLogo.src,
   [caliaItaliaSlug]: caliaItaliaLogoSrc,
+  [saloniSlug]: saloniLogo,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -81,6 +87,7 @@ const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
   [caliaItaliaSlug]: caliaItaliaProfile,
+  [saloniSlug]: saloniProfile,
   naturedesign: {
     displayName: "Naturedesign",
     manufacturer: "Мебельная фабрика",
@@ -439,18 +446,25 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === saloniSlug) {
+    if (saloniPublished()) return saloniProfile;
+    return saloniPreview() ? { ...saloniProfile, previewOnly: true } : undefined;
+  }
   if (slug === caliaItaliaSlug && !caliaItaliaCatalogEnabled()) return undefined;
   if (slug === "naturedesign" && !naturedesignEnabled()) return undefined;
   if (slug === "united-alabaster" && process.env.NODE_ENV === "production" && !unitedAlabasterCatalogEnabled()) return undefined;
   return profiles[slug];
 }
 
-export function publicBrandDirectory(products: readonly { brand: string }[]) {
+export function publicBrandDirectory(products: readonly { brand: string; brandId?: string }[]) {
   const brands = new Map<string, string>();
   for (const slug of Object.keys(profiles)) {
     const profile = publicBrandProfile(slug);
     if (profile?.listWithoutProducts && profile.displayName) brands.set(slug, profile.displayName);
   }
-  for (const { brand } of products) brands.set(publicBrandSlug(brand), brand);
+  for (const { brand, brandId } of products) {
+    const slug = publicBrandSlug(brand);
+    if (brandId !== saloniSlug && slug !== saloniSlug) brands.set(slug, brand);
+  }
   return brands;
 }

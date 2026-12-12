@@ -11,7 +11,7 @@ type UpholsterySample=CaliaFabric & {
  standard:boolean;
 };
 
-const samples:UpholsterySample[]=source;
+const samples=source.filter((sample):sample is UpholsterySample=>sample.kind==='fabric'||sample.kind==='leather');
 const byId=new Map(samples.map(sample=>[sample.id,sample]));
 const categoryOrder=['TA','TB','TC','TD','TE','TF','12','15','20','40'];
 
@@ -28,42 +28,61 @@ export function caliaArmchairUpholstery(categories:readonly string[],removable:b
 export function CaliaUpholstery({current,removable,onSelect,allowed}:{
  current:CaliaFabric;removable:boolean;onSelect:(id:string)=>void;allowed?:readonly UpholsterySample[];
 }){
- const {t}=useFurnitureLanguage();
- const [kind,setKind]=useState<FinishKind>(current.kind==='leather'?'leather':'fabric');
- const available=allowed??samples;
- const hasFabric=available.some(sample=>sample.kind==='fabric');
- const hasLeather=!removable&&available.some(sample=>sample.kind==='leather');
- const visibleKind=hasFabric&&hasLeather?kind:hasLeather?'leather':'fabric';
- const grouped=new Map<string,Map<string,UpholsterySample[]>>();
+ const available=(allowed??samples).filter(sample=>Boolean(caliaUpholsterySample(sample.id,removable)));
+ const grouped=new Map<string,FurnitureUpholsteryCollection>();
  for(const sample of available){
-  if(sample.kind!==visibleKind||!caliaUpholsterySample(sample.id,removable))continue;
-  if(!grouped.has(sample.category))grouped.set(sample.category,new Map());
-  const collections=grouped.get(sample.category)!;
-  if(!collections.has(sample.collection))collections.set(sample.collection,[]);
-  collections.get(sample.collection)!.push(sample);
+  const key=JSON.stringify([sample.kind,sample.category,sample.collection]);
+  const collection=grouped.get(key)??{name:sample.collection,category:sample.category,kind:sample.kind,colors:[]};
+  collection.colors.push(sample);
+  grouped.set(key,collection);
  }
+ return <FurnitureUpholsteryPicker current={current} collections={[...grouped.values()]}
+  categories={categoryOrder} onSelect={onSelect}/>;
+}
 
+type FurnitureUpholsterySample={id:string;label:string;code?:string;file:string};
+export type FurnitureUpholsteryCollection={
+ name:string;
+ category:string;
+ kind:FinishKind;
+ colors:FurnitureUpholsterySample[];
+};
+
+export function FurnitureUpholsteryPicker({current,collections,categories,onSelect,materialKind,emptyLabel='Выберите обивку'}:{
+ current?:{id:string;label:string;collection?:string;code?:string;kind?:string};
+ collections:readonly FurnitureUpholsteryCollection[];
+ categories:readonly string[];
+ onSelect:(id:string,collection:string)=>void;
+ materialKind?:FinishKind;
+ emptyLabel?:string;
+}){
+ const {t}=useFurnitureLanguage();
+ const [kind,setKind]=useState<FinishKind>(current?.kind==='leather'?'leather':'fabric');
+ const hasFabric=collections.some(collection=>collection.kind==='fabric');
+ const hasLeather=collections.some(collection=>collection.kind==='leather');
+ const visibleKind=materialKind??(hasFabric&&hasLeather?kind:hasLeather?'leather':'fabric');
  return <>
-  {hasFabric&&hasLeather&&<div className="rd-table-material-types rd-puella-material-types" role="group" aria-label={t("Материал обивки")}>
+  {!materialKind&&hasFabric&&hasLeather&&<div className="rd-table-material-types rd-puella-material-types" role="group" aria-label={t("Материал обивки")}>
    <button type="button" aria-pressed={visibleKind==='fabric'} onClick={()=>setKind('fabric')}>{t("Ткани")}</button>
    <button type="button" aria-pressed={visibleKind==='leather'} onClick={()=>setKind('leather')}>{t("Кожа")}</button>
   </div>}
-  <p className="rd-puella-current" aria-live="polite">{[current.collection,current.code,t(current.label)].filter(Boolean).join(' · ')}</p>
+  <p className="rd-puella-current" aria-live="polite">{current?[current.collection,current.code,t(current.label)].filter(Boolean).join(' · '):t(emptyLabel)}</p>
   <div className="rd-puella-collections" key={visibleKind}>
-   {categoryOrder.map(category=>{
-    const collections=grouped.get(category);
-    if(!collections?.size)return null;
+   {categories.map(category=>{
+    const group=collections.filter(collection=>collection.category===category&&collection.kind===visibleKind);
+    if(!group.length)return null;
     return <section className="rd-puella-category" key={category} aria-label={t(`Ценовая категория ${category}`)}>
      <h4>{t("Категория ")}{category}</h4>
-     {[...collections].map(([collection,colors])=><details key={collection} name="puella-upholstery">
+     {group.map(({name:collection,colors})=><details key={collection} name="puella-upholstery">
       <summary><span>{collection}</span><small>{colors.length}</small></summary>
       <div className="rd-furniture-texture-samples rd-puella-swatches" role="group" aria-label={collection}>
-       {colors.map(sample=><button key={sample.id} type="button" aria-pressed={sample.id===current.id}
-        aria-label={[collection,sample.code,t(sample.label)].filter(Boolean).join(' ')} onClick={()=>onSelect(sample.id)}>
+       {colors.map(sample=><button key={sample.id} type="button" aria-pressed={sample.id===current?.id}
+        aria-label={[collection,sample.code,t(sample.label)].filter(Boolean).join(' ')} onClick={()=>onSelect(sample.id,collection)}>
         <img src={sample.file} alt="" loading="lazy" decoding="async"/>
         <span>{sample.code} {t(sample.label)}</span>
        </button>)}
       </div>
+      {!colors.length&&<p>{t("Образцы уточняются")}</p>}
      </details>)}
     </section>;
    })}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
-import { caliaFurnitureFactory, furnitureConfiguratorFactories } from '../lib/planning-plan/furniture-configurator-factories';
+import { caliaFurnitureFactory, furnitureConfiguratorFactories, saloniFurnitureFactory } from '../lib/planning-plan/furniture-configurator-factories';
 import { mountFurnitureLanguagePicker } from '../public/in-my-room/language-picker.mjs';
 import { FurnitureAccount } from './furniture-account';
 import { CabinetSelect } from './cabinet-select';
@@ -35,7 +35,7 @@ export function FurnitureConfiguratorHeader({
   productType: string;
   onProductTypeChange: (value: string) => void;
   planner?: boolean;
-  factory?: 'norr-mobler' | 'calia-italia';
+  factory?: 'norr-mobler' | 'calia-italia' | 'saloni';
   inMyRoom?: FurnitureRoomAction;
   saveAction: ReactNode;
   children: ReactNode;
@@ -43,8 +43,9 @@ export function FurnitureConfiguratorHeader({
   const {t}=useFurnitureLanguage();
   const norr = furnitureConfiguratorFactories[0];
   const caliaAvailable = !planner && new URLSearchParams(location.search).get('calia') === '1';
-  const factories = caliaAvailable ? [norr, caliaFurnitureFactory] : [norr];
-  const productTypes = planner ? norr.plannerProductTypes : factory === 'calia-italia' ? caliaFurnitureFactory.productTypes : norr.productTypes;
+  const saloniAvailable = !planner && document.documentElement.dataset.saloniConfigurator === '1';
+  const factories = [norr, ...(caliaAvailable ? [caliaFurnitureFactory] : []), ...(saloniAvailable ? [{...saloniFurnitureFactory, label: document.documentElement.dataset.saloniBrand === 'mega' ? 'MEGA' : saloniFurnitureFactory.label}] : [])];
+  const productTypes = planner ? norr.plannerProductTypes : factories.find(option => option.value === factory)?.productTypes ?? norr.productTypes;
 
   function changeFactory(value: string) {
     const nextFactory = factories.find(option => option.value === value);

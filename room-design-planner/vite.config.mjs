@@ -40,7 +40,7 @@ export default defineConfig({
     target: 'esnext',
     license: {fileName: 'THIRD-PARTY-LICENSES.md'},
     rollupOptions: {
-      input: [path('./planning-bridge.html'), path('./cabinet-proposal.html'), path('./calia-configurator.html'), path('./furniture-room-account.html')],
+      input: [path('./planning-bridge.html'), path('./cabinet-proposal.html'), path('./calia-configurator.html'), path('./furniture-room-account.html'), path('./saloni-configurator.html')],
       output: {
         manualChunks(id) {
           if (/\/node_modules\/three\/build\/three\.(?:core|module)\.js$/.test(id)) return 'furniture-three';

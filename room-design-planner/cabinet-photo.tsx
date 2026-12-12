@@ -53,10 +53,13 @@ export function CabinetPhoto({capture,onReady}: {capture: RefObject<CaptureCabin
       const frontCamera = new OrthographicCamera(-halfWidth, halfWidth, halfHeight, -halfHeight, .01, 10);
       frontCamera.position.set(0, height / 2, 3);
       frontCamera.lookAt(0, height / 2, 0);
-      const measurements = scene.getObjectByName('cabinet-measurements');
-      const showMeasurements = measurements?.visible ?? false;
+      const overlays = ['cabinet-measurements', 'cabinet-headboard-selection']
+        .flatMap(name => {
+          const object = scene.getObjectByName(name);
+          return object?.visible ? [object] : [];
+        });
       try {
-        if (measurements) measurements.visible = false;
+        for (const overlay of overlays) overlay.visible = false;
         gl.render(scene, camera);
         const view = snapshot(canvas);
         gl.render(scene, frontCamera);
@@ -64,7 +67,7 @@ export function CabinetPhoto({capture,onReady}: {capture: RefObject<CaptureCabin
         const [viewPhoto, frontPhoto] = await Promise.all([view, front]);
         return {view:viewPhoto, front:frontPhoto};
       } finally {
-        if (measurements) measurements.visible = showMeasurements;
+        for (const overlay of overlays) overlay.visible = true;
         gl.render(scene, camera);
         invalidate();
       }

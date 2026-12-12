@@ -11,8 +11,17 @@ const sofas=[
 ];
 
 export function CaliaModels({selected,onSelect,type}:{selected:string;onSelect:(id:string)=>void;type:'sofa'|'armchair'}){
+ return <FurnitureModelPicker models={type==='sofa'?sofas:caliaArmchairs}
+  collections={collections} selected={selected} onSelect={onSelect}/>;
+}
+
+export function FurnitureModelPicker({models:allModels,collections,selected,onSelect}:{
+ models:readonly {id:string;label:string;collection:string}[];
+ collections:readonly string[];
+ selected:string;
+ onSelect:(id:string)=>void;
+}){
  const {t}=useFurnitureLanguage();
- const allModels=type==='sofa'?sofas:caliaArmchairs;
  const [collection,setCollection]=useState(allModels.find(model=>model.id===selected)?.collection??collections[0]);
  return <div className="rd-calia-chair-models rd-puella-category">
   {([...new Set([...collections,...allModels.map(model=>model.collection)])]).map(label=>{

@@ -17,6 +17,13 @@ const belongsToTableCategory = (categoryText: string) => /(?:^|[\s/])стол(?:
 export const matchesCatalogType = (product: CatalogFilterProduct, type: string, categoryTrail: string) => {
   if (type === "technical_light") return product.source === "gomoon";
   if (product.source === "gomoon") return false;
+  if (product.source === "saloni" && product.catalogType) {
+    const productType = product.catalogType;
+    return type === productType
+      || (type === "table" && ["dining_table", "coffee_table", "desk_table"].includes(productType))
+      || (type === "cabinet" && productType === "sideboard")
+      || (type === "decor" && productType === "painting");
+  }
   if ((product.source === "naturedesign" || product.source === "calia-italia") && product.catalogType) {
     return type === product.catalogType || (type === "table"
       && ["dining_table", "coffee_table", "desk_table"].includes(product.catalogType));

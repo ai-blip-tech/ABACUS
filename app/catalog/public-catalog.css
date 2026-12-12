@@ -258,6 +258,20 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
 .public-product-spec-link { color: #8f1b30; text-underline-offset: 3px; }
 .public-product-spec-link:is(:hover, :focus-visible) { color: #651422; text-decoration: underline; }
 .public-product-spec-link--instruction { text-transform: uppercase; }
+
+.public-saloni-wood-finishes { border-top: 1px solid #dfd8cd; padding: 14px 0; }
+.public-saloni-wood-finishes summary { cursor: pointer; color: #282622; font-size: 14px; }
+.public-saloni-wood-finishes ul {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+ gap: 12px;
+ list-style: none;
+ padding: 0;
+ margin: 14px 0 0;
+}
+.public-saloni-wood-finishes li { min-width: 0; font-size: 12px; }
+.public-saloni-wood-finishes img { display: block; width: 100%; height: 72px; object-fit: cover; border-radius: 6px; }
+.public-saloni-wood-finishes span { display: block; margin-top: 5px; overflow-wrap: anywhere; }
 .public-model-request-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .public-model-request-button {
   padding: 6px 11px;
@@ -550,4 +564,12 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   .editorial-collection-intro { padding-top: 15px; padding-bottom: 20px; }
   .editorial-collection-intro div { font-size: 14px; }
   .editorial-collection-answers { grid-template-columns: 1fr; }
+}
+
+.public-product-no-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #fffdf9;
+  color: #6b6157;
 }

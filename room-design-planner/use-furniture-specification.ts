@@ -5,7 +5,7 @@ import {openCabinetProposal} from './cabinet-proposal-window';
 import {useFurnitureLanguage} from './furniture-language';
 import {loadCabinetSpecification,removeCabinetSpecification,restoreCabinetSpecificationFinishes,saveCabinetSpecification,type CabinetSpecification} from './cabinet-specification';
 
-export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void){
+export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEuroRate|null,catalog:CabinetCatalog|undefined|null,onError:(message:string)=>void,proposalFactory?:'saloni'){
  const {language}=useFurnitureLanguage();
  const [items,setItems]=useState<CabinetSpecification[]|null>(null);
  const [operation,setOperation]=useState<'save'|'remove'|'print'|null>(null);
@@ -63,16 +63,17 @@ export function useFurnitureSpecification(scope:string|undefined,rate:CabinetEur
   catch{onError('Не удалось удалить товар из избранного. Попробуйте ещё раз.');}
  }
  const savedProposalItems=items??[];
- async function print(){
-  if(operation||!savedProposalItems.length)return;
+ async function print(prepareCurrent?:()=>Promise<CabinetSpecification>){
+  if(operation||(!prepareCurrent&&!savedProposalItems.length))return;
   onError('');
   setOperation('print');
   try{
    await openCabinetProposal(language,async()=>{
-    const legacy=savedProposalItems.some(item=>item.modules.some(module=>!module.finishes));
+    const proposalItems=prepareCurrent ? [await prepareCurrent()] : savedProposalItems;
+    const legacy=proposalItems.some(item=>item.modules.some(module=>!module.finishes));
     const finishes=legacy?(catalog||await import('./modular-cabinets').then(module=>module.cabinetCatalog()).catch(()=>null)):null;
-    return {items:finishes?savedProposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):savedProposalItems,rate};
-   });
+    return {items:finishes?proposalItems.map(item=>restoreCabinetSpecificationFinishes(item,finishes)):proposalItems,rate};
+   },proposalFactory);
   }catch(cause){
    onError(cause instanceof Error?cause.message:'Не удалось открыть предпросмотр PowerPoint.');
   }finally{setOperation(null);}

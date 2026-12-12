@@ -14,6 +14,7 @@ import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
 import { loadCaliaItaliaSelection } from "@/lib/calia-italia-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
+import { loadSaloniProduct } from "@/lib/saloni-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
@@ -49,12 +50,13 @@ export async function GET(request: Request) {
   const sort = search.get("sort") ?? (covering?"price_asc":"");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
-  const directId = ids.size === 1 ? /^(laudarte|united-alabaster|naturedesign|calia-italia):([a-z0-9-]+)$/.exec([...ids][0]) : null;
+  const directId = ids.size === 1 ? /^(laudarte|united-alabaster|naturedesign|calia-italia|saloni):([a-z0-9-]+)$/.exec([...ids][0]) : null;
   const usePublicSnapshot = scope === "furniture" && !ids.size && !covering;
   const loadDirectProduct = directId?.[1] === "naturedesign"
     ? async (id: string) => (await loadNaturedesignSelection(id, search.get("variant") ?? undefined))?.product ?? null
     : directId?.[1] === "calia-italia"
     ? async (id: string) => (await loadCaliaItaliaSelection(id, search.get("variant") ?? undefined))?.product ?? null
+    : directId?.[1] === "saloni" ? async (id: string) => loadSaloniProduct(id)
     : directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
 
   try {

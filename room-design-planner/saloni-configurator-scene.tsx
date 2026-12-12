@@ -1,0 +1,708 @@
+import {useCallback, useEffect, useMemo, useLayoutEffect, useRef, useState, Suspense, Component, type ReactNode} from 'react';
+import {Canvas, useFrame, useThree, type ThreeEvent} from '@react-three/fiber';
+import {ContactShadows, Edges, Html, OrbitControls, useGLTF} from '@react-three/drei';
+import {Box3, BoxGeometry, Color, DoubleSide, Group, Matrix3, MathUtils, Mesh, MeshStandardMaterial, MirroredRepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Material, type Matrix4} from 'three';
+import {prepareContinuousSwatch} from '../public/calia-configurator/calia-texture.mjs';
+import {CabinetPhoto, type CaptureCabinet} from './cabinet-photo';
+import {loadCaliaWoodTexture} from './calia-wood-finish';
+import {saloniBackrestGuides} from './saloni-backrest-guides';
+import type {SaloniTableFinish, SaloniWoodModuleFinish} from '../lib/saloni-module-finishes';
+import {useFurnitureLanguage} from './furniture-language';
+import type {ModularSofaTableMount} from './calia-modular-sofa-layout';
+import {CaliaModularSofaDrag, type CaliaModularSofaInteraction, type CaliaOrbitRef} from './calia-modular-sofa-drag';
+import {SaloniHeadboardDrag, type SaloniHeadboardInteraction} from './saloni-headboard-drag';
+import type {NightstandFinishes} from './saloni-nightstands';
+import type {BedNightstandSide} from './saloni-bed-nightstands';
+
+export type SaloniSample = {id: string; label: string; image: string; color: string};
+type SaloniSupportAppearance = {image?: string; color?: string};
+type BackrestMotion = {travel: number; tilt: number; chromeMounts?: boolean; mountColor?: string; guideDirection?: readonly [number, number]};
+export type SaloniGeometry = {
+ id: string;
+ file: string;
+ dimensions: [number, number, number];
+ module: boolean;
+ supports: boolean;
+ label?: string;
+ article?: string;
+ leatherArticle?: string;
+ priceReferenceArticle?: string;
+ priceSupport?: string;
+ supportIds?: string[];
+ seatHeight?: number;
+ armrestPatchworkArticle?: string;
+ base?: "wood" | "swivel";
+ insertUpholstery?: boolean;
+ bolsterUpholstery?: boolean;
+ piping?: boolean | 'leather';
+ seatMeasurements?: {depth?: number; armrestWidth?: number};
+ bedSize?: [number, number];
+ bedBase?: string;
+ bedScale?: [number, number, number];
+ bedMattress?: {elevation: number; offset: number; file?: string; fittedSize?: [number, number]};
+ backrestMotion?: BackrestMotion;
+ armrestTravel?: number;
+ ceramicArmrest?: boolean;
+};
+type SaloniArmrestAppearance = {ceramic: SaloniSample; leather?: SaloniSample};
+export type SaloniPart = {id: string; geometry: SaloniGeometry; offset: readonly [number, number]; rotationY: number; elevation?: number; scale?: [number, number, number]; fabric?: SaloniSample; tableFinish?: SaloniTableFinish; fixedWoodFinish?: SaloniWoodModuleFinish; armrest?: SaloniArmrestAppearance; leatherOnly?: boolean; tableMount?: ModularSofaTableMount; tableBrackets?: boolean; nightstandFinishes?: NightstandFinishes; bedNightstand?: BedNightstandSide};
+const selectionColor = new Color('#b52b46');
+const photoMounted = () => {};
+const cavalliBackrestMotion: BackrestMotion = {travel: .4, tilt: 10};
+
+class ModelError extends Component<{children: ReactNode; onError: () => void}, {failed: boolean}> {
+ state = {failed: false};
+ static getDerivedStateFromError() { return {failed: true}; }
+ componentDidCatch() { this.props.onError(); }
+ render() { return this.state.failed ? null : this.props.children; }
+}
+
+function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width: number, length = width, horizontal = false) {
+ const normalTransform = new Matrix3().getNormalMatrix(transform);
+ material.customProgramCacheKey = () => `saloni-finish-projection-${width}-${length}-${horizontal}`;
+ material.onBeforeCompile = shader => {
+  shader.uniforms.saloniSurfaceTransform = {value: transform};
+  shader.uniforms.saloniNormalTransform = {value: normalTransform};
+  shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
+   uniform mat4 saloniSurfaceTransform;
+   uniform mat3 saloniNormalTransform;
+   varying vec3 saloniSurfacePosition;
+   varying vec3 saloniSurfaceNormal;
+  `).replace('#include <begin_vertex>', `#include <begin_vertex>
+   saloniSurfacePosition = (saloniSurfaceTransform * vec4(position, 1.0)).xyz;
+   saloniSurfaceNormal = normalize(saloniNormalTransform * normal);
+  `);
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+   varying vec3 saloniSurfacePosition;
+   varying vec3 saloniSurfaceNormal;
+  `).replace('#include <map_fragment>', `
+   #ifdef USE_MAP
+    vec2 tile = vec2(${width}, ${length});
+    vec3 weights = pow(abs(normalize(saloniSurfaceNormal)), vec3(6.0));
+    weights /= max(dot(weights, vec3(1.0)), 0.0001);
+    vec3 sampleColor = texture2D(map, saloniSurfacePosition.zy / tile).rgb * weights.x
+                     + texture2D(map, saloniSurfacePosition.xz / tile).rgb * weights.y
+                     + texture2D(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile).rgb * weights.z;
+    diffuseColor.rgb *= sampleColor;
+   #endif
+  `);
+ };
+}
+
+function useSurfaceFinish(materials: MeshStandardMaterial[], sample?: SaloniSample, fallback = '#b6a58f', roughness = .95) {
+ const invalidate = useThree(state => state.invalidate);
+ useEffect(() => {
+  if (!materials.length) return;
+  for (const material of materials) {
+   material.color.set(sample?.color ?? fallback);
+   material.roughness = roughness;
+   material.metalness = 0;
+  }
+  invalidate();
+  if (!sample) return;
+  let active = true;
+  const texture = new TextureLoader().load(sample.image, loaded => {
+   if (!active) return;
+   prepareContinuousSwatch(loaded, {});
+   for (const material of materials) {
+    material.color.set('#ffffff');
+    material.map = loaded;
+    material.needsUpdate = true;
+   }
+   invalidate();
+  });
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = texture.wrapT = MirroredRepeatWrapping;
+  texture.anisotropy = 4;
+  return () => {
+   active = false;
+   for (const material of materials) {
+    if (material.map !== texture) continue;
+    material.map = null;
+    material.needsUpdate = true;
+   }
+   texture.dispose();
+  };
+ }, [sample, materials, fallback, roughness, invalidate]);
+}
+
+function backrestMountRun(mesh: Mesh, bounds: Box3, origin: Vector3, axis: Vector3) {
+ const vertices = mesh.geometry.attributes.position;
+ const point = new Vector3();
+ const lowerEdge = MathUtils.lerp(bounds.min.y, bounds.max.y, .24);
+ const cross = new Vector3(axis.z, 0, -axis.x);
+ let front = -Infinity;
+ let rear = Infinity;
+ for (let i = 0; i < vertices.count; i++) {
+  point.fromBufferAttribute(vertices, i).applyMatrix4(mesh.matrixWorld);
+  if (point.y > lowerEdge) continue;
+  point.sub(origin);
+  if (Math.abs(point.dot(cross)) > .07) continue;
+  const run = point.dot(axis);
+  front = Math.max(front, run);
+  rear = Math.min(rear, run);
+ }
+ return Number.isFinite(front) ? MathUtils.lerp(rear, front, .63) : bounds.getCenter(point).sub(origin).dot(axis);
+}
+
+type SupportMaterial = {material: MeshStandardMaterial; color: Color; roughness: number; metalness: number};
+
+function useSupportFinish(surfaces: SupportMaterial[], support?: SaloniSupportAppearance, metal?: boolean) {
+ const invalidate = useThree(state => state.invalidate);
+ useEffect(() => {
+  for (const {material, color, roughness, metalness} of surfaces) {
+   material.color.set(support?.color ?? color);
+   material.roughness = support ? metal ? .35 : .58 : roughness;
+   material.metalness = support ? metal ? .58 : 0 : metalness;
+   if (material.map) {
+    material.map = null;
+    material.needsUpdate = true;
+   }
+  }
+  invalidate();
+  if (!support?.image || metal || !surfaces.length) return;
+  let active = true;
+  loadCaliaWoodTexture(support.image).then(texture => {
+   if (!active) return;
+   for (const {material} of surfaces) {
+    material.color.set('#ffffff');
+    material.map = texture;
+    material.needsUpdate = true;
+   }
+   invalidate();
+  }).catch(() => { /* Use the sampled color while the image is unavailable. */ });
+  return () => { active = false; };
+ }, [support, metal, surfaces, invalidate]);
+}
+
+function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leatherPiping, leatherOnly, insertFabric, insertLeather, insertFollowsFabric, support, metal, castSupport, nightstandFinishes, onReady, backrestMotion = cavalliBackrestMotion, armrestTravel = 0, selectsModuleOnDoubleClick}: {
+ file: string;
+ id: string;
+ tableFinish?: SaloniWoodModuleFinish;
+ armrest?: SaloniArmrestAppearance;
+ fabric?: SaloniSample;
+ pipingFabric?: SaloniSample;
+ leatherPiping?: boolean;
+ leatherOnly?: boolean;
+ insertFabric?: SaloniSample;
+ insertLeather?: boolean;
+ insertFollowsFabric?: boolean;
+ support?: SaloniSupportAppearance;
+ castSupport?: SaloniSupportAppearance & {metal?: boolean};
+ nightstandFinishes?: NightstandFinishes;
+ metal?: boolean;
+ onReady: (id: string) => void;
+ backrestMotion?: BackrestMotion;
+ armrestTravel?: number;
+ selectsModuleOnDoubleClick: boolean;
+}) {
+ const {scene} = useGLTF(file, false, true);
+ const invalidate = useThree(state => state.invalidate);
+ const canvas = useThree(state => state.gl.domElement);
+ const isTable = !!tableFinish;
+ const mountColor = backrestMotion.mountColor ?? (backrestMotion.chromeMounts ? '#c4cbd0' : undefined);
+ const {object, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces, movingParts, railGeometry} = useMemo(() => {
+  const cloned = scene.clone(true);
+  const upholstery: MeshStandardMaterial[] = [];
+  const piping: MeshStandardMaterial[] = [];
+  const insertUpholstery: MeshStandardMaterial[] = [];
+  const bendingArmCover: MeshStandardMaterial[] = [];
+  const armrestCover: MeshStandardMaterial[] = [];
+  const armrestCeramic: MeshStandardMaterial[] = [];
+  const tabletop: MeshStandardMaterial[] = [];
+  const base: SupportMaterial[] = [];
+  const casting: SupportMaterial[] = [];
+  const nightstandSurfaces = new Map<keyof NightstandFinishes, MeshStandardMaterial[]>();
+  const backrestAttachments = new Set<Mesh>();
+  const slidingBacks: {mesh: Mesh; material: MeshStandardMaterial}[] = [];
+  const slidingArms: typeof slidingBacks = [];
+  const slidingSeats: typeof slidingBacks = [];
+  const bendingArms = new Map<string, typeof slidingBacks>();
+  const sideGuides: Mesh[] = [];
+  cloned.updateMatrixWorld(true);
+  cloned.traverse(node => {
+   if (!(node instanceof Mesh)) return;
+   const cloneMaterial = (source: Material) => {
+    const material = source.clone();
+    material.side = DoubleSide;
+    if (!(material instanceof MeshStandardMaterial)) return material;
+    const isBackrest = material.name.startsWith('saloni-dss-backrest');
+    const isSlidingArm = armrestTravel > 0 && material.name === 'saloni-panamera-sliding-arm';
+    const isSlidingSeat = material.name.startsWith('saloni-dbs-seat-') && Boolean(node.morphTargetInfluences?.length);
+    const isBendingArm = material.name.startsWith('saloni-arm-bend-') && Boolean(node.morphTargetInfluences?.length);
+    if (material.name === 'saloni-upholstery' || isBackrest || isSlidingArm || isSlidingSeat || material.name === 'saloni-dss-pillow') {
+     projectFinish(material, node.matrixWorld.clone(), .075);
+     upholstery.push(material);
+    }
+    if (material.name === 'saloni-piping') {
+     projectFinish(material, node.matrixWorld.clone(), .075);
+     piping.push(material);
+    }
+    if (isBackrest) slidingBacks.push({mesh: node, material});
+    if (isSlidingArm) slidingArms.push({mesh: node, material});
+    if (isSlidingSeat) slidingSeats.push({mesh: node, material});
+    if (isBendingArm) {
+     projectFinish(material, node.matrixWorld.clone(), .075);
+     bendingArmCover.push(material);
+     const segments = bendingArms.get(material.name) ?? [];
+     segments.push({mesh: node, material});
+     bendingArms.set(material.name, segments);
+    }
+    if (material.name === 'saloni-panamera-arm-guide') sideGuides.push(node);
+    if (material.name === 'saloni-dss-pillow' || material.name.startsWith('saloni-dss-label')) backrestAttachments.add(node);
+    if (material.name === 'saloni-upholstery-insert') {
+     projectFinish(material, node.matrixWorld.clone(), .12);
+     insertUpholstery.push(material);
+    }
+    if (material.name === 'saloni-armrest-cover') {
+     node.userData.furnitureArmrest = 'armrest-cover';
+     projectFinish(material, node.matrixWorld.clone(), .09);
+     armrestCover.push(material);
+    }
+    if (material.name === 'saloni-armrest-ceramic') {
+     node.userData.furnitureArmrest = 'armrest-ceramic';
+     projectFinish(material, node.matrixWorld.clone(), .33, .50);
+     armrestCeramic.push(material);
+    }
+    if (isTable && (material.name === 'saloni-table-finish' || material.name === 'saloni-table-finish-horizontal')) {
+     projectFinish(material, node.matrixWorld.clone(), .38, .63, material.name.endsWith('-horizontal'));
+     tabletop.push(material);
+    }
+    if (material.name === 'saloni-casting') {
+     casting.push({material, color: material.color.clone(), roughness: material.roughness, metalness: material.metalness});
+    }
+    if (material.name === 'saloni-support') {
+     // The Saloni swatches have vertical grain. Project in furniture units even
+     // when the input mesh has UVs, since the original UV scale varies by part.
+     projectFinish(material, node.matrixWorld.clone(), .085, .26);
+     base.push({material, color: material.color.clone(), roughness: material.roughness, metalness: material.metalness});
+    }
+    if (material.name.startsWith('saloni-nightstand-')) {
+     const surface = material.name.slice('saloni-nightstand-'.length) as keyof NightstandFinishes;
+     const materials = nightstandSurfaces.get(surface) ?? [];
+     projectFinish(material, node.matrixWorld.clone(), .42, .65);
+     nightstandSurfaces.set(surface, [...materials, material]);
+    }
+    return material;
+   };
+   node.material = Array.isArray(node.material) ? node.material.map(cloneMaterial) : cloneMaterial(node.material);
+  });
+  const guides = mountColor ? saloniBackrestGuides(file) : [];
+  const railGeometry = guides.length && slidingBacks.length ? new BoxGeometry(1, .012, 1) : undefined;
+  const backrestBounds = slidingBacks.map(({mesh}) => new Box3().setFromObject(mesh));
+  const backrestCenters = backrestBounds.map(bounds => (bounds.min.x + bounds.max.x) / 2);
+  const backrests = slidingBacks.map((slidingBack, index) => {
+   const bounds = backrestBounds[index];
+   const pivot = new Group();
+   bounds.getCenter(pivot.position);
+   pivot.position.y = bounds.min.y;
+   cloned.add(pivot);
+   pivot.attach(slidingBack.mesh);
+   slidingBack.mesh.userData.furnitureBackrest = true;
+   const rails = railGeometry ? guides.filter(({rear}) => backrestCenters.every((center, other) =>
+    other === index || Math.abs(rear[0] - pivot.position.x) < Math.abs(rear[0] - center),
+   )).map(({rear, front, height, width, anchorHeight}) => {
+    const material = new MeshStandardMaterial({color: mountColor, metalness: .56, roughness: .27});
+    const rail = new Mesh(railGeometry, material);
+    rail.scale.x = width;
+    rail.visible = false;
+    rail.raycast = () => {};
+    cloned.add(rail);
+    const frontPoint = new Vector3(front[0], height, front[1]);
+    const guideAxis = new Vector3(front[0] - rear[0], 0, front[1] - rear[1]).normalize();
+    const anchor = anchorHeight === undefined ? undefined
+     : new Vector3(rear[0], anchorHeight, rear[1]).sub(pivot.position);
+    if (!anchor) frontPoint.addScaledVector(guideAxis, -.018);
+    const bracketRun = anchor ? 0 : backrestMountRun(slidingBack.mesh, bounds, frontPoint, guideAxis);
+    return {rail, frontPoint, guideAxis, bracketRun, anchor};
+   }) : [];
+   const direction = backrestMotion.guideDirection;
+   const slideAxis = rails.length
+    ? rails.reduce((axis, {guideAxis}) => axis.add(guideAxis), new Vector3()).normalize()
+    : direction ? new Vector3(direction[0], 0, direction[1]).normalize() : new Vector3(0, 0, 1);
+   return {...slidingBack, pivot, rails, slideAxis, travel: backrestMotion.travel, tilt: backrestMotion.tilt,
+    tiltAxis: direction ? new Vector3(slideAxis.z, 0, -slideAxis.x) : new Vector3(1, 0, 0), sideGuides: [] as Mesh[],
+    initialX: pivot.position.x, initialDepth: pivot.position.z,
+    open: false, progress: 0, clickTimer: undefined as number | undefined};
+  });
+  for (const mesh of backrestAttachments) {
+   const {x} = new Box3().setFromObject(mesh).getCenter(new Vector3());
+   const closest = backrests.reduce<(typeof backrests)[number] | undefined>((best, rest) =>
+    !best || Math.abs(rest.pivot.position.x - x) < Math.abs(best.pivot.position.x - x) ? rest : best, undefined);
+   closest?.pivot.attach(mesh);
+  }
+  const arms = slidingArms.map(arm => {
+   const pivot = new Group();
+   new Box3().setFromObject(arm.mesh).getCenter(pivot.position);
+   cloned.add(pivot);
+   pivot.attach(arm.mesh);
+   arm.mesh.userData.furnitureMovingArmrest = true;
+   const guides = sideGuides.filter(guide =>
+    Math.sign(new Box3().setFromObject(guide).getCenter(new Vector3()).x) === Math.sign(pivot.position.x),
+   );
+   for (const guide of guides) {
+    pivot.attach(guide);
+    guide.visible = false;
+    guide.raycast = () => {};
+   }
+   return {...arm, pivot, rails: [], sideGuides: guides, slideAxis: new Vector3(-Math.sign(pivot.position.x), 0, 0),
+    travel: armrestTravel, tilt: 0, tiltAxis: new Vector3(1, 0, 0),
+    initialX: pivot.position.x, initialDepth: pivot.position.z,
+    open: false, progress: 0, clickTimer: undefined as number | undefined};
+  });
+  const seats = slidingSeats.map(seat => ({
+   ...seat, morph: seat.mesh.morphTargetInfluences!, open: false, progress: 0, clickTimer: undefined as number | undefined,
+  }));
+  const bends = [...bendingArms.values()].map(surfaces => ({
+   surfaces, bend: surfaces.map(({mesh}) => mesh.morphTargetInfluences!),
+   open: false, progress: 0, clickTimer: undefined as number | undefined,
+  }));
+  const singleMeshMotions = [...backrests, ...arms, ...seats].map(part => ({...part, surfaces: [part]}));
+  return {object: cloned, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces,
+   movingParts: [...singleMeshMotions, ...bends], railGeometry};
+ }, [scene, file, isTable, mountColor, backrestMotion, armrestTravel]);
+
+ useEffect(() => {
+  onReady(id);
+  return () => {
+   railGeometry?.dispose();
+   object.traverse(node => {
+    if (!(node instanceof Mesh)) return;
+    for (const material of [node.material].flat()) material.dispose();
+   });
+  };
+ }, [object, id, onReady, railGeometry]);
+
+ useEffect(() => {
+  let active = true;
+  const updates = [...nightstandSurfaces].flatMap(([surface, materials]) => {
+   const finish = nightstandFinishes?.[surface];
+   if (!finish) return [];
+   for (const material of materials) {
+    material.color.set(finish.color);
+    material.roughness = finish.roughness;
+    material.metalness = finish.metalness ?? 0;
+   }
+   if (!finish.textured || !finish.image) return [];
+   const texture = new TextureLoader().load(finish.image, loaded => {
+    if (!active) return;
+    for (const material of materials) {
+     material.color.set('#fff');
+     material.map = loaded;
+     material.needsUpdate = true;
+    }
+    invalidate();
+   });
+   texture.colorSpace = SRGBColorSpace;
+   texture.wrapS = texture.wrapT = MirroredRepeatWrapping;
+   return [{texture, materials}];
+  });
+  if (nightstandSurfaces.size) invalidate();
+  return () => {
+   active = false;
+   for (const {texture, materials} of updates) {
+    for (const material of materials) {
+     if (material.map !== texture) continue;
+     material.map = null;
+     material.needsUpdate = true;
+    }
+    texture.dispose();
+   }
+  };
+ }, [nightstandFinishes, nightstandSurfaces, invalidate]);
+
+ useSurfaceFinish(upholstery, fabric, undefined, leatherOnly ? .7 : .95);
+ useSurfaceFinish(bendingArmCover, insertFabric ?? fabric, undefined, (insertFabric ? insertLeather : leatherOnly) ? .7 : .95);
+ useSurfaceFinish(piping, pipingFabric ?? (leatherPiping ? undefined : fabric),
+  leatherPiping ? '#3d2c24' : undefined, leatherPiping || !pipingFabric && leatherOnly ? .7 : .95);
+ useSurfaceFinish(insertUpholstery, insertFollowsFabric ? insertFabric ?? fabric : insertFabric,
+  insertFollowsFabric ? undefined : '#6d5145', insertFollowsFabric || (insertFabric && !insertLeather) ? .95 : .7);
+ useSurfaceFinish(armrestCover, armrest?.leather ?? fabric, undefined, armrest?.leather || leatherOnly ? .7 : .95);
+ useSurfaceFinish(armrestCeramic, armrest?.ceramic, '#ccc1ad', .30);
+
+ useEffect(() => {
+  if (!tableFinish) return;
+  for (const material of tabletop) {
+   material.color.set(tableFinish.color);
+   material.roughness = tableFinish.roughness ?? .58;
+   material.metalness = 0;
+   if (material.map) material.needsUpdate = true;
+   material.map = null;
+  }
+  invalidate();
+  if (!tableFinish.image) return;
+  let active = true;
+  loadCaliaWoodTexture(tableFinish.image).then(texture => {
+   if (!active) return;
+   for (const material of tabletop) {
+    material.color.set('#ffffff');
+    material.map = texture;
+    material.needsUpdate = true;
+   }
+   invalidate();
+  }).catch(() => { /* Keep the preview color while the sample is unavailable. */ });
+  return () => { active = false; };
+ }, [tableFinish, tabletop, invalidate]);
+
+ const reducedMotion = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)'), []);
+ useEffect(() => () => {
+  for (const rest of movingParts) window.clearTimeout(rest.clickTimer);
+  if (canvas.style.cursor === 'pointer' && movingParts.some(rest => rest.surfaces.some(({material}) => material.emissiveIntensity))) canvas.style.cursor = '';
+ }, [movingParts, canvas]);
+ const railEnd = useMemo(() => new Vector3(), []);
+ const railDirection = useMemo(() => new Vector3(), []);
+ const forward = useMemo(() => new Vector3(0, 0, 1), []);
+ useFrame((_, delta) => {
+  for (const backrest of movingParts) {
+   const target = backrest.open ? 1 : 0;
+   if (target === backrest.progress) continue;
+   const step = reducedMotion.matches ? 1 : Math.min(delta, .05) / .54;
+   backrest.progress += MathUtils.clamp(target - backrest.progress, -step, step);
+   const eased = MathUtils.smoothstep(backrest.progress, 0, 1);
+   if ('bend' in backrest) {
+    // Blend between successive bent poses to follow the hinge arc during the motion.
+    for (const weights of backrest.bend) {
+     const pose = eased * weights.length;
+     for (let i = 0; i < weights.length; i++) weights[i] = Math.max(0, 1 - Math.abs(pose - i - 1));
+    }
+    invalidate();
+    continue;
+   }
+   if ('morph' in backrest) {
+    backrest.morph[0] = eased;
+    invalidate();
+    continue;
+   }
+   const travel = backrest.travel * eased;
+   backrest.pivot.position.x = backrest.initialX - travel * backrest.slideAxis.x;
+   backrest.pivot.position.z = backrest.initialDepth - travel * backrest.slideAxis.z;
+   backrest.pivot.quaternion.setFromAxisAngle(backrest.tiltAxis, -MathUtils.degToRad(backrest.tilt) * eased);
+   for (const guide of backrest.sideGuides) guide.visible = eased > .08;
+   for (const {rail, frontPoint, guideAxis, bracketRun, anchor} of backrest.rails) {
+    if (anchor) {
+     railEnd.copy(anchor).applyQuaternion(backrest.pivot.quaternion).add(backrest.pivot.position);
+    } else {
+     const run = bracketRun - travel * backrest.slideAxis.dot(guideAxis);
+     railEnd.copy(frontPoint).addScaledVector(guideAxis, run);
+     railEnd.y = backrest.pivot.position.y + .009;
+    }
+    rail.position.copy(frontPoint).lerp(railEnd, .5);
+    railDirection.subVectors(frontPoint, railEnd);
+    rail.scale.z = railDirection.length();
+    rail.quaternion.setFromUnitVectors(forward, railDirection.normalize());
+    rail.visible = eased > .08;
+   }
+   invalidate();
+  }
+ });
+
+ useSupportFinish(base, support, metal);
+ useSupportFinish(casting, castSupport, castSupport?.metal);
+
+ if (!movingParts.length) return <primitive object={object} dispose={null}/>;
+ const movingPartAt = (event: ThreeEvent<MouseEvent>) => movingParts.find(part =>
+  part.surfaces.some(({mesh}) => mesh === event.intersections[0]?.object));
+ function showMovingPart(hovered?: (typeof movingParts)[number]) {
+  if (hovered) canvas.style.cursor = 'pointer';
+  else if (canvas.style.cursor === 'pointer') canvas.style.cursor = '';
+  for (const rest of movingParts) {
+   const intensity = rest === hovered ? .27 : 0;
+   for (const {material} of rest.surfaces) {
+    if (material.emissiveIntensity === intensity) continue;
+    material.emissive.copy(selectionColor);
+    material.emissiveIntensity = intensity;
+    invalidate();
+   }
+  }
+ }
+ return <primitive object={object} dispose={null}
+  onPointerMove={(event: ThreeEvent<PointerEvent>) => {
+   showMovingPart(event.pointerType === 'mouse' && !event.buttons ? movingPartAt(event) : undefined);
+  }}
+  onPointerOut={() => showMovingPart()}
+  onClick={(event: ThreeEvent<MouseEvent>) => {
+   const backrest = movingPartAt(event);
+   if (!backrest || event.button !== 0 || event.delta > 4) return;
+   event.stopPropagation();
+   window.clearTimeout(backrest.clickTimer);
+   if (event.detail > 1) return;
+   const toggle = () => {
+    backrest.open = !backrest.open;
+    invalidate();
+   };
+   // Only modular furniture needs time to distinguish module selection from mechanism control.
+   if (selectsModuleOnDoubleClick) backrest.clickTimer = window.setTimeout(toggle, 250);
+   else toggle();
+  }}
+  onDoubleClick={(event: ThreeEvent<MouseEvent>) => {
+   window.clearTimeout(movingPartAt(event)?.clickTimer);
+  }}/>;
+}
+
+function Reframe({radius, height, controls}: {radius: number; height: number; controls: CaliaOrbitRef}) {
+ const camera = useThree(state => state.camera);
+ const invalidate = useThree(state => state.invalidate);
+ const previous = useRef(radius);
+ useLayoutEffect(() => {
+  const orbit = controls.current;
+  if (!orbit) return;
+  const offset = camera.position.clone().sub(orbit.target).multiplyScalar(radius / previous.current);
+  orbit.target.set(0, height * .45, 0);
+  camera.position.copy(orbit.target).add(offset);
+  orbit.update();
+  previous.current = radius;
+  invalidate();
+ }, [radius, height, camera, controls, invalidate]);
+ return null;
+}
+
+type SceneProps = {
+ parts: SaloniPart[];
+ dimensions: [number, number, number];
+ fabric?: SaloniSample;
+ pipingFabric?: SaloniSample;
+ insertFabric?: SaloniSample;
+ insertLeather?: boolean;
+ support?: SaloniSupportAppearance;
+ castSupport?: SaloniSupportAppearance & {metal?: boolean};
+ metal?: boolean;
+ onReady: (id: string) => void;
+ onError: (id: string) => void;
+ interaction?: CaliaModularSofaInteraction;
+ headboardInteraction?: SaloniHeadboardInteraction;
+ bedNightstandInteraction?: {
+  selected?: string;
+  onSelect: (side: BedNightstandSide) => void;
+  onDeselect: () => void;
+  onRemove: (side: BedNightstandSide) => void;
+ };
+ ready: boolean;
+ onRemove: (id: string) => void;
+ onEditModule: (id: string) => void;
+ capture: React.RefObject<CaptureCabinet | null>;
+};
+
+function TableSideBrackets({mount}: {mount?: ModularSofaTableMount}) {
+ return (['left', 'right'] as const).map(side =>
+  <group key={side} name={`saloni-table-bracket-${side}`} visible={mount?.[side] ?? false}>
+   {[-.115, .195].map(z =>
+    <mesh key={z} position={[(side === 'left' ? -1 : 1) * (.218 - .122 * z), .023, z]} raycast={() => {}}>
+     <boxGeometry args={[.063, .017, .032]}/>
+     <meshStandardMaterial color="#282725" metalness={.43} roughness={.56}/>
+    </mesh>,
+   )}
+  </group>,
+ );
+}
+
+function FurnitureSelection({dimensions, riserHeight, removeLabel, compact = false, onRemove}: {
+ dimensions: SaloniGeometry['dimensions'];
+ riserHeight?: number;
+ removeLabel: string;
+ compact?: boolean;
+ onRemove: () => void;
+}) {
+ const {t} = useFurnitureLanguage();
+ const [width, height, depth] = dimensions.map(value => value / 1000);
+ const totalHeight = height + (riserHeight ?? 0) / 1000;
+ const border = useMemo(() => new BoxGeometry(width + .008, totalHeight + .014, depth + .02), [depth, totalHeight, width]);
+ useEffect(() => () => border.dispose(), [border]);
+ return <>
+  <Edges name="saloni-furniture-selection" geometry={border} position={[0, totalHeight / 2, 0]}
+   color="#94142f" lineWidth={2} raycast={() => {}}/>
+  <Html center wrapperClass="rd-calia-modular-upholstery-overlay"
+   position={[0, height * .82, depth / 2 + .01]} zIndexRange={[15, 10]}>
+   <div className="rd-calia-modular-controls" onPointerDown={event => event.stopPropagation()}>
+    <button type="button" className={`rd-calia-modular-remove rd-saloni-headboard-remove${compact ? ' rd-saloni-nightstand-remove' : ''}`}
+     aria-label={t(removeLabel)} title={t(removeLabel)}
+     onClick={event => {event.stopPropagation(); onRemove();}}>×</button>
+   </div>
+  </Html>
+ </>;
+}
+
+function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, support, metal, castSupport, interaction, headboardInteraction, bedNightstandInteraction, ready, onReady, onError, onRemove, onEditModule, controls}: SceneProps & {controls: CaliaOrbitRef}) {
+ const {t} = useFurnitureLanguage();
+ const [moving, setMoving] = useState(false);
+ const [root, setRoot] = useState<Group | null>(null);
+ const modular = !!interaction;
+ const materials = useMemo(() => ready && modular && root ? root.children.map(group => {
+  const surfaces: MeshStandardMaterial[] = [];
+  group.traverse(node => {
+   if (!(node instanceof Mesh)) return;
+   for (const material of [node.material].flat()) {
+    if (material instanceof MeshStandardMaterial && (material.name === 'saloni-upholstery' || material.name === 'saloni-piping' ||
+     material.name === 'saloni-table-finish' || material.name.startsWith('saloni-armrest-'))) surfaces.push(material);
+   }
+  });
+  return surfaces;
+ }) : [], [root, ready, parts, modular]);
+ return <>
+  <group ref={setRoot}>
+   {parts.map(({id, geometry, offset, rotationY, fabric: moduleFabric, tableFinish, fixedWoodFinish, armrest, nightstandFinishes, bedNightstand, leatherOnly, tableMount, tableBrackets, elevation, scale}) => <group key={id} name={id} position={[offset[0], tableMount?.elevation ?? elevation ?? 0, offset[1]]} scale={scale} rotation-y={MathUtils.degToRad(rotationY)}
+    onClick={bedNightstandInteraction?.selected ? event => {
+     if (event.button !== 0 || event.delta > 4) return;
+     event.stopPropagation();
+     if (bedNightstandInteraction.selected !== id) bedNightstandInteraction.onDeselect();
+    } : undefined}
+    onDoubleClick={bedNightstand && bedNightstandInteraction ? event => {
+     if (event.button !== 0 || event.delta > 4) return;
+     event.stopPropagation();
+     bedNightstandInteraction.onSelect(bedNightstand);
+    } : undefined}>
+    <ModelError onError={() => onError(id)}>
+     <Suspense fallback={null}>
+      <Furniture file={geometry.file} id={id} tableFinish={tableFinish ?? fixedWoodFinish} armrest={armrest} nightstandFinishes={nightstandFinishes} fabric={moduleFabric ?? (leatherOnly ? undefined : fabric)} leatherOnly={leatherOnly} insertFabric={insertFabric} backrestMotion={geometry.backrestMotion} armrestTravel={geometry.armrestTravel} selectsModuleOnDoubleClick={modular}
+       pipingFabric={pipingFabric} leatherPiping={geometry.piping === 'leather'} insertLeather={insertLeather} insertFollowsFabric={geometry.bolsterUpholstery}
+       support={fixedWoodFinish || (tableFinish && !geometry.supports) ? undefined : support} metal={metal} castSupport={castSupport} onReady={onReady}/>
+     </Suspense>
+    </ModelError>
+    {tableMount && tableBrackets && <TableSideBrackets mount={tableMount}/>}
+    {!moving && headboardInteraction?.selected === id && headboardInteraction.panels.some(panel => panel.id === id) &&
+     <FurnitureSelection dimensions={geometry.dimensions} riserHeight={headboardInteraction.attachments?.get(id)?.geometry.dimensions[1]} removeLabel="Удалить панель"
+      onRemove={() => headboardInteraction.onRemove(id)}/>}
+    {!moving && bedNightstand && bedNightstandInteraction?.selected === id &&
+     <FurnitureSelection dimensions={geometry.dimensions} removeLabel="Удалить тумбу" compact
+      onRemove={() => bedNightstandInteraction.onRemove(bedNightstand)}/>}
+    {!moving && interaction?.selected === id && <Html center wrapperClass="rd-calia-modular-upholstery-overlay"
+     position={[0, geometry.dimensions[1] / 1000 + .12, 0]} zIndexRange={[15, 10]}>
+     <div className="rd-calia-modular-controls" data-calia-modular-controls onPointerDown={event => event.stopPropagation()}>
+      {!fixedWoodFinish && <button type="button" className="rd-calia-modular-upholstery" onClick={() => onEditModule(id)}>
+       {t(tableFinish ? 'Изменить отделку' : moduleFabric ? 'Изменить обивку' : 'Добавить обивку')}
+      </button>}
+      <button type="button" className="rd-calia-modular-remove" aria-label={t('Удалить модуль')} onClick={() => onRemove(id)}>×</button>
+     </div>
+    </Html>}
+   </group>)}
+  </group>
+  {ready && root && interaction && <CaliaModularSofaDrag object={root} materials={materials} interaction={interaction}
+   controls={controls} seatGlow={selectionColor} onMoving={setMoving}/>}
+  {root && headboardInteraction && <SaloniHeadboardDrag root={root} interaction={headboardInteraction}
+   controls={controls} onMoving={setMoving}/>}
+
+ </>;
+}
+
+export function SaloniScene(props: SceneProps) {
+ const [width, height, depth] = props.dimensions.map(value => value / 1000);
+ const radius = Math.max(width, height, depth);
+ const target = height * .47;
+ const controls: CaliaOrbitRef = useRef(null);
+ const setControls = useCallback((orbit: CaliaOrbitRef['current']) => { controls.current = orbit; }, [controls]);
+ const [initialCamera] = useState(() => ({fov: 36, position: [radius * 1.04, target + radius * .68, radius * 1.84] as [number, number, number]}));
+ return <Canvas camera={initialCamera} dpr={[1, 1.5]} frameloop="demand" fallback={<p>Для просмотра 3D требуется WebGL.</p>}
+  onPointerMissed={props.bedNightstandInteraction?.selected ? event => {
+   if (event.button === 0) props.bedNightstandInteraction?.onDeselect();
+  } : undefined}>
+   <hemisphereLight args={['#ffffff', '#c9b99f', 1.9]}/>
+   <directionalLight position={[3, 5, 4]} intensity={2}/>
+   <directionalLight position={[-3, 2, -2]} intensity={.65}/>
+   <Contents {...props} controls={controls}/>
+   {props.ready && <ContactShadows key={props.parts.map(part => part.id).join('|')} position={[0, -.005, 0]}
+    opacity={.28} scale={radius + 2} far={.6} blur={2.7} frames={1}/>}
+   <OrbitControls ref={setControls} makeDefault minDistance={radius * .6}
+    maxDistance={radius * 6} enablePan={false} maxPolarAngle={Math.PI * .5}/>
+   <CabinetPhoto capture={props.capture} onReady={photoMounted}/>
+   <Reframe radius={radius} height={height} controls={controls}/>
+ </Canvas>;
+}

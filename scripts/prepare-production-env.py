@@ -110,6 +110,42 @@ try:
 except (OSError, EOFError, ValueError):
     raise SystemExit("Missing or invalid private Calia Italia configurator prices") from None
 print("CALIA_CONFIGURATOR_PRIVATE_PRICES=verified")
+saloni_price_data = os.environ.get("ROOM_DESIGN_SALONI_PRICES", "").strip() or next(
+    (line.partition("=")[2].strip() for line in lines if line.startswith("ROOM_DESIGN_SALONI_PRICES=")), ""
+)
+try:
+    if saloni_price_data:
+        saloni_prices = json.loads(gzip.decompress(base64.b64decode(saloni_price_data, validate=True)))
+    else:
+        storage = Path(sys.argv[2]) / "storage"
+        saloni_prices = {
+            group: json.loads((storage / f"saloni-{group}-prices.json").read_text(encoding="utf-8"))
+            for group in ("factory", "module")
+        }
+        saloni_price_data = base64.b64encode(gzip.compress(
+            json.dumps(saloni_prices, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0
+        )).decode("ascii")
+    if not isinstance(saloni_prices, dict) or set(saloni_prices) != {"factory", "module"}:
+        raise ValueError
+    factory_prices, module_prices = saloni_prices["factory"], saloni_prices["module"]
+    if not isinstance(factory_prices, dict) or not factory_prices or not isinstance(module_prices, dict) or not module_prices:
+        raise ValueError
+    for entries in factory_prices.values():
+        if not isinstance(entries, list) or not entries or any(
+            not isinstance(entry, dict) or not isinstance(entry.get("id"), str)
+            or not isinstance(entry.get("label"), str) or type(entry.get("cents")) is not int or entry["cents"] <= 0
+            for entry in entries
+        ):
+            raise ValueError
+    for entries in module_prices.values():
+        if not isinstance(entries, dict) or not entries or any(
+            not re.fullmatch(r"[0-9]{12}", article) or type(cents) is not int or cents <= 0
+            for article, cents in entries.items()
+        ):
+            raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private Saloni prices") from None
+print("SALONI_PRIVATE_PRICES=verified")
 updates = {
     "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
     "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -127,6 +163,8 @@ updates = {
     "ROOM_DESIGN_CALIA_CONFIGURATOR_ENABLED": "1",
     "ROOM_DESIGN_CALIA_PROGRESSIVE_3D": "1",
     "ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES": calia_configurator_price_data,
+    "ROOM_DESIGN_SALONI_ENABLED": "1",
+    "ROOM_DESIGN_SALONI_PRICES": saloni_price_data,
     "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
     "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
     "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",

@@ -3,7 +3,10 @@ import type {CaliaFactoryPart} from '../lib/calia-armchairs';
 
 type Point={x:number;z:number};
 export type ModularSofaPosition=Point&{turn:number};
-export type ModularSofaPlacement={id:string;code:string;fabricId?:string;position?:ModularSofaPosition;parked?:boolean};
+export type ModularSofaArmrestFinish={ceramicId?:string;leatherId?:string};
+export type ModularSofaPlacement={
+ id:string;code:string;fabricId?:string;position?:ModularSofaPosition;parked?:boolean;armrest?:ModularSofaArmrestFinish;
+};
 export const initialModularSofaComposition:ModularSofaPlacement[]=[];
 
 // Rounded edges on the factory meshes sit inside their nominal dimensions.
@@ -11,7 +14,7 @@ const seatSeam=20;
 const ottomanSeam=18;
 type ResolvedPlacement=ModularSofaPlacement&{module:ModularSofaModule};
 type PlacedModule=ResolvedPlacement&{origin:Point;turn:number};
-type Footprint=ReturnType<typeof footprint>;
+type Footprint=PlacedModule&{left:number;top:number;width:number;depth:number;outline?:Point[];cornerTableSections?:Point[][]};
 const sideSnap={seam:160,along:275};
 const sideRelease={seam:210,along:330};
 const positionLimit=40000;
@@ -20,7 +23,7 @@ function validPosition(value:unknown):value is ModularSofaPosition{
  if(!value||typeof value!=='object'||!('x' in value)||!('z' in value)||!('turn' in value))return false;
  const {x,z,turn}=value;
  return typeof x==='number'&&Math.abs(x)<=positionLimit&&typeof z==='number'&&Math.abs(z)<=positionLimit&&
-  typeof turn==='number'&&Number.isInteger(turn)&&turn>=0&&turn<4;
+  typeof turn==='number'&&turn>=0&&turn<4;
 }
 
 export function readModularSofaComposition(sofa:ModularSofaDefinition,value:unknown):ModularSofaPlacement[]{
@@ -33,15 +36,24 @@ export function readModularSofaComposition(sofa:ModularSofaDefinition,value:unkn
    return initialModularSofaComposition;
   }
   if(sofa.id==='banjo'&&module.code==='635'&&typeof item.attachedTo==='string'&&item.parked!==true)formerFrontPoufs.add(item.id);
-  const position=!formerFrontPoufs.has(item.id)&&validPosition(item.position)?item.position:undefined;
+  const position=!formerFrontPoufs.has(item.id)&&validPosition(item.position)&&
+   (module.docking||module.cornerTableNotch||Number.isInteger(item.position.turn))?item.position:undefined;
   const fabricId=typeof item.fabricId==='string'&&item.fabricId.length<=160?item.fabricId:undefined;
-  modules.push({id:item.id,code:module.code,fabricId,position,parked:position&&item.parked===true?true:undefined});
+  const ceramicId=typeof item.armrest?.ceramicId==='string'&&item.armrest.ceramicId.length<=160?item.armrest.ceramicId:undefined;
+  const leatherId=typeof item.armrest?.leatherId==='string'&&item.armrest.leatherId.length<=160?item.armrest.leatherId:undefined;
+  const armrest=ceramicId||leatherId?{ceramicId,leatherId}:undefined;
+  modules.push({id:item.id,code:module.code,fabricId,position,parked:position&&item.parked===true?true:undefined,...(armrest?{armrest}:{})});
  }
  return [...modules.filter(item=>!formerFrontPoufs.has(item.id)),...modules.filter(item=>formerFrontPoufs.has(item.id))];
 }
 
 function rotate(x:number,z:number,turn:number):Point{
- switch(turn%4){
+ if(!Number.isInteger(turn)){
+  const angle=turn*Math.PI/2;
+  const cos=Math.cos(angle),sin=Math.sin(angle);
+  return {x:x*cos-z*sin,z:x*sin+z*cos};
+ }
+ switch((turn%4+4)%4){
   case 1:return {x:-z,z:x};
   case 2:return {x:-x,z:-z};
   case 3:return {x:z,z:-x};
@@ -54,16 +66,57 @@ function at({origin,turn}:Pick<PlacedModule,'origin'|'turn'>,x:number,z:number):
  return {x:origin.x+point.x,z:origin.z+point.z};
 }
 
-function footprint(item:PlacedModule){
+function rectangle(left:number,top:number,right:number,bottom:number):Point[]{
+ return [{x:left,z:top},{x:right,z:top},{x:right,z:bottom},{x:left,z:bottom}];
+}
+
+function footprint(item:PlacedModule):Footprint{
  const {module,origin}=item;
+ if(module.cornerTableNotch){
+  const [x,z]=module.cornerTableNotch;
+  // The tabletop has a free inner corner. Test its two arms separately.
+  const sections=[rectangle(0,0,module.width,z),rectangle(0,z,x,module.depth)]
+   .map(section=>section.map(point=>at(item,point.x,point.z)));
+  const all=sections.flat();
+  const xs=all.map(point=>point.x),zs=all.map(point=>point.z);
+  const left=Math.min(...xs),top=Math.min(...zs);
+  return {...item,left,top,width:Math.max(...xs)-left,depth:Math.max(...zs)-top,cornerTableSections:sections};
+ }
+ if(module.docking){
+  const outline=module.docking.outline.map(([x,z])=>at(item,x+module.width/2,z+module.depth/2));
+  const xs=outline.map(point=>point.x),zs=outline.map(point=>point.z);
+  const left=Math.min(...xs),top=Math.min(...zs);
+  return {...item,left,top,width:Math.max(...xs)-left,depth:Math.max(...zs)-top,outline};
+ }
  const far=at(item,module.width,module.depth);
  return {...item,left:Math.min(origin.x,far.x),top:Math.min(origin.z,far.z),
   width:Math.abs(far.x-origin.x),depth:Math.abs(far.z-origin.z)};
 }
 
+function outlinesOverlap(aOutline:Point[],bOutline:Point[],clearance:number){
+ const axes=[aOutline,bOutline].flatMap(points=>points.map((a,i)=>{
+  const b=points[(i+1)%points.length];
+  return {x:a.z-b.z,z:b.x-a.x};
+ }));
+ return axes.every(axis=>{
+  const project=(point:Point)=>point.x*axis.x+point.z*axis.z;
+  const a=aOutline.map(project),b=bOutline.map(project);
+  return Math.min(Math.max(...a),Math.max(...b))-Math.max(Math.min(...a),Math.min(...b))>clearance*Math.hypot(axis.x,axis.z);
+ });
+}
+
 function overlaps(box:Footprint,other:Footprint){
- return Math.min(box.left+box.width,other.left+other.width)-Math.max(box.left,other.left)>seatSeam&&
-  Math.min(box.top+box.depth,other.top+other.depth)-Math.max(box.top,other.top)>seatSeam;
+ const hasCornerTable=box.cornerTableSections||other.cornerTableSections;
+ const clearance=hasCornerTable?3:seatSeam;
+ const boundsOverlap=Math.min(box.left+box.width,other.left+other.width)-Math.max(box.left,other.left)>clearance&&
+  Math.min(box.top+box.depth,other.top+other.depth)-Math.max(box.top,other.top)>clearance;
+ if(!boundsOverlap)return false;
+ if(hasCornerTable){
+  const sections=(item:Footprint)=>item.cornerTableSections??
+   [item.outline??rectangle(item.left,item.top,item.left+item.width,item.top+item.depth)];
+  return sections(box).some(a=>sections(other).some(b=>outlinesOverlap(a,b,clearance)));
+ }
+ return !box.outline||!other.outline||outlinesOverlap(box.outline,other.outline,clearance);
 }
 
 function atPosition(placement:ResolvedPlacement,position:ModularSofaPosition):PlacedModule{
@@ -79,28 +132,141 @@ function sideSeam(a:ModularSofaModule,b:ModularSofaModule){
 }
 
 function canJoin(left:ModularSofaModule,right:ModularSofaModule){
- return left.terminal!=='right'&&right.terminal!=='left';
+ return !left.freestanding&&!right.freestanding&&left.terminal!=='right'&&right.terminal!=='left'&&
+  (!left.docking||!!left.docking.right)&&(!right.docking||!!right.docking.left);
 }
 
-function frontOffset(module:ModularSofaModule,anchor:ModularSofaModule){
- return (module.kind==='pouf'||anchor.kind==='pouf')&&module.kind!=='corner'&&anchor.kind!=='corner'
+function cornerTableJoints(placement:ResolvedPlacement,anchor:PlacedModule):PlacedModule[]{
+ const movingTable=Boolean(placement.module.cornerTableNotch);
+ const table=movingTable?placement.module:anchor.module;
+ const seat=movingTable?anchor.module:placement.module;
+ const notch=table.cornerTableNotch;
+ if(!notch||seat.freestanding||seat.height<=table.height||!seat.docking)return [];
+ const leftEnd=seat.terminal==='left'||(seat.kind==='corner'&&seat.docking.left?.turn===3);
+ return (leftEnd?['left','right'] as const:['right','left'] as const).flatMap(side=>{
+  const joint=seat.docking?.[side];
+  if(!joint||!Number.isInteger(joint.turn))return [];
+  const orientation=side==='right'?1:0;
+  const seatTurn=movingTable?anchor.turn:(anchor.turn-orientation+4)%4;
+  const tableTurn=movingTable?(anchor.turn+orientation)%4:anchor.turn;
+  const clearance=4;
+  const corner=rotate(side==='left'?-clearance:seat.width+clearance,-clearance,seatTurn);
+  const inner=rotate(notch[0],notch[1],tableTurn);
+  const delta={x:corner.x-inner.x,z:corner.z-inner.z};
+  return [atPosition(placement,movingTable
+   ?{x:anchor.origin.x+delta.x,z:anchor.origin.z+delta.z,turn:tableTurn}
+   :{x:anchor.origin.x-delta.x,z:anchor.origin.z-delta.z,turn:seatTurn})];
+ });
+}
+
+function frontOffset(module:ModularSofaModule,anchor:ModularSofaModule,legacy=false){
+ const alignFront=(!legacy&&(module.alignFront||anchor.alignFront))||module.kind==='pouf'||anchor.kind==='pouf';
+ return alignFront&&module.kind!=='corner'&&anchor.kind!=='corner'
   ?anchor.depth-module.depth:0;
 }
 
-function after(placement:ResolvedPlacement,anchor:PlacedModule):PlacedModule{
+type SideFit='nominal'|'fitted'|'front'|'front-with-upholstered-seam'|'current';
+
+function alignSide(placement:ResolvedPlacement,anchor:PlacedModule,side:'left'|'right',fit:SideFit='current'):PlacedModule|undefined{
+ const legacy=fit==='nominal';
+ const sourceDocking=anchor.module.docking,targetDocking=placement.module.docking;
+ if(!sourceDocking||!targetDocking)return;
+ const source=sourceDocking[side];
+ const target=targetDocking[side==='left'?'right':'left'];
+ if(!source||!target)return;
+ const sourceTurn=legacy?source.turn:source.contactTurn??source.turn;
+ const targetTurn=legacy?target.turn:target.contactTurn??target.turn;
+ const bearing=anchor.turn+sourceTurn;
+ const turn=(bearing-targetTurn+4)%4;
+ const joint=at(anchor,source.x+anchor.module.width/2,source.z+anchor.module.depth/2);
+ const offset=rotate(target.x+placement.module.width/2,target.z+placement.module.depth/2,turn);
+ const direction=side==='right'?1:-1;
+ const sourceEdge=Math.max(...sourceDocking.outline.map(([x,z])=>direction*rotate(x-source.x,z-source.z,-sourceTurn).x));
+ const targetEdge=Math.max(...targetDocking.outline.map(([x,z])=>-direction*rotate(x-target.x,z-target.z,-targetTurn).x));
+ // The rounded upholstered edges need to meet below their visible top seam.
+ const upholsterySeam=-14;
+ const allowance=legacy?3:fit==='front-with-upholstered-seam'?upholsterySeam
+  :Math.max(sourceDocking.seamAllowance??upholsterySeam,targetDocking.seamAllowance??upholsterySeam);
+ const frontShift=(fit==='current'||fit==='front'||fit==='front-with-upholstered-seam')&&(anchor.module.alignFront||placement.module.alignFront)&&source.front!==undefined&&target.front!==undefined
+  ?source.front-target.front:0;
+ const seamShift=fit==='current'&&(anchor.module.alignBack||placement.module.alignBack)&&source.back!==undefined&&target.back!==undefined
+  ?source.back-target.back:frontShift;
+ const gap=rotate(direction*(sourceEdge+targetEdge+allowance),seamShift,bearing);
+ return atPosition(placement,{x:joint.x-offset.x+gap.x,z:joint.z-offset.z+gap.z,turn});
+}
+
+function after(placement:ResolvedPlacement,anchor:PlacedModule,legacy=false):PlacedModule{
+ const joined=legacy?undefined:alignSide(placement,anchor,'right');
+ if(joined)return joined;
  const turn=(anchor.turn+Number(anchor.module.kind==='corner'))%4;
  const {module}=placement;
- const origin=at({origin:outgoing(anchor),turn},-sideSeam(module,anchor.module),frontOffset(module,anchor.module));
+ const origin=at({origin:outgoing(anchor),turn},-sideSeam(module,anchor.module),frontOffset(module,anchor.module,legacy));
  return atPosition(placement,{...origin,turn});
 }
 
-function before(placement:ResolvedPlacement,anchor:PlacedModule):PlacedModule{
+function before(placement:ResolvedPlacement,anchor:PlacedModule,legacy=false):PlacedModule{
+ const joined=legacy?undefined:alignSide(placement,anchor,'left');
+ if(joined)return joined;
  const {module}=placement;
  const corner=module.kind==='corner';
  const turn=(anchor.turn+4-Number(corner))%4;
- const joint=at(anchor,sideSeam(module,anchor.module),frontOffset(module,anchor.module));
+ const joint=at(anchor,sideSeam(module,anchor.module),frontOffset(module,anchor.module,legacy));
  const outgoingOffset=rotate(module.width,corner?module.depth:0,turn);
  return atPosition(placement,{x:joint.x-outgoingOffset.x,z:joint.z-outgoingOffset.z,turn});
+}
+
+export function refitModularSofaJoints(sofa:ModularSofaDefinition,placements:ModularSofaPlacement[],previousFit:SideFit|'rectangular'='nominal'):ModularSofaPlacement[]{
+ const fixed=placements.flatMap(item=>{
+  const module=modularSofaModule(sofa,item.code);
+  return item.position&&module?.docking&&!module.freestanding&&!item.parked?[atPosition({...item,module},item.position)]:[];
+ });
+ const positions=new Map<string,ModularSofaPosition>();
+ const visited=new Set<string>();
+ for(const root of fixed){
+  if(visited.has(root.id))continue;
+  const queue=[{previous:root,current:root}];
+  visited.add(root.id);
+  for(const {previous,current} of queue){
+   for(const side of ['left','right'] as const){
+    const neighbor=fixed.find(candidate=>{
+     if(visited.has(candidate.id))return false;
+     if(!(side==='left'?canJoin(candidate.module,previous.module):canJoin(previous.module,candidate.module)))return false;
+     const legacy=previousFit==='rectangular'
+      ?(side==='left'?before:after)(candidate,previous,true)
+      :alignSide(candidate,previous,side,previousFit);
+     return legacy&&Math.hypot(legacy.origin.x-candidate.origin.x,legacy.origin.z-candidate.origin.z)<2&&
+      Math.abs(legacy.turn-candidate.turn)<.001;
+    });
+    if(!neighbor)continue;
+    const fitted=alignSide(neighbor,current,side);
+    if(!fitted)continue;
+    positions.set(neighbor.id,positionOf(fitted));
+    visited.add(neighbor.id);
+    queue.push({previous:neighbor,current:fitted});
+   }
+  }
+ }
+ return placements.map(item=>positions.has(item.id)?{...item,position:positions.get(item.id)}:item);
+}
+
+export type ModularSofaTableMount={elevation:number;left:boolean;right:boolean};
+
+export function modularSofaTableMounts(modules:readonly PlacedModule[]){
+ const mounts=new Map<string,ModularSofaTableMount>();
+ for(const table of modules){
+  if(!table.module.sideTable||table.parked)continue;
+  const seatOn=(side:'left'|'right')=>modules.find(seat=>{
+   if(seat.module.seatHeight===undefined||!(side==='left'?canJoin(seat.module,table.module):canJoin(table.module,seat.module)))return false;
+   const joint=alignSide(seat,table,side);
+   return joint&&Math.hypot(joint.origin.x-seat.origin.x,joint.origin.z-seat.origin.z)<3&&
+    Math.abs((joint.turn-seat.turn+6)%4-2)<.002;
+  });
+  const left=seatOn('left'),right=seatOn('right');
+  if(!left&&!right)continue;
+  const seatHeight=Math.min(left?.module.seatHeight??Infinity,right?.module.seatHeight??Infinity);
+  mounts.set(table.id,{left:!!left,right:!!right,elevation:((table.module.tableTopHeight??seatHeight)-table.module.height)/1000});
+ }
+ return mounts;
 }
 
 export function modularSofaModelPart(sofa:ModularSofaDefinition,module:ModularSofaModule):CaliaFactoryPart{
@@ -117,7 +283,7 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
   const module=modularSofaModule(sofa,placement.code);
   return module&&module.assetYaw!==null?[{...placement,module}]:[];
  });
- if(!composition.length)return {width:0,depth:0,height:0,center:{x:0,z:0},modules:[],parts:[],overlap:false};
+ if(!composition.length)return {width:0,depth:0,height:0,center:{x:0,z:0},modules:[],parts:[],overlap:false,tableMounts:modularSofaTableMounts([])};
  const placed=new Map<string,Footprint>();
  for(const item of composition){
   if(item.position)placed.set(item.id,footprint(atPosition(item,item.position)));
@@ -130,14 +296,24 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
   if(existing){row.push(existing);continue;}
   const ordered=[...row].reverse();
   const anchors=fixed?[...ordered.filter(item=>!item.parked),...ordered.filter(item=>item.parked)]:ordered.slice(0,1);
-  const options=anchors.filter(anchor=>canJoin(anchor.module,placement.module)).map(anchor=>footprint(after(placement,anchor)));
-  if(hasTerminalModules){
-   options.push(...anchors.filter(anchor=>canJoin(placement.module,anchor.module)).map(anchor=>footprint(before(placement,anchor))));
-  }
+  const joints=anchors.map(anchor=>({
+   right:canJoin(anchor.module,placement.module)?after(placement,anchor):undefined,
+   left:hasTerminalModules&&canJoin(placement.module,anchor.module)?before(placement,anchor):undefined,
+   leftFirst:anchor.module.docking?.preferredSide==='left',
+  }));
+  const preferLeft=placement.module.docking?.preferLeftPlacement;
+  const sides=preferLeft?(['left','right'] as const):(['right','left'] as const);
+  const rowOptions=sofa.recentModuleFirst
+   ?joints.flatMap(({left,right,leftFirst})=>preferLeft||leftFirst?[left,right]:[right,left])
+   :sides.flatMap(side=>joints.map(joint=>joint[side]));
+  const cornerOptions=[...placed.values()].reverse().flatMap(anchor=>cornerTableJoints(placement,anchor));
+  const options=[...rowOptions,...cornerOptions].flatMap(option=>option?[footprint(option)]:[]);
   let position=options.find(box=>[...placed.values()].every(other=>!overlaps(box,other)));
-  if(!position&&hasTerminalModules&&row.length){
+  if(!position&&(placement.module.freestanding||hasTerminalModules&&row.length)){
    // A new terminal without a free joint stays alongside the composition for repositioning.
-   const free={x:Math.max(...[...placed.values()].map(other=>other.left+other.width))+240,z:row[0].top,turn:0};
+   const free=placed.size
+    ?{x:Math.max(...[...placed.values()].map(other=>other.left+other.width))+240,z:row[0]?.top??0,turn:0}
+    :{x:0,z:0,turn:0};
    position=footprint(atPosition({...placement,position:free,parked:true},free));
   }
   position??=options[0]??footprint(atPosition(placement,{x:0,z:0,turn:0}));
@@ -150,16 +326,21 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
  const back=Math.min(...footprints.map(box=>box.top));
  const width=Math.max(...footprints.map(box=>box.left+box.width))-start;
  const depth=Math.max(...footprints.map(box=>box.top+box.depth))-back;
- const height=Math.max(...footprints.map(box=>box.module.height));
  const center={x:start+width/2,z:back+depth/2};
  const modules=footprints.map(item=>({...item,left:item.left-start,top:item.top-back}));
+ const tableMounts=modularSofaTableMounts(modules);
+ const height=Math.max(...modules.map(item=>item.module.height+(tableMounts.get(item.id)?.elevation??0)*1000));
  const overlap=modules.some((box,index)=>modules.slice(0,index).some(other=>overlaps(box,other)));
- const parts=modules.map(({module,left,top,width:boxWidth,depth:boxDepth,turn}):CaliaFactoryPart=>({
-  ...modularSofaModelPart(sofa,module),
-  offset:[(left+boxWidth/2-width/2)/1000,(top+boxDepth/2-depth/2)/1000],
-  rotationY:(module.assetYaw??0)-90*turn,
- }));
- return {width,depth,height,center,modules,parts,overlap};
+ const parts=modules.map((item):CaliaFactoryPart=>{
+  const position=modularSofaModuleCenter(item);
+  return {
+   ...modularSofaModelPart(sofa,item.module),
+   offset:[(position.x-center.x)/1000,(position.z-center.z)/1000],
+   rotationY:(item.module.assetYaw??0)-90*item.turn,
+   elevation:tableMounts.get(item.id)?.elevation,
+  };
+ });
+ return {width,depth,height,center,modules,parts,overlap,tableMounts};
 }
 
 export type ModularSofaLayout=ReturnType<typeof modularSofaLayout>;
@@ -167,7 +348,7 @@ type RowAdjustment={id:string;position:ModularSofaPosition};
 export type ModularSofaDragPosition={position:ModularSofaPosition;snapped:boolean;row?:RowAdjustment[]};
 
 export function modularSofaPlacements(layout:ModularSofaLayout):ModularSofaPlacement[]{
- return layout.modules.map(({id,code,fabricId,position,parked})=>({id,code,fabricId,position,parked}));
+ return layout.modules.map(({id,code,fabricId,position,parked,armrest})=>({id,code,fabricId,position,parked,...(armrest?{armrest}:{})}));
 }
 
 function positionOf(item:PlacedModule):ModularSofaPosition{
@@ -219,10 +400,10 @@ function fitsTogether(moving:PlacedModule,others:Footprint[],row:RowAdjustment[]
 }
 
 function straightenRow(moving:PlacedModule,anchor:Footprint,others:Footprint[]):RowAdjustment[]{
- if(moving.turn!==anchor.turn||moving.module.kind==='corner'||anchor.module.kind==='corner')return [];
+ if(moving.module.docking||anchor.module.docking||moving.turn!==anchor.turn||moving.module.kind==='corner'||anchor.module.kind==='corner')return [];
  const readingTurn=(4-anchor.turn)%4;
  const alongRow=(item:PlacedModule)=>rotate(item.origin.x,item.origin.z,readingTurn);
- const candidates=[moving,...others.filter(item=>item.turn===anchor.turn&&item.module.kind!=='corner')];
+ const candidates=[moving,...others.filter(item=>!item.module.freestanding&&item.turn===anchor.turn&&item.module.kind!=='corner')];
  const seen=new Set([anchor.id]);
  const adjusted:RowAdjustment[]=[];
  for(const direction of [-1,1]){
@@ -265,11 +446,15 @@ export function modularSofaDragPosition(layout:ModularSofaLayout,id:string,point
  // Drag positions use the model's coordinates. The plan's left/top are relative to its visible bounds.
  const others=layout.modules.filter(item=>item.id!==id).map(footprint);
  const candidates=others.flatMap(anchor=>{
-  const joints=[];
-  if(canJoin(moving.module,anchor.module))joints.push({module:before(moving,anchor),anchor,side:anchor.turn});
+  const joints=cornerTableJoints(moving,anchor).map(module=>({module,anchor,side:module.turn}));
+  const bearing=(side:'left'|'right',fallback:number)=>{
+   const joint=anchor.module.docking?.[side];
+   return joint?anchor.turn+(joint.contactTurn??joint.turn):fallback;
+  };
+  if(canJoin(moving.module,anchor.module))joints.push({module:before(moving,anchor),anchor,side:bearing('left',anchor.turn)});
   if(canJoin(anchor.module,moving.module)){
    const next=after(moving,anchor);
-   joints.push({module:next,anchor,side:next.turn});
+   joints.push({module:next,anchor,side:bearing('right',next.turn)});
   }
   return joints;
  });

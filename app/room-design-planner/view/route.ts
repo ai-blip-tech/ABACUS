@@ -1,21 +1,39 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {caliaConfiguratorEnabled, isNorrConfiguratorHost} from '@/lib/calia-configurator';
+import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
 import type {ProposalFactoryProfile} from '@/lib/proposal-brand';
 
 export const dynamic = 'force-dynamic';
+
+const saloniProposalCopy = {
+  en: {
+    origin: ['Türkiye · Since 2000'],
+    intro: 'Saloni began making upholstered furniture in İnegöl. Today the factory produces modular sofas, armchairs and furniture for dining rooms and bedrooms. Its collections start with practical choices about how pieces fit together, how upholstery combines and how each piece is used at home.',
+  },
+  it: {
+    origin: ['Turchia · Dal 2000'],
+    intro: 'Saloni ha iniziato a produrre mobili imbottiti a İnegöl. Oggi la fabbrica realizza divani modulari, poltrone e mobili per sale da pranzo e camere da letto. Le sue collezioni partono da scelte pratiche su come accostare i moduli, abbinare i rivestimenti e usare i mobili in casa.',
+  },
+};
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
   if (query.get('account') === '1') return roomAccountModule();
   const cabinet = query.get('cabinet');
   const calia = query.get('calia') === '1';
+  const saloni = query.get('saloni') === '1' && !cabinet;
+  const host = request.headers.get('host');
+  const saloniAvailable = saloniConfiguratorEnabled();
+  if (saloni && !saloniAvailable) return new Response(null, {status:404});
   const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
   const filename = proposal ? 'cabinet-proposal.html'
-    : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
-  const host = request.headers.get('host');
-  const roomDesignProposal = proposal && !isNorrConfiguratorHost(host);
+    : saloni ? 'saloni-configurator.html' : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
+  const norr = isNorrConfiguratorHost(host);
+  const roomDesignProposal = proposal && !norr;
+  const saloniProposal = proposal && query.get('factory') === 'saloni';
+  if (saloniProposal && !saloniAvailable) return new Response(null, {status:404});
   if (calia && !caliaConfiguratorEnabled(host)) {
     return new Response(null, {status:404});
   }
@@ -36,17 +54,28 @@ export async function GET(request: Request) {
       }
     }
     if (roomDesignProposal) content = file.toString('utf8').replace('<html ', '<html data-proposal-template="room-design" ');
-    if (roomDesignProposal && caliaConfiguratorEnabled(host)) {
-      const {caliaItaliaLogoSrc,caliaItaliaProfile} = await import('@/lib/calia-italia-profile');
+    if (roomDesignProposal && (saloniProposal || caliaConfiguratorEnabled(host))) {
+      const {logo, info} = saloniProposal
+        ? await import('@/lib/saloni-brand').then(({saloniLogo, saloniProfile})=>({logo:saloniLogo, info:saloniProfile}))
+        : await import('@/lib/calia-italia-profile').then(({caliaItaliaLogoSrc, caliaItaliaProfile})=>({logo:caliaItaliaLogoSrc, info:caliaItaliaProfile}));
+      const language = query.get('lang');
+      const localized = saloniProposal && (language === 'en' || language === 'it') ? saloniProposalCopy[language] : undefined;
       const factory:ProposalFactoryProfile = {
-        name:caliaItaliaProfile.displayName??'Calia Italia',
-        logo:caliaItaliaLogoSrc,
-        origin:caliaItaliaProfile.origin,
-        intro:caliaItaliaProfile.intro,
-        hero:caliaItaliaProfile.hero,
+        name:info.displayName??(saloniProposal?'Saloni':'Calia Italia'),
+        logo,
+        origin:localized?.origin??info.origin,
+        intro:localized?.intro??info.intro,
+        hero:info.hero,
       };
       const profile=JSON.stringify(factory).replaceAll('<','\\u003c');
       content = String(content).replace('</body>',()=>`<script type="application/json" id="proposal-factory-profile">${profile}</script></body>`);
+    }
+    if (saloni && norr) {
+      content = file.toString('utf8').replace('<title>Конфигуратор мебели Saloni', '<title>Конфигуратор мебели MEGA');
+    }
+    if (saloniAvailable && !proposal) {
+      content = (typeof content === 'string' ? content : file.toString('utf8'))
+        .replace('<html ', `<html data-saloni-configurator="1" data-saloni-brand="${norr ? 'mega' : 'saloni'}" `);
     }
     return new Response(content, {headers: {
       'Content-Type':'text/html; charset=utf-8',

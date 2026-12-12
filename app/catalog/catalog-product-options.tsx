@@ -12,6 +12,9 @@ type Props = {
   lighting?: boolean;
   namedConfigurations?: boolean;
   dimensionLabel?: string;
+  finishLabel?: string;
+  hideFinish?: boolean;
+  fabric?: { selected?: string; options: string[] };
   configurationOnly?: boolean;
   finishGroups?: LaudarteFinishGroup[];
   finishes?: string;
@@ -63,17 +66,20 @@ function FinishSwatch({ image, label }: { image: string; label: string }) {
   );
 }
 
-export default function CatalogProductOptions({ variants, from, upholstered, lighting, namedConfigurations, dimensionLabel, configurationOnly, finishGroups, finishes = "" }: Props) {
+export default function CatalogProductOptions({ variants, from, upholstered, lighting, namedConfigurations, dimensionLabel, finishLabel, hideFinish, fabric, configurationOnly, finishGroups, finishes = "" }: Props) {
   const router = useRouter();
   const { current, allFinishes, sizes, lights, configurations } = variants;
-  const navigate = (target: string, selected: string) => {
+  const navigate = (target: string, selected: string, selectedFabric?: string) => {
     const [pathname, query] = target.split("?");
     const params = new URLSearchParams(query);
     if (selected) params.set("finishes", selected);
+    if (selectedFabric) params.set("fabric", selectedFabric);
     params.set("from", from);
     router.replace(`${pathname}?${params}`, { scroll: false });
   };
-  const onSelect = (target: string) => navigate(target, finishes);
+  const onSelect = (target: string) => navigate(
+    target, finishes, sizes.some(option => option.href === target && !("disabled" in option && option.disabled)) ? fabric?.selected : undefined,
+  );
   const selected = new URLSearchParams(finishes);
 
   if (configurationOnly && configurations?.length) {
@@ -87,12 +93,15 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
 
   return (
     <section className="public-product-options" aria-label="Комплектация">
-      {(!lighting || allFinishes.some(option => option.finish)) && <OptionRow label={namedConfigurations ? "Исполнение" : upholstered ? "Обивка" : "Отделка"} value={current.href} onSelect={onSelect}
+      {!hideFinish && (!lighting || allFinishes.some(option => option.finish)) && <OptionRow label={finishLabel ?? (namedConfigurations ? "Исполнение" : upholstered ? "Обивка" : "Отделка")} value={current.href} onSelect={onSelect}
         choices={allFinishes.map(option => ({
           href: option.href,
           label: [option.collection, option.finish].filter(Boolean).join(" · ") || "Уточняется",
           disabled: "disabled" in option && option.disabled === true,
         }))}/>}
+      {!!fabric?.options.length && <OptionRow label="Ткань" value={fabric.selected ?? ""}
+        onSelect={value => navigate(current.href, finishes, value)}
+        choices={[{ href: "", label: "Выбрать ткань" }, ...fabric.options.map(option => ({ href: option, label: option }))]}/>}
       {(!lighting || sizes.some(option => option.dimensions)) && <OptionRow label={dimensionLabel ?? (lighting ? "Размер" : "Размеры (Ш × Г × В)")} value={current.href} onSelect={onSelect} wrapValue={lighting}
         choices={sizes.map(option => ({ href: option.href, label: option.dimensions || (lighting ? "Уточняется" : "Уточняются"),
           disabled: "disabled" in option && option.disabled === true }))}/>}

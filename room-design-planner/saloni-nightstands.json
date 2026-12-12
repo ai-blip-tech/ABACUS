@@ -1,0 +1,1963 @@
+[
+  {
+    "id": "aqua-nightstand",
+    "name": "Aqua",
+    "photo": "/brands/saloni/products/aqua-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "finish",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "oak",
+            "label": "Светлый дуб",
+            "finish": {
+              "id": "27210",
+              "label": "Светлый дуб",
+              "image": "/saloni-configurator/swatches/nightstands/27210.webp",
+              "color": "#b09065",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "picasso",
+            "label": "Picasso",
+            "finish": {
+              "id": "23963",
+              "label": "Picasso",
+              "image": "/saloni-configurator/swatches/nightstands/23963.webp",
+              "color": "#79695a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "body"
+      }
+    ],
+    "variants": [
+      {"id": "oak", "choices": ["oak"], "label": "Светлый дуб", "file": "/saloni-configurator/models/nightstands/aqua-65.glb?v=2", "dimensions": [650, 430, 450], "module": false, "supports": false, "article": "100000036835"},
+      {"id": "picasso", "choices": ["picasso"], "label": "Picasso", "file": "/saloni-configurator/models/nightstands/aqua-65.glb?v=2", "dimensions": [650, 430, 450], "module": false, "supports": false, "article": "100000041404"}
+    ]
+  },
+  {
+    "id": "arel-nightstand",
+    "name": "Arel",
+    "photo": "/brands/saloni/products/arel-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "version",
+        "label": "Исполнение",
+        "options": [
+          {
+            "value": "drawers",
+            "label": "С двумя ящиками"
+          },
+          {
+            "value": "c",
+            "label": "Arel C"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "walnut",
+            "label": "Walnut 6",
+            "finish": {
+              "id": "23662",
+              "label": "Walnut 6",
+              "image": "/saloni-configurator/swatches/nightstands/23662.webp",
+              "color": "#38302a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "39754",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/39754.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "breche",
+            "label": "Breche Capraia",
+            "finish": {
+              "id": "23833",
+              "label": "Breche Capraia",
+              "image": "/saloni-configurator/swatches/nightstands/23833.webp",
+              "color": "#dddcda",
+              "roughness": 0.37,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "top"
+      }
+    ],
+    "variants": [
+      {"id": "drawers-walnut-breche", "choices": ["drawers", "walnut", "breche"], "label": "С двумя ящиками · Walnut 6 · Breche Capraia", "file": "/saloni-configurator/models/nightstands/arel-standard.glb?v=2", "dimensions": [615, 391, 450], "module": false, "supports": false, "article": "100000024400"},
+      {"id": "drawers-sandstone-breche", "choices": ["drawers", "sandstone", "breche"], "label": "С двумя ящиками · Sandstone · Breche Capraia", "file": "/saloni-configurator/models/nightstands/arel-standard.glb?v=2", "dimensions": [615, 391, 450], "module": false, "supports": false, "article": "100000024400"},
+      {"id": "c-walnut-breche", "choices": ["c", "walnut", "breche"], "label": "Arel C · Walnut 6 · Breche Capraia", "file": "/saloni-configurator/models/nightstands/arel-c.glb?v=2", "dimensions": [542, 498, 321], "module": false, "supports": false, "article": "100000024399"}
+    ]
+  },
+  {
+    "id": "astoria-nightstand",
+    "name": "Astoria",
+    "photo": "/brands/saloni/products/astoria-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "65",
+            "label": "65 см"
+          },
+          {
+            "value": "90",
+            "label": "90 см"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "greige",
+            "label": "Greige",
+            "finish": {
+              "id": "32576",
+              "label": "Greige",
+              "image": "/saloni-configurator/swatches/nightstands/32576.webp",
+              "color": "#726a5f",
+              "roughness": 0.61
+            }
+          },
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "39754",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/39754.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "front",
+        "label": "Отделка фасада",
+        "options": [
+          {
+            "value": "aral",
+            "label": "Aral",
+            "finish": {
+              "id": "23662",
+              "label": "Aral",
+              "image": "/saloni-configurator/swatches/nightstands/23662.webp",
+              "color": "#38302a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "oak",
+            "label": "Oak",
+            "finish": {
+              "id": "27210",
+              "label": "Oak",
+              "image": "/saloni-configurator/swatches/nightstands/27210.webp",
+              "color": "#b09065",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "front"
+      }
+    ],
+    "variants": [
+      {"id": "65-greige-aral", "choices": ["65", "greige", "aral"], "label": "65 см · Greige · Aral", "file": "/saloni-configurator/models/nightstands/astoria-650.glb?v=2", "dimensions": [650, 290, 450], "module": false, "supports": false, "article": "100000058852"},
+      {"id": "65-greige-oak", "choices": ["65", "greige", "oak"], "label": "65 см · Greige · Oak", "file": "/saloni-configurator/models/nightstands/astoria-650.glb?v=2", "dimensions": [650, 290, 450], "module": false, "supports": false, "article": "100000058856"},
+      {"id": "65-sandstone-aral", "choices": ["65", "sandstone", "aral"], "label": "65 см · Sandstone · Aral", "file": "/saloni-configurator/models/nightstands/astoria-650.glb?v=2", "dimensions": [650, 290, 450], "module": false, "supports": false, "article": "100000058857"},
+      {"id": "65-sandstone-oak", "choices": ["65", "sandstone", "oak"], "label": "65 см · Sandstone · Oak", "file": "/saloni-configurator/models/nightstands/astoria-650.glb?v=2", "dimensions": [650, 290, 450], "module": false, "supports": false, "article": "100000058858"},
+      {"id": "90-greige-aral", "choices": ["90", "greige", "aral"], "label": "90 см · Greige · Aral", "file": "/saloni-configurator/models/nightstands/astoria-900.glb?v=2", "dimensions": [900, 290, 450], "module": false, "supports": false, "article": "100000058859"},
+      {"id": "90-greige-oak", "choices": ["90", "greige", "oak"], "label": "90 см · Greige · Oak", "file": "/saloni-configurator/models/nightstands/astoria-900.glb?v=2", "dimensions": [900, 290, 450], "module": false, "supports": false, "article": "100000058860"},
+      {"id": "90-sandstone-aral", "choices": ["90", "sandstone", "aral"], "label": "90 см · Sandstone · Aral", "file": "/saloni-configurator/models/nightstands/astoria-900.glb?v=2", "dimensions": [900, 290, 450], "module": false, "supports": false, "article": "100000058861"},
+      {"id": "90-sandstone-oak", "choices": ["90", "sandstone", "oak"], "label": "90 см · Sandstone · Oak", "file": "/saloni-configurator/models/nightstands/astoria-900.glb?v=2", "dimensions": [900, 290, 450], "module": false, "supports": false, "article": "100000058862"}
+    ]
+  },
+  {
+    "id": "atlanta-nightstand",
+    "name": "Atlanta",
+    "photo": "/brands/saloni/products/atlanta-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "65",
+            "label": "65 см"
+          },
+          {
+            "value": "90",
+            "label": "90 см"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "23679",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/23679.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "front",
+        "label": "Отделка фасада",
+        "options": [
+          {
+            "value": "aral",
+            "label": "Aral",
+            "finish": {
+              "id": "23653",
+              "label": "Aral",
+              "image": "/saloni-configurator/swatches/nightstands/23653.webp",
+              "color": "#382f24",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "nevada",
+            "label": "Nevada",
+            "finish": {
+              "id": "23657",
+              "label": "Nevada",
+              "image": "/saloni-configurator/swatches/nightstands/23657.webp",
+              "color": "#7a593d",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "front"
+      }
+    ],
+    "variants": [
+      {"id": "65-sandstone-aral", "choices": ["65", "sandstone", "aral"], "label": "65 см · Sandstone · Aral", "file": "/saloni-configurator/models/nightstands/atlanta-650.glb?v=2", "dimensions": [650, 300, 450], "module": false, "supports": false, "article": "100000006406"},
+      {"id": "65-sandstone-nevada", "choices": ["65", "sandstone", "nevada"], "label": "65 см · Sandstone · Nevada", "file": "/saloni-configurator/models/nightstands/atlanta-650.glb?v=2", "dimensions": [650, 300, 450], "module": false, "supports": false, "article": "100000006406"},
+      {"id": "90-sandstone-aral", "choices": ["90", "sandstone", "aral"], "label": "90 см · Sandstone · Aral", "file": "/saloni-configurator/models/nightstands/atlanta-900.glb?v=2", "dimensions": [900, 300, 450], "module": false, "supports": false, "article": "100000006407"},
+      {"id": "90-sandstone-nevada", "choices": ["90", "sandstone", "nevada"], "label": "90 см · Sandstone · Nevada", "file": "/saloni-configurator/models/nightstands/atlanta-900.glb?v=2", "dimensions": [900, 300, 450], "module": false, "supports": false, "article": "100000006407"}
+    ]
+  },
+  {
+    "id": "bean-nightstand",
+    "name": "Bean",
+    "photo": "/brands/saloni/products/bean-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "olvt",
+            "label": "OLVT",
+            "finish": {
+              "id": "23807",
+              "label": "OLVT",
+              "image": "/saloni-configurator/swatches/nightstands/23807.webp",
+              "color": "#666864",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "olvc",
+            "label": "OLVC",
+            "finish": {
+              "id": "olvc",
+              "label": "OLVC",
+              "color": "#766b4a",
+              "image": "",
+              "roughness": 0.55
+            }
+          },
+          {
+            "value": "bgec",
+            "label": "BGEC",
+            "finish": {
+              "id": "23750",
+              "label": "BGEC",
+              "image": "/saloni-configurator/swatches/nightstands/23750.webp",
+              "color": "#9b9583",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "blkc",
+            "label": "BLKC",
+            "finish": {
+              "id": "23751",
+              "label": "BLKC",
+              "image": "/saloni-configurator/swatches/nightstands/23751.webp",
+              "color": "#0a0c0e",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "brdc",
+            "label": "BRDC",
+            "finish": {
+              "id": "23753",
+              "label": "BRDC",
+              "image": "/saloni-configurator/swatches/nightstands/23753.webp",
+              "color": "#280c11",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "brwc",
+            "label": "BRWC",
+            "finish": {
+              "id": "23754",
+              "label": "BRWC",
+              "image": "/saloni-configurator/swatches/nightstands/23754.webp",
+              "color": "#3e2718",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "cbrc",
+            "label": "CBRC",
+            "finish": {
+              "id": "27160",
+              "label": "CBRC",
+              "image": "/saloni-configurator/swatches/nightstands/27160.webp",
+              "color": "#9d6a52",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "dbrc",
+            "label": "DBRC",
+            "finish": {
+              "id": "23757",
+              "label": "DBRC",
+              "image": "/saloni-configurator/swatches/nightstands/23757.webp",
+              "color": "#3d2b1c",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "grpc",
+            "label": "GRPC",
+            "finish": {
+              "id": "23760",
+              "label": "GRPC",
+              "image": "/saloni-configurator/swatches/nightstands/23760.webp",
+              "color": "#4f5150",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "vmsc",
+            "label": "VMSC",
+            "finish": {
+              "id": "23765",
+              "label": "VMSC",
+              "image": "/saloni-configurator/swatches/nightstands/23765.webp",
+              "color": "#12201e",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "whtc",
+            "label": "WHTC",
+            "finish": {
+              "id": "23766",
+              "label": "WHTC",
+              "image": "/saloni-configurator/swatches/nightstands/23766.webp",
+              "color": "#b5c4c4",
+              "roughness": 0.37
+            }
+          }
+        ],
+        "surface": "top"
+      }
+    ],
+    "variants": [
+      {"id": "olvt-olvc", "choices": ["olvt", "olvc"], "label": "OLVT · OLVC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-bgec", "choices": ["olvt", "bgec"], "label": "OLVT · BGEC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-blkc", "choices": ["olvt", "blkc"], "label": "OLVT · BLKC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-brdc", "choices": ["olvt", "brdc"], "label": "OLVT · BRDC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-brwc", "choices": ["olvt", "brwc"], "label": "OLVT · BRWC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-cbrc", "choices": ["olvt", "cbrc"], "label": "OLVT · CBRC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-dbrc", "choices": ["olvt", "dbrc"], "label": "OLVT · DBRC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-grpc", "choices": ["olvt", "grpc"], "label": "OLVT · GRPC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-vmsc", "choices": ["olvt", "vmsc"], "label": "OLVT · VMSC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"},
+      {"id": "olvt-whtc", "choices": ["olvt", "whtc"], "label": "OLVT · WHTC", "file": "/saloni-configurator/models/nightstands/bean-standard.glb?v=2", "dimensions": [600, 507, 400], "module": false, "supports": false, "article": "100000033932"}
+    ]
+  },
+  {
+    "id": "boston-nightstand",
+    "name": "Boston",
+    "photo": "/brands/saloni/products/boston-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "front",
+        "label": "Отделка фасада",
+        "options": [
+          {
+            "value": "aral",
+            "label": "Aral",
+            "finish": {
+              "id": "23653",
+              "label": "Aral",
+              "image": "/saloni-configurator/swatches/nightstands/23653.webp",
+              "color": "#382f24",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "front"
+      }
+    ],
+    "variants": [
+      {"id": "aral", "choices": ["aral"], "label": "Aral", "file": "/saloni-configurator/models/nightstands/boston-standard.glb?v=2", "dimensions": [650, 420, 450], "module": false, "supports": false, "article": "100000006421"}
+    ]
+  },
+  {
+    "id": "lazio-nightstand",
+    "name": "Lazio",
+    "photo": "/brands/saloni/products/lazio-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "69",
+            "label": "69 см"
+          },
+          {
+            "value": "50",
+            "label": "50 см"
+          }
+        ]
+      },
+      {
+        "id": "body-type",
+        "label": "Исполнение",
+        "options": [
+          {
+            "value": "single",
+            "label": "1 ящик, на ножках"
+          },
+          {
+            "value": "double",
+            "label": "2 ящика, без ножек"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "aral",
+            "label": "Aral",
+            "finish": {
+              "id": "23653",
+              "label": "Aral",
+              "image": "/saloni-configurator/swatches/nightstands/23653.webp",
+              "color": "#382f24",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "white-laminated",
+            "label": "White Laminated",
+            "finish": {
+              "id": "23681",
+              "label": "White Laminated",
+              "image": "/saloni-configurator/swatches/nightstands/23681.webp",
+              "color": "#e9e9e9",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "nevada",
+            "label": "Nevada",
+            "finish": {
+              "id": "23657",
+              "label": "Nevada",
+              "image": "/saloni-configurator/swatches/nightstands/23657.webp",
+              "color": "#7a593d",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "sepet",
+            "label": "Sepet",
+            "finish": {
+              "id": "23660",
+              "label": "Sepet",
+              "image": "/saloni-configurator/swatches/nightstands/23660.webp",
+              "color": "#a78a6d",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "23955",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/23955.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "black-laminated",
+            "label": "Black Laminated",
+            "finish": {
+              "id": "27255",
+              "label": "Black Laminated",
+              "image": "/saloni-configurator/swatches/nightstands/27255.webp",
+              "color": "#222222",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "black",
+            "label": "Чёрное стекло",
+            "finish": {
+              "id": "27321",
+              "label": "Чёрное стекло",
+              "image": "/saloni-configurator/swatches/nightstands/27321.webp",
+              "color": "#111316",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "latte",
+            "label": "Стекло Latte",
+            "finish": {
+              "id": "27225",
+              "label": "Стекло Latte",
+              "image": "/saloni-configurator/swatches/nightstands/27225.webp",
+              "color": "#93886e",
+              "roughness": 0.37
+            }
+          }
+        ],
+        "surface": "top"
+      },
+      {
+        "id": "feet",
+        "label": "Цвет ножек",
+        "options": [
+          {
+            "value": "anthracite",
+            "label": "Anthracite",
+            "finish": {
+              "id": "27296",
+              "label": "Anthracite",
+              "image": "/saloni-configurator/swatches/nightstands/27296.webp",
+              "color": "#39393b",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "black",
+            "label": "Black",
+            "finish": {
+              "id": "27321",
+              "label": "Black",
+              "image": "/saloni-configurator/swatches/nightstands/27321.webp",
+              "color": "#111316",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "moka",
+            "label": "Moka",
+            "finish": {
+              "id": "27234",
+              "label": "Moka",
+              "image": "/saloni-configurator/swatches/nightstands/27234.webp",
+              "color": "#524a42",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "-",
+            "label": "—"
+          }
+        ],
+        "surface": "feet"
+      }
+    ],
+    "variants": [
+      {"id": "69-single-aral-black-anthracite", "choices": ["69", "single", "aral", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · Aral · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-aral-black-black", "choices": ["69", "single", "aral", "black", "black"], "label": "69 см · 1 ящик, на ножках · Aral · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-aral-black-moka", "choices": ["69", "single", "aral", "black", "moka"], "label": "69 см · 1 ящик, на ножках · Aral · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-aral-latte-anthracite", "choices": ["69", "single", "aral", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · Aral · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-aral-latte-black", "choices": ["69", "single", "aral", "latte", "black"], "label": "69 см · 1 ящик, на ножках · Aral · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-aral-latte-moka", "choices": ["69", "single", "aral", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · Aral · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000006435"},
+      {"id": "69-single-white-laminated-black-anthracite", "choices": ["69", "single", "white-laminated", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-white-laminated-black-black", "choices": ["69", "single", "white-laminated", "black", "black"], "label": "69 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-white-laminated-black-moka", "choices": ["69", "single", "white-laminated", "black", "moka"], "label": "69 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-white-laminated-latte-anthracite", "choices": ["69", "single", "white-laminated", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-white-laminated-latte-black", "choices": ["69", "single", "white-laminated", "latte", "black"], "label": "69 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-white-laminated-latte-moka", "choices": ["69", "single", "white-laminated", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false, "article": "100000036533"},
+      {"id": "69-single-nevada-black-anthracite", "choices": ["69", "single", "nevada", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-nevada-black-black", "choices": ["69", "single", "nevada", "black", "black"], "label": "69 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-nevada-black-moka", "choices": ["69", "single", "nevada", "black", "moka"], "label": "69 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-nevada-latte-anthracite", "choices": ["69", "single", "nevada", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · Nevada · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-nevada-latte-black", "choices": ["69", "single", "nevada", "latte", "black"], "label": "69 см · 1 ящик, на ножках · Nevada · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-nevada-latte-moka", "choices": ["69", "single", "nevada", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · Nevada · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-black-anthracite", "choices": ["69", "single", "sepet", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-black-black", "choices": ["69", "single", "sepet", "black", "black"], "label": "69 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-black-moka", "choices": ["69", "single", "sepet", "black", "moka"], "label": "69 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-latte-anthracite", "choices": ["69", "single", "sepet", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · Sepet · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-latte-black", "choices": ["69", "single", "sepet", "latte", "black"], "label": "69 см · 1 ящик, на ножках · Sepet · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sepet-latte-moka", "choices": ["69", "single", "sepet", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · Sepet · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-black-anthracite", "choices": ["69", "single", "sandstone", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-black-black", "choices": ["69", "single", "sandstone", "black", "black"], "label": "69 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-black-moka", "choices": ["69", "single", "sandstone", "black", "moka"], "label": "69 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-latte-anthracite", "choices": ["69", "single", "sandstone", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-latte-black", "choices": ["69", "single", "sandstone", "latte", "black"], "label": "69 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-sandstone-latte-moka", "choices": ["69", "single", "sandstone", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-black-anthracite", "choices": ["69", "single", "black-laminated", "black", "anthracite"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-black-black", "choices": ["69", "single", "black-laminated", "black", "black"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-black-moka", "choices": ["69", "single", "black-laminated", "black", "moka"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-latte-anthracite", "choices": ["69", "single", "black-laminated", "latte", "anthracite"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-latte-black", "choices": ["69", "single", "black-laminated", "latte", "black"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-single-black-laminated-latte-moka", "choices": ["69", "single", "black-laminated", "latte", "moka"], "label": "69 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-690-single.glb?v=2", "dimensions": [690, 380, 469], "module": false, "supports": false},
+      {"id": "69-double-aral-black", "choices": ["69", "double", "aral", "black", "-"], "label": "69 см · 2 ящика, без ножек · Aral · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false, "article": "100000042557"},
+      {"id": "69-double-aral-latte", "choices": ["69", "double", "aral", "latte", "-"], "label": "69 см · 2 ящика, без ножек · Aral · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false, "article": "100000042557"},
+      {"id": "69-double-white-laminated-black", "choices": ["69", "double", "white-laminated", "black", "-"], "label": "69 см · 2 ящика, без ножек · White Laminated · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false, "article": "100000042559"},
+      {"id": "69-double-white-laminated-latte", "choices": ["69", "double", "white-laminated", "latte", "-"], "label": "69 см · 2 ящика, без ножек · White Laminated · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false, "article": "100000042559"},
+      {"id": "69-double-nevada-black", "choices": ["69", "double", "nevada", "black", "-"], "label": "69 см · 2 ящика, без ножек · Nevada · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-nevada-latte", "choices": ["69", "double", "nevada", "latte", "-"], "label": "69 см · 2 ящика, без ножек · Nevada · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-sepet-black", "choices": ["69", "double", "sepet", "black", "-"], "label": "69 см · 2 ящика, без ножек · Sepet · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-sepet-latte", "choices": ["69", "double", "sepet", "latte", "-"], "label": "69 см · 2 ящика, без ножек · Sepet · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-sandstone-black", "choices": ["69", "double", "sandstone", "black", "-"], "label": "69 см · 2 ящика, без ножек · Sandstone · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-sandstone-latte", "choices": ["69", "double", "sandstone", "latte", "-"], "label": "69 см · 2 ящика, без ножек · Sandstone · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-black-laminated-black", "choices": ["69", "double", "black-laminated", "black", "-"], "label": "69 см · 2 ящика, без ножек · Black Laminated · Чёрное стекло", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "69-double-black-laminated-latte", "choices": ["69", "double", "black-laminated", "latte", "-"], "label": "69 см · 2 ящика, без ножек · Black Laminated · Стекло Latte", "file": "/saloni-configurator/models/nightstands/lazio-690-double.glb?v=2", "dimensions": [690, 464, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-black-anthracite", "choices": ["50", "single", "aral", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · Aral · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-black-black", "choices": ["50", "single", "aral", "black", "black"], "label": "50 см · 1 ящик, на ножках · Aral · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-black-moka", "choices": ["50", "single", "aral", "black", "moka"], "label": "50 см · 1 ящик, на ножках · Aral · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-latte-anthracite", "choices": ["50", "single", "aral", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · Aral · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-latte-black", "choices": ["50", "single", "aral", "latte", "black"], "label": "50 см · 1 ящик, на ножках · Aral · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-aral-latte-moka", "choices": ["50", "single", "aral", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · Aral · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-black-anthracite", "choices": ["50", "single", "white-laminated", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-black-black", "choices": ["50", "single", "white-laminated", "black", "black"], "label": "50 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-black-moka", "choices": ["50", "single", "white-laminated", "black", "moka"], "label": "50 см · 1 ящик, на ножках · White Laminated · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-latte-anthracite", "choices": ["50", "single", "white-laminated", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-latte-black", "choices": ["50", "single", "white-laminated", "latte", "black"], "label": "50 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-white-laminated-latte-moka", "choices": ["50", "single", "white-laminated", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · White Laminated · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-black-anthracite", "choices": ["50", "single", "nevada", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-black-black", "choices": ["50", "single", "nevada", "black", "black"], "label": "50 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-black-moka", "choices": ["50", "single", "nevada", "black", "moka"], "label": "50 см · 1 ящик, на ножках · Nevada · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-latte-anthracite", "choices": ["50", "single", "nevada", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · Nevada · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-latte-black", "choices": ["50", "single", "nevada", "latte", "black"], "label": "50 см · 1 ящик, на ножках · Nevada · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-nevada-latte-moka", "choices": ["50", "single", "nevada", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · Nevada · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-black-anthracite", "choices": ["50", "single", "sepet", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-black-black", "choices": ["50", "single", "sepet", "black", "black"], "label": "50 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-black-moka", "choices": ["50", "single", "sepet", "black", "moka"], "label": "50 см · 1 ящик, на ножках · Sepet · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-latte-anthracite", "choices": ["50", "single", "sepet", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · Sepet · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-latte-black", "choices": ["50", "single", "sepet", "latte", "black"], "label": "50 см · 1 ящик, на ножках · Sepet · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sepet-latte-moka", "choices": ["50", "single", "sepet", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · Sepet · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-black-anthracite", "choices": ["50", "single", "sandstone", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-black-black", "choices": ["50", "single", "sandstone", "black", "black"], "label": "50 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-black-moka", "choices": ["50", "single", "sandstone", "black", "moka"], "label": "50 см · 1 ящик, на ножках · Sandstone · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-latte-anthracite", "choices": ["50", "single", "sandstone", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-latte-black", "choices": ["50", "single", "sandstone", "latte", "black"], "label": "50 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-sandstone-latte-moka", "choices": ["50", "single", "sandstone", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · Sandstone · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-black-anthracite", "choices": ["50", "single", "black-laminated", "black", "anthracite"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-black-black", "choices": ["50", "single", "black-laminated", "black", "black"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-black-moka", "choices": ["50", "single", "black-laminated", "black", "moka"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Чёрное стекло · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-latte-anthracite", "choices": ["50", "single", "black-laminated", "latte", "anthracite"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Anthracite", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-latte-black", "choices": ["50", "single", "black-laminated", "latte", "black"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Black", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false},
+      {"id": "50-single-black-laminated-latte-moka", "choices": ["50", "single", "black-laminated", "latte", "moka"], "label": "50 см · 1 ящик, на ножках · Black Laminated · Стекло Latte · Moka", "file": "/saloni-configurator/models/nightstands/lazio-500-single.glb?v=2", "dimensions": [500, 377, 506], "module": false, "supports": false}
+    ]
+  },
+  {
+    "id": "naya-nightstand",
+    "name": "Naya",
+    "photo": "/brands/saloni/products/naya-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Диаметр",
+        "options": [
+          {
+            "value": "52",
+            "label": "Ø 52 см"
+          },
+          {
+            "value": "42",
+            "label": "Ø 42 см"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "walnut",
+            "label": "Walnut 6",
+            "finish": {
+              "id": "23662",
+              "label": "Walnut 6",
+              "image": "/saloni-configurator/swatches/nightstands/23662.webp",
+              "color": "#38302a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "oak",
+            "label": "Oak",
+            "finish": {
+              "id": "38158",
+              "label": "Oak",
+              "image": "/saloni-configurator/swatches/nightstands/38158.webp",
+              "color": "#b2997b",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "39754",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/39754.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "olive-avantgarde",
+            "label": "Olive Avantgarde",
+            "finish": {
+              "id": "27208",
+              "label": "Olive Avantgarde",
+              "image": "/saloni-configurator/swatches/nightstands/27208.webp",
+              "color": "#666360",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "traverten",
+            "label": "Traverten",
+            "finish": {
+              "id": "23945",
+              "label": "Traverten",
+              "image": "/saloni-configurator/swatches/nightstands/23945.webp",
+              "color": "#e8dfcb",
+              "roughness": 0.61,
+              "textured": true
+            }
+          },
+          {
+            "value": "olive-maroon",
+            "label": "Olive Maroon",
+            "finish": {
+              "id": "36730",
+              "label": "Olive Maroon",
+              "image": "/saloni-configurator/swatches/nightstands/36730.webp",
+              "color": "#504d44",
+              "roughness": 0.37,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "top"
+      }
+    ],
+    "variants": [
+      {"id": "52-walnut-olive-avantgarde", "choices": ["52", "walnut", "olive-avantgarde"], "label": "Ø 52 см · Walnut 6 · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000026250"},
+      {"id": "52-walnut-traverten", "choices": ["52", "walnut", "traverten"], "label": "Ø 52 см · Walnut 6 · Traverten", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000026250"},
+      {"id": "52-walnut-olive-maroon", "choices": ["52", "walnut", "olive-maroon"], "label": "Ø 52 см · Walnut 6 · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000026250"},
+      {"id": "52-oak-olive-avantgarde", "choices": ["52", "oak", "olive-avantgarde"], "label": "Ø 52 см · Oak · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057323"},
+      {"id": "52-oak-traverten", "choices": ["52", "oak", "traverten"], "label": "Ø 52 см · Oak · Traverten", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057323"},
+      {"id": "52-oak-olive-maroon", "choices": ["52", "oak", "olive-maroon"], "label": "Ø 52 см · Oak · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057323"},
+      {"id": "52-sandstone-olive-avantgarde", "choices": ["52", "sandstone", "olive-avantgarde"], "label": "Ø 52 см · Sandstone · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057319"},
+      {"id": "52-sandstone-traverten", "choices": ["52", "sandstone", "traverten"], "label": "Ø 52 см · Sandstone · Traverten", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057319"},
+      {"id": "52-sandstone-olive-maroon", "choices": ["52", "sandstone", "olive-maroon"], "label": "Ø 52 см · Sandstone · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-520.glb?v=2", "dimensions": [520, 480, 520], "module": false, "supports": false, "article": "100000057319"},
+      {"id": "42-walnut-olive-avantgarde", "choices": ["42", "walnut", "olive-avantgarde"], "label": "Ø 42 см · Walnut 6 · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000040548"},
+      {"id": "42-walnut-traverten", "choices": ["42", "walnut", "traverten"], "label": "Ø 42 см · Walnut 6 · Traverten", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000040548"},
+      {"id": "42-walnut-olive-maroon", "choices": ["42", "walnut", "olive-maroon"], "label": "Ø 42 см · Walnut 6 · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000040548"},
+      {"id": "42-oak-olive-avantgarde", "choices": ["42", "oak", "olive-avantgarde"], "label": "Ø 42 см · Oak · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057325"},
+      {"id": "42-oak-traverten", "choices": ["42", "oak", "traverten"], "label": "Ø 42 см · Oak · Traverten", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057325"},
+      {"id": "42-oak-olive-maroon", "choices": ["42", "oak", "olive-maroon"], "label": "Ø 42 см · Oak · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057325"},
+      {"id": "42-sandstone-olive-avantgarde", "choices": ["42", "sandstone", "olive-avantgarde"], "label": "Ø 42 см · Sandstone · Olive Avantgarde", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057326"},
+      {"id": "42-sandstone-traverten", "choices": ["42", "sandstone", "traverten"], "label": "Ø 42 см · Sandstone · Traverten", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057326"},
+      {"id": "42-sandstone-olive-maroon", "choices": ["42", "sandstone", "olive-maroon"], "label": "Ø 42 см · Sandstone · Olive Maroon", "file": "/saloni-configurator/models/nightstands/naya-420.glb?v=2", "dimensions": [420, 480, 420], "module": false, "supports": false, "article": "100000057326"}
+    ]
+  },
+  {
+    "id": "opal-nightstand",
+    "name": "Opal",
+    "photo": "/brands/saloni/products/opal-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "50",
+            "label": "50 см"
+          },
+          {
+            "value": "65",
+            "label": "65 см"
+          },
+          {
+            "value": "90",
+            "label": "90 см"
+          },
+          {
+            "value": "130",
+            "label": "130 см"
+          }
+        ]
+      },
+      {
+        "id": "feet",
+        "label": "Ножки",
+        "options": [
+          {
+            "value": "none",
+            "label": "Без ножек"
+          },
+          {
+            "value": "moka",
+            "label": "На ножках Moka"
+          }
+        ]
+      },
+      {
+        "id": "glass",
+        "label": "Цвет стекла",
+        "options": [
+          {
+            "value": "05-black",
+            "label": "05 Black",
+            "finish": {
+              "id": "27228",
+              "label": "05 Black",
+              "image": "/saloni-configurator/swatches/nightstands/27228.webp",
+              "color": "#232122",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "01-gray",
+            "label": "01 Gray",
+            "finish": {
+              "id": "27232",
+              "label": "01 Gray",
+              "image": "/saloni-configurator/swatches/nightstands/27232.webp",
+              "color": "#575759",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "02-bordo",
+            "label": "02 Bordo",
+            "finish": {
+              "id": "27231",
+              "label": "02 Bordo",
+              "image": "/saloni-configurator/swatches/nightstands/27231.webp",
+              "color": "#624948",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "03-green",
+            "label": "03 Green",
+            "finish": {
+              "id": "27230",
+              "label": "03 Green",
+              "image": "/saloni-configurator/swatches/nightstands/27230.webp",
+              "color": "#455249",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "04-blue",
+            "label": "04 Blue",
+            "finish": {
+              "id": "27229",
+              "label": "04 Blue",
+              "image": "/saloni-configurator/swatches/nightstands/27229.webp",
+              "color": "#2c3d50",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "06-olive",
+            "label": "06 Olive",
+            "finish": {
+              "id": "27227",
+              "label": "06 Olive",
+              "image": "/saloni-configurator/swatches/nightstands/27227.webp",
+              "color": "#a0a195",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "07-brown",
+            "label": "07 Brown",
+            "finish": {
+              "id": "27226",
+              "label": "07 Brown",
+              "image": "/saloni-configurator/swatches/nightstands/27226.webp",
+              "color": "#6e5c42",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "08-latte",
+            "label": "08 Latte",
+            "finish": {
+              "id": "27225",
+              "label": "08 Latte",
+              "image": "/saloni-configurator/swatches/nightstands/27225.webp",
+              "color": "#93886e",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "09-beige",
+            "label": "09 Beige",
+            "finish": {
+              "id": "27224",
+              "label": "09 Beige",
+              "image": "/saloni-configurator/swatches/nightstands/27224.webp",
+              "color": "#c3bbb3",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "10-cream",
+            "label": "10 Cream",
+            "finish": {
+              "id": "27223",
+              "label": "10 Cream",
+              "image": "/saloni-configurator/swatches/nightstands/27223.webp",
+              "color": "#c1beb6",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "11-white",
+            "label": "11 White",
+            "finish": {
+              "id": "27222",
+              "label": "11 White",
+              "image": "/saloni-configurator/swatches/nightstands/27222.webp",
+              "color": "#f7f7f7",
+              "roughness": 0.37
+            }
+          }
+        ],
+        "surface": "body"
+      }
+    ],
+    "variants": [
+      {"id": "50-none-05-black", "choices": ["50", "none", "05-black"], "label": "50 см · Без ножек · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false, "article": "100000039379"},
+      {"id": "50-none-01-gray", "choices": ["50", "none", "01-gray"], "label": "50 см · Без ножек · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-02-bordo", "choices": ["50", "none", "02-bordo"], "label": "50 см · Без ножек · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-03-green", "choices": ["50", "none", "03-green"], "label": "50 см · Без ножек · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-04-blue", "choices": ["50", "none", "04-blue"], "label": "50 см · Без ножек · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-06-olive", "choices": ["50", "none", "06-olive"], "label": "50 см · Без ножек · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-07-brown", "choices": ["50", "none", "07-brown"], "label": "50 см · Без ножек · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-08-latte", "choices": ["50", "none", "08-latte"], "label": "50 см · Без ножек · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-09-beige", "choices": ["50", "none", "09-beige"], "label": "50 см · Без ножек · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-10-cream", "choices": ["50", "none", "10-cream"], "label": "50 см · Без ножек · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-none-11-white", "choices": ["50", "none", "11-white"], "label": "50 см · Без ножек · 11 White", "file": "/saloni-configurator/models/nightstands/opal-500-0.glb?v=2", "dimensions": [500, 425, 435], "module": false, "supports": false},
+      {"id": "50-moka-05-black", "choices": ["50", "moka", "05-black"], "label": "50 см · На ножках Moka · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false, "article": "100000039379", "extraArticles": ["100000039352"]},
+      {"id": "50-moka-01-gray", "choices": ["50", "moka", "01-gray"], "label": "50 см · На ножках Moka · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-02-bordo", "choices": ["50", "moka", "02-bordo"], "label": "50 см · На ножках Moka · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-03-green", "choices": ["50", "moka", "03-green"], "label": "50 см · На ножках Moka · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-04-blue", "choices": ["50", "moka", "04-blue"], "label": "50 см · На ножках Moka · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-06-olive", "choices": ["50", "moka", "06-olive"], "label": "50 см · На ножках Moka · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-07-brown", "choices": ["50", "moka", "07-brown"], "label": "50 см · На ножках Moka · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-08-latte", "choices": ["50", "moka", "08-latte"], "label": "50 см · На ножках Moka · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-09-beige", "choices": ["50", "moka", "09-beige"], "label": "50 см · На ножках Moka · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-10-cream", "choices": ["50", "moka", "10-cream"], "label": "50 см · На ножках Moka · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "50-moka-11-white", "choices": ["50", "moka", "11-white"], "label": "50 см · На ножках Moka · 11 White", "file": "/saloni-configurator/models/nightstands/opal-500-1.glb?v=2", "dimensions": [500, 555, 435], "module": false, "supports": false},
+      {"id": "65-none-05-black", "choices": ["65", "none", "05-black"], "label": "65 см · Без ножек · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-01-gray", "choices": ["65", "none", "01-gray"], "label": "65 см · Без ножек · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-02-bordo", "choices": ["65", "none", "02-bordo"], "label": "65 см · Без ножек · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-03-green", "choices": ["65", "none", "03-green"], "label": "65 см · Без ножек · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-04-blue", "choices": ["65", "none", "04-blue"], "label": "65 см · Без ножек · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-06-olive", "choices": ["65", "none", "06-olive"], "label": "65 см · Без ножек · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-07-brown", "choices": ["65", "none", "07-brown"], "label": "65 см · Без ножек · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-08-latte", "choices": ["65", "none", "08-latte"], "label": "65 см · Без ножек · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-09-beige", "choices": ["65", "none", "09-beige"], "label": "65 см · Без ножек · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-10-cream", "choices": ["65", "none", "10-cream"], "label": "65 см · Без ножек · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-none-11-white", "choices": ["65", "none", "11-white"], "label": "65 см · Без ножек · 11 White", "file": "/saloni-configurator/models/nightstands/opal-650-0.glb?v=2", "dimensions": [650, 425, 435], "module": false, "supports": false},
+      {"id": "65-moka-05-black", "choices": ["65", "moka", "05-black"], "label": "65 см · На ножках Moka · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-01-gray", "choices": ["65", "moka", "01-gray"], "label": "65 см · На ножках Moka · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-02-bordo", "choices": ["65", "moka", "02-bordo"], "label": "65 см · На ножках Moka · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-03-green", "choices": ["65", "moka", "03-green"], "label": "65 см · На ножках Moka · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-04-blue", "choices": ["65", "moka", "04-blue"], "label": "65 см · На ножках Moka · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-06-olive", "choices": ["65", "moka", "06-olive"], "label": "65 см · На ножках Moka · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-07-brown", "choices": ["65", "moka", "07-brown"], "label": "65 см · На ножках Moka · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-08-latte", "choices": ["65", "moka", "08-latte"], "label": "65 см · На ножках Moka · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-09-beige", "choices": ["65", "moka", "09-beige"], "label": "65 см · На ножках Moka · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-10-cream", "choices": ["65", "moka", "10-cream"], "label": "65 см · На ножках Moka · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "65-moka-11-white", "choices": ["65", "moka", "11-white"], "label": "65 см · На ножках Moka · 11 White", "file": "/saloni-configurator/models/nightstands/opal-650-1.glb?v=2", "dimensions": [650, 555, 435], "module": false, "supports": false},
+      {"id": "90-none-05-black", "choices": ["90", "none", "05-black"], "label": "90 см · Без ножек · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-01-gray", "choices": ["90", "none", "01-gray"], "label": "90 см · Без ножек · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-02-bordo", "choices": ["90", "none", "02-bordo"], "label": "90 см · Без ножек · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-03-green", "choices": ["90", "none", "03-green"], "label": "90 см · Без ножек · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-04-blue", "choices": ["90", "none", "04-blue"], "label": "90 см · Без ножек · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-06-olive", "choices": ["90", "none", "06-olive"], "label": "90 см · Без ножек · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-07-brown", "choices": ["90", "none", "07-brown"], "label": "90 см · Без ножек · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-08-latte", "choices": ["90", "none", "08-latte"], "label": "90 см · Без ножек · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-09-beige", "choices": ["90", "none", "09-beige"], "label": "90 см · Без ножек · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-10-cream", "choices": ["90", "none", "10-cream"], "label": "90 см · Без ножек · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-none-11-white", "choices": ["90", "none", "11-white"], "label": "90 см · Без ножек · 11 White", "file": "/saloni-configurator/models/nightstands/opal-900-0.glb?v=2", "dimensions": [900, 425, 435], "module": false, "supports": false},
+      {"id": "90-moka-05-black", "choices": ["90", "moka", "05-black"], "label": "90 см · На ножках Moka · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-01-gray", "choices": ["90", "moka", "01-gray"], "label": "90 см · На ножках Moka · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-02-bordo", "choices": ["90", "moka", "02-bordo"], "label": "90 см · На ножках Moka · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-03-green", "choices": ["90", "moka", "03-green"], "label": "90 см · На ножках Moka · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-04-blue", "choices": ["90", "moka", "04-blue"], "label": "90 см · На ножках Moka · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-06-olive", "choices": ["90", "moka", "06-olive"], "label": "90 см · На ножках Moka · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-07-brown", "choices": ["90", "moka", "07-brown"], "label": "90 см · На ножках Moka · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-08-latte", "choices": ["90", "moka", "08-latte"], "label": "90 см · На ножках Moka · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-09-beige", "choices": ["90", "moka", "09-beige"], "label": "90 см · На ножках Moka · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-10-cream", "choices": ["90", "moka", "10-cream"], "label": "90 см · На ножках Moka · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "90-moka-11-white", "choices": ["90", "moka", "11-white"], "label": "90 см · На ножках Moka · 11 White", "file": "/saloni-configurator/models/nightstands/opal-900-1.glb?v=2", "dimensions": [900, 555, 435], "module": false, "supports": false},
+      {"id": "130-none-05-black", "choices": ["130", "none", "05-black"], "label": "130 см · Без ножек · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-01-gray", "choices": ["130", "none", "01-gray"], "label": "130 см · Без ножек · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-02-bordo", "choices": ["130", "none", "02-bordo"], "label": "130 см · Без ножек · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-03-green", "choices": ["130", "none", "03-green"], "label": "130 см · Без ножек · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-04-blue", "choices": ["130", "none", "04-blue"], "label": "130 см · Без ножек · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-06-olive", "choices": ["130", "none", "06-olive"], "label": "130 см · Без ножек · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-07-brown", "choices": ["130", "none", "07-brown"], "label": "130 см · Без ножек · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-08-latte", "choices": ["130", "none", "08-latte"], "label": "130 см · Без ножек · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-09-beige", "choices": ["130", "none", "09-beige"], "label": "130 см · Без ножек · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-10-cream", "choices": ["130", "none", "10-cream"], "label": "130 см · Без ножек · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-none-11-white", "choices": ["130", "none", "11-white"], "label": "130 см · Без ножек · 11 White", "file": "/saloni-configurator/models/nightstands/opal-1300-0.glb?v=2", "dimensions": [1300, 425, 435], "module": false, "supports": false},
+      {"id": "130-moka-05-black", "choices": ["130", "moka", "05-black"], "label": "130 см · На ножках Moka · 05 Black", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-01-gray", "choices": ["130", "moka", "01-gray"], "label": "130 см · На ножках Moka · 01 Gray", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-02-bordo", "choices": ["130", "moka", "02-bordo"], "label": "130 см · На ножках Moka · 02 Bordo", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-03-green", "choices": ["130", "moka", "03-green"], "label": "130 см · На ножках Moka · 03 Green", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-04-blue", "choices": ["130", "moka", "04-blue"], "label": "130 см · На ножках Moka · 04 Blue", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-06-olive", "choices": ["130", "moka", "06-olive"], "label": "130 см · На ножках Moka · 06 Olive", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-07-brown", "choices": ["130", "moka", "07-brown"], "label": "130 см · На ножках Moka · 07 Brown", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-08-latte", "choices": ["130", "moka", "08-latte"], "label": "130 см · На ножках Moka · 08 Latte", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-09-beige", "choices": ["130", "moka", "09-beige"], "label": "130 см · На ножках Moka · 09 Beige", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-10-cream", "choices": ["130", "moka", "10-cream"], "label": "130 см · На ножках Moka · 10 Cream", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false},
+      {"id": "130-moka-11-white", "choices": ["130", "moka", "11-white"], "label": "130 см · На ножках Moka · 11 White", "file": "/saloni-configurator/models/nightstands/opal-1300-1.glb?v=2", "dimensions": [1300, 555, 435], "module": false, "supports": false}
+    ]
+  },
+  {
+    "id": "osaka-nightstand",
+    "name": "Osaka",
+    "photo": "/brands/saloni/products/osaka-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "sepet",
+            "label": "Sepet",
+            "finish": {
+              "id": "23660",
+              "label": "Sepet",
+              "image": "/saloni-configurator/swatches/nightstands/23660.webp",
+              "color": "#a78a6d",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "feet",
+        "label": "Отделка ножек",
+        "options": [
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "sandstone",
+              "label": "Sandstone",
+              "color": "#bdb2a4",
+              "image": "",
+              "roughness": 0.55
+            }
+          }
+        ],
+        "surface": "feet"
+      }
+    ],
+    "variants": [
+      {"id": "sepet-sandstone", "choices": ["sepet", "sandstone"], "label": "Sepet · Sandstone", "file": "/saloni-configurator/models/nightstands/osaka-standard.glb?v=2", "dimensions": [650, 290, 460], "module": false, "supports": false, "article": "100000006458"}
+    ]
+  },
+  {
+    "id": "rio-nightstand",
+    "name": "Rio",
+    "photo": "/brands/saloni/products/rio-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "size",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "45",
+            "label": "45 см"
+          },
+          {
+            "value": "65",
+            "label": "65 см"
+          },
+          {
+            "value": "96",
+            "label": "65 см · мраморное основание 96 см"
+          }
+        ]
+      },
+      {
+        "id": "feet",
+        "label": "Ножки",
+        "options": [
+          {
+            "value": "-",
+            "label": "—"
+          },
+          {
+            "value": "none",
+            "label": "Без ножек"
+          },
+          {
+            "value": "terra",
+            "label": "На ножках Terra"
+          }
+        ]
+      },
+      {
+        "id": "led",
+        "label": "Подсветка",
+        "options": [
+          {
+            "value": "-",
+            "label": "—"
+          },
+          {
+            "value": "no",
+            "label": "Без подсветки"
+          },
+          {
+            "value": "led",
+            "label": "С подсветкой LED"
+          }
+        ]
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "burgundy",
+            "label": "Burgundy",
+            "finish": {
+              "id": "40966",
+              "label": "Burgundy",
+              "image": "/saloni-configurator/swatches/nightstands/40966.webp",
+              "color": "#624948",
+              "roughness": 0.37
+            }
+          },
+          {
+            "value": "greige",
+            "label": "Greige",
+            "finish": {
+              "id": "40964",
+              "label": "Greige",
+              "image": "/saloni-configurator/swatches/nightstands/40964.webp",
+              "color": "#726a5f",
+              "roughness": 0.37
+            }
+          }
+        ],
+        "surface": "top"
+      },
+      {
+        "id": "plinth",
+        "label": "Отделка основания",
+        "options": [
+          {
+            "value": "-",
+            "label": "—"
+          },
+          {
+            "value": "cherry-red",
+            "label": "Cherry Red",
+            "finish": {
+              "id": "40963",
+              "label": "Cherry Red",
+              "image": "/saloni-configurator/swatches/nightstands/40963.webp",
+              "color": "#5a463f",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "moni-grey",
+            "label": "Moni Grey",
+            "finish": {
+              "id": "40960",
+              "label": "Moni Grey",
+              "image": "/saloni-configurator/swatches/nightstands/40960.webp",
+              "color": "#9e9787",
+              "roughness": 0.37,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "plinth"
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "walnut-3",
+            "label": "Walnut 3",
+            "finish": {
+              "id": "23662",
+              "label": "Walnut 3",
+              "image": "/saloni-configurator/swatches/nightstands/23662.webp",
+              "color": "#38302a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "body"
+      }
+    ],
+    "variants": [
+      {"id": "45-no-burgundy", "choices": ["45", "-", "no", "burgundy", "-", "walnut-3"], "label": "45 см · Без подсветки · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-450.glb?v=2", "dimensions": [450, 455, 451], "module": false, "supports": false, "article": "100000054896"},
+      {"id": "45-led-burgundy", "choices": ["45", "-", "led", "burgundy", "-", "walnut-3"], "label": "45 см · С подсветкой LED · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-450.glb?v=2", "dimensions": [450, 455, 451], "module": false, "supports": false, "article": "100000056157"},
+      {"id": "45-no-greige", "choices": ["45", "-", "no", "greige", "-", "walnut-3"], "label": "45 см · Без подсветки · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-450.glb?v=2", "dimensions": [450, 455, 451], "module": false, "supports": false, "article": "100000058911"},
+      {"id": "45-led-greige", "choices": ["45", "-", "led", "greige", "-", "walnut-3"], "label": "45 см · С подсветкой LED · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-450.glb?v=2", "dimensions": [450, 455, 451], "module": false, "supports": false, "article": "100000058943"},
+      {"id": "65-none-no-burgundy", "choices": ["65", "none", "no", "burgundy", "-", "walnut-3"], "label": "65 см · Без ножек · Без подсветки · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650.glb?v=2", "dimensions": [650, 230, 480], "module": false, "supports": false, "article": "100000054819"},
+      {"id": "65-none-led-burgundy", "choices": ["65", "none", "led", "burgundy", "-", "walnut-3"], "label": "65 см · Без ножек · С подсветкой LED · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650.glb?v=2", "dimensions": [650, 230, 480], "module": false, "supports": false, "article": "100000056155"},
+      {"id": "65-terra-no-burgundy", "choices": ["65", "terra", "no", "burgundy", "-", "walnut-3"], "label": "65 см · На ножках Terra · Без подсветки · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650-feet.glb?v=2", "dimensions": [650, 450, 480], "module": false, "supports": false, "article": "100000054819", "extraArticles": ["100000054930", "100000054930", "100000054930", "100000054930"]},
+      {"id": "65-terra-led-burgundy", "choices": ["65", "terra", "led", "burgundy", "-", "walnut-3"], "label": "65 см · На ножках Terra · С подсветкой LED · Burgundy · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650-feet.glb?v=2", "dimensions": [650, 450, 480], "module": false, "supports": false, "article": "100000056155", "extraArticles": ["100000054930", "100000054930", "100000054930", "100000054930"]},
+      {"id": "65-none-no-greige", "choices": ["65", "none", "no", "greige", "-", "walnut-3"], "label": "65 см · Без ножек · Без подсветки · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650.glb?v=2", "dimensions": [650, 230, 480], "module": false, "supports": false, "article": "100000058944"},
+      {"id": "65-none-led-greige", "choices": ["65", "none", "led", "greige", "-", "walnut-3"], "label": "65 см · Без ножек · С подсветкой LED · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650.glb?v=2", "dimensions": [650, 230, 480], "module": false, "supports": false, "article": "100000058945"},
+      {"id": "65-terra-no-greige", "choices": ["65", "terra", "no", "greige", "-", "walnut-3"], "label": "65 см · На ножках Terra · Без подсветки · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650-feet.glb?v=2", "dimensions": [650, 450, 480], "module": false, "supports": false, "article": "100000058944", "extraArticles": ["100000054930", "100000054930", "100000054930", "100000054930"]},
+      {"id": "65-terra-led-greige", "choices": ["65", "terra", "led", "greige", "-", "walnut-3"], "label": "65 см · На ножках Terra · С подсветкой LED · Greige · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-650-feet.glb?v=2", "dimensions": [650, 450, 480], "module": false, "supports": false, "article": "100000058945", "extraArticles": ["100000054930", "100000054930", "100000054930", "100000054930"]},
+      {"id": "96-burgundy-cherry-red", "choices": ["96", "-", "-", "burgundy", "cherry-red", "walnut-3"], "label": "65 см · мраморное основание 96 см · Burgundy · Cherry Red · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-960.glb?v=2", "dimensions": [960, 320, 500], "module": false, "supports": false, "article": "100000054900"},
+      {"id": "96-burgundy-moni-grey", "choices": ["96", "-", "-", "burgundy", "moni-grey", "walnut-3"], "label": "65 см · мраморное основание 96 см · Burgundy · Moni Grey · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-960.glb?v=2", "dimensions": [960, 320, 500], "module": false, "supports": false},
+      {"id": "96-greige-cherry-red", "choices": ["96", "-", "-", "greige", "cherry-red", "walnut-3"], "label": "65 см · мраморное основание 96 см · Greige · Cherry Red · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-960.glb?v=2", "dimensions": [960, 320, 500], "module": false, "supports": false},
+      {"id": "96-greige-moni-grey", "choices": ["96", "-", "-", "greige", "moni-grey", "walnut-3"], "label": "65 см · мраморное основание 96 см · Greige · Moni Grey · Walnut 3", "file": "/saloni-configurator/models/nightstands/rio-960.glb?v=2", "dimensions": [960, 320, 500], "module": false, "supports": false, "article": "100000058946"}
+    ]
+  },
+  {
+    "id": "shiny-nightstand",
+    "name": "Shiny",
+    "photo": "/brands/saloni/products/shiny-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "top-type",
+        "label": "Материал столешницы",
+        "options": [
+          {
+            "value": "metal",
+            "label": "Металл"
+          },
+          {
+            "value": "ceramic",
+            "label": "Керамика"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "empt",
+            "label": "EMPT",
+            "finish": {
+              "id": "23805",
+              "label": "EMPT",
+              "image": "/saloni-configurator/swatches/nightstands/23805.webp",
+              "color": "#43403a",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "abrt",
+            "label": "ABRT",
+            "finish": {
+              "id": "23799",
+              "label": "ABRT",
+              "image": "/saloni-configurator/swatches/nightstands/23799.webp",
+              "color": "#332e21",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "agrt",
+            "label": "AGRT",
+            "finish": {
+              "id": "23950",
+              "label": "AGRT",
+              "image": "/saloni-configurator/swatches/nightstands/23950.webp",
+              "color": "#32363a",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "bgrt",
+            "label": "BGRT",
+            "finish": {
+              "id": "23800",
+              "label": "BGRT",
+              "image": "/saloni-configurator/swatches/nightstands/23800.webp",
+              "color": "#5a4f3e",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "blkt",
+            "label": "BLKT",
+            "finish": {
+              "id": "23801",
+              "label": "BLKT",
+              "image": "/saloni-configurator/swatches/nightstands/23801.webp",
+              "color": "#111416",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "olvt",
+            "label": "OLVT",
+            "finish": {
+              "id": "23807",
+              "label": "OLVT",
+              "image": "/saloni-configurator/swatches/nightstands/23807.webp",
+              "color": "#666864",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "oyst",
+            "label": "OYST",
+            "finish": {
+              "id": "23808",
+              "label": "OYST",
+              "image": "/saloni-configurator/swatches/nightstands/23808.webp",
+              "color": "#acb0a3",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "qgtt",
+            "label": "QGTT",
+            "finish": {
+              "id": "23809",
+              "label": "QGTT",
+              "image": "/saloni-configurator/swatches/nightstands/23809.webp",
+              "color": "#8e7868",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          },
+          {
+            "value": "whtt",
+            "label": "WHTT",
+            "finish": {
+              "id": "23812",
+              "label": "WHTT",
+              "image": "/saloni-configurator/swatches/nightstands/23812.webp",
+              "color": "#bcc5c6",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Керамика",
+        "options": [
+          {
+            "value": "-",
+            "label": "—"
+          },
+          {
+            "value": "woodslate-life-bark-wlfb",
+            "label": "Woodslate Life Bark (Wlfb)",
+            "finish": {
+              "id": "23848",
+              "label": "Woodslate Life Bark (Wlfb)",
+              "image": "/saloni-configurator/swatches/nightstands/23848.webp",
+              "color": "#5e5c55",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "reve-de-rex-noisette-rdrn",
+            "label": "Reve De Rex Noisette (Rdrn)",
+            "finish": {
+              "id": "23844",
+              "label": "Reve De Rex Noisette (Rdrn)",
+              "image": "/saloni-configurator/swatches/nightstands/23844.webp",
+              "color": "#bcb2a3",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "verde-alpi-vam",
+            "label": "Verde Alpi (Vam)",
+            "finish": {
+              "id": "23847",
+              "label": "Verde Alpi (Vam)",
+              "image": "/saloni-configurator/swatches/nightstands/23847.webp",
+              "color": "#303935",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "yamuna-opal-myos",
+            "label": "Yamuna Opal (Myos)",
+            "finish": {
+              "id": "37502",
+              "label": "Yamuna Opal (Myos)",
+              "image": "/saloni-configurator/swatches/nightstands/37502.webp",
+              "color": "#bdb7af",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "yamuna-moka-myms",
+            "label": "Yamuna Moka (Myms)",
+            "finish": {
+              "id": "37503",
+              "label": "Yamuna Moka (Myms)",
+              "image": "/saloni-configurator/swatches/nightstands/37503.webp",
+              "color": "#867a6f",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "nature-mood-riverbed-nmr",
+            "label": "Nature Mood Riverbed (Nmr)",
+            "finish": {
+              "id": "23840",
+              "label": "Nature Mood Riverbed (Nmr)",
+              "image": "/saloni-configurator/swatches/nightstands/23840.webp",
+              "color": "#8d8172",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "sensi-lithos-ivory-sli",
+            "label": "Sensi Lithos Ivory (Sli)",
+            "finish": {
+              "id": "23846",
+              "label": "Sensi Lithos Ivory (Sli)",
+              "image": "/saloni-configurator/swatches/nightstands/23846.webp",
+              "color": "#b0aa99",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "breche-capraia-bcap",
+            "label": "Breche Capraia (Bcap)",
+            "finish": {
+              "id": "23833",
+              "label": "Breche Capraia (Bcap)",
+              "image": "/saloni-configurator/swatches/nightstands/23833.webp",
+              "color": "#dddcda",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "reve-de-rex-perla-rdrp",
+            "label": "Reve De Rex Perla (Rdrp)",
+            "finish": {
+              "id": "23845",
+              "label": "Reve De Rex Perla (Rdrp)",
+              "image": "/saloni-configurator/swatches/nightstands/23845.webp",
+              "color": "#e9e5dd",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "gold-travertine-algt",
+            "label": "Gold Travertine (Algt)",
+            "finish": {
+              "id": "23839",
+              "label": "Gold Travertine (Algt)",
+              "image": "/saloni-configurator/swatches/nightstands/23839.webp",
+              "color": "#dfd6c2",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "les-origines-or-loos",
+            "label": "Les Origines OR (Loos)",
+            "finish": {
+              "id": "37506",
+              "label": "Les Origines OR (Loos)",
+              "image": "/saloni-configurator/swatches/nightstands/37506.webp",
+              "color": "#f7f6f2",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "calacatta-gold-cgold",
+            "label": "Calacatta Gold (Cgold)",
+            "finish": {
+              "id": "23836",
+              "label": "Calacatta Gold (Cgold)",
+              "image": "/saloni-configurator/swatches/nightstands/23836.webp",
+              "color": "#eeebe1",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "charming-amber-chmb",
+            "label": "Charming Amber (Chmb)",
+            "finish": {
+              "id": "23838",
+              "label": "Charming Amber (Chmb)",
+              "image": "/saloni-configurator/swatches/nightstands/23838.webp",
+              "color": "#6d6b64",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "cardoso-nero-pcnf",
+            "label": "Cardoso Nero (Pcnf)",
+            "finish": {
+              "id": "23837",
+              "label": "Cardoso Nero (Pcnf)",
+              "image": "/saloni-configurator/swatches/nightstands/23837.webp",
+              "color": "#4b4e4b",
+              "roughness": 0.37,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "top"
+      }
+    ],
+    "variants": [
+      {"id": "metal-empt", "choices": ["metal", "empt", "-"], "label": "Металл · EMPT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-abrt", "choices": ["metal", "abrt", "-"], "label": "Металл · ABRT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-agrt", "choices": ["metal", "agrt", "-"], "label": "Металл · AGRT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-bgrt", "choices": ["metal", "bgrt", "-"], "label": "Металл · BGRT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-blkt", "choices": ["metal", "blkt", "-"], "label": "Металл · BLKT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-olvt", "choices": ["metal", "olvt", "-"], "label": "Металл · OLVT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-oyst", "choices": ["metal", "oyst", "-"], "label": "Металл · OYST", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-qgtt", "choices": ["metal", "qgtt", "-"], "label": "Металл · QGTT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "metal-whtt", "choices": ["metal", "whtt", "-"], "label": "Металл · WHTT", "file": "/saloni-configurator/models/nightstands/shiny-metal.glb?v=2", "dimensions": [480, 500, 415], "module": false, "supports": false, "article": "100000033933"},
+      {"id": "ceramic-empt-woodslate-life-bark-wlfb", "choices": ["ceramic", "empt", "woodslate-life-bark-wlfb"], "label": "Керамика · EMPT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "empt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · EMPT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-verde-alpi-vam", "choices": ["ceramic", "empt", "verde-alpi-vam"], "label": "Керамика · EMPT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-yamuna-opal-myos", "choices": ["ceramic", "empt", "yamuna-opal-myos"], "label": "Керамика · EMPT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-yamuna-moka-myms", "choices": ["ceramic", "empt", "yamuna-moka-myms"], "label": "Керамика · EMPT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-nature-mood-riverbed-nmr", "choices": ["ceramic", "empt", "nature-mood-riverbed-nmr"], "label": "Керамика · EMPT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-sensi-lithos-ivory-sli", "choices": ["ceramic", "empt", "sensi-lithos-ivory-sli"], "label": "Керамика · EMPT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-breche-capraia-bcap", "choices": ["ceramic", "empt", "breche-capraia-bcap"], "label": "Керамика · EMPT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "empt", "reve-de-rex-perla-rdrp"], "label": "Керамика · EMPT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-gold-travertine-algt", "choices": ["ceramic", "empt", "gold-travertine-algt"], "label": "Керамика · EMPT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-les-origines-or-loos", "choices": ["ceramic", "empt", "les-origines-or-loos"], "label": "Керамика · EMPT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-calacatta-gold-cgold", "choices": ["ceramic", "empt", "calacatta-gold-cgold"], "label": "Керамика · EMPT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-charming-amber-chmb", "choices": ["ceramic", "empt", "charming-amber-chmb"], "label": "Керамика · EMPT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-empt-cardoso-nero-pcnf", "choices": ["ceramic", "empt", "cardoso-nero-pcnf"], "label": "Керамика · EMPT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-woodslate-life-bark-wlfb", "choices": ["ceramic", "abrt", "woodslate-life-bark-wlfb"], "label": "Керамика · ABRT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "abrt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · ABRT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-verde-alpi-vam", "choices": ["ceramic", "abrt", "verde-alpi-vam"], "label": "Керамика · ABRT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-yamuna-opal-myos", "choices": ["ceramic", "abrt", "yamuna-opal-myos"], "label": "Керамика · ABRT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-yamuna-moka-myms", "choices": ["ceramic", "abrt", "yamuna-moka-myms"], "label": "Керамика · ABRT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-nature-mood-riverbed-nmr", "choices": ["ceramic", "abrt", "nature-mood-riverbed-nmr"], "label": "Керамика · ABRT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-sensi-lithos-ivory-sli", "choices": ["ceramic", "abrt", "sensi-lithos-ivory-sli"], "label": "Керамика · ABRT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-breche-capraia-bcap", "choices": ["ceramic", "abrt", "breche-capraia-bcap"], "label": "Керамика · ABRT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "abrt", "reve-de-rex-perla-rdrp"], "label": "Керамика · ABRT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-gold-travertine-algt", "choices": ["ceramic", "abrt", "gold-travertine-algt"], "label": "Керамика · ABRT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-les-origines-or-loos", "choices": ["ceramic", "abrt", "les-origines-or-loos"], "label": "Керамика · ABRT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-calacatta-gold-cgold", "choices": ["ceramic", "abrt", "calacatta-gold-cgold"], "label": "Керамика · ABRT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-charming-amber-chmb", "choices": ["ceramic", "abrt", "charming-amber-chmb"], "label": "Керамика · ABRT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-abrt-cardoso-nero-pcnf", "choices": ["ceramic", "abrt", "cardoso-nero-pcnf"], "label": "Керамика · ABRT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-woodslate-life-bark-wlfb", "choices": ["ceramic", "agrt", "woodslate-life-bark-wlfb"], "label": "Керамика · AGRT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "agrt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · AGRT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-verde-alpi-vam", "choices": ["ceramic", "agrt", "verde-alpi-vam"], "label": "Керамика · AGRT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-yamuna-opal-myos", "choices": ["ceramic", "agrt", "yamuna-opal-myos"], "label": "Керамика · AGRT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-yamuna-moka-myms", "choices": ["ceramic", "agrt", "yamuna-moka-myms"], "label": "Керамика · AGRT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-nature-mood-riverbed-nmr", "choices": ["ceramic", "agrt", "nature-mood-riverbed-nmr"], "label": "Керамика · AGRT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-sensi-lithos-ivory-sli", "choices": ["ceramic", "agrt", "sensi-lithos-ivory-sli"], "label": "Керамика · AGRT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-breche-capraia-bcap", "choices": ["ceramic", "agrt", "breche-capraia-bcap"], "label": "Керамика · AGRT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "agrt", "reve-de-rex-perla-rdrp"], "label": "Керамика · AGRT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-gold-travertine-algt", "choices": ["ceramic", "agrt", "gold-travertine-algt"], "label": "Керамика · AGRT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-les-origines-or-loos", "choices": ["ceramic", "agrt", "les-origines-or-loos"], "label": "Керамика · AGRT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-calacatta-gold-cgold", "choices": ["ceramic", "agrt", "calacatta-gold-cgold"], "label": "Керамика · AGRT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-charming-amber-chmb", "choices": ["ceramic", "agrt", "charming-amber-chmb"], "label": "Керамика · AGRT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-agrt-cardoso-nero-pcnf", "choices": ["ceramic", "agrt", "cardoso-nero-pcnf"], "label": "Керамика · AGRT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-woodslate-life-bark-wlfb", "choices": ["ceramic", "bgrt", "woodslate-life-bark-wlfb"], "label": "Керамика · BGRT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "bgrt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · BGRT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-verde-alpi-vam", "choices": ["ceramic", "bgrt", "verde-alpi-vam"], "label": "Керамика · BGRT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-yamuna-opal-myos", "choices": ["ceramic", "bgrt", "yamuna-opal-myos"], "label": "Керамика · BGRT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-yamuna-moka-myms", "choices": ["ceramic", "bgrt", "yamuna-moka-myms"], "label": "Керамика · BGRT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-nature-mood-riverbed-nmr", "choices": ["ceramic", "bgrt", "nature-mood-riverbed-nmr"], "label": "Керамика · BGRT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-sensi-lithos-ivory-sli", "choices": ["ceramic", "bgrt", "sensi-lithos-ivory-sli"], "label": "Керамика · BGRT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-breche-capraia-bcap", "choices": ["ceramic", "bgrt", "breche-capraia-bcap"], "label": "Керамика · BGRT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "bgrt", "reve-de-rex-perla-rdrp"], "label": "Керамика · BGRT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-gold-travertine-algt", "choices": ["ceramic", "bgrt", "gold-travertine-algt"], "label": "Керамика · BGRT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-les-origines-or-loos", "choices": ["ceramic", "bgrt", "les-origines-or-loos"], "label": "Керамика · BGRT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-calacatta-gold-cgold", "choices": ["ceramic", "bgrt", "calacatta-gold-cgold"], "label": "Керамика · BGRT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-charming-amber-chmb", "choices": ["ceramic", "bgrt", "charming-amber-chmb"], "label": "Керамика · BGRT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-bgrt-cardoso-nero-pcnf", "choices": ["ceramic", "bgrt", "cardoso-nero-pcnf"], "label": "Керамика · BGRT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-woodslate-life-bark-wlfb", "choices": ["ceramic", "blkt", "woodslate-life-bark-wlfb"], "label": "Керамика · BLKT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "blkt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · BLKT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-verde-alpi-vam", "choices": ["ceramic", "blkt", "verde-alpi-vam"], "label": "Керамика · BLKT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-yamuna-opal-myos", "choices": ["ceramic", "blkt", "yamuna-opal-myos"], "label": "Керамика · BLKT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-yamuna-moka-myms", "choices": ["ceramic", "blkt", "yamuna-moka-myms"], "label": "Керамика · BLKT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-nature-mood-riverbed-nmr", "choices": ["ceramic", "blkt", "nature-mood-riverbed-nmr"], "label": "Керамика · BLKT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-sensi-lithos-ivory-sli", "choices": ["ceramic", "blkt", "sensi-lithos-ivory-sli"], "label": "Керамика · BLKT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-breche-capraia-bcap", "choices": ["ceramic", "blkt", "breche-capraia-bcap"], "label": "Керамика · BLKT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "blkt", "reve-de-rex-perla-rdrp"], "label": "Керамика · BLKT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-gold-travertine-algt", "choices": ["ceramic", "blkt", "gold-travertine-algt"], "label": "Керамика · BLKT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-les-origines-or-loos", "choices": ["ceramic", "blkt", "les-origines-or-loos"], "label": "Керамика · BLKT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-calacatta-gold-cgold", "choices": ["ceramic", "blkt", "calacatta-gold-cgold"], "label": "Керамика · BLKT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-charming-amber-chmb", "choices": ["ceramic", "blkt", "charming-amber-chmb"], "label": "Керамика · BLKT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-blkt-cardoso-nero-pcnf", "choices": ["ceramic", "blkt", "cardoso-nero-pcnf"], "label": "Керамика · BLKT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-woodslate-life-bark-wlfb", "choices": ["ceramic", "olvt", "woodslate-life-bark-wlfb"], "label": "Керамика · OLVT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "olvt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · OLVT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-verde-alpi-vam", "choices": ["ceramic", "olvt", "verde-alpi-vam"], "label": "Керамика · OLVT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-yamuna-opal-myos", "choices": ["ceramic", "olvt", "yamuna-opal-myos"], "label": "Керамика · OLVT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-yamuna-moka-myms", "choices": ["ceramic", "olvt", "yamuna-moka-myms"], "label": "Керамика · OLVT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-nature-mood-riverbed-nmr", "choices": ["ceramic", "olvt", "nature-mood-riverbed-nmr"], "label": "Керамика · OLVT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-sensi-lithos-ivory-sli", "choices": ["ceramic", "olvt", "sensi-lithos-ivory-sli"], "label": "Керамика · OLVT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-breche-capraia-bcap", "choices": ["ceramic", "olvt", "breche-capraia-bcap"], "label": "Керамика · OLVT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "olvt", "reve-de-rex-perla-rdrp"], "label": "Керамика · OLVT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-gold-travertine-algt", "choices": ["ceramic", "olvt", "gold-travertine-algt"], "label": "Керамика · OLVT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-les-origines-or-loos", "choices": ["ceramic", "olvt", "les-origines-or-loos"], "label": "Керамика · OLVT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-calacatta-gold-cgold", "choices": ["ceramic", "olvt", "calacatta-gold-cgold"], "label": "Керамика · OLVT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-charming-amber-chmb", "choices": ["ceramic", "olvt", "charming-amber-chmb"], "label": "Керамика · OLVT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-olvt-cardoso-nero-pcnf", "choices": ["ceramic", "olvt", "cardoso-nero-pcnf"], "label": "Керамика · OLVT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-woodslate-life-bark-wlfb", "choices": ["ceramic", "oyst", "woodslate-life-bark-wlfb"], "label": "Керамика · OYST · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "oyst", "reve-de-rex-noisette-rdrn"], "label": "Керамика · OYST · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-verde-alpi-vam", "choices": ["ceramic", "oyst", "verde-alpi-vam"], "label": "Керамика · OYST · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-yamuna-opal-myos", "choices": ["ceramic", "oyst", "yamuna-opal-myos"], "label": "Керамика · OYST · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-yamuna-moka-myms", "choices": ["ceramic", "oyst", "yamuna-moka-myms"], "label": "Керамика · OYST · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-nature-mood-riverbed-nmr", "choices": ["ceramic", "oyst", "nature-mood-riverbed-nmr"], "label": "Керамика · OYST · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-sensi-lithos-ivory-sli", "choices": ["ceramic", "oyst", "sensi-lithos-ivory-sli"], "label": "Керамика · OYST · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-breche-capraia-bcap", "choices": ["ceramic", "oyst", "breche-capraia-bcap"], "label": "Керамика · OYST · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-reve-de-rex-perla-rdrp", "choices": ["ceramic", "oyst", "reve-de-rex-perla-rdrp"], "label": "Керамика · OYST · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-gold-travertine-algt", "choices": ["ceramic", "oyst", "gold-travertine-algt"], "label": "Керамика · OYST · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-les-origines-or-loos", "choices": ["ceramic", "oyst", "les-origines-or-loos"], "label": "Керамика · OYST · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-calacatta-gold-cgold", "choices": ["ceramic", "oyst", "calacatta-gold-cgold"], "label": "Керамика · OYST · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-charming-amber-chmb", "choices": ["ceramic", "oyst", "charming-amber-chmb"], "label": "Керамика · OYST · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-oyst-cardoso-nero-pcnf", "choices": ["ceramic", "oyst", "cardoso-nero-pcnf"], "label": "Керамика · OYST · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-woodslate-life-bark-wlfb", "choices": ["ceramic", "qgtt", "woodslate-life-bark-wlfb"], "label": "Керамика · QGTT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "qgtt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · QGTT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-verde-alpi-vam", "choices": ["ceramic", "qgtt", "verde-alpi-vam"], "label": "Керамика · QGTT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-yamuna-opal-myos", "choices": ["ceramic", "qgtt", "yamuna-opal-myos"], "label": "Керамика · QGTT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-yamuna-moka-myms", "choices": ["ceramic", "qgtt", "yamuna-moka-myms"], "label": "Керамика · QGTT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-nature-mood-riverbed-nmr", "choices": ["ceramic", "qgtt", "nature-mood-riverbed-nmr"], "label": "Керамика · QGTT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-sensi-lithos-ivory-sli", "choices": ["ceramic", "qgtt", "sensi-lithos-ivory-sli"], "label": "Керамика · QGTT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-breche-capraia-bcap", "choices": ["ceramic", "qgtt", "breche-capraia-bcap"], "label": "Керамика · QGTT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "qgtt", "reve-de-rex-perla-rdrp"], "label": "Керамика · QGTT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-gold-travertine-algt", "choices": ["ceramic", "qgtt", "gold-travertine-algt"], "label": "Керамика · QGTT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-les-origines-or-loos", "choices": ["ceramic", "qgtt", "les-origines-or-loos"], "label": "Керамика · QGTT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-calacatta-gold-cgold", "choices": ["ceramic", "qgtt", "calacatta-gold-cgold"], "label": "Керамика · QGTT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-charming-amber-chmb", "choices": ["ceramic", "qgtt", "charming-amber-chmb"], "label": "Керамика · QGTT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-qgtt-cardoso-nero-pcnf", "choices": ["ceramic", "qgtt", "cardoso-nero-pcnf"], "label": "Керамика · QGTT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-woodslate-life-bark-wlfb", "choices": ["ceramic", "whtt", "woodslate-life-bark-wlfb"], "label": "Керамика · WHTT · Woodslate Life Bark (Wlfb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-reve-de-rex-noisette-rdrn", "choices": ["ceramic", "whtt", "reve-de-rex-noisette-rdrn"], "label": "Керамика · WHTT · Reve De Rex Noisette (Rdrn)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-verde-alpi-vam", "choices": ["ceramic", "whtt", "verde-alpi-vam"], "label": "Керамика · WHTT · Verde Alpi (Vam)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-yamuna-opal-myos", "choices": ["ceramic", "whtt", "yamuna-opal-myos"], "label": "Керамика · WHTT · Yamuna Opal (Myos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-yamuna-moka-myms", "choices": ["ceramic", "whtt", "yamuna-moka-myms"], "label": "Керамика · WHTT · Yamuna Moka (Myms)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-nature-mood-riverbed-nmr", "choices": ["ceramic", "whtt", "nature-mood-riverbed-nmr"], "label": "Керамика · WHTT · Nature Mood Riverbed (Nmr)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-sensi-lithos-ivory-sli", "choices": ["ceramic", "whtt", "sensi-lithos-ivory-sli"], "label": "Керамика · WHTT · Sensi Lithos Ivory (Sli)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-breche-capraia-bcap", "choices": ["ceramic", "whtt", "breche-capraia-bcap"], "label": "Керамика · WHTT · Breche Capraia (Bcap)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-reve-de-rex-perla-rdrp", "choices": ["ceramic", "whtt", "reve-de-rex-perla-rdrp"], "label": "Керамика · WHTT · Reve De Rex Perla (Rdrp)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-gold-travertine-algt", "choices": ["ceramic", "whtt", "gold-travertine-algt"], "label": "Керамика · WHTT · Gold Travertine (Algt)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-les-origines-or-loos", "choices": ["ceramic", "whtt", "les-origines-or-loos"], "label": "Керамика · WHTT · Les Origines OR (Loos)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-calacatta-gold-cgold", "choices": ["ceramic", "whtt", "calacatta-gold-cgold"], "label": "Керамика · WHTT · Calacatta Gold (Cgold)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-charming-amber-chmb", "choices": ["ceramic", "whtt", "charming-amber-chmb"], "label": "Керамика · WHTT · Charming Amber (Chmb)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"},
+      {"id": "ceramic-whtt-cardoso-nero-pcnf", "choices": ["ceramic", "whtt", "cardoso-nero-pcnf"], "label": "Керамика · WHTT · Cardoso Nero (Pcnf)", "file": "/saloni-configurator/models/nightstands/shiny-ceramic.glb?v=2", "dimensions": [480, 507, 415], "module": false, "supports": false, "article": "100000061043"}
+    ]
+  },
+  {
+    "id": "tivano-nightstand",
+    "name": "Tivano",
+    "photo": "/brands/saloni/products/tivano-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "olive-avantgarde",
+            "label": "Olive Avantgarde",
+            "finish": {
+              "id": "27208",
+              "label": "Olive Avantgarde",
+              "image": "/saloni-configurator/swatches/nightstands/27208.webp",
+              "color": "#666360",
+              "roughness": 0.37,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "top"
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "walnut-3",
+            "label": "Walnut 3",
+            "finish": {
+              "id": "23662",
+              "label": "Walnut 3",
+              "image": "/saloni-configurator/swatches/nightstands/23662.webp",
+              "color": "#38302a",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "feet",
+        "label": "Отделка ножек",
+        "options": [
+          {
+            "value": "antique-brass",
+            "label": "Antique Brass",
+            "finish": {
+              "id": "23988",
+              "label": "Antique Brass",
+              "image": "/saloni-configurator/swatches/nightstands/23988.webp",
+              "color": "#918363",
+              "roughness": 0.35,
+              "metalness": 0.47
+            }
+          }
+        ],
+        "surface": "feet"
+      }
+    ],
+    "variants": [
+      {"id": "olive-avantgarde-walnut-3-antique-brass", "choices": ["olive-avantgarde", "walnut-3", "antique-brass"], "label": "Olive Avantgarde · Walnut 3 · Antique Brass", "file": "/saloni-configurator/models/nightstands/tivano-standard.glb?v=2", "dimensions": [500, 500, 500], "module": false, "supports": false, "article": "100000006839"}
+    ]
+  },
+  {
+    "id": "tulsa-nightstand",
+    "name": "Tulsa",
+    "photo": "/brands/saloni/products/tulsa-nightstand/cover.webp",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Ширина",
+        "options": [
+          {
+            "value": "65",
+            "label": "65 см"
+          },
+          {
+            "value": "90",
+            "label": "90 см"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "label": "Исполнение",
+        "options": [
+          {
+            "value": "sandstone",
+            "label": "Sandstone · керамика Perla"
+          },
+          {
+            "value": "black",
+            "label": "Black · американский орех"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "Отделка корпуса",
+        "options": [
+          {
+            "value": "sandstone",
+            "label": "Sandstone",
+            "finish": {
+              "id": "23679",
+              "label": "Sandstone",
+              "image": "/saloni-configurator/swatches/nightstands/23679.webp",
+              "color": "#cec9bd",
+              "roughness": 0.61
+            }
+          },
+          {
+            "value": "noir",
+            "label": "Shadow Noir",
+            "finish": {
+              "id": "27236",
+              "label": "Shadow Noir",
+              "image": "/saloni-configurator/swatches/nightstands/27236.webp",
+              "color": "#393330",
+              "roughness": 0.61
+            }
+          }
+        ],
+        "surface": "body"
+      },
+      {
+        "id": "top",
+        "label": "Отделка столешницы",
+        "options": [
+          {
+            "value": "perla",
+            "label": "Perla",
+            "finish": {
+              "id": "23845",
+              "label": "Perla",
+              "image": "/saloni-configurator/swatches/nightstands/23845.webp",
+              "color": "#e9e5dd",
+              "roughness": 0.37,
+              "textured": true
+            }
+          },
+          {
+            "value": "walnut",
+            "label": "Американский орех",
+            "finish": {
+              "id": "27294",
+              "label": "Американский орех",
+              "image": "/saloni-configurator/swatches/nightstands/27294.webp",
+              "color": "#675034",
+              "roughness": 0.61,
+              "textured": true
+            }
+          }
+        ],
+        "surface": "top"
+      }
+    ],
+    "variants": [
+      {"id": "65-sandstone-sandstone-perla", "choices": ["65", "sandstone", "sandstone", "perla"], "label": "65 см · Sandstone · керамика Perla · Sandstone · Perla", "file": "/saloni-configurator/models/nightstands/tulsa-650.glb?v=4", "dimensions": [650, 350, 450], "module": false, "supports": false, "article": "100000006531"},
+      {"id": "65-black-noir-walnut", "choices": ["65", "black", "noir", "walnut"], "label": "65 см · Black · американский орех · Shadow Noir · Американский орех", "file": "/saloni-configurator/models/nightstands/tulsa-650.glb?v=4", "dimensions": [650, 350, 450], "module": false, "supports": false, "article": "100000038766"},
+      {"id": "90-sandstone-sandstone-perla", "choices": ["90", "sandstone", "sandstone", "perla"], "label": "90 см · Sandstone · керамика Perla · Sandstone · Perla", "file": "/saloni-configurator/models/nightstands/tulsa-900.glb?v=4", "dimensions": [900, 350, 450], "module": false, "supports": false, "article": "100000006532"},
+      {"id": "90-black-noir-walnut", "choices": ["90", "black", "noir", "walnut"], "label": "90 см · Black · американский орех · Shadow Noir · Американский орех", "file": "/saloni-configurator/models/nightstands/tulsa-900.glb?v=4", "dimensions": [900, 350, 450], "module": false, "supports": false, "article": "100000038776"}
+    ]
+  }
+]

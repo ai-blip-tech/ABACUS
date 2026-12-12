@@ -23,27 +23,28 @@ jobs:
           persist-credentials: false
       - id: planner
         uses: ./.github/actions/build-room-design-planner
-      - name: Stage Calia Italia private prices
-        id: stage_calia_prices
+      - name: Stage configurator private prices
+        id: stage_configurator_prices
         uses: appleboy/ssh-action@v1.2.0
         env:
           EXPECTED_RELEASE_SHA: ${{ github.sha }}
           ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
           ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES }}
+          ROOM_DESIGN_SALONI_PRICES: ${{ secrets.ROOM_DESIGN_SALONI_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES,ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES
+          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES,ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES,ROOM_DESIGN_SALONI_PRICES
           script: |
             set -eu
             umask 077
             test -n "$ROOM_DESIGN_CALIA_ITALIA_PRICES"
             test -n "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES"
-            price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
+            price_file="$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA"
             temporary="$(mktemp "$price_file.XXXXXX")"
             trap 'rm -f "$temporary"' EXIT
-            printf '%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" > "$temporary"
+            printf '%s\n%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" "${ROOM_DESIGN_SALONI_PRICES:-}" > "$temporary"
             mv -fT "$temporary" "$price_file"
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
@@ -67,10 +68,11 @@ jobs:
           command_timeout: 18m
           script: |
             set -eu
-            price_file="$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
+            price_file="$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA"
             test -s "$price_file"
             export ROOM_DESIGN_CALIA_ITALIA_PRICES="$(sed -n '1p' "$price_file")"
             export ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES="$(sed -n '2p' "$price_file")"
+            export ROOM_DESIGN_SALONI_PRICES="$(sed -n '3p' "$price_file")"
             rm -f "$price_file"
             cd ~/ABACUS
 
@@ -190,6 +192,7 @@ jobs:
             test "$release_sha" = "$EXPECTED_RELEASE_SHA"
             rollback_dir=""
             rollback_catalog_snapshot=""
+            norr_mega_routes_backup=""
             catalog_snapshot_replaced=0
             candidate_pid=""
             cabinet_previous_revision=""
@@ -234,6 +237,9 @@ jobs:
               trap - ERR INT TERM
               cleanup_candidate
               cd "$live_dir"
+              if [ -n "$norr_mega_routes_backup" ] && [ -s "$norr_mega_routes_backup" ]; then
+                sh scripts/install-norr-mega-routes.sh "$norr_mega_routes_backup" restore || echo "NORR_MEGA_ROUTES_ROLLBACK=failed" >&2
+              fi
               if [ "$cabinet_library_switched" = "1" ]; then
                 select_cabinet_revision "$cabinet_previous_revision"
               fi
@@ -373,6 +379,7 @@ jobs:
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            node scripts/saloni-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
             mkdir -p "$(dirname "$live_catalog_snapshot")"
@@ -431,6 +438,11 @@ jobs:
             node scripts/calia-italia-release-smoke.mjs https://roomdesign.com.ru
             node scripts/calia-configurator-release-smoke.mjs https://roomdesign.com.ru https://configurator.norrmobler.ru
 
+            mkdir -p "$HOME/room-design-server-backups"
+            norr_mega_routes_backup="$(mktemp "$HOME/room-design-server-backups/norr-mega-${release_sha}.XXXXXX")"
+            sh scripts/install-norr-mega-routes.sh "$norr_mega_routes_backup"
+            node scripts/saloni-configurator-release-smoke.mjs https://roomdesign.com.ru https://configurator.norrmobler.ru
+
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"
             production_css="$(printf '%s' "$production_html" | grep -oE '/_next/static/[^\" ]+\.css' | sort -u | while IFS= read -r asset; do curl --fail --silent --show-error "http://127.0.0.1:3000${asset}"; done)"
             printf '%s' "$production_css" | grep -q '\.material-tool'
@@ -445,9 +457,9 @@ jobs:
             echo "ONO_SERVER_STATE=enabled"
             echo "PRODUCTION_SHA_AFTER=$(git rev-parse HEAD)"
             pm2 describe roomdesign
-      - name: Remove staged Calia Italia price file
+      - name: Remove staged configurator price file
         continue-on-error: true
-        if: ${{ always() && steps.stage_calia_prices.outcome == 'success' }}
+        if: ${{ always() && steps.stage_configurator_prices.outcome == 'success' }}
         uses: appleboy/ssh-action@v1.2.0
         env:
           EXPECTED_RELEASE_SHA: ${{ github.sha }}
@@ -456,4 +468,4 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           envs: EXPECTED_RELEASE_SHA
-          script: rm -f "$HOME/.room-design-calia-prices-$EXPECTED_RELEASE_SHA"
+          script: rm -f "$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA"

@@ -55,6 +55,11 @@
   height: 100%;
   transform: scale(1.112);
 }
+.brand-hero--profile .brand-identity-logo--inset img {
+  box-sizing: border-box;
+  padding: 12%;
+  transform: none;
+}
 .brand-hero--profile .brand-identity--logo-title .brand-identity-logo img {
   transform: translateY(-14.4%) scale(1.112);
 }

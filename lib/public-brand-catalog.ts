@@ -6,6 +6,8 @@ import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-
 import { matchesCatalogType } from "./catalog-filter";
 import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
+import { saloniSlug } from "./saloni-brand";
+import { loadSaloniCatalog } from "./saloni-source";
 import { loadPublicFurnitureSnapshot } from "./public-furniture-catalog-snapshot";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups";
@@ -23,6 +25,7 @@ export const sortOptions = [
   { value: "name", label: "По названию" },
 ];
 const typeLabels: Record<string, string> = {
+  sideboard: "Серванты и буфеты", painting: "Картины", bar_table: "Барные столы",
   armchair: "Кресла", chair: "Стулья", sofa: "Диваны", dining_table: "Обеденные столы",
   coffee_table: "Журнальные столы", desk_table: "Письменные и туалетные столы",
   console: "Консоли", shoe_rack: "Обувницы", bed: "Кровати", rug: "Ковры",
@@ -52,6 +55,11 @@ export type BrandChunk = {
 };
 
 const brandData = cache(async (slug: string) => {
+  if (slug === saloniSlug) {
+    const { products } = await loadPublicFurnitureSnapshot().catch(() => ({ products: [] }));
+    const published = products.filter(product => product.brandId === saloniSlug && product.source !== saloniSlug);
+    return [...await loadSaloniCatalog(), ...published];
+  }
   if (slug === caliaItaliaSlug) return loadCaliaItaliaCatalog();
   if (slug === "naturedesign") return loadNaturedesignCatalog();
   const { products } = slug === "norr-mobler"
@@ -67,6 +75,12 @@ function brandTypes(items: FurnitureCatalogProduct[]) {
       .map(([type, { label: name }]) => ({ type: `light-${type}`, name }))
       .sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
   }
+  if (items[0]?.source === saloniSlug) {
+    const types = new Map<string, string>();
+    for (const item of items) if (item.catalogType) types.set(item.catalogType, typeLabels[item.catalogType] || item.category);
+    if (tableTypes.some(type => types.has(type))) types.set("tables", "Столы");
+    return [...types].map(([type, name]) => ({ type, name })).sort((a, b) => a.name.localeCompare(b.name, "ru-RU"));
+  }
   const types = publicBrandTypes(items).map(({ type, name }) => ({ type: type as string, name: typeLabels[type] || name }));
   if (types.some(({ type }) => tableTypes.includes(type))) types.push({ type: "tables", name: "Столы" });
   return types.sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
@@ -80,7 +94,8 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
     const local = product.source === "lumen-center" ? lumenProduct(product.sourceId)
       : product.source === "laudarte" ? laudarteProduct(product.sourceId)
       : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined;
-    if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => matchesCatalogType(product, value, product._trail || "")))) return false;
+    if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
+      ? value === product.catalogType : matchesCatalogType(product, value, product._trail || "")))) return false;
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? []),
       ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));
     return terms.every(term => searchable.includes(term));
@@ -109,18 +124,19 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     name: product.name,
     image: product.image,
     available: product.available,
-    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || undefined,
-    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug ? product.subtype : publicProductType(product)?.name || "",
+    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
+    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
     article: product.article,
-    price: product.price > 0 ? `${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",
+    price: product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",
   };
 }
 
 export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const profile = publicBrandProfile(brand);
+  if (brand === saloniSlug && !profile) return null;
   const items = await brandData(brand);
-  const name = items[0]?.brand ?? profile?.displayName;
+  const name = brand === saloniSlug ? profile?.displayName : items[0]?.brand ?? profile?.displayName;
   if (!name) return null;
   const base = publicBrandHref(name);
   const types = brandTypes(items);

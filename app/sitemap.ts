@@ -6,6 +6,7 @@ import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {mergeFugaCatalogCards} from "@/lib/fuga-catalog-groups";
 import {publicProductHref} from "@/lib/public-catalog";
 import {publicBrandDirectory} from "@/lib/public-brand-profiles";
+import {saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,visibleEditorialCollections} from "@/lib/editorial-catalog-collections";
 import {resolveEditorialCollection} from "@/lib/editorial-catalog-source";
 
@@ -15,8 +16,9 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const staticPages:MetadataRoute.Sitemap=["","/catalog","/catalog/brands","/templates"].map(path=>({url:origin+path,changeFrequency:"daily",priority:path===""?1:.8}));
  try{
   const catalog=await loadFurnitureCatalog();
-  const products=caliaItaliaPublished()?catalog.products:catalog.products.filter(product=>product.source!==caliaItaliaSlug);
-  const brands=[...publicBrandDirectory(products).keys()];
+  const products=catalog.products.filter(product=>(product.source!==caliaItaliaSlug||caliaItaliaPublished())
+   &&(product.source!==saloniSlug||saloniPublished()));
+  const brands=[...publicBrandDirectory(products).keys()].filter(slug=>slug!==saloniSlug||saloniPublished());
   const collectionPages: MetadataRoute.Sitemap = catalogCollectionSiteMode((await headers()).get("host")) === "public"
    ? (await Promise.all(visibleEditorialCollections("public").map(async collection => {
      const { cards, excluded } = await resolveEditorialCollection(collection, products);

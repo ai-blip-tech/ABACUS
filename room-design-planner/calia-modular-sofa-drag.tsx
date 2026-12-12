@@ -2,13 +2,15 @@ import {useLayoutEffect,useRef,type RefObject} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import {Color,MathUtils,Plane,Raycaster,Vector2,Vector3,type Group,type MeshStandardMaterial,type Object3D} from 'three';
 import type {ModularSofaDefinition} from '../lib/calia-modular-sofas';
-import {modularSofaDragPosition,modularSofaModuleCenter,sameModularSofaPosition,type ModularSofaDragPosition,type ModularSofaLayout,type ModularSofaPosition} from './calia-modular-sofa-layout';
+import {modularSofaDragPosition,modularSofaModuleCenter,modularSofaTableMounts,sameModularSofaPosition,type ModularSofaDragPosition,type ModularSofaTableMount,type ModularSofaLayout,type ModularSofaPosition} from './calia-modular-sofa-layout';
+
+export type ModularSofaSelectedSurface='armrest-cover'|'armrest-ceramic';
 
 export type CaliaModularSofaInteraction={
  sofa:ModularSofaDefinition;
  layout:ModularSofaLayout;
  selected?:string;
- onSelect:(id:string|undefined)=>void;
+ onSelect:(id:string|undefined,surface?:ModularSofaSelectedSurface)=>void;
  onPlace:(id:string,target:ModularSofaDragPosition)=>void;
 };
 export type CaliaOrbitRef=RefObject<{enabled:boolean;target:Vector3;update:()=>void}|null>;
@@ -24,8 +26,16 @@ function nearMagnet(event:PointerEvent,{cursor,grip}:Magnet){
  return Math.hypot(dx-x*along,dy-y*along)<=34;
 }
 
+function setTableMount(group:Object3D,mount?:ModularSofaTableMount){
+ group.position.y=mount?.elevation??0;
+ for(const side of ['left','right'] as const){
+  const bracket=group.getObjectByName('saloni-table-bracket-'+side);
+  if(bracket)bracket.visible=mount?.[side]??false;
+ }
+}
+
 export function CaliaModularSofaDrag({object,materials,interaction,controls,seatGlow,onMoving}:{
- object:Group;materials:readonly MeshStandardMaterial[];
+ object:Group;materials:readonly (MeshStandardMaterial|readonly MeshStandardMaterial[])[];
  interaction:CaliaModularSofaInteraction;controls:CaliaOrbitRef;seatGlow:Color;onMoving:(moving:boolean)=>void;
 }){
  const {camera,gl,invalidate}=useThree();
@@ -42,7 +52,9 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
  useLayoutEffect(()=>{
   layout.parts.forEach((part,index)=>{
    const group=object.children[index];
-   group.position.set(part.offset[0],0,part.offset[1]);
+   group.position.set(part.offset[0],part.elevation??0,part.offset[1]);
+   const module=layout.modules[index];
+   if(module.module.sideTable)setTableMount(group,layout.tableMounts.get(module.id));
    group.rotation.y=MathUtils.degToRad(part.rotationY??0);
   });
   object.updateWorldMatrix(true,true);
@@ -80,14 +92,19 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
    if(!hit)return;
    let group=hit.object;
    while(group.parent&&group.parent!==object)group=group.parent;
-   return {index:object.children.indexOf(group),height:hit.point.y};
+   const {furnitureBackrest,furnitureMovingArmrest,furnitureArmrest}=hit.object.userData;
+   return {index:object.children.indexOf(group),height:hit.point.y,mechanism:furnitureBackrest===true||furnitureMovingArmrest===true,
+    surface:furnitureArmrest as ModularSofaSelectedSurface|undefined};
   }
 
   function highlight(index:number,color?:Color,intensity=0){
-   const material=materials[index];
-   if(!material)return;
-   if(color)material.emissive.copy(color);
-   material.emissiveIntensity=intensity;
+   const surface=materials[index];
+   if(!surface)return;
+   const list='emissive' in surface?[surface]:surface;
+   for(const material of list){
+    if(color)material.emissive.copy(color);
+    material.emissiveIntensity=intensity;
+   }
    invalidate();
   }
 
@@ -106,7 +123,8 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
 
   function showPosition(group:Object3D,module:ModularSofaLayout['modules'][number],position:ModularSofaPosition){
    const center=modularSofaModuleCenter({...module,origin:position,turn:position.turn});
-   group.position.set((center.x-layout.center.x)/1000,0,(center.z-layout.center.z)/1000);
+   group.position.x=(center.x-layout.center.x)/1000;
+   group.position.z=(center.z-layout.center.z)/1000;
    group.rotation.y=MathUtils.degToRad((module.module.assetYaw??0)-90*position.turn);
    group.updateWorldMatrix(true,true);
    invalidate();
@@ -121,6 +139,19 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
     }
    }
    current.previewedRow=new Set(positions.keys());
+   if(!layout.modules.some(item=>item.module.sideTable))return;
+   const modules=layout.modules.map(item=>{
+    const moving=item.id===current.module.id;
+    const position=moving?target?.position:positions.get(item.id);
+    return position?{...item,origin:position,turn:position.turn,parked:moving?!target?.snapped:item.parked}:item;
+   });
+   const mounts=target?modularSofaTableMounts(modules):layout.tableMounts;
+   modules.forEach((item,index)=>{
+    if(!item.module.sideTable)return;
+    const group=object.children[index];
+    setTableMount(group,mounts.get(item.id));
+    group.updateWorldMatrix(true,true);
+   });
   }
 
   function catchMagnet(event:PointerEvent,current:NonNullable<typeof drag>,target:ModularSofaDragPosition):Magnet{
@@ -142,7 +173,7 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
    muted.current=undefined;
    const id=layout.modules[picked.index].id;
    paintSelection(id);
-   latest.current.onSelect(id);
+   latest.current.onSelect(id,picked.surface);
    canvas.focus({preventScroll:true});
    event.preventDefault();
   }
@@ -151,6 +182,7 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
    if(!event.isPrimary||event.button!==0||selected<0||!pointAt(event))return;
    const picked=hit();
    if(picked?.index!==selected){clearSelection();return;}
+   if(picked.mechanism)return;
    plane.constant=-picked.height;
    if(!raycaster.ray.intersectPlane(plane,planeHit))return;
    const module=layout.modules[selected];

@@ -17,7 +17,7 @@ export function configuratorAccountReturnPath(value: string | null, norr: boolea
   if (
     (norr && url.pathname === '/') ||
     (!norr && (url.pathname === '/catalog/configurator' || kind === 'calia-italia')) ||
-    isCabinetConfiguratorKind(kind) ||
+    kind === 'saloni' || isCabinetConfiguratorKind(kind) ||
     isTableConfiguratorKind(kind)
   ) {
     return url.pathname + url.search + url.hash;

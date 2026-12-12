@@ -5,8 +5,12 @@ import { notFound } from "next/navigation";
 import { getBrandCatalog, sortOptions, type BrandSearch } from "@/lib/public-brand-catalog";
 import { publicBrandLogo, type PublicBrandProfile } from "@/lib/public-brand-profiles";
 import { laudarteProduct } from "@/lib/laudarte-source";
+import { saloniSlug } from "@/lib/saloni-brand";
+import { loadSaloniProduct } from "@/lib/saloni-source";
 import { publicProductHref } from "@/lib/public-catalog";
 import { headers } from "next/headers";
+import { saloniConfiguratorEnabled } from "@/lib/saloni-configurator";
+import { saloniFurnitureFactory } from "@/lib/planning-plan/furniture-configurator-factories";
 import { caliaConfiguratorHref, caliaConfiguratorEnabled, isNorrConfiguratorHost } from "@/lib/calia-configurator";
 import { furnitureConfiguratorFactories } from "@/lib/planning-plan/furniture-configurator-factories";
 import BrandFilters from "./brand-filters";
@@ -46,7 +50,9 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
           <p className="brand-kicker">О фабрике · {name}</p>
           <h2 id="brand-about-title">{profile?.aboutHeadline ?? `О производителе ${name}`}</h2>
           {profile && (typeof profile.aboutText === "string" ? [profile.aboutText] : profile.aboutText)
-            .map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            .map(paragraph => <p key={paragraph}>{profile.aboutEmphasis
+              ? paragraph.split(profile.aboutEmphasis).map((part, index) => index === 0 ? part : <span key={index}><strong>{profile.aboutEmphasis}</strong>{part}</span>)
+              : paragraph}</p>)}
           {profile?.timeline && <ol className="brand-timeline">
             {profile.timeline.map(({ year, text }) => <li key={year}><strong>{year}</strong> {text}</li>)}
           </ol>}
@@ -62,7 +68,12 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
             <BrandGallery photos={profile.aboutGallery} brand={name} />
           </div>
         ) : (
-          <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />
+          profile.aboutImage.mobileSrc ? (
+            <picture>
+              <source media="(max-width: 540px)" srcSet={profile.aboutImage.mobileSrc} />
+              <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} loading="lazy" />
+            </picture>
+          ) : <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} />
         ))}
       </div>
       {profile?.aboutSections?.map((section, index) => {
@@ -116,7 +127,7 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
 
 export default async function BrandPage({ params, searchParams }: PageProps) {
   const [{ brand }, search] = await Promise.all([params, searchParams]);
-  const host = brand === "calia-italia" ? (await headers()).get("host") : null;
+  const host = brand === "calia-italia" || brand === saloniSlug ? (await headers()).get("host") : null;
   if (brand === "calia-italia" && isNorrConfiguratorHost(host)) notFound();
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) notFound();
@@ -124,8 +135,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const logo = publicBrandLogo(brand);
   const configuratorHref = brand === "calia-italia" && caliaConfiguratorEnabled(host)
     ? caliaConfiguratorHref
+    : brand === saloniSlug && saloniConfiguratorEnabled() ? saloniFurnitureFactory.href
     : furnitureConfiguratorFactories.find(factory => factory.value === brand)?.href;
   const titleInLogo = Boolean(logo && profile?.titleInLogo);
+  const cubic = brand === saloniSlug ? await loadSaloniProduct("cubic") : null;
 
   return (
     <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}`}>
@@ -142,11 +155,11 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         <section className={profile ? "brand-hero brand-hero--profile" : "brand-hero"} aria-labelledby="brand-title">
           <div className="brand-hero-text">
             <div className={titleInLogo ? "brand-identity brand-identity--logo-title" : "brand-identity"}>
-              {logo ? <div className="brand-identity-logo"><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
+              {logo ? <div className={profile?.logoInset ? "brand-identity-logo brand-identity-logo--inset" : "brand-identity-logo"}><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
               {profile && (
                 <div className="brand-identity-copy">
                   <h1 id="brand-title" className={titleInLogo && !profile.manufacturer ? "sr-only" : undefined}>
-                    {profile.manufacturer ? <>{profile.manufacturer}<span className="sr-only"> {name}</span></> : name}
+                    {profile.manufacturer ? <>{profile.manufacturer}<span className="sr-only"> {name}</span></> : profile.heading ?? name}
                   </h1>
                   <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>
                 </div>
@@ -158,7 +171,11 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           </div>
           {hero && <div className="brand-hero-image">
             {"src" in hero
-              ? <><img src={hero.src} alt={hero.alt} fetchPriority="high" /><p><span>В фокусе</span> {hero.caption}</p></>
+              ? <>{hero.mobileSrc ? <picture>
+                <source media="(max-width: 540px)" srcSet={hero.mobileSrc} />
+                <img src={hero.src} alt={hero.alt} fetchPriority="high" />
+              </picture> : <img src={hero.src} alt={hero.alt} fetchPriority="high" />}
+                <p><span>В фокусе</span> {cubic ? <Link href={publicProductHref(cubic)}>{hero.caption}</Link> : hero.caption}</p></>
               : <img src={hero.image} alt={hero.name} fetchPriority="high" />}
           </div>}
         </section>
@@ -175,8 +192,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
               <p aria-live="polite">Товаров <strong>{filteredCount.toLocaleString("ru-RU")}</strong>{filteredCount !== total && ` из ${total.toLocaleString("ru-RU")}`}</p>
             </div>
             {profile?.catalogIntro && <p className="brand-catalog-intro">{profile.catalogIntro}</p>}
-            <BrandFilters {...{ base, types, sortOptions, query, type, sort, stock, collection }} />
-            <BrandProductList key={listUrl} initial={chunk} listUrl={listUrl} startUrl={startUrl} />
+            {!total && profile?.emptyCatalogText ? <p className="brand-empty">{profile.emptyCatalogText}</p> : <>
+              <BrandFilters {...{ base, types, sortOptions, query, type, sort, stock, collection }} />
+              <BrandProductList key={listUrl} initial={chunk} listUrl={listUrl} startUrl={startUrl} />
+            </>}
           </section>
         )}
       </div>
