@@ -3,7 +3,7 @@
   --room-design-header-gutter: clamp(18px, 3vw, 44px);
 }
 
-/* The homepage wordmark is the single masthead source of truth. */
+/* Shared wordmark for product and workspace headers. */
 .room-design-wordmark {
   flex: 0 0 auto;
   color: inherit;

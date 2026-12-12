@@ -15,6 +15,34 @@ type ReturnState = {
 
 function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: string }) {
   const href = `${product.href}?from=${encodeURIComponent(listUrl)}`;
+  const [unusableImage, setUnusableImage] = useState<string>();
+  const editorial = product.editorial?.image === unusableImage ? undefined : product.editorial;
+  if (editorial) {
+    return (
+      <article className="brand-product-card brand-editorial-card" id={`product-${encodeURIComponent(product.id)}`}>
+        <Link className="brand-editorial-image" data-portrait={editorial.image.endsWith("/editorial-portrait.webp") || undefined} href={href} prefetch={false}>
+          <img
+            src={editorial.image}
+            alt={`${product.name} в интерьере`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setUnusableImage(editorial.image)}
+            onLoad={event => {
+              const { naturalWidth, naturalHeight } = event.currentTarget;
+              if (naturalWidth < 1000 || naturalHeight < 600) setUnusableImage(editorial.image);
+            }}
+          />
+        </Link>
+        <div className="brand-editorial-copy">
+          <p className="brand-kicker">{editorial.byline}</p>
+          <h3><Link href={href} prefetch={false}>{editorial.heading}</Link></h3>
+          {editorial.description && <p className="brand-editorial-description">{editorial.description}</p>}
+          <strong>{product.price}</strong>
+          <Link className="brand-view" href={href} prefetch={false} aria-label={`Выбрать ${product.name}`}>Выбрать <span aria-hidden="true">↗</span></Link>
+        </div>
+      </article>
+    );
+  }
   return (
     <article className="brand-product-card" id={`product-${encodeURIComponent(product.id)}`}>
       <Link className="brand-product-image" href={href} prefetch={false}>

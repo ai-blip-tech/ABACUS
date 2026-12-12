@@ -88,7 +88,11 @@ test("homepage uses the looping 3D video and retains functional project actions"
   assert.match(templatesHomeSource, /Создай 3D модель/);
   assert.match(templatesHomeSource, /ПРОЕКТНАЯ СРЕДА/);
   assert.match(templatesHomeSource, /Не отдельный рендер/);
-  assert.match(templatesHomeSource, /className="home-nav-start" onClick=\{onStartProject\}/);
+  const masthead = /<header className="home-masthead">([\s\S]*?)<\/header>/.exec(templatesHomeSource)?.[1];
+  assert.ok(masthead);
+  assert.match(masthead, /INTERIORS &amp; OBJECTS/);
+  assert.match(masthead, /href="\/catalog" className="home-nav-catalog">Каталог[\s\S]*?href="\/templates">AI-инструменты[\s\S]*?href="\/catalog\/brands">Бренды[\s\S]*?href="\/designers">Дизайнеры/);
+  assert.doesNotMatch(masthead, /Начать проект|Как это работает|Создать 3D модель/);
   assert.match(templatesHomeSource, /className="home-primary-cta" onClick=\{onStartProject\}/);
   assert.doesNotMatch(templatesHomeSource, /Смотреть шаблоны/);
   assert.doesNotMatch(templatesHomeSource, /Начать создавать|ROOM DESIGN \/ 2026|EDITORIAL AI INTERIORS/);

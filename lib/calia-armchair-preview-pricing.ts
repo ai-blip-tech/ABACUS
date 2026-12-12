@@ -10,18 +10,18 @@ export async function caliaArmchairPreviewPrice(model:string,query:URLSearchPara
   const category=query.get('category')?.toUpperCase()??'';
   const variant=option?.categories[category];
   if(!option||!variant)return {price:null,priceInCents:null};
-  const [rows,{quote}]=await Promise.all([
+  const [rows,rate]=await Promise.all([
     caliaConfiguratorPrices('armchairs'),
     getCabinetEuroRate(),
   ]);
-  const retail=caliaItaliaRetailQuote(rows?.[option.article]?.[category],quote?.rublesPerEuro);
+  const retail={...caliaItaliaRetailQuote(rows?.[option.article]?.[category],rate.quote?.rublesPerEuro),rate};
   if(retail.priceInCents!==null)return retail;
   const selection=await loadCaliaItaliaSelection(model,variant);
   if(!selection)return retail;
   if(selection.product.price>0||selection.priceInCents!==null){
-    return {price:selection.product.price||null,priceInCents:selection.priceInCents};
+    return {price:selection.product.price||null,priceInCents:selection.priceInCents,rate:selection.rate};
   }
-  return {price:await publishedCaliaRetailPrice(selection,variant),priceInCents:null};
+  return {price:await publishedCaliaRetailPrice(selection,variant),priceInCents:null,rate:selection.rate};
 }
 
 export async function publishedCaliaRetailPrice(selection:NonNullable<Awaited<ReturnType<typeof loadCaliaItaliaSelection>>>,variant:string){

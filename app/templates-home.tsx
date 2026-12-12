@@ -118,19 +118,20 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
 
   return (
     <main className="templates-home">
-      <header className="templates-nav">
-        <Link className="templates-wordmark room-design-wordmark" href="/" aria-label="ROOM DESIGN — на главную">ROOM DESIGN</Link>
-        <i aria-hidden="true" />
-        <nav aria-label="Главная навигация">
-          <Link href="/catalog" className="home-nav-catalog">Каталог</Link>
-          <Link href="/catalog/brands">Все производители</Link>
-          {featuredDesigners.length > 0 && <Link href="/designers">Дизайнеры</Link>}
-          <Link href="/templates">Шаблоны</Link>
-          <button type="button" className="home-nav-start" onClick={onStartProject}>Начать проект</button>
-          <a href="#как-это-работает">Как это работает</a>
-          <button type="button" className="home-model3d-nav">Создать 3D модель</button>
-        </nav>
-        <div className="templates-nav-actions">{accountControl}</div>
+      <header className="home-masthead">
+        <div className="home-masthead-bar">
+          <span className="home-masthead-caption">INTERIORS &amp; OBJECTS</span>
+          <nav aria-label="Главная навигация">
+            <Link href="/catalog" className="home-nav-catalog">Каталог</Link>
+            <Link href="/templates">AI-инструменты</Link>
+            <Link href="/catalog/brands">Бренды</Link>
+            <Link href="/designers">Дизайнеры</Link>
+          </nav>
+          <div className="templates-nav-actions">{accountControl}</div>
+        </div>
+        <div className="home-masthead-title">
+          <Link className="home-masthead-wordmark" href="/" aria-label="Room Design — на главную">ROOM DESIGN</Link>
+        </div>
       </header>
 
       <Model3DHomepageHero />

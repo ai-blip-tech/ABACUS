@@ -7,7 +7,7 @@ import { modularSofaDefinition } from '@/lib/calia-modular-sofas';
 
 async function quoteResponse(quote:Promise<{price:number|null;priceInCents:number|null}>) {
   try {
-    return Response.json(await quote);
+    return Response.json(await quote,{headers:{'Cache-Control':'no-store'}});
   } catch {
     return Response.json({error:'Цена временно недоступна'},{status:503});
   }
@@ -22,11 +22,7 @@ export async function GET(request: Request, {params}: {params: Promise<{model: s
   }
   const modularSofa=modularSofaDefinition(model);
   if (modularSofa&&query.has('modules')) {
-    try {
-      return Response.json(await caliaModularSofaPreviewQuote(modularSofa,query),{headers:{'Cache-Control':'no-store'}});
-    } catch {
-      return Response.json({error:'Цена временно недоступна'},{status:503});
-    }
+    return quoteResponse(caliaModularSofaPreviewQuote(modularSofa,query));
   }
   if (query.has('configuration')&&caliaFactorySofa(model)) return quoteResponse(caliaFactorySofaPreviewPrice(model,query));
   if (query.has('configuration')) return quoteResponse(caliaArmchairPreviewPrice(model,query));
@@ -41,8 +37,8 @@ export async function GET(request: Request, {params}: {params: Promise<{model: s
   const selection = await loadCaliaItaliaSelection(model, variant);
   if (!selection) return new Response(null, {status:404});
   if (selection.product.price > 0 || selection.priceInCents !== null) {
-    return Response.json({price:selection.product.price || null,priceInCents:selection.priceInCents});
+    return quoteResponse(Promise.resolve({price:selection.product.price || null,priceInCents:selection.priceInCents,rate:selection.rate}));
   }
 
-  return quoteResponse(publishedCaliaRetailPrice(selection,variant).then(price=>({price,priceInCents:null})));
+  return quoteResponse(publishedCaliaRetailPrice(selection,variant).then(price=>({price,priceInCents:null,rate:selection.rate})));
 }

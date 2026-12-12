@@ -1,9 +1,9 @@
 import {useEffect,useState} from 'react';
 import type {FurnitureQuote} from './cabinet-price-footer';
-import {formatCabinetEuro} from './cabinet-currency';
+import {formatCabinetEuro,type CabinetEuroRate} from './cabinet-currency';
 import {useFurnitureLanguage} from './furniture-language';
 
-type Result={request:string;price:number|null;priceInCents?:number;modulePrices?:Record<string,number>;
+type Result={request:string;price:number|null;priceInCents?:number;rate?:CabinetEuroRate;modulePrices?:Record<string,number>;
  modulePricesInCents?:Record<string,number>}|{request:string;failed:true};
 
 export function useCaliaQuote(path:string,reason:string){
@@ -27,6 +27,7 @@ export function useCaliaQuote(path:string,reason:string){
    if(!controller.signal.aborted)setResult({
     request,price:Number.isSafeInteger(data.price)&&data.price>0?data.price:null,
     priceInCents:Number.isSafeInteger(data.priceInCents)&&data.priceInCents>0?data.priceInCents:undefined,
+    rate:data.rate,
     modulePrices:data.modulePrices,modulePricesInCents:data.modulePricesInCents,
    });
   }).catch(()=>{
@@ -36,9 +37,9 @@ export function useCaliaQuote(path:string,reason:string){
  },[path,request]);
 
  const display:FurnitureQuote=pending?{pending:true}:failed?{retry:()=>setAttempt(value=>value+1)}:
-  rubles?{priceRubles:rubles}:{reason};
+  rubles?{priceRubles:rubles,priceInCents}:priceInCents!==undefined?{priceInCents}:{reason};
  const rublePriceLabel=rubles?`${rubles.toLocaleString('ru-RU')} ₽`:'Цена по запросу';
  const priceLabel=language!=='ru'&&priceInCents!==undefined?formatCabinetEuro(priceInCents,language):rublePriceLabel;
  const modulePrices=language==='ru'?quote?.modulePrices:quote?.modulePricesInCents;
- return {display,pending,failed,priceInCents,modulePrices,priceLabel,rublePriceLabel};
+ return {display,pending,failed,priceInCents,rate:quote?.rate??null,modulePrices,priceLabel,rublePriceLabel};
 }

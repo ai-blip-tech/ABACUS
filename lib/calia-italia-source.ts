@@ -96,9 +96,10 @@ export async function loadCaliaItaliaSelection(id: string, variantId?: string) {
   const item = caliaItaliaProduct(id);
   const variant = variantId === undefined ? item?.variants[0] : item?.variants.find(option => option.id === variantId);
   if (!item || !variant) return null;
-  const [prices, { quote, stale }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
+  const [prices, rate] = await Promise.all([readPrices(), getCabinetEuroRate()]);
+  const { quote, stale } = rate;
   const cents = prices[`${id}/${variant.id}`];
   return { item, variant, product: furnitureProduct(item, variant, cents, quote?.rublesPerEuro),
     priceInCents: caliaItaliaRetailQuote(cents, undefined).priceInCents,
-    effectiveDate: quote?.effectiveDate, stale };
+    effectiveDate: quote?.effectiveDate, stale, rate };
 }

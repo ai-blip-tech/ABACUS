@@ -12,8 +12,9 @@ const [styles, home, templatesHeader, account, admin, proposal, studio] = await 
   readFile(new URL("../app/room-design-app.tsx", import.meta.url), "utf8"),
 ]);
 
-test("all product mastheads use the homepage Room Design wordmark", () => {
-  for (const source of [home, templatesHeader, account, admin, proposal]) {
+test("the homepage has its own masthead and product headers use the shared Room Design wordmark", () => {
+  assert.match(home, /className="home-masthead-wordmark"[^>]*>ROOM DESIGN</);
+  for (const source of [templatesHeader, account, admin, proposal]) {
     assert.match(source, /className="[^"]*room-design-wordmark[^"]*"[^>]*>ROOM DESIGN</);
   }
   assert.match(studio, /project-wordmark room-design-wordmark/);
@@ -24,7 +25,7 @@ test("all product mastheads use the homepage Room Design wordmark", () => {
   assert.doesNotMatch(proposal, /ROOM<span>DESIGN<\/span>/);
 });
 
-test("the shared wordmark keeps the homepage type and masthead geometry", () => {
+test("the shared wordmark keeps its type and masthead geometry", () => {
   assert.match(styles, /font-family: var\(--font-cormorant-garamond\)/);
   assert.match(styles, /font-size: clamp\(27px, 2\.4vw, 40px\)/);
   assert.match(styles, /font-weight: 500/);

@@ -118,7 +118,7 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
   category:sample.category,
  }).toString():sample&&option.categories[sample.category]&&!baseFinish?.onRequest?
   new URLSearchParams({configuration:option.id,category:sample.category}).toString():'';
- const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents,modulePrices}=useCaliaQuote(quoteKey?`${model.id}?${quoteKey}`:'',baseFinish?.onRequest?'Фабрика уточнит стоимость специальной отделки.':'Цена выбранной комплектации уточняется.');
+ const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents,rate,modulePrices}=useCaliaQuote(quoteKey?`${model.id}?${quoteKey}`:'',baseFinish?.onRequest?'Фабрика уточнит стоимость специальной отделки.':'Цена выбранной комплектации уточняется.');
  const technical=model.technical[option.removable&&model.technical.length>1?1:0];
  const fingerprint=JSON.stringify([sofa?'calia-factory-sofa':'calia-chair',model.id,
   composition?composition.modules.map(({code,left,top,turn},index)=>[
@@ -382,7 +382,7 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
      onReclinerToggle={independentRecliners?toggleReclinerSide:undefined}
      swivelAngle={option.swivel?swivelAngle:undefined} onReady={setReady} onError={setAssetError} onPreviewReady={setPreviewReady} capture={capture}/>}
     {!ready&&(!modularSofa||draft.composition.length>0)&&<p className={'rd-calia-loading'+(previewReady?' rd-calia-loading--details':'')} role={assetError?'alert':'status'}>{t(assetError||(previewReady?'Загружаем детали и обивку…':'Загружаем 3D-модель…'))}</p>}
-    <CabinetPriceFooter price={modularSofa&&!draft.composition.length?null:price} rate={null} opening={opening} disabled={!ready||((!!modularSofa||relaxRecliner)&&(pending||failed))}
+    <CabinetPriceFooter price={modularSofa&&!draft.composition.length?null:price} rate={rate} opening={opening} disabled={!ready||((!!modularSofa||relaxRecliner)&&(pending||failed))}
      onOrder={()=>void orderChair()}/>
    </div>
   </div>

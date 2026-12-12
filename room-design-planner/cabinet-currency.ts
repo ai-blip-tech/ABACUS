@@ -37,10 +37,10 @@ export function cabinetRubles(cents: number | undefined, rate: CabinetEuroRate |
   return cabinetRuble.format(rublesWithCurrencyMarkup(cents, rate.quote.rublesPerEuro));
 }
 
-export function cabinetRateLabel(rate: CabinetEuroRate | null) {
+export function cabinetRateLabel(rate: CabinetEuroRate | null, includesMarkup = true) {
   if (!rate?.quote) return 'Курс ЦБ недоступен';
   const { effectiveDate, rublesPerEuro } = rate.quote;
-  const label = 'ЦБ ' + officialRate.format(rublesPerEuro) + ' ₽/€ + 5% · ' + effectiveDate.split('-').reverse().join('.');
+  const label = 'ЦБ ' + officialRate.format(rublesPerEuro) + ' ₽/€' + (includesMarkup ? ' + 5%' : '') + ' · ' + effectiveDate.split('-').reverse().join('.');
   return rate.stale ? 'Последний сохранённый курс · ' + label : label;
 }
 

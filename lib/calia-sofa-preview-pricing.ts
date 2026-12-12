@@ -20,8 +20,8 @@ export async function caliaModularSofaPreviewQuote(sofa:ModularSofaDefinition,qu
       !sofa.modules.some(module=>module.code===item.code&&module.assetYaw!==null))){
     return {price:null,priceInCents:null,modulePrices:{},modulePricesInCents:{}};
   }
-  const [prices,{quote}]=await Promise.all([caliaConfiguratorPrices('factorySofas'),getCabinetEuroRate()]);
-  const euroRate=quote?.rublesPerEuro;
+  const [prices,rate]=await Promise.all([caliaConfiguratorPrices('factorySofas'),getCabinetEuroRate()]);
+  const euroRate=rate.quote?.rublesPerEuro;
   if(!prices)throw Error(`Расчёт стоимости ${sofa.label} недоступен`);
   const priceFor=(code:string,finish:string)=>caliaItaliaRetailQuote(prices[modularSofaArticle(sofa,code)]?.[finish],euroRate);
   const modulePrices:Record<string,number>={};
@@ -34,15 +34,15 @@ export async function caliaModularSofaPreviewQuote(sofa:ModularSofaDefinition,qu
   const parts=selections.map(item=>priceFor(item.code,item.category));
   const total=(key:'price'|'priceInCents')=>parts.length&&parts.every(part=>part[key]!==null)
     ?parts.reduce((sum,part)=>sum+(part[key]??0),0):null;
-  return {price:total('price'),priceInCents:total('priceInCents'),modulePrices,modulePricesInCents};
+  return {price:total('price'),priceInCents:total('priceInCents'),modulePrices,modulePricesInCents,rate};
 }
 
 export async function caliaFactorySofaPreviewPrice(model:string, query: URLSearchParams) {
   const option=caliaFactorySofa(model)?.options.find(candidate=>candidate.id===query.get('configuration'));
   const category=query.get('category')?.toUpperCase()??'';
   if(!option?.categories[category])return {price:null,priceInCents:null};
-  const [prices,{quote}]=await Promise.all([caliaConfiguratorPrices('factorySofas'),getCabinetEuroRate()]);
-  return caliaItaliaRetailQuote(prices?.[option.article]?.[category],quote?.rublesPerEuro);
+  const [prices,rate]=await Promise.all([caliaConfiguratorPrices('factorySofas'),getCabinetEuroRate()]);
+  return {...caliaItaliaRetailQuote(prices?.[option.article]?.[category],rate.quote?.rublesPerEuro),rate};
 }
 
 export async function caliaSofaPreviewPrice(model: CaliaSofaModel, query: URLSearchParams) {
@@ -54,7 +54,7 @@ export async function caliaSofaPreviewPrice(model: CaliaSofaModel, query: URLSea
       (removable && (model!=='elisir' || !category.startsWith('T'))) ||
       (mirrored && !config.mirroredModules)) return {price:null,priceInCents:null};
 
-  const [prices, {quote}] = await Promise.all([
+  const [prices, rate] = await Promise.all([
     caliaConfiguratorPrices('sofas'),
     getCabinetEuroRate(),
   ]);
@@ -66,5 +66,5 @@ export async function caliaSofaPreviewPrice(model: CaliaSofaModel, query: URLSea
     if (typeof cents!=='number' || !Number.isSafeInteger(cents) || cents<=0) return {price:null,priceInCents:null};
     netListCents += cents;
   }
-  return caliaItaliaRetailQuote(netListCents,quote?.rublesPerEuro);
+  return {...caliaItaliaRetailQuote(netListCents,rate.quote?.rublesPerEuro),rate};
 }

@@ -16,8 +16,10 @@ import { lumenProduct } from "./lumen-center-source";
 import { unitedAlabasterProduct } from "./united-alabaster-source";
 import { laudarteProduct } from "./laudarte-source";
 import { publicProductCollection } from "./public-product-collection";
+import { brandEditorialFeed, brandFeedPageSize } from "./brand-editorial";
+import { fugaEditorialDescription } from "./fuga-editorial-description";
 
-const pageSize = 9;
+const pageSize = brandFeedPageSize;
 export const sortOptions = [
   { value: "", label: "Подборка Room Design" },
   { value: "price-asc", label: "Сначала дешевле" },
@@ -48,6 +50,7 @@ export type BrandCard = {
   dimensions: string;
   article: string;
   price: string;
+  editorial?: { image: string; heading: string; byline: string; description: string };
 };
 export type BrandChunk = {
   products: BrandCard[];
@@ -167,8 +170,25 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   }
 
   const listUrl = listHref(page);
+  const featureFeed = brandEditorialFeed(filtered, Boolean(sort));
   const chunk: BrandChunk = {
-    products: filtered.slice((page - 1) * pageSize, page * pageSize).map(brandCard),
+    products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage }) => {
+      const card = brandCard(product);
+      if (!editorialImage) return card;
+      const moria = product.brand === "FUGA" && product.article === "FUG00051";
+      const description = (moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."
+        : fugaEditorialDescription(product, items)).replace(/\s+/g, " ").trim();
+      const excerpt = description.length > 200 ? description.slice(0, 200).replace(/\s+\S*$/, "") + "…" : description;
+      return {
+        ...card,
+        editorial: {
+          image: editorialImage,
+          heading: moria ? "Мрамор. Чистая форма." : card.name,
+          byline: [name, moria ? "MORIA" : card.type].filter(Boolean).join(" · "),
+          description: excerpt || [card.type, card.dimensions].filter(Boolean).join(" · "),
+        },
+      };
+    }),
     nextHref: page < pages ? listHref(page + 1) : null,
   };
   return {

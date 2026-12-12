@@ -119,7 +119,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  const quoteKey=!baseFinish?.onRequest?`${product}?${quoteQuery}`:'';
  const quoteSummary=baseFinish?.onRequest?`Фабрика уточнит доступность отделки и стоимость ${puella?'кресла':'дивана'}.`
   :'Цена выбранной комплектации уточняется.';
- const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents}=useCaliaQuote(quoteKey,quoteSummary);
+ const {display:price,pending,failed,priceLabel,rublePriceLabel,priceInCents,rate}=useCaliaQuote(quoteKey,quoteSummary);
  const size={width:width*10,depth:variant.depth*10,height:product==='elisir'?710:variant.height*10};
  const dimensions:[number,number,number]=[width/100,variant.height/100,variant.depth/100];
  const sizeLabel=`${size.width} × ${size.depth} × ${size.height} мм`;
@@ -348,7 +348,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
      }:undefined}
      onReady={setReady} onError={setAssetError} capture={capture}/>
     {!ready&&<p className="rd-calia-loading" role={assetError?'alert':'status'}>{t(assetError||'Загружаем 3D-модель…')}</p>}
-    <CabinetPriceFooter price={price} rate={null} opening={opening} disabled={!ready}
+    <CabinetPriceFooter price={price} rate={rate} opening={opening} disabled={!ready}
      onOrder={()=>void openOrder()}/>
    </div>
   </div>
