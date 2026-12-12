@@ -36,9 +36,9 @@ export function useCaliaQuote(path:string,reason:string){
  },[path,request]);
 
  const display:FurnitureQuote=pending?{pending:true}:failed?{retry:()=>setAttempt(value=>value+1)}:
-  language==='ru'&&rubles?{priceRubles:rubles}:priceInCents!==undefined?{priceInCents,label:'Стоимость комплектации'}:{reason};
+  rubles?{priceRubles:rubles}:{reason};
  const rublePriceLabel=rubles?`${rubles.toLocaleString('ru-RU')} ₽`:'Цена по запросу';
- const priceLabel='priceInCents' in display?formatCabinetEuro(display.priceInCents,language):'priceRubles' in display?rublePriceLabel:'Цена по запросу';
+ const priceLabel=language!=='ru'&&priceInCents!==undefined?formatCabinetEuro(priceInCents,language):rublePriceLabel;
  const modulePrices=language==='ru'?quote?.modulePrices:quote?.modulePricesInCents;
  return {display,pending,failed,priceInCents,modulePrices,priceLabel,rublePriceLabel};
 }

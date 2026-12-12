@@ -5,6 +5,7 @@ type Finish = {material: string; article?: string};
 type ModuleFinish = Finish & {surface: string};
 
 export const catalogSpecificationScope='catalog';
+export const saloniSpecificationScope='saloni-furniture';
 
 export type CabinetSpecification = {
   scope: string;
@@ -129,9 +130,34 @@ function openSpecificationStore(): Promise<IDBDatabase> {
   });
 }
 
+// Older MEGA favorites used a factory-specific scope on the NORR origin.
+function mergeMegaFavorites(db: IDBDatabase): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('items', 'readwrite');
+    const items = transaction.objectStore('items');
+    const previous = items.index('scope').openCursor(saloniSpecificationScope);
+    previous.onsuccess = () => {
+      const cursor = previous.result;
+      if (!cursor) return;
+      const item: StoredCabinetSpecification = cursor.value;
+      const existing = items.getKey([catalogSpecificationScope, item.fingerprint]);
+      existing.onsuccess = () => {
+        if (existing.result === undefined) items.put({...item, scope: catalogSpecificationScope});
+        cursor.delete();
+        cursor.continue();
+      };
+    };
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
 export async function loadCabinetSpecification(scope: string): Promise<CabinetSpecification[]> {
   const db = await openSpecificationStore();
   try {
+    if (scope === catalogSpecificationScope && document.documentElement.dataset.saloniBrand === 'mega') {
+      await mergeMegaFavorites(db);
+    }
     const entries = await new Promise<StoredCabinetSpecification[]>((resolve, reject) => {
       const request = db.transaction('items').objectStore('items').index('scope').getAll(scope);
       request.onsuccess = () => resolve(request.result);

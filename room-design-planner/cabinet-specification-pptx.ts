@@ -199,7 +199,7 @@ async function addCabinetSlide(pptx:PptxGenJS,t:Translate,item:CabinetSpecificat
   slide.addText(caption,.55,y+h+.035,4.14,.18,{color:MUTED,fontSize:8});
  }
  if(item.price){
-  slide.addText('Стоимость композиции',.55,7.06,4,.23,{fontSize:9,color:MUTED});
+  slide.addText('Стоимость комплектации',.55,7.06,4,.23,{fontSize:9,color:MUTED});
   const cents=cabinetEuroCents(item.price,item.priceInCents);
   const showConversion=language==='ru'&&!isCaliaSpecification(item);
   const rubles=showConversion?cabinetRubles(cents,rate):undefined;

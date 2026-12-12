@@ -11,9 +11,9 @@ import {CabinetFavorites} from './cabinet-favorites';
 import {CabinetOrder} from './cabinet-order';
 import {CabinetPriceFooter, type FurnitureQuote} from './cabinet-price-footer';
 import {cabinetRubles, formatCabinetEuro, type CabinetEuroRate} from './cabinet-currency';
-import {FurnitureProposalButton, FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureViewTools} from './cabinet-specification-controls';
 import {useFurnitureSpecification} from './use-furniture-specification';
-import type {CabinetSpecification} from './cabinet-specification';
+import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification} from './cabinet-specification';
 import type {CaptureCabinet} from './cabinet-photo';
 import type {ModularSofaSelectedSurface} from './calia-modular-sofa-drag';
 import {rublesWithCurrencyMarkup} from '../lib/catalog-currency.ts';
@@ -84,7 +84,7 @@ const upholsteryTabs = [
 const upholsterySurfaceTabs = [['sofa', 'Обивка дивана'], ['piping', 'Кант'], ['bolster', 'Обивка валика'], ['armrests', 'Подлокотники']] as const;
 const mega = document.documentElement.dataset.saloniBrand === 'mega';
 const factoryName = mega ? 'MEGA' : 'Saloni';
-const scope = 'saloni-furniture';
+const scope = mega ? catalogSpecificationScope : saloniSpecificationScope;
 const atlantaBlack = products.find(model => model.id === 'atlanta-bedstead');
 const atlantaBlackFabric = {
  id: '34746', label: 'Megasoft M-700', image: '/saloni-configurator/swatches/factory-34746.webp', color: '#181618',
@@ -435,7 +435,7 @@ export function SaloniConfigurator() {
   : undefined, [castFinish]);
  const castOptions = castFinishes?.map(item => ({id:item.id, label:item.name, image:item.sample?.image,
   colorSample: item.sample ? undefined : item.color, note:item.sample ? undefined : 'Без образца'}));
- const specification = useFurnitureSpecification(scope, quote?.value?.rate ?? null, null, setError, 'saloni');
+ const specification = useFurnitureSpecification(scope, quote?.value?.rate ?? null, null, setError, mega ? undefined : 'saloni');
  const fingerprint = JSON.stringify([product?.id, geometry?.id, draft.fabric, support?.id, definition ? draft.modules : [],
   ...(insertSample ? [insertGroup?.name, insertSample.id] : []),
   ...(activeAlfaLayout ? [headboard] : []), ...(atlantaLayout ? [atlantaHeadboard] : []), ...(bedLayout ? [bedMade] : []),
@@ -502,8 +502,7 @@ export function SaloniConfigurator() {
  const price: FurnitureQuote = tablePricePending || !quoteKey || quoteValue?.priceInCents === null ? {reason: 'Цена выбранной комплектации уточняется.'}
   : quoteValue === undefined ? {pending: true}
   : quoteValue === null ? {retry: () => { setQuote(undefined); setQuoteRetry(value => value + 1); }}
-  : {priceInCents: quoteValue.priceInCents!, estimated: quoteValue.estimated || Boolean(geometry?.priceReferenceArticle) || isArmrestPatchwork,
-    label: definition ? undefined : 'Стоимость комплектации'};
+  : {priceInCents: quoteValue.priceInCents!, estimated: quoteValue.estimated || Boolean(geometry?.priceReferenceArticle) || isArmrestPatchwork};
  const markReady = useCallback((id: string) => setLoaded(value => value.includes(id) ? value : [...value, id]), []);
  const markFailed = useCallback((id: string) => setErrors(value => value.includes(id) ? value : [...value, id]), []);
  const removeBedNightstand = useCallback((side: BedNightstandSide) => {
@@ -908,8 +907,6 @@ export function SaloniConfigurator() {
    <button type="button" onClick={() => window.top?.location.assign(mega ? '/' : '/catalog/brands/saloni')}>{t('Назад в каталог')}</button>
    <CabinetFavorites items={specification.items} rate={rate} busy={specification.busy} onRemove={specification.remove}
     printCount={specification.savedProposalCount} onPrint={() => void specification.print()}/>
-   <FurnitureProposalButton ready={ready && !('pending' in price) && !('retry' in price)} busy={specification.busy}
-    onPrint={() => void specification.print(prepareSpecification)}/>
   </FurnitureConfiguratorHeader>
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
