@@ -30,7 +30,7 @@ function assertFactoryPhotosBelowSlider(html, path) {
   assert.ok(slider >= 0 && slider < galleries[0].index && galleries[0].index < details, path);
 }
 
-await page("/", 'href="/catalog/brands"', "Все производители", 'href="/designers"');
+await page("/", 'href="/catalog/brands">Бренды</a>', "INTERIORS &amp; OBJECTS", 'href="/designers"');
 await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const norrBrand = "/catalog/brands/norr-mobler";
 await page("/catalog", `href="${norrBrand}"`);
@@ -44,9 +44,11 @@ const [allTypes, ...categories] = [...typeOptions.matchAll(/<option\b[^>]*>(.*?)
 assert.equal(allTypes, "Все категории");
 assert.ok(categories.length > 1);
 assert.deepEqual(categories, [...categories].sort((first, second) => first.localeCompare(second, "ru-RU")));
-const cardIds = html => [...html.matchAll(/<article class="brand-product-card" id="([^"]+)"/g)].map(([, id]) => id);
+const cardIds = html => [...html.matchAll(/<article class="brand-product-card(?: brand-editorial-card)?" id="([^"]+)"/g)].map(([, id]) => id);
 const firstCards = cardIds(fuga);
 assert.equal(firstCards.length, 9);
+assert.equal(firstCards[8], "product-25619");
+assert.match(fuga, /<article class="brand-product-card brand-editorial-card" id="product-25619"/);
 assert.match(fuga, /<a\b[^>]*href="\/catalog\/brands\/fuga\?page=2"[^>]*>Показать ещё<\/a>/);
 const secondPage = await page(`${fugaPath}?page=2`,
   `rel="canonical" href="https://roomdesign.com.ru${fugaPath}?page=2"`);
