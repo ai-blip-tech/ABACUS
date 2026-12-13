@@ -31,7 +31,7 @@ test("homepage suggestions fill the shared composer without submitting", () => {
   assert.doesNotMatch(itOrb, /setValue\(suggestion\);\s*void ask\(suggestion\)/);
   assert.match(itOrb, /Спросите «ОНО», загрузите пространство или опишите задачу/);
   assert.doesNotMatch(templatesHome, /id="home-ono-slot"/);
-  assert.match(templatesHome, /<Model3DHomepageHero \/>/);
+  assert.match(templatesHome, /<HomeMagazine \/>/);
   assert.match(templatesHomeCss, /\.it-hero-orb/);
   assert.match(templatesHomeCss, /@media\(max-width:760px\).*\.home-project-copy,\.home-project-action>p\{display:none\}/s);
 });

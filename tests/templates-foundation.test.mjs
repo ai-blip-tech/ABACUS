@@ -83,11 +83,11 @@ test("all templates without approved video or custom cover share the blueprint p
   assert.equal(templateRegistry.find((template) => template.slug === "furniture-casting")?.preview.src, "/media/templates/furniture-casting-cover.png");
 });
 
-test("homepage uses the looping 3D video and retains functional project actions", () => {
+test("homepage uses the magazine and retains functional project actions", () => {
   assert.doesNotMatch(templatesHomeSource, /room-design-hero\.mp4|room-design-hero-poster\.png|ScrollScrubHero/);
   assert.doesNotMatch(templatesHomeSource, /id="home-ono-slot"/);
-  assert.match(templatesHomeSource, /autoPlay loop muted playsInline/);
-  assert.match(templatesHomeSource, /Создай 3D модель/);
+  assert.match(templatesHomeSource, /<HomeMagazine \/>\s*<ProjectEnvironment/);
+  assert.doesNotMatch(templatesHomeSource, /photo-to-3d\.mp4/);
   assert.match(templatesHomeSource, /ПРОЕКТНАЯ СРЕДА/);
   assert.match(templatesHomeSource, /Не отдельный рендер/);
   assert.match(templatesHomeSource, /<SiteNavigation homepage account=\{accountControl\} \/>/);

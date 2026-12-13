@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { categoryLabels, featuredTemplates, templateRegistry } from "@/lib/templates/registry";
 import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types";
 import type { DesignerCardData } from "@/lib/lumen-center-designers";
 import DesignerCard from "./designer-card";
+import HomeMagazine from "./home-magazine";
 import SiteNavigation from "./site-navigation";
 import TemplatePreviewMedia from "./template-preview-media";
 import "./designers/designers.css";
@@ -45,35 +46,6 @@ function EditorialCard({ template, compact = false, prominent = false }: { templ
         <b>{template.ctaLabel || "Открыть шаблон"} <span>→</span></b>
       </div>
     </Link>
-  );
-}
-
-function Model3DHomepageHero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) void video.play().catch(() => setPaused(true));
-    else video.pause();
-  };
-
-  return (
-    <section className="home-model3d-hero" aria-labelledby="home-hero-title">
-      <video ref={videoRef} className="home-model3d-video" autoPlay loop muted playsInline preload="auto" poster="/video/photo-to-3d-poster.jpg" aria-hidden="true" onPlay={() => setPaused(false)} onPause={() => setPaused(true)}>
-        <source src="/video/photo-to-3d.mp4" type="video/mp4" />
-      </video>
-      <div className="home-model3d-shade" aria-hidden="true" />
-      <div className="home-model3d-copy">
-        <p className="home-model3d-eyebrow">От фотографии — к объёму</p>
-        <h1 id="home-hero-title">Создай 3D модель<br />по фото</h1>
-        <p className="home-model3d-description">Один референс. Новый ракурс.<br />Преврати идею в модель, которую можно рассмотреть со всех сторон.</p>
-      </div>
-      <button type="button" className="home-model3d-playback" onClick={togglePlayback} aria-label={paused ? 'Продолжить видео' : 'Приостановить видео'}>
-        {paused ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>}
-      </button>
-    </section>
   );
 }
 
@@ -126,7 +98,7 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
         </div>
       </div>
 
-      <Model3DHomepageHero />
+      <HomeMagazine />
       <ProjectEnvironment onStartProject={onStartProject} />
 
       {featuredDesigners.length > 0 && (

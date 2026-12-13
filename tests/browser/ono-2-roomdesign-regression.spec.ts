@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 const assistantRoutes = ["/templates", "/templates/design-battle", "/account", "/admin"];
 
-test("Ono stays off the video landing and remains floating on application pages", async ({ page }) => {
+test("Ono stays off the magazine landing and remains floating on application pages", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".it-orb")).toHaveCount(0);
   await expect(page.locator(".it-hero-orb")).toHaveCount(0);
   await expect(page.locator(".ono-orb-canvas")).toHaveCount(0);
-  await expect(page.locator(".home-model3d-video")).toBeVisible();
+  await expect(page.locator(".home-magazine")).toBeVisible();
 
   for (const route of assistantRoutes) {
     await page.goto(route);
@@ -102,8 +102,8 @@ test("homepage hero stays inside the viewport at the five acceptance sizes", asy
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await expect(page.locator(".home-model3d-video")).toBeVisible();
-    await expect(page.locator(".home-model3d-video")).toHaveAttribute("loop", "");
+    await expect(page.locator(".home-magazine")).toBeVisible();
+    await expect(page.locator(".home-magazine").getByRole("heading", { name: /Интерьер с подиума/, level: 1 })).toBeVisible();
     await expect(page.locator(".ono-orb-canvas")).toHaveCount(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
@@ -119,7 +119,7 @@ test("homepage uses the approved neutral background and responsive project divid
     if (!(project instanceof HTMLElement) || !(divider instanceof HTMLElement)) throw new Error("Project environment is missing");
     return {
       body: getComputedStyle(document.body).backgroundColor,
-      hero: getComputedStyle(document.querySelector(".home-model3d-hero")!).backgroundColor,
+      hero: getComputedStyle(document.querySelector(".home-magazine")!).backgroundColor,
       project: getComputedStyle(project).backgroundColor,
       templates: getComputedStyle(document.querySelector(".home-template-entry")!).backgroundColor,
       topHeight: getComputedStyle(project, "::before").height,
@@ -133,7 +133,7 @@ test("homepage uses the approved neutral background and responsive project divid
   });
   expect(desktopStyles).toEqual({
     body: "rgb(252, 252, 251)",
-    hero: "rgb(39, 39, 35)",
+    hero: "rgb(255, 255, 255)",
     project: "rgb(252, 252, 251)",
     templates: "rgb(252, 252, 251)",
     topHeight: "1px",
