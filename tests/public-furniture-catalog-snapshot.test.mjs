@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { loadFurnitureCatalog, parseFurnitureCatalog } from "../lib/furniture-catalog.ts";
-import { loadPublicFurnitureSnapshot, readPublicFurnitureFirstPage, startPublicFurnitureSnapshotRefresh } from "../lib/public-furniture-catalog-snapshot.ts";
+import { loadPublicFurnitureBrandProducts, loadPublicFurnitureSnapshot, readPublicFurnitureFirstPage, startPublicFurnitureSnapshotRefresh } from "../lib/public-furniture-catalog-snapshot.ts";
 
 function offer(id, price) {
   return `<yml_catalog><shop><offers><offer id="${id}" available="true">
@@ -65,6 +65,11 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
     new Promise((_, reject) => setTimeout(() => reject(new Error("Catalog is waiting for the supplier")), 1000).unref()),
   ]);
   assert.deepEqual(waiting.map(snapshot => snapshot.products.map(product => product.price)), [[100, 200], [100, 200]]);
+  const brandProducts = await Promise.race([
+    loadPublicFurnitureBrandProducts("leve-home"),
+    new Promise((_, reject) => setTimeout(() => reject(new Error("The factory page is waiting for the supplier")), 1000).unref()),
+  ]);
+  assert.deepEqual(brandProducts.map(product => [product.source, product.price]), [["leve-home", 200]]);
   assert.deepEqual((await readPublicFurnitureFirstPage()).products.map(product => product.price), [100, 200]);
   assert.equal(attempts, 6);
 
@@ -82,6 +87,8 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   assert.deepEqual(result.unavailableSources, []);
   assert.deepEqual(result.firstPage.products.map(product => product.price), [100, 250]);
   assert.match((await loadPublicFurnitureSnapshot()).catalogNotice, /сохранённые данные/);
+  assert.deepEqual((await loadPublicFurnitureBrandProducts("leve-home")).map(product => product.price), [250]);
+  assert.deepEqual(await loadPublicFurnitureBrandProducts("unknown-brand"), []);
 
   now += 31 * 60_000;
   norr = () => { throw new Error("NORR timed out"); };

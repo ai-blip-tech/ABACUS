@@ -2,19 +2,22 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [styles, home, templatesHeader, account, admin, proposal, studio] = await Promise.all([
+const [styles, home, publicNavigation, publicNavigationStyles, account, admin, proposal, studio] = await Promise.all([
   readFile(new URL("../app/wordmark.css", import.meta.url), "utf8"),
   readFile(new URL("../app/templates-home.tsx", import.meta.url), "utf8"),
-  readFile(new URL("../app/templates/templates-header.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/site-navigation.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/site-navigation.css", import.meta.url), "utf8"),
   readFile(new URL("../app/account/page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/admin/admin-client.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/proposal/[projectId]/proposal-editor.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/room-design-app.tsx", import.meta.url), "utf8"),
 ]);
 
-test("the homepage has its own masthead and product headers use the shared Room Design wordmark", () => {
+test("the public menu and large homepage masthead share the Room Design lettering", () => {
   assert.match(home, /className="home-masthead-wordmark"[^>]*>ROOM DESIGN</);
-  for (const source of [templatesHeader, account, admin, proposal]) {
+  assert.match(publicNavigation, /className="site-navigation-wordmark"[^>]*>ROOMDESIGN</);
+  assert.match(publicNavigationStyles, /\.site-navigation-wordmark,\s*\.home-masthead-wordmark\s*\{[^}]*font-family: "Bodoni 72", Didot/);
+  for (const source of [account, admin, proposal]) {
     assert.match(source, /className="[^"]*room-design-wordmark[^"]*"[^>]*>ROOM DESIGN</);
   }
   assert.match(studio, /project-wordmark room-design-wordmark/);

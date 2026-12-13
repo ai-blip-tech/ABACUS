@@ -1,4 +1,4 @@
-import { SiteAccountControl } from "@/app/site-account";
+import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
@@ -29,19 +29,7 @@ export default async function DesignersPage({ searchParams }: { searchParams: Pr
 
   return (
     <main className="rd-designers-page">
-      <header className="rd-designers-nav">
-        <div className="rd-designers-inner">
-          <Link className="room-design-wordmark" href="/" aria-label="Room Design — на главную">ROOM DESIGN</Link>
-          <nav aria-label="Главная навигация">
-            <Link href="/catalog">Каталог</Link>
-            <Link href="/catalog/brands">Все производители</Link>
-            <Link href="/designers" aria-current="page">Дизайнеры</Link>
-            <Link href="/templates">Шаблоны</Link>
-            <Link className="rd-designers-start" href="/#новый-проект">Начать проект</Link>
-            <SiteAccountControl />
-          </nav>
-        </div>
-      </header>
+      <SiteNavigation section="designers" />
 
       <section className="rd-designers-inner rd-designers-directory" aria-labelledby="designers-title">
         <div className="rd-designers-intro">

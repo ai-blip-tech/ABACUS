@@ -7,6 +7,7 @@ import { categoryLabels, featuredTemplates, templateRegistry } from "@/lib/templ
 import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types";
 import type { DesignerCardData } from "@/lib/lumen-center-designers";
 import DesignerCard from "./designer-card";
+import SiteNavigation from "./site-navigation";
 import TemplatePreviewMedia from "./template-preview-media";
 import "./designers/designers.css";
 
@@ -118,21 +119,12 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
 
   return (
     <main className="templates-home">
-      <header className="home-masthead">
-        <div className="home-masthead-bar">
-          <span className="home-masthead-caption">INTERIORS &amp; OBJECTS</span>
-          <nav aria-label="Главная навигация">
-            <Link href="/catalog" className="home-nav-catalog">Каталог</Link>
-            <Link href="/templates">AI-инструменты</Link>
-            <Link href="/catalog/brands">Бренды</Link>
-            <Link href="/designers">Дизайнеры</Link>
-          </nav>
-          <div className="templates-nav-actions">{accountControl}</div>
-        </div>
+      <div className="home-masthead">
+        <SiteNavigation homepage account={accountControl} />
         <div className="home-masthead-title">
           <Link className="home-masthead-wordmark" href="/" aria-label="Room Design — на главную">ROOM DESIGN</Link>
         </div>
-      </header>
+      </div>
 
       <Model3DHomepageHero />
       <ProjectEnvironment onStartProject={onStartProject} />

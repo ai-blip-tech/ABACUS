@@ -2,19 +2,19 @@ import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
 import { loadNaturedesignCatalog } from "./naturedesign-source";
-import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog";
+import type { FurnitureCatalogProduct } from "./furniture-catalog";
 import { matchesCatalogType } from "./catalog-filter";
-import { normalizeCatalogText, publicBrandHref, publicBrandProducts, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
+import { normalizeCatalogText, publicBrandHref, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
 import { saloniSlug } from "./saloni-brand";
 import { loadSaloniCatalog } from "./saloni-source";
-import { loadPublicFurnitureSnapshot } from "./public-furniture-catalog-snapshot";
+import { loadPublicFurnitureBrandProducts } from "./public-furniture-catalog-snapshot";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups";
 import { lumenProductTypes } from "./lumen-center-catalog";
-import { lumenProduct } from "./lumen-center-source";
-import { unitedAlabasterProduct } from "./united-alabaster-source";
-import { laudarteProduct } from "./laudarte-source";
+import { loadLumenCenterCatalog, lumenProduct } from "./lumen-center-source";
+import { loadUnitedAlabasterCatalog, unitedAlabasterProduct } from "./united-alabaster-source";
+import { loadLaudarteCatalog, laudarteProduct } from "./laudarte-source";
 import { publicProductCollection } from "./public-product-collection";
 import { brandEditorialFeed, brandFeedPageSize } from "./brand-editorial";
 import { fugaEditorialDescription } from "./fuga-editorial-description";
@@ -57,18 +57,25 @@ export type BrandChunk = {
   nextHref: string | null;
 };
 
+const localFactoryCatalogs = new Map([
+  [caliaItaliaSlug, loadCaliaItaliaCatalog],
+  ["naturedesign", loadNaturedesignCatalog],
+  ["lumen-center", loadLumenCenterCatalog],
+  ["laudarte", loadLaudarteCatalog],
+  ["united-alabaster", loadUnitedAlabasterCatalog],
+] satisfies [string, () => Promise<FurnitureCatalogProduct[]>][]);
+
 const brandData = cache(async (slug: string) => {
   if (slug === saloniSlug) {
-    const { products } = await loadPublicFurnitureSnapshot().catch(() => ({ products: [] }));
-    const published = products.filter(product => product.brandId === saloniSlug && product.source !== saloniSlug);
-    return [...await loadSaloniCatalog(), ...published];
+    const [factoryItems, savedItems] = await Promise.all([
+      loadSaloniCatalog(),
+      loadPublicFurnitureBrandProducts(slug).catch(() => []),
+    ]);
+    return [...factoryItems, ...savedItems.filter(product => product.brandId === saloniSlug && product.source !== saloniSlug)];
   }
-  if (slug === caliaItaliaSlug) return loadCaliaItaliaCatalog();
-  if (slug === "naturedesign") return loadNaturedesignCatalog();
-  const { products } = slug === "norr-mobler"
-    ? await loadPublicFurnitureSnapshot().catch(() => loadFurnitureCatalog())
-    : await loadFurnitureCatalog();
-  return applyFugaCatalogPrices(publicBrandProducts(products, slug));
+  const loadFactoryCatalog = localFactoryCatalogs.get(slug);
+  if (loadFactoryCatalog) return loadFactoryCatalog();
+  return applyFugaCatalogPrices(await loadPublicFurnitureBrandProducts(slug));
 });
 
 function brandTypes(items: FurnitureCatalogProduct[]) {

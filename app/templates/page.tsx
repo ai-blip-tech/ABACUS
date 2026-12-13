@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { categoryLabels, previewTemplates, templateRegistry } from "@/lib/templates/registry";
 import type { TemplateAudience, TemplateCategory } from "@/lib/templates/types";
 import TemplateCatalogClient from "./template-catalog-client";
-import TemplatesHeader from "./templates-header";
+import SiteNavigation from "../site-navigation";
 
 export const metadata: Metadata = {
   title: "AI-шаблоны — ROOM DESIGN",
@@ -17,7 +17,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
   const initialAudience: TemplateAudience | "all" = params.audience === "professional" || params.audience === "personal" ? params.audience : "all";
   return (
     <main className="template-catalog-page">
-      <TemplatesHeader />
+      <SiteNavigation section="tools" />
       <section className="template-catalog-intro">
         <p className="templates-section-kicker"><b>02</b><i aria-hidden="true" /> КАТАЛОГ ШАБЛОНОВ</p>
         <div><h1>Выберите, что<br />изменить <em>сегодня.</em></h1><p>{templateRegistry.length} интерьерных сценариев — от быстрой идеи для дома до точной профессиональной выдачи.</p></div>

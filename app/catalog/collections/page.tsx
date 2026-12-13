@@ -1,4 +1,4 @@
-import { SiteAccountControl } from "@/app/site-account";
+import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
@@ -33,10 +33,7 @@ export default async function CollectionsPage() {
 
   return (
     <main className="public-catalog-shell editorial-collection">
-      <header className="public-catalog-nav">
-        <Link href="/" className="room-design-wordmark">ROOM DESIGN</Link>
-        <nav aria-label="Каталог"><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
-      </header>
+      <SiteNavigation />
       <nav className="public-product-breadcrumb editorial-collection-breadcrumb" aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link><span aria-hidden="true">›</span><span aria-current="page">Подборки</span>
       </nav>

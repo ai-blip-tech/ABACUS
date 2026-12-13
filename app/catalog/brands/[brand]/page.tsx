@@ -1,4 +1,4 @@
-import { SiteAccountControl } from "@/app/site-account";
+import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -142,15 +142,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
 
   return (
     <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}`}>
-      <header className="brand-masthead">
-        <div className="brand-container">
-          <Link href="/" className="brand-wordmark">ROOM DESIGN</Link>
-          <nav><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
-        </div>
-      </header>
+      <SiteNavigation section="brands" />
       <div className="brand-container">
-        <nav className="brand-breadcrumb" aria-label="Навигация">
-          <Link href="/catalog/brands">Производители</Link><span aria-hidden="true">›</span><span aria-current="page">{name}</span>
+        <nav className="brand-breadcrumb" aria-label="Возврат к списку брендов">
+          <Link href="/catalog/brands"><span aria-hidden="true">← </span>Все бренды</Link>
         </nav>
         <section className={profile ? "brand-hero brand-hero--profile" : "brand-hero"} aria-labelledby="brand-title">
           <div className="brand-hero-text">
@@ -202,7 +197,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       <footer className="brand-footer">
         <div className="brand-container">
           <Link href="/" className="brand-wordmark">ROOM DESIGN</Link>
-          <Link href="/catalog/brands">Все производители <span aria-hidden="true">→</span></Link>
+          <Link href="/catalog/brands">Все бренды <span aria-hidden="true">→</span></Link>
         </div>
       </footer>
     </main>

@@ -18,6 +18,7 @@ import "./templates-home-v2.css";
 import "./wordmark.css";
 import "./account-dropdown.css";
 import "./site-account.css";
+import "./site-navigation.css";
 
 const cormorantGaramond = localFont({
   src: [

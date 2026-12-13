@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { getTemplateBySlug, templateRegistry } from "@/lib/templates/registry";
 import TemplateWorkspace from "./template-workspace";
-import TemplatesHeader from "../templates-header";
+import SiteNavigation from "../../site-navigation";
 
 export function generateStaticParams() {
   return templateRegistry.map((template) => ({ slug: template.slug }));
@@ -27,7 +27,7 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
   if (!template) notFound();
   return (
     <main className="template-detail-page">
-      <TemplatesHeader />
+      <SiteNavigation section="tools" />
       <div className="template-detail-back"><Link href="/templates">← Все шаблоны</Link><span>{template.id} / {templateRegistry.length}</span></div>
       <section className="template-editorial-heading">
         <p><b>{template.id} / {templateRegistry.length}</b><i aria-hidden="true" /></p>

@@ -67,12 +67,12 @@ test("profile menu closes after selection", async ({ page }, testInfo) => {
   await page.getByRole("link", { name: "Шаблоны", exact: true }).click();
   await expect(page).toHaveURL(/\/templates$/);
   await expect(page.locator("#account-profile-menu")).toHaveCount(0);
-  await expect(page.locator(".template-site-header .account-trigger")).toBeVisible();
-  await expect(page.locator(".template-site-header").getByRole("link", { name: "Войти", exact: true })).toHaveCount(0);
+  await expect(page.locator(".site-navigation .account-trigger")).toBeVisible();
+  await expect(page.locator(".site-navigation").getByRole("link", { name: "Войти", exact: true })).toHaveCount(0);
 
   await page.getByRole("link", { name: /Дизайн-баттл/ }).first().click();
   await expect(page).toHaveURL(/\/templates\/design-battle$/);
-  await expect(page.locator(".template-site-header .account-trigger")).toBeVisible();
+  await expect(page.locator(".site-navigation .account-trigger")).toBeVisible();
   await expect(page.getByText("Для сохранения истории и генерации нужен вход.")).toHaveCount(0);
 });
 
@@ -80,9 +80,9 @@ test("homepage masthead does not stretch the nested profile navigation", async (
   test.skip(testInfo.project.name !== "chromium-1440");
   await page.goto("/");
 
-  const trigger = page.locator(".templates-nav-actions .account-trigger");
+  const trigger = page.locator(".site-navigation-account .account-trigger");
   await trigger.click();
-  const menu = page.locator(".templates-nav-actions #account-profile-menu");
+  const menu = page.locator(".site-navigation-account #account-profile-menu");
   await expect(menu).toBeVisible();
   await expect(menu.locator("nav")).toHaveCSS("gap", "0px");
 

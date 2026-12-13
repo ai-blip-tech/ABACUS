@@ -14,6 +14,7 @@ import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
 import { laudarteCatalogEnabled } from "./laudarte-catalog.ts";
 import { lumenCatalogEnabled } from "./lumen-center-catalog.ts";
 import { naturedesignCatalogEnabled } from "./naturedesign.ts";
+import { publicBrandSlug } from "./public-catalog.ts";
 import { catalogProductHasPhoto, type StudioCatalogProduct } from "./studio-catalog.ts";
 import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog.ts";
 
@@ -39,6 +40,7 @@ type SnapshotState = {
 
 const processScope = globalThis as typeof globalThis & { roomDesignPublicFurnitureSnapshot?: SnapshotState };
 const state = (processScope.roomDesignPublicFurnitureSnapshot ??= { retryAt: 0, started: false });
+const brandsBySnapshot = new WeakMap<FurnitureCatalogProduct[], Map<string, FurnitureCatalogProduct[]>>();
 const snapshotPath = () => resolve(
   process.env.ROOM_DESIGN_DATA_DIR || process.env.DATA_DIR || "data",
   "storage", "public-furniture-catalog-v1.json",
@@ -177,6 +179,22 @@ export async function loadPublicFurnitureSnapshot() {
     unavailableSources: snapshot.unavailableSources,
     catalogNotice: catalogNotice(snapshot),
   };
+}
+
+export async function loadPublicFurnitureBrandProducts(slug: string) {
+  const { products } = await loadPublicFurnitureSnapshot();
+  let brands = brandsBySnapshot.get(products);
+  if (!brands) {
+    brands = new Map();
+    for (const product of products) {
+      const key = product.brandId ?? publicBrandSlug(product.brand);
+      const items = brands.get(key);
+      if (items) items.push(product);
+      else brands.set(key, [product]);
+    }
+    brandsBySnapshot.set(products, brands);
+  }
+  return brands.get(slug) ?? [];
 }
 
 export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFirstPage | undefined> {

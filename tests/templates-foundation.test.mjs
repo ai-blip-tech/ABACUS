@@ -16,6 +16,8 @@ const templatesHomeSource = await readFile(new URL("../app/templates-home.tsx", 
 const templateCardSource = await readFile(new URL("../app/templates/template-card.tsx", import.meta.url), "utf8");
 const templatePreviewMediaSource = await readFile(new URL("../app/template-preview-media.tsx", import.meta.url), "utf8");
 const templatesHomeCssSource = await readFile(new URL("../app/templates-home-v2.css", import.meta.url), "utf8");
+const siteNavigationSource = await readFile(new URL("../app/site-navigation.tsx", import.meta.url), "utf8");
+const siteNavigationCssSource = await readFile(new URL("../app/site-navigation.css", import.meta.url), "utf8");
 const nextConfigSource = await readFile(new URL("../next.config.ts", import.meta.url), "utf8");
 
 test("registry contains exactly thirty-four unique versioned templates", () => {
@@ -88,11 +90,11 @@ test("homepage uses the looping 3D video and retains functional project actions"
   assert.match(templatesHomeSource, /Создай 3D модель/);
   assert.match(templatesHomeSource, /ПРОЕКТНАЯ СРЕДА/);
   assert.match(templatesHomeSource, /Не отдельный рендер/);
-  const masthead = /<header className="home-masthead">([\s\S]*?)<\/header>/.exec(templatesHomeSource)?.[1];
-  assert.ok(masthead);
-  assert.match(masthead, /INTERIORS &amp; OBJECTS/);
-  assert.match(masthead, /href="\/catalog" className="home-nav-catalog">Каталог[\s\S]*?href="\/templates">AI-инструменты[\s\S]*?href="\/catalog\/brands">Бренды[\s\S]*?href="\/designers">Дизайнеры/);
-  assert.doesNotMatch(masthead, /Начать проект|Как это работает|Создать 3D модель/);
+  assert.match(templatesHomeSource, /<SiteNavigation homepage account=\{accountControl\} \/>/);
+  assert.match(siteNavigationSource, /homepage \? <span className="home-masthead-caption">INTERIORS &amp; OBJECTS<\/span>/);
+  assert.match(siteNavigationSource, /className="site-navigation-wordmark"[^>]*>ROOMDESIGN</);
+  assert.match(siteNavigationSource, /href="\/catalog"[^>]*>Каталог[\s\S]*?href="\/templates"[^>]*>AI-инструменты[\s\S]*?href="\/catalog\/brands"[^>]*>Бренды[\s\S]*?href="\/designers"[^>]*>Дизайнеры/);
+  assert.doesNotMatch(siteNavigationSource, /Начать проект|Как это работает|Создать 3D модель/);
   assert.match(templatesHomeSource, /className="home-primary-cta" onClick=\{onStartProject\}/);
   assert.doesNotMatch(templatesHomeSource, /Смотреть шаблоны/);
   assert.doesNotMatch(templatesHomeSource, /Начать создавать|ROOM DESIGN \/ 2026|EDITORIAL AI INTERIORS/);
@@ -104,8 +106,8 @@ test("homepage uses the looping 3D video and retains functional project actions"
 
 test("preview hides framework chrome and branded calls to action have visible feedback", () => {
   assert.match(nextConfigSource, /devIndicators:\s*false/);
-  assert.match(templatesHomeCssSource, /templates-nav-actions>button:last-child:hover/);
-  assert.match(templatesHomeCssSource, /templates-nav-actions>button\.home-login:hover/);
+  assert.match(siteNavigationCssSource, /\.site-navigation-catalog:is\(:hover, :focus-visible\)/);
+  assert.match(siteNavigationCssSource, /\.site-navigation-account :is\(\.home-login, \.site-account > button\):is\(:hover, :focus-visible\)/);
   assert.match(templatesHomeCssSource, /home-hero-overlay \.templates-hero-actions>button:hover/);
   assert.match(templatesHomeCssSource, /transform:translateY\(-3px\)/);
   assert.match(templatesHomeCssSource, /prefers-reduced-motion:reduce/);

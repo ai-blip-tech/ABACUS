@@ -1,4 +1,4 @@
-import { SiteAccountControl } from "@/app/site-account";
+import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -76,10 +76,7 @@ export default async function CollectionPage(props: CollectionPageProps) {
   return (
     <main className="public-catalog-shell editorial-collection">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }} />
-      <header className="public-catalog-nav">
-        <Link href="/" className="room-design-wordmark">ROOM DESIGN</Link>
-        <nav aria-label="Каталог"><Link href="/catalog">Каталог</Link><Link href="/catalog/brands">Все производители</Link><SiteAccountControl /></nav>
-      </header>
+      <SiteNavigation />
       <nav className="public-product-breadcrumb editorial-collection-breadcrumb" aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link><span aria-hidden="true">›</span>
         <Link href={catalogCollectionsHref}>Подборки</Link><span aria-hidden="true">›</span>

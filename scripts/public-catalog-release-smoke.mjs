@@ -31,12 +31,13 @@ function assertFactoryPhotosBelowSlider(html, path) {
 }
 
 await page("/", 'href="/catalog/brands">Бренды</a>', "INTERIORS &amp; OBJECTS", 'href="/designers"');
-await page("/catalog/brands", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
+await page("/catalog/brands", '>ROOMDESIGN</a>', 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const norrBrand = "/catalog/brands/norr-mobler";
 await page("/catalog", `href="${norrBrand}"`);
 await page(norrBrand, "NORR Møbler", "Товары NORR Møbler", "Конфигуратор фабрики");
 const fugaPath = "/catalog/brands/fuga";
 const fuga = await page(fugaPath, "Мебельная фабрика", "С 1991 года", "О фабрике", "Только в наличии");
+assert.match(fuga, /<a href="\/catalog\/brands"><span aria-hidden="true">← <\/span>Все бренды<\/a>/);
 assert.ok(!fuga.includes("Современная мебель с характером"));
 const typeOptions = fuga.match(/<select\b[^>]*name="type"[^>]*>(.*?)<\/select>/s)?.[1] ?? "";
 const [allTypes, ...categories] = [...typeOptions.matchAll(/<option\b[^>]*>(.*?)<\/option>/gs)]
