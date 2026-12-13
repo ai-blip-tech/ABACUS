@@ -91,10 +91,11 @@ test("homepage keeps one compact project action and no audience switch on mobile
   await expect(page.getByRole("navigation", {name:"Главная навигация"}).getByRole("button", {name:"Создать 3D модель", exact:true})).toBeVisible();
 });
 
-test("homepage hero stays inside the viewport at the five acceptance sizes", async ({ page }) => {
+test("the homepage fits the magazine and keeps its controls and navigation within reach", async ({ page }) => {
   const viewports = [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
+    { width: 1280, height: 600 },
     { width: 1280, height: 800 },
     { width: 1440, height: 900 },
     { width: 1920, height: 1080 },
@@ -102,11 +103,19 @@ test("homepage hero stays inside the viewport at the five acceptance sizes", asy
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await expect(page.locator(".home-magazine")).toBeVisible();
-    await expect(page.locator(".home-magazine").getByRole("heading", { name: /Интерьер с подиума/, level: 1 })).toBeVisible();
+    const magazine = page.locator(".home-magazine");
+    const navigation = page.locator(".home-masthead > .site-navigation");
+    await expect(magazine.getByRole("heading", { name: /Интерьер с подиума/, level: 1 })).toBeVisible();
+    await expect(navigation).toHaveCSS("position", "sticky");
+    await expect(magazine.locator(".magazine-arrows")).toBeInViewport({ ratio: 1 });
+    if (viewport.width > 750) {
+      await expect(magazine.locator(".magazine-stage")).toBeInViewport({ ratio: 1 });
+    }
     await expect(page.locator(".ono-orb-canvas")).toHaveCount(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
+    await page.locator(".home-project-environment").scrollIntoViewIfNeeded();
+    await expect.poll(() => navigation.evaluate((header) => header.getBoundingClientRect().top)).toBeCloseTo(0);
   }
 });
 

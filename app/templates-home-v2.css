@@ -17,6 +17,51 @@ html:has(.templates-home),body:has(.templates-home){background:var(--rd-page-bac
   text-align: center;
 }
 
+.templates-home > .home-masthead {
+  display: contents;
+}
+
+.templates-home > .home-masthead > .site-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.templates-home > .home-masthead > .home-masthead-title {
+  background: #fff;
+  color: #1d1b1a;
+}
+
+@media (min-width: 751px) and (min-height: 580px) {
+  .templates-home {
+    --home-nav-height: 54px;
+    --home-wordmark-size: min(14vw, 186px, 16svh);
+    --home-wordmark-padding-top: min(15px, 1.5svh);
+    --home-wordmark-padding-bottom: min(20px, 2svh);
+  }
+
+  .templates-home > .home-masthead > .site-navigation {
+    height: var(--home-nav-height);
+  }
+
+  .templates-home .home-masthead-wordmark {
+    font-size: var(--home-wordmark-size);
+    padding-block: var(--home-wordmark-padding-top) var(--home-wordmark-padding-bottom);
+  }
+}
+
+@media (min-width: 751px) and (580px <= height <= 700px) {
+  .templates-home {
+    --home-wordmark-size: min(14vw, 13svh);
+    --home-wordmark-padding-top: 6px;
+    --home-wordmark-padding-bottom: 9px;
+  }
+}
+
+@media (min-width: 751px) and (580px <= height <= 620px) {
+  .templates-home { --home-wordmark-size: 10svh; }
+}
+
 @media (max-width: 750px) {
   .home-masthead-wordmark {
     padding-block: 19px;
