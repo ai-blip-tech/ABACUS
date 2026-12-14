@@ -2,6 +2,7 @@ import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
 import type {CabinetSpecification} from './cabinet-specification';
 import {fixedTableShapes,type FixedTableShape} from './tabletop-shapes';
 import type {CabinetSample} from './modular-cabinets';
+import {eklipseArticle} from './sonorous-furniture';
 import {defaultMushroomVariant,fixedCatalogFurniture,isFixedCoffeeModel,mushroomVariants,neoArticle,oklahomaVariants,fixedDiningTable,roundDiningTable,type MushroomVariant,type TableFinish,type TableModel} from './table-pricing';
 
 export function hasFixedBlackTube(model: TableModel) {
@@ -46,6 +47,11 @@ export function tableSpecificationDetails(model:TableModel,size:CabinetSpecifica
   if(category&&category!=='dining_table'&&category!=='coffee_table')return {article,finishes};
   const shape=furniture.circular?{code:'C',label:'Круглая'}:
    widthMm===depthMm?{code:'S',label:'Квадратная'}:{code:'R',label:'Прямоугольная'};
+  if(article===eklipseArticle){
+   const factoryCode=decor&&metal?`${article}-${decor}-${metal.id}`:undefined;
+   finishes.push({surface:'Ящик и механизм',material:'Чёрный металл'});
+   return {article,shape,factoryCode,finishes};
+  }
   return {article,shape,finishes};
  }
  const roundDining=roundDiningTable(model);

@@ -1,10 +1,11 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import JSZip from 'jszip';
-import {Box3,Float32BufferAttribute,Group,Matrix4,Mesh,MeshStandardMaterial,Texture,Vector3} from 'three';
+import {AnimationClip,Box3,Float32BufferAttribute,Group,Matrix4,Mesh,MeshStandardMaterial,QuaternionKeyframeTrack,Texture,Vector3,VectorKeyframeTrack} from 'three';
 import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 
+import {eklipseTimes,pairEklipsePoses} from './eklipse-animation.mjs';
 import {connectedTableGeometry,copyTriangles,fixedBlackTubeFinish} from './table-supplier-geometry.mjs';
 
 const archivePath=process.argv[2];
@@ -42,6 +43,8 @@ const tables=[
  ['cone-1','Cone1/models/main.fbx','Cone1/base/main.fbx',['TOP_CERAMIC','Object2029364844'],['BOTTOM_GLASS']],
  ['cone-2','Cone2/models/main.fbx','Cone2/base/main.fbx',['TOP_CERAMIC001','Object2029364845'],['BOTTOM_GLASS001']],
  ['jetty','Jetty/models/main.fbx','Jetty/base/main.fbx',null],
+ ['kalliope','KALLIOPE COFFEE TABLE/models/model.fbx',null,['Object004'],['Object003']],
+ ['linus','LINUS SIDE TABLE/models/model.fbx',null,['Object002'],['Object001']],
  ['ct-msh','CT-MSH/models/ct.fbx',null,['TOP_CERAMI'],[],['TOP_SUPPOR']],
  ['ct-plt-set-a','CT-PLT-SET-A/models/main.fbx',null,[]],
  ['ct-plt-set-b','CT-PLT-SET-B/models/main.fbx',null,[]],
@@ -186,7 +189,8 @@ async function emit(id,parts,{verticalFinish=false}={}){
  if(!parts.length||size.toArray().some(value=>!(value>0)))throw Error('Некорректные размеры '+id);
  const scene=new Group();
  scene.name=id;
- for(const {geometry,name,role} of parts){
+ const tracks=[];
+ for(const {geometry,name,role,motion} of parts){
   geometry.translate(-center.x,-bounds.min.y,-center.z);
   if(role==='cladding'||role==='facade')addCladdingUvs(geometry,size);
   else if(role==='top'||role==='shelf'||!geometry.getAttribute('uv')){
@@ -199,13 +203,27 @@ async function emit(id,parts,{verticalFinish=false}={}){
    }
    geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
   }
+  const pivot=new Vector3();
+  if(motion){
+   geometry.computeBoundingBox();
+   geometry.boundingBox.getCenter(pivot);
+   geometry.translate(-pivot.x,-pivot.y,-pivot.z);
+  }
   geometry.scale(.001,.001,.001);
   const mesh=new Mesh(mergeVertices(geometry),materials[role==='shelf'?'front':role]);
   mesh.name=name;
   mesh.userData.tableSurface=role;
+  if(motion){
+   mesh.position.copy(pivot).multiplyScalar(.001);
+   tracks.push(new VectorKeyframeTrack(name+'.position',eklipseTimes,motion.flatMap(({translation})=>
+    pivot.clone().add(translation).multiplyScalar(.001).toArray(),
+   )));
+   tracks.push(new QuaternionKeyframeTrack(name+'.quaternion',eklipseTimes,motion.flatMap(({rotation})=>rotation.toArray())));
+  }
   scene.add(mesh);
  }
- const glb=await new GLTFExporter().parseAsync(scene,{binary:true});
+ const animations=tracks.length?[new AnimationClip('Open',1,tracks)]:[];
+ const glb=await new GLTFExporter().parseAsync(scene,{binary:true,animations});
  await writeFile(new URL(id+'.glb',out),Buffer.from(glb));
  console.log(id,size.toArray().map(Math.round).join(' × '),parts.map(({role})=>role).join(', '));
 }
@@ -273,3 +291,7 @@ for(const [id,top,base,finished,backing=[],fixed=[]] of tables){
  await emit(id,parts);
 }
 for(const article of ['ES80D','ES90D','ES91D'])await emit(article.toLowerCase(),boxParts(await meshes('tables/'+article+'/models/main.fbx')));
+// table_fold duplicates the closed pose in the supplier archive.
+const eklipseClosed=await meshes('tables/Eklipse/model/table_close.fbx');
+const eklipseOpen=await meshes('tables/Eklipse/model/table_unfold.fbx');
+await emit('eklipse-close',pairEklipsePoses(eklipseClosed,eklipseOpen));

@@ -26,6 +26,9 @@ function shelf(name:string,article:string,widthMm:number,depthMm:number,heightMm
 
 type PriceGroups = readonly [number,number,number,number];
 
+export const eklipseArticle='CLOUD9';
+const eklipsePrices:PriceGroups=[668,690,766,790];
+
 function box(article:string,widthMm:number,depthMm:number,body:PriceGroups,front:PriceGroups):CatalogFurniture{
  // Sonorous p. 68 gives separate prices for the body and a surcharge for each of the two identical fronts.
  const prices:PriceGroups=[body[0]+2*front[0],body[1]+2*front[1],body[2]+2*front[2],body[3]+2*front[3]];
@@ -48,6 +51,11 @@ export const sonorousFurniture={
  'ss-nx150150':shelf('Nexa 150 × 150','SS-NX150150',1500,300,1500,198),
  'ss-nx150250':shelf('Nexa 150 × 250','SS-NX150250',1500,400,2500,295),
  'ss-nx40200':shelf('Nexa 40 × 200','SS-NX40200',400,400,2001,124),
+ // Dimensions measured from the supplied FBX models.
+ 'eklipse-close':{...product('Сложен',eklipseArticle,1319,785,408),prices:eklipsePrices},
+ 'eklipse-unfold':{...product('Разложен',eklipseArticle,1319,1061,612),prices:eklipsePrices},
+ kalliope:{...product('Kalliope Coffee Table','CT-SET DFR-A',943,1108,380),prices:[171,193,268,322]},
+ linus:{...product('Linus Side Table','CT-SET DFR-B',551,554,553),prices:[98,104,122,135]},
  // Sonorous price list, pp. 68–69 and 72 (nominal factory sizes).
  'ct-msh':{...product('Mushroom · CT-MSH','CT-MSH',400,500,530),prices:[67,71,80,88]},
  'ct-plt-set-a':{...product('Plato A','CT-PLT-SET-A',800,800,330),circular:true,surfaces:'metal',texturedMetalOnly:true,priceEuro:176},

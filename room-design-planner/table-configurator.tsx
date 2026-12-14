@@ -2,7 +2,7 @@ import {useFurnitureLanguage} from './furniture-language';
 import {useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {Canvas,useFrame,useThree} from '@react-three/fiber';
 import {ContactShadows,Environment,Html,Lightformer,OrbitControls} from '@react-three/drei';
-import {BackSide,Box3,DoubleSide,Group,MathUtils,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
+import {AnimationMixer,BackSide,Box3,DoubleSide,Group,MathUtils,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning-plan/table-configurator-kinds';
 import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
@@ -31,7 +31,10 @@ import {hasFixedBlackTube,tableSpecificationDetails} from './table-specification
 import {fixedTableDepthMm,fixedTableShapes,tabletopOutline,type FixedTableShape} from './tabletop-shapes';
 import './table-configurator.css';
 
+const eklipseClosed='eklipse-close';
+const eklipseOpen='eklipse-unfold';
 const coffeeFamilies={
+ eklipse:{name:'Eklipse',models:[eklipseClosed,eklipseOpen]},
  gio:{name:'GIO',models:['ct-set4-a','ct-set4-b']},
  maxi:{name:'Maxi',models:['maxi-triple-a','maxi-triple-b']},
  plato:{name:'Plato',models:['ct-plt-set-a','ct-plt-set-b']},
@@ -40,6 +43,7 @@ const coffeeFamilies={
 } satisfies Record<string,{name:string;models:[FixedCoffeeModel,...FixedCoffeeModel[]]}>;
 type TableCardId=TableModel|keyof typeof coffeeFamilies;
 const coffeeFamilyIds=Object.keys(coffeeFamilies) as (keyof typeof coffeeFamilies)[];
+const isCoffeeFamily=(card:TableCardId):card is keyof typeof coffeeFamilies=>Object.hasOwn(coffeeFamilies,card);
 const coffeeFamilyFor=(model:string)=>coffeeFamilyIds.find(id=>coffeeFamilies[id].models.some(variant=>variant===model));
 
 const fixedCards=(kind:TableConfiguratorKind)=>(Object.keys(fixedCoffeeTables) as FixedCoffeeModel[])
@@ -127,13 +131,16 @@ function readDraft(kind:TableConfiguratorKind,key:string):Draft{
 
 type TableAsset=TableModel|MushroomVariant;
 const modelVersions:Partial<Record<TableAsset,number>>={crescend:2,monaco:5,oklahoma:3,mushroom:3,neo:3,boomerang:2,stripe:2,lama:2,
- anchor:2,swing:2,'bistro-lift':3,jetty:2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':4,'klbs-42s':5};
+ [eklipseClosed]:4,anchor:2,swing:2,'bistro-lift':3,jetty:2,es80d:2,es90d:2,es91d:2,'bs-rnd':2,'klbs-42':4,'klbs-42s':5};
 
 function loadModel(id:TableAsset,shape?:FixedTableShape) {
  const version=modelVersions[id];
  const asset=shape?`${id}-${shape}`:id;
  const file=asset+'.glb'+(version?'?v='+version:'');
- if(!models.has(file))models.set(file,new GLTFLoader().loadAsync(assetUrl(file)).then(gltf=>gltf.scene).catch(error=>{
+ if(!models.has(file))models.set(file,new GLTFLoader().loadAsync(assetUrl(file)).then(({scene,animations})=>{
+  scene.animations=animations;
+  return scene;
+ }).catch(error=>{
   models.delete(file);
   throw error;
  }));
@@ -172,26 +179,90 @@ function tableFinishMaterial(sample:CabinetSample|undefined,gloss:boolean){
  });
 }
 
-function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,liftHeightMm,onLiftSettled,liftControl}:{
+function TableMotionButton({label,description,raised,onToggle}:{label:string;description?:string;raised:boolean;onToggle:()=>void}){
+ return <button type="button" className="rd-cabinet-ruler"
+  title={description?`${label} · ${description}`:label} aria-label={label} aria-description={description}
+  onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()} onClick={onToggle}>
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+   <path d={raised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
+  </svg>
+ </button>;
+}
+
+type EklipseInteraction={opened:boolean;toggle:()=>void;onSettled:(opened:boolean|undefined)=>void};
+
+function useEklipseMotion(model:Group,opened:boolean|undefined,onSettled:EklipseInteraction['onSettled']|undefined){
+ const motion=useMemo(()=>{
+  const clip=model.animations.find(clip=>clip.name==='Open');
+  if(!clip)return;
+  const mixer=new AnimationMixer(model);
+  const action=mixer.clipAction(clip).play();
+  action.paused=true;
+  return {
+   progress:undefined as number|undefined,
+   start:0,
+   elapsed:0,
+   apply(progress:number){
+    action.time=progress*clip.duration;
+    mixer.update(0);
+    this.progress=progress;
+   },
+  };
+ },[model]);
+ useLayoutEffect(()=>{
+  if(!motion||opened===undefined)return;
+  if(motion.progress===undefined||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   motion.apply(Number(opened));
+  }
+  motion.start=motion.progress!;
+  motion.elapsed=0;
+  onSettled?.(motion.progress===Number(opened)?opened:undefined);
+ },[motion,opened,onSettled]);
+ useFrame((_,delta)=>{
+  if(!motion||opened===undefined||motion.progress===Number(opened))return;
+  motion.elapsed+=Math.min(delta,.065);
+  const time=Math.min(1,motion.elapsed/.8);
+  const progress=MathUtils.lerp(motion.start,Number(opened),MathUtils.smoothstep(time,0,1));
+  motion.apply(progress);
+  if(progress===Number(opened))onSettled?.(opened);
+ });
+}
+
+function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,liftHeightMm,onLiftSettled,motionControl,eklipse}:{
  source:Group;bounds:Vector3;top?:CabinetSample;front?:CabinetSample;shelf?:CabinetSample;metal?:CabinetSample;
  gloss:boolean;frontGloss:boolean;shelfGloss:boolean;diameterMm?:number;widthMm?:number;
  needsTop:boolean;needsMetal:boolean;verticalFinish:boolean;modelId:TableModel;heightMm?:number;
- liftHeightMm?:number;onLiftSettled:(heightMm:number)=>void;liftControl?:ReactNode;
+ liftHeightMm?:number;onLiftSettled:(heightMm:number)=>void;motionControl?:ReactNode;eklipse?:EklipseInteraction;
  nominalSize?:Pick<CatalogFurniture,'widthMm'|'heightMm'|'depthMm'>;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
- const {camera,size}=useThree();
+ const {camera,gl,size}=useThree();
  const model=useMemo(()=>source.clone(true),[source]);
+ const interactiveTop=eklipse!==undefined;
+ const eklipseTop=useMemo(()=>{
+  if(!interactiveTop)return;
+  const mesh=model.getObjectsByProperty('isMesh',true).find(part=>part.userData.tableSurface==='top');
+  if(!(mesh instanceof Mesh))return;
+  mesh.geometry.computeBoundingBox();
+  const bounds=mesh.geometry.boundingBox!;
+  return {mesh,centre:bounds.getCenter(new Vector3()),top:bounds.max.y};
+ },[model,interactiveTop]);
+ useEklipseMotion(model,eklipse?.opened,eklipse?.onSettled);
+ useEffect(()=>{
+  if(!interactiveTop)return;
+  return()=>{gl.domElement.style.cursor='';};
+ },[gl,interactiveTop]);
  const lift=useMemo(()=>isLiftTable(modelId)?prepareTableLift(modelId,model):undefined,[model,modelId]);
  const renderedLiftHeight=useRef<number>(undefined);
- const liftControlAnchor=useRef<Group>(null);
+ const motionControlAnchor=useRef<Group>(null);
  const cameraRight=useMemo(()=>new Vector3(),[]);
- const liftControlClearance=Math.max(.12,(diameterMm===undefined?bounds.x:diameterMm/1000)*.25);
+ const motionControlClearance=Math.max(.12,(diameterMm===undefined?bounds.x:diameterMm/1000)*.25);
  const moveLiftTo=useCallback((heightMm:number)=>{
   if(!lift)return;
   lift.moveTo(heightMm);
-  if(liftControlAnchor.current){
-   liftControlAnchor.current.position.y=lift.totalHeightMm(heightMm)/1000+liftControlClearance;
+  if(motionControlAnchor.current){
+   motionControlAnchor.current.position.y=lift.totalHeightMm(heightMm)/1000+motionControlClearance;
   }
- },[lift,liftControlClearance]);
+ },[lift,motionControlClearance]);
  useLayoutEffect(()=>{
   if(!lift||liftHeightMm===undefined)return;
   if(renderedLiftHeight.current===undefined||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -201,12 +272,18 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
   if(renderedLiftHeight.current===liftHeightMm)onLiftSettled(liftHeightMm);
  },[lift,liftHeightMm,onLiftSettled,moveLiftTo]);
  useFrame((_,delta)=>{
-  const anchor=liftControlAnchor.current;
+  const anchor=motionControlAnchor.current;
   if(anchor){
    cameraRight.setFromMatrixColumn(camera.matrixWorld,0);
    const offset=bounds.x*.29;
    anchor.position.x=cameraRight.x*offset;
    anchor.position.z=cameraRight.z*offset;
+   if(eklipseTop){
+    const {position}=eklipseTop.mesh;
+    anchor.position.x+=position.x+eklipseTop.centre.x;
+    anchor.position.z+=position.z+eklipseTop.centre.z;
+    anchor.position.y=position.y+eklipseTop.top+motionControlClearance;
+   }
   }
   const current=renderedLiftHeight.current;
   if(!lift||liftHeightMm===undefined||current===undefined||current===liftHeightMm)return;
@@ -222,17 +299,19 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  const maximumRoundDiameter=roundDiningTable(modelId)?.diameter.max;
  const height=(heightMm??nominalSize?.heightMm??bounds.y*1000)/1000;
  const finishDepth=verticalFinish?bounds.y:bounds.z;
- const frameHeight=lift?lift.totalHeightMm(lift.maxMm)/1000:height;
+ const frameHeight=interactiveTop?fixedCoffeeTables[eklipseOpen].heightMm/1000:
+  lift?lift.totalHeightMm(lift.maxMm)/1000:height;
  const frameBounds=useMemo(()=>{
   if(diameterMm!==undefined){
    const maxDiameter=(isMushroom?mushroomMaxDiameterMm:isOklahoma?oklahomaMaxDiameterMm:maximumRoundDiameter??bounds.x*1000)/1000;
    return new Vector3(maxDiameter,frameHeight,maxDiameter);
   }
+  if(interactiveTop)return new Vector3(bounds.x,frameHeight,fixedCoffeeTables[eklipseOpen].depthMm/1000);
   if(lift)return new Vector3(bounds.x,frameHeight,bounds.z);
   if(dining)return new Vector3(dining.width.max/1000,frameHeight,fixedTableDepthMm/1000);
   if(nominalSize)return new Vector3(nominalSize.widthMm/1000,frameHeight,nominalSize.depthMm/1000);
   return bounds;
- },[bounds,frameHeight,lift,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
+ },[bounds,frameHeight,lift,interactiveTop,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
  const scale=1/Math.max(bounds.x,bounds.y,bounds.z);
  const focus=frameHeight*scale/2;
  const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
@@ -369,9 +448,21 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  },[model,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,isOklahoma,onMaterialsReady,needsTop,needsMetal]);
  return <>
   <group scale={scale}>
-   <primitive object={model}/>
-   {liftControl&&<group ref={liftControlAnchor}>
-    <Html center zIndexRange={[24,21]} style={{pointerEvents:'none'}}>{liftControl}</Html>
+   <primitive object={model}
+    onPointerMove={interactiveTop?event=>{
+     const onTop=event.object.userData.tableSurface==='top';
+     if(onTop)event.stopPropagation();
+     gl.domElement.style.cursor=onTop?'pointer':'';
+    }:undefined}
+    onPointerOut={interactiveTop?()=>{gl.domElement.style.cursor='';}:undefined}
+    onClick={eklipse?event=>{
+     if(event.button===0&&event.delta<=4&&event.object.userData.tableSurface==='top'){
+      event.stopPropagation();
+      eklipse.toggle();
+     }
+    }:undefined}/>
+   {motionControl&&<group ref={motionControlAnchor}>
+    <Html center zIndexRange={[24,21]} style={{pointerEvents:'none'}}>{motionControl}</Html>
    </group>}
    {measurements&&<group name="cabinet-measurements"><CabinetDimensions dimensions={measurements}/></group>}
   </group>
@@ -426,6 +517,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const [materialsReady,setMaterialsReady]=useState(false);
  const [showDimensions,setShowDimensions]=useState(false);
  const [settledLiftHeight,setSettledLiftHeight]=useState<number>();
+ const [settledEklipse,setSettledEklipse]=useState<boolean>();
  const [openingOrder,setOpeningOrder]=useState(false);
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
  const euroRate=useCabinetEuroRate(true);
@@ -440,7 +532,10 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const widthMm=dining?draft.diningWidthMm:undefined;
  const shape=dining?draft.diningShape:undefined;
  const assetId=mushroom?draft.mushroomVariant:draft.model;
- const modelAsset=shape?`${assetId}-${shape}`:assetId;
+ const isEklipse=assetId===eklipseClosed||assetId===eklipseOpen;
+ const openedEklipse=assetId===eklipseOpen;
+ const renderAsset=isEklipse?eklipseClosed:assetId;
+ const modelAsset=shape?`${renderAsset}-${shape}`:renderAsset;
  const source=loadedModel?.asset===modelAsset?loadedModel.group:undefined;
  const lift=useMemo(()=>isLiftTable(draft.model)&&source?prepareTableLift(draft.model,source):undefined,[draft.model,source]);
  const liftDraftKey=draft.model==='neo'?'neoRaised':'bistroRaised';
@@ -469,7 +564,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const family=familyId?coffeeFamilies[familyId]:undefined;
  const variantsInModels=familyId==='plato'||familyId==='box'||familyId==='pebble';
  const modelVariantLabel=familyId==='plato'?'Диаметр столешницы':familyId==='box'?'Размер столешницы':'Вариант стола';
- const variantOptions=mushroom?mushroomOptions:family?.models.map(value=>{
+ const variantOptions=mushroom?mushroomOptions:isEklipse?undefined:family?.models.map(value=>{
   const item=fixedCoffeeTables[value];
   const label=familyId==='plato'?`Ø${item.widthMm} мм · ${item.article}`:
    familyId==='box'?`${item.widthMm} × ${item.depthMm} мм · ${item.article}`:item.name;
@@ -495,10 +590,10 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  useEffect(()=>{
   let current=true;
   setAssetError('');
-  loadModel(assetId,shape).then(group=>{if(current)setLoadedModel({asset:modelAsset,group});})
+  loadModel(renderAsset,shape).then(group=>{if(current)setLoadedModel({asset:modelAsset,group});})
    .catch(()=>{if(current)setAssetError('Не удалось загрузить 3D-модель.');});
   return()=>{current=false;};
- },[assetId,shape,modelAsset]);
+ },[renderAsset,shape,modelAsset]);
  const metalSamples=allowMetal?catalog?.metalFinishes?.filter(sample=>!(isOklahoma||coffee?.texturedMetalOnly)||texturedMetalIds.has(sample.id)):undefined;
  // The factory excludes 3 mm Anthracite from nightstand tops (Sonorous p. 42).
  const ceramicGroups34Only=frameFinish||kind==='nightstand';
@@ -525,7 +620,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const shelfFinish=shelf&&{sample:shelf,glassFinish:shelfDraft.glassFinish};
  const selectedTable=tables[kind].find(table=>table.id===cardId);
  const categoryTitle=t(tableConfiguratorKinds[kind]);
- const variantName=mushroom?mushroom.article??'80×80':family&&coffee?.name;
+ const variantName=mushroom?mushroom.article??'80×80':family&&coffee?t(coffee.name):undefined;
  const productName=selectedTable&&variantName?`${selectedTable.name} · ${variantName}`:selectedTable?.name;
  const price=catalog?tableRetailPrice(draft.model,sizeValue,draft.diningShape,top,draft.glassFinish,draft.mushroomVariant,frontFinish):undefined;
  const unavailable=!!price&&'reason' in price&&price.unavailable===true;
@@ -539,7 +634,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   ...(separateFront?[front?.id,front?.kind==='glass'?frontDraft.glassFinish:null]:[]),
   ...(hasGlassShelf?[shelf?.id,shelfDraft.glassFinish]:[])]);
  const favorite=specification.items?.find(item=>item.fingerprint===fingerprint);
- const photoAvailable=!!dimensions&&photoReady&&materialsReady&&(liftHeightMm===undefined||settledLiftHeight===liftHeightMm);
+ const eklipseMoving=isEklipse&&settledEklipse!==openedEklipse;
+ const photoAvailable=!!dimensions&&photoReady&&materialsReady&&!eklipseMoving&&(liftHeightMm===undefined||settledLiftHeight===liftHeightMm);
  const liftLabel=t(liftRaised?'Опустить стол':'Поднять стол');
  const liftHeightDescription=liftHeightMm===undefined?undefined:
   `${t(lift?.measureTo==='underside'?'Высота до столешницы':'Высота')} ${(liftHeightMm/10).toLocaleString(language)} ${t('см')}`;
@@ -574,10 +670,14 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  function chooseVariant(value:string){
   if(mushroom&&isMushroomVariant(value))update({mushroomVariant:value});
   const model=family?.models.find(variant=>variant===value);
-  if(model)update({model});
+  if(model&&model!==draft.model)update({model});
+ }
+ function toggleEklipse(){
+  setDraft(current=>({...current,model:current.model===eklipseOpen?eklipseClosed:eklipseOpen}));
+  setSaved(false);
  }
  function chooseModel(card:TableCardId){
-  const model=card==='gio'||card==='maxi'||card==='plato'||card==='box'||card==='pebble'?coffeeFamilies[card].models[0]:card;
+  const model=isCoffeeFamily(card)?coffeeFamilies[card].models[0]:card;
   const next=fixedDiningTable(model);
   if(!next){update({model});return;}
   update({model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
@@ -720,18 +820,14 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
       <Lightformer intensity={1.2} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[4,3,1]}/>
      </Environment>
      <TableScene source={source} bounds={bounds} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
-      frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions?dimensions:undefined}
+      frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions&&!eklipseMoving?dimensions:undefined}
       liftHeightMm={liftHeightMm} onLiftSettled={setSettledLiftHeight}
-      liftControl={liftHeightDescription&&<button type="button" className="rd-cabinet-ruler"
-       title={`${liftLabel} · ${liftHeightDescription}`} aria-label={liftLabel} aria-description={liftHeightDescription}
-       onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()}
-       onClick={()=>{setSettledLiftHeight(undefined);update({[liftDraftKey]:!liftRaised});}}>
-       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
-        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={liftRaised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
-       </svg>
-      </button>}
-      widthMm={widthMm} nominalSize={kind==='coffee_table'?coffee:undefined} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>
+      motionControl={isEklipse?<TableMotionButton label={t(openedEklipse?'Сложить стол':'Разложить стол')}
+       raised={openedEklipse} onToggle={toggleEklipse}/>
+       :liftHeightDescription&&<TableMotionButton label={liftLabel} description={liftHeightDescription} raised={liftRaised}
+        onToggle={()=>{setSettledLiftHeight(undefined);update({[liftDraftKey]:!liftRaised});}}/>}
+      eklipse={isEklipse?{opened:openedEklipse,toggle:toggleEklipse,onSettled:setSettledEklipse}:undefined}
+      widthMm={widthMm} nominalSize={kind==='coffee_table'&&!isEklipse?coffee:undefined} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>
      <CabinetPhoto capture={capturePhoto} onReady={setPhotoReady}/>
     </Canvas>:<div className="rd-table-model-status" role={assetError?'alert':'status'}>{t(assetError)||t('Загружаем 3D-модель…')}</div>}
     <CabinetPriceFooter price={price} rate={euroRate} opening={openingOrder} disabled={!photoAvailable||!details}
