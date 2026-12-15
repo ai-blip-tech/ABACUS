@@ -22,6 +22,6 @@ export default async function SaloniConfiguratorPage({searchParams}: {
   if (caliaConfiguratorEnabled(host)) query.set('calia', '1');
   const norr = isNorrConfiguratorHost(host);
   const view = norr ? '/room-design-planner/saloni' : '/room-design-planner/view';
-  return <iframe src={`${view}?${query}`} title={`Конфигуратор мебели ${norr ? 'MEGA' : 'Saloni'}`}
+  return <iframe data-site-language-in-frame="true" src={`${view}?${query}`} title={`Конфигуратор мебели ${norr ? 'MEGA' : 'Saloni'}`}
     suppressHydrationWarning style={{display: 'block', width: '100%', height: '100dvh', border: 0}} />;
 }

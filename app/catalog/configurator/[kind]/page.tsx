@@ -17,7 +17,7 @@ export default async function CabinetConfiguratorPage({ params }: { params: Prom
 
   return <>
     <AccountEntryPresent />
-    <iframe
+    <iframe data-site-language-in-frame="true"
       src={`/room-design-planner/view?cabinet=${kind}${caliaConfiguratorEnabled((await headers()).get('host')) ? '&calia=1' : ''}`}
       title={title}
       suppressHydrationWarning

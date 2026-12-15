@@ -8,6 +8,7 @@ import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types
 import type { DesignerCardData } from "@/lib/lumen-center-designers";
 import DesignerCard from "./designer-card";
 import HomeMagazine from "./home-magazine";
+import HomeFooter from "./home-footer";
 import SiteNavigation from "./site-navigation";
 import TemplatePreviewMedia from "./template-preview-media";
 import "./designers/designers.css";
@@ -145,14 +146,7 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
         </section>;
       })}
 
-      <section className="home-all-templates-cta"><p>{templateRegistry.length} сценария для дома, работы и эксперимента</p><Link href="/templates">Открыть все {templateRegistry.length} шаблона <span>→</span></Link></section>
-
-      <section className="templates-how" id="как-это-работает">
-        <p className="templates-section-kicker"><i aria-hidden="true" /> КАК ЭТО РАБОТАЕТ</p><h2>Один сценарий.<br /><em>Ваше пространство.</em></h2>
-        <ol><li><span>01</span><b>Выберите шаблон</b><p>Сразу увидьте механику и нужные материалы.</p></li><li><span>02</span><b>Добавьте своё</b><p>Комнату, предметы или референсы — только то, что нужно.</p></li><li><span>03</span><b>Получите результат</b><p>Сохраните вариант в проекте или попробуйте следующий.</p></li></ol>
-      </section>
-
-      <footer className="templates-footer" id="для-дизайнеров"><span>ROOM DESIGN</span><p>ПРОСТРАНСТВА ДЛЯ ЛУЧШЕЙ ЖИЗНИ</p><b>{templateRegistry.length} TEMPLATES · 2026</b></footer>
+      <HomeFooter />
     </main>
   );
 }

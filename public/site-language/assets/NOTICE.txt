@@ -1,0 +1,15 @@
+Room Design page translation assets
+
+Bergamot runtime artifacts were distributed in @sign-mt/browsermt 0.2.3.
+Package: https://registry.npmjs.org/@sign-mt/browsermt/-/browsermt-0.2.3.tgz
+Package source and MIT license: https://github.com/sign/browsermt
+Bergamot source and MPL 2.0 license: https://github.com/browsermt/bergamot-translator
+
+The unmodified Russian–English and English–Italian model files are from
+the Firefox Translations project and are licensed under MPL 2.0.
+Model registry: https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json
+Source and training pipeline: https://github.com/mozilla/translations
+Russian–English release: ru-en/spring-2024_QrcdYgbwS7e7xbhtOSdoNQ
+English–Italian release: en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA
+
+The corresponding license texts are in this directory.

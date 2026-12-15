@@ -93,7 +93,7 @@ test("homepage uses the magazine and retains functional project actions", () => 
   assert.match(templatesHomeSource, /<SiteNavigation homepage account=\{accountControl\} \/>/);
   assert.match(siteNavigationSource, /homepage \? <span className="home-masthead-caption">INTERIORS &amp; OBJECTS<\/span>/);
   assert.match(siteNavigationSource, /className="site-navigation-wordmark"[^>]*>ROOMDESIGN</);
-  assert.match(siteNavigationSource, /href="\/catalog"[^>]*>Каталог[\s\S]*?href="\/templates"[^>]*>AI-инструменты[\s\S]*?href="\/catalog\/brands"[^>]*>Бренды[\s\S]*?href="\/designers"[^>]*>Дизайнеры/);
+  assert.match(siteNavigationSource, /href="\/catalog"[^>]*>Каталог[\s\S]*?href="\/pricing"[^>]*>Услуги и тарификация[\s\S]*?href="\/templates"[^>]*>AI-инструменты[\s\S]*?href="\/catalog\/brands"[^>]*>Бренды[\s\S]*?href="\/designers"[^>]*>Дизайнеры/);
   assert.doesNotMatch(siteNavigationSource, /Начать проект|Как это работает|Создать 3D модель/);
   assert.match(templatesHomeSource, /className="home-primary-cta" onClick=\{onStartProject\}/);
   assert.doesNotMatch(templatesHomeSource, /Смотреть шаблоны/);
@@ -101,13 +101,14 @@ test("homepage uses the magazine and retains functional project actions", () => 
   assert.match(templatesHomeSource, /<i aria-hidden="true" \/> ШАБЛОНЫ/);
   assert.doesNotMatch(templatesHomeSource, /home-audience-switch/);
   assert.doesNotMatch(templatesHomeSource, /01 \/ ROOM|02 \/ TRANSFORM|03 \/ RESULT|SCROLL TO TRANSFORM/);
-  assert.match(templatesHomeSource, /Открыть все \{templateRegistry\.length\} шаблона/);
+  assert.match(templatesHomeSource, /<HomeFooter \/>/);
+  assert.doesNotMatch(templatesHomeSource, /home-all-templates-cta|templates-how|Открыть все \{templateRegistry\.length\} шаблона/);
 });
 
 test("preview hides framework chrome and branded calls to action have visible feedback", () => {
   assert.match(nextConfigSource, /devIndicators:\s*false/);
   assert.match(siteNavigationCssSource, /\.site-navigation-catalog:is\(:hover, :focus-visible\)/);
-  assert.match(siteNavigationCssSource, /\.site-navigation-account :is\(\.home-login, \.site-account > button\):is\(:hover, :focus-visible\)/);
+  assert.match(siteNavigationCssSource, /\.site-navigation-account :is\(\.home-login, \.site-account-login\):is\(:hover, :focus-visible\)/);
   assert.match(templatesHomeCssSource, /home-hero-overlay \.templates-hero-actions>button:hover/);
   assert.match(templatesHomeCssSource, /transform:translateY\(-3px\)/);
   assert.match(templatesHomeCssSource, /prefers-reduced-motion:reduce/);
