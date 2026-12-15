@@ -1,5 +1,5 @@
 import {useFurnitureLanguage} from './furniture-language';
-import {useCallback,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {Canvas,useFrame,useThree} from '@react-three/fiber';
 import {ContactShadows,Environment,Html,Lightformer,OrbitControls} from '@react-three/drei';
 import {AnimationMixer,BackSide,Box3,DoubleSide,Group,MathUtils,Mesh,MeshPhysicalMaterial,PerspectiveCamera,SRGBColorSpace,Texture,TextureLoader,Vector3} from 'three';
@@ -8,6 +8,7 @@ import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning
 import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {FurnitureTableSize} from './furniture-table-size';
 import {cabinetCatalog,type CabinetCatalog,type CabinetSample} from './modular-cabinets';
 import {cabinetTexturedMetalFinishes,DEFAULT_CABINET_METAL} from './cabinet-metal-finishes.mjs';
 import {glassCabinetArticle} from './cabinet-front-finishes.mjs';
@@ -29,6 +30,7 @@ import {defaultMushroomVariant,fixedCatalogFurniture,fixedCoffeeTables,fixedDini
 import type {CatalogFurniture} from './sonorous-furniture';
 import {hasFixedBlackTube,tableSpecificationDetails} from './table-specification';
 import {fixedTableDepthMm,fixedTableShapes,tabletopOutline,type FixedTableShape} from './tabletop-shapes';
+import {fitSlabMap,type SlabMap,type TabletopSize} from './table-slab-texture';
 import './table-configurator.css';
 
 const eklipseClosed='eklipse-close';
@@ -154,14 +156,6 @@ function loadTexture(url:string) {
   return texture;
  }).catch(error=>{textures.delete(url);throw error;}));
  return textures.get(url)!;
-}
-
-type SlabMap={texture:Texture;widthMm:number;heightMm:number};
-type TopSize={widthMm:number;depthMm:number};
-function fitSlabMap({texture,widthMm,heightMm}:SlabMap,size:TopSize){
- const u=Math.min(1,size.depthMm/heightMm),v=Math.min(1,size.widthMm/widthMm);
- texture.repeat.set(u,v);
- texture.offset.set((1-u)/2,(1-v)/2);
 }
 
 function glossyFinish(sample:CabinetSample|undefined,glassFinish:FinishDraft['glassFinish']){
@@ -314,7 +308,7 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  },[bounds,frameHeight,lift,interactiveTop,diameterMm!==undefined,isOklahoma,isMushroom,dining,maximumRoundDiameter,nominalSize]);
  const scale=1/Math.max(bounds.x,bounds.y,bounds.z);
  const focus=frameHeight*scale/2;
- const topSize=useRef<TopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
+ const topSize=useRef<TabletopSize>({widthMm:bounds.x*1000,depthMm:finishDepth*1000});
  const slabMap=useRef<SlabMap|null>(null);
  const fixedParts=useMemo(()=>{
   if(!dining)return;
@@ -503,7 +497,6 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  },[kind]);
  const dialog=useRef<HTMLDialogElement>(null);
  const capturePhoto=useRef<CaptureCabinet|null>(null);
- const sizeId=useId();
  const storageKey='roomdesign:catalog-table:'+kind;
  const [draft,setDraft]=useState(()=>readDraft(kind,storageKey));
  const [panel,setPanel]=useState<Panel>('models');
@@ -766,12 +759,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
         <span>{t("Вариант стола")}</span>
         <CabinetSelect label={t("Вариант стола")} value={mushroom?draft.mushroomVariant:draft.model} options={variantOptions}
          onChange={chooseVariant}/>
-       </div>:sizeRange&&sizeRange.min!==sizeRange.max&&sizeValue!==undefined&&<div className="rd-table-size">
-        <div className="rd-table-size-label"><label htmlFor={sizeId}>{dining?t('Ширина столешницы'):t('Диаметр столешницы')}</label><strong>{sizeValue}{t(" мм")}</strong></div>
-        <input id={sizeId} type="range" min={sizeRange.min} max={sizeRange.max} step={sizeRange.step}
-         value={sizeValue} aria-valuetext={`${sizeValue}{t(" мм")}`} onChange={event=>changeTopSize(event.currentTarget.valueAsNumber)}/>
-        <div className="rd-table-size-limits" aria-hidden="true"><span>{sizeRange.min}{t(" мм")}</span><span>{sizeRange.max}{t(" мм")}</span></div>
-       </div>}
+       </div>:sizeRange&&sizeValue!==undefined&&<FurnitureTableSize
+        label={dining?'Ширина столешницы':'Диаметр столешницы'} sizes={sizeRange} value={sizeValue} onChange={changeTopSize}/>}
        {roundDining&&sizeRange?.min===sizeRange?.max&&<div className="rd-cabinet-finish-field">
         <span>{t("Диаметр столешницы")}</span><strong>{roundDiameter}{t(" мм · ")}{roundDining.article}</strong>
        </div>}

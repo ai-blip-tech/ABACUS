@@ -1,0 +1,1474 @@
+{
+  "models": [
+    {
+      "id": "avalon-table",
+      "name": "Avalon",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "ela",
+            "bcap",
+            "cgold",
+            "chmb",
+            "crs",
+            "algt",
+            "loos",
+            "nmr",
+            "rdrn",
+            "rdrp",
+            "sli",
+            "els",
+            "wlfb",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "dbrt",
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1850,
+                750,
+                900
+              ],
+              "file": "avalon-table-1850",
+              "article": "100000051329"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1000
+              ],
+              "file": "avalon-table-2000",
+              "article": "100000051346"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1100
+              ],
+              "file": "avalon-table-2200",
+              "article": "100000051347"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1100
+              ],
+              "file": "avalon-table-2400",
+              "article": "100000051348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brera-table",
+      "name": "Brera",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "ela",
+            "bcap",
+            "cgold",
+            "chmb",
+            "crs",
+            "algt",
+            "loos",
+            "nmr",
+            "rdrn",
+            "rdrp",
+            "sli",
+            "els",
+            "wlfb",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "empt",
+            "dbrt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2000,
+                750,
+                1100
+              ],
+              "file": "brera-table-2000",
+              "article": "100000051185"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1100
+              ],
+              "file": "brera-table-2200",
+              "article": "100000051194"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1100
+              ],
+              "file": "brera-table-2400",
+              "article": "100000051197"
+            },
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "file": "brera-table-2750",
+              "article": "100000051206"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clark-kitchen-table",
+      "name": "Clark",
+      "offers": [
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-3"
+          ],
+          "feet": [
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1040,
+                750,
+                1040
+              ],
+              "article": "100000050706",
+              "file": "clark-kitchen-table"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "ceramic-preview"
+          ],
+          "feet": [
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1040,
+                750,
+                1040
+              ],
+              "file": "clark-kitchen-table",
+              "article": "100000054795"
+            }
+          ],
+          "note": "Декор и конструкцию столешницы нужно уточнить у фабрики. На модели показана условная отделка."
+        }
+      ]
+    },
+    {
+      "id": "ely-kitchen-table",
+      "name": "Ely",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "palissandro",
+            "marquinia",
+            "crs",
+            "rdrn",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "blkt",
+            "bgrt",
+            "whtt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1200,
+                750,
+                1200
+              ],
+              "article": "100000054796",
+              "file": "ely-kitchen-table"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовое стекло",
+          "tops": [
+            "acid-glass-preview"
+          ],
+          "feet": [
+            "blkt",
+            "bgrt",
+            "whtt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1200,
+                750,
+                1200
+              ],
+              "file": "ely-kitchen-table",
+              "article": "100000045993"
+            }
+          ],
+          "note": "Декор и конструкцию столешницы нужно уточнить у фабрики. На модели показана условная отделка."
+        }
+      ]
+    },
+    {
+      "id": "enna-table",
+      "name": "Enna",
+      "offers": [
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-7"
+          ],
+          "feet": [
+            "silver-traverten",
+            "espresso"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "article": "100000036072",
+              "file": "enna-table"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1030
+              ],
+              "article": "100000051969",
+              "file": "enna-table-2000"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1030
+              ],
+              "article": "100000054860",
+              "file": "enna-table-2200"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1030
+              ],
+              "article": "100000036073",
+              "file": "enna-table-2400"
+            }
+          ],
+          "body": "kit-natural-woods-walnut-7"
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "ceramic-preview"
+          ],
+          "feet": [
+            "silver-traverten",
+            "espresso"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "file": "enna-table",
+              "article": "100000036071"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1030
+              ],
+              "file": "enna-table-2000",
+              "article": "100000051876"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1030
+              ],
+              "file": "enna-table-2200",
+              "article": "100000058828"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1030
+              ],
+              "file": "enna-table-2400",
+              "article": "100000036074"
+            }
+          ],
+          "body": "kit-natural-woods-walnut-7",
+          "note": "Декор и конструкцию столешницы нужно уточнить у фабрики. На модели показана условная отделка."
+        }
+      ]
+    },
+    {
+      "id": "farfalle-table",
+      "name": "Farfalle",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "ela",
+            "stga",
+            "bcap",
+            "cgold",
+            "chmb",
+            "crs",
+            "algt",
+            "loos",
+            "nmr",
+            "rdrn",
+            "rdrp",
+            "sli",
+            "els",
+            "wlfb",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "dbrt",
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1850,
+                750,
+                900
+              ],
+              "file": "farfalle-table-1850",
+              "article": "100000052741"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1000
+              ],
+              "file": "farfalle-table-2000",
+              "article": "100000050944"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2200",
+              "article": "100000050942"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2400",
+              "article": "100000050940"
+            },
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2750",
+              "article": "100000050935"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-3",
+            "picasso"
+          ],
+          "feet": [
+            "dbrt",
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1850,
+                750,
+                900
+              ],
+              "file": "farfalle-table-wood-1850",
+              "article": "100000051379"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1030
+              ],
+              "file": "farfalle-table-wood-2000",
+              "article": "100000046398"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1030
+              ],
+              "file": "farfalle-table-wood-2200",
+              "article": "100000051376"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-wood-2400",
+              "article": "100000028291"
+            },
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-wood-2750",
+              "article": "100000028290"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовое стекло",
+          "tops": [
+            "olvc",
+            "bgec",
+            "dbrc"
+          ],
+          "feet": [
+            "dbrt",
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1850,
+                750,
+                900
+              ],
+              "file": "farfalle-table-1850"
+            },
+            {
+              "dimensions": [
+                2000,
+                750,
+                1000
+              ],
+              "file": "farfalle-table-2000"
+            },
+            {
+              "dimensions": [
+                2200,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2200"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2400"
+            },
+            {
+              "dimensions": [
+                2750,
+                750,
+                1100
+              ],
+              "file": "farfalle-table-2750"
+            }
+          ],
+          "note": "Фабрика указывает отделку в каталоге. Артикул и цена этой комплектации уточняются."
+        }
+      ]
+    },
+    {
+      "id": "hector-table",
+      "name": "Hector",
+      "offers": [
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-3"
+          ],
+          "feet": [
+            "black"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2050,
+                750,
+                1030
+              ],
+              "file": "hector-table-2050",
+              "article": "100000005488"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1030
+              ],
+              "file": "hector-table-2400",
+              "article": "100000005489"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libre-table",
+      "name": "Libre",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "rdrp",
+            "vam"
+          ],
+          "feet": [
+            "walnut-wooden-clad-metal"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1300,
+                760,
+                1300
+              ],
+              "file": "libre-table-1300",
+              "article": "100000058081"
+            },
+            {
+              "dimensions": [
+                1500,
+                760,
+                1500
+              ],
+              "file": "libre-table-1500",
+              "article": "100000041167"
+            }
+          ],
+          "body": "antique-brass"
+        },
+        {
+          "topMaterial": "Литое стекло",
+          "tops": [
+            "fusion-glass"
+          ],
+          "feet": [
+            "walnut-wooden-clad-metal"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1300,
+                760,
+                1300
+              ],
+              "file": "libre-table-glass-1300",
+              "article": "100000041540"
+            },
+            {
+              "dimensions": [
+                1500,
+                760,
+                1500
+              ],
+              "file": "libre-table-glass-1500",
+              "article": "100000005482"
+            }
+          ],
+          "body": "antique-brass"
+        }
+      ]
+    },
+    {
+      "id": "lorient-kitchen-table",
+      "name": "Lorient",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "rdrn",
+            "marquinia",
+            "crs",
+            "palissandro",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "blkt",
+            "bgrt",
+            "whtt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1400,
+                750,
+                800
+              ],
+              "article": "100000054797",
+              "file": "lorient-kitchen-table"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовое стекло",
+          "tops": [
+            "acid-glass-preview"
+          ],
+          "feet": [
+            "blkt",
+            "bgrt",
+            "whtt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1400,
+                750,
+                800
+              ],
+              "file": "lorient-kitchen-table",
+              "article": "100000045474"
+            }
+          ],
+          "note": "Декор и конструкцию столешницы нужно уточнить у фабрики. На модели показана условная отделка."
+        }
+      ]
+    },
+    {
+      "id": "moka-table",
+      "name": "Moka",
+      "offers": [
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-3"
+          ],
+          "feet": [
+            "oxy-06-traverten"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2750,
+                750,
+                1300
+              ],
+              "file": "moka-table-2750",
+              "article": "100000052720"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1200
+              ],
+              "file": "moka-table-2400",
+              "article": "100000052719"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "picasso"
+          ],
+          "feet": [
+            "oxy-06-traverten"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2750,
+                750,
+                1300
+              ],
+              "file": "moka-table-2750",
+              "article": "100000051715"
+            },
+            {
+              "dimensions": [
+                2400,
+                750,
+                1200
+              ],
+              "file": "moka-table-2400",
+              "article": "100000051716"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pietra-table",
+      "name": "Pietra",
+      "extendable": true,
+      "offers": [
+        {
+          "topMaterial": "Матовое стекло",
+          "tops": [
+            "grpc",
+            "bgec",
+            "dbrc"
+          ],
+          "feet": [
+            "blkt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2000,
+                750,
+                1000
+              ],
+              "file": "pietra-table-extendable",
+              "extensionOpen": false,
+              "article": "100000051292"
+            },
+            {
+              "dimensions": [
+                3000,
+                750,
+                1000
+              ],
+              "file": "pietra-table-extendable",
+              "extensionOpen": true,
+              "article": "100000051292"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pilea-table",
+      "name": "Pilea",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "rdrp"
+          ],
+          "feet": [
+            "beige"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1300,
+                750,
+                1300
+              ],
+              "file": "pilea-table-1300",
+              "article": "100000040409"
+            },
+            {
+              "dimensions": [
+                1500,
+                750,
+                1500
+              ],
+              "file": "pilea-table-1500",
+              "article": "100000040410"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "vam"
+          ],
+          "feet": [
+            "beige"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1300,
+                750,
+                1300
+              ],
+              "file": "pilea-table-1300"
+            },
+            {
+              "dimensions": [
+                1500,
+                750,
+                1500
+              ],
+              "file": "pilea-table-1500"
+            }
+          ],
+          "note": "Фабрика указывает отделку в каталоге. Артикул и цена этой комплектации уточняются."
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "rdrp",
+            "vam"
+          ],
+          "feet": [
+            "beige"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1300,
+                650,
+                1300
+              ],
+              "file": "pilea-table-1300-low",
+              "variantKey": "pilea-table-1300-low"
+            },
+            {
+              "dimensions": [
+                1500,
+                650,
+                1500
+              ],
+              "file": "pilea-table-1500-low",
+              "variantKey": "pilea-table-1500-low"
+            }
+          ],
+          "note": "Фабрика указывает отделку в каталоге. Артикул и цена этой комплектации уточняются."
+        }
+      ]
+    },
+    {
+      "id": "reni-kitchen-table",
+      "name": "Reni",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "palissandro",
+            "crs",
+            "noir-desir"
+          ],
+          "feet": [
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                900,
+                750,
+                900
+              ],
+              "article": "100000054792",
+              "file": "reni-kitchen-table"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reni-plus-kitchen-table",
+      "name": "Reni Plus",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "crs",
+            "noir-desir",
+            "palissandro"
+          ],
+          "feet": [
+            "empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1040,
+                780,
+                1040
+              ],
+              "file": "reni-plus-kitchen-table",
+              "article": "100000054793"
+            }
+          ],
+          "body": "kit-natural-woods-walnut-3",
+          "bodyLabel": "Поворотная вставка"
+        }
+      ]
+    },
+    {
+      "id": "vera-table",
+      "name": "Vera",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "crs",
+            "algt",
+            "rdrp",
+            "vam"
+          ],
+          "feet": [
+            "bgrt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1500,
+                750,
+                1500
+              ],
+              "file": "vera-table-ceramic",
+              "article": "100000051173"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Шпон",
+          "tops": [
+            "kit-natural-woods-walnut-3"
+          ],
+          "feet": [
+            "bgrt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1500,
+                750,
+                1500
+              ],
+              "file": "vera-table-wood",
+              "article": "100000028300"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовое стекло",
+          "tops": [
+            "whtc",
+            "brdc",
+            "blkc",
+            "vmsc",
+            "grpc",
+            "bgec",
+            "olvc",
+            "dbrc",
+            "brwc",
+            "cbrc"
+          ],
+          "feet": [
+            "bgrt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1500,
+                750,
+                1500
+              ],
+              "file": "vera-table-ceramic"
+            }
+          ],
+          "note": "Фабрика указывает отделку в каталоге. Артикул и цена этой комплектации уточняются."
+        }
+      ]
+    }
+  ],
+  "finishes": {
+    "kit-natural-woods-walnut-3": {
+      "id": "kit-natural-woods-walnut-3",
+      "label": "Walnut 3",
+      "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-3.webp",
+      "color": "#65412f",
+      "roughness": 0.7,
+      "metalness": 0,
+      "textured": true
+    },
+    "empt": {
+      "id": "empt",
+      "label": "EMPT",
+      "image": "/saloni-configurator/swatches/dining/empt.jpg",
+      "color": "#51413c",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "palissandro": {
+      "id": "palissandro",
+      "label": "Palissandro",
+      "image": "/saloni-configurator/swatches/dining/palissandro-0660af0b0023.jpg",
+      "color": "#c1aea3",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "marquinia": {
+      "id": "marquinia",
+      "label": "C. Marquinia",
+      "image": "/saloni-configurator/swatches/dining/marquinia-940ecbecde81.jpg",
+      "color": "#353238",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "crs": {
+      "id": "crs",
+      "label": "Cherry Red (CRS)",
+      "image": "/saloni-configurator/swatches/dining/crs-9221eb661b2e.jpg",
+      "color": "#683c40",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "rdrn": {
+      "id": "rdrn",
+      "label": "Reve de Rex Noisette (RDRN)",
+      "image": "/saloni-configurator/swatches/dining/rdrn-281b26246422.jpg",
+      "color": "#927b65",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "myms": {
+      "id": "myms",
+      "label": "M YAMUNA MOKA · SPA6-MYMS-SHN",
+      "image": "",
+      "color": "#877467",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-MYMS-SHN"
+    },
+    "myos": {
+      "id": "myos",
+      "label": "Yamuna Opal (MYOS)",
+      "image": "/saloni-configurator/swatches/dining/myos-ec1bd1446478.jpg",
+      "color": "#c8c1b3",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "blkt": {
+      "id": "blkt",
+      "label": "BLKT",
+      "image": "/saloni-configurator/swatches/dining/blkt.jpg",
+      "color": "#262422",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "bgrt": {
+      "id": "bgrt",
+      "label": "BGRT",
+      "image": "/saloni-configurator/swatches/dining/bgrt.jpg",
+      "color": "#777064",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "whtt": {
+      "id": "whtt",
+      "label": "WHTT",
+      "image": "/saloni-configurator/swatches/dining/whtt.jpg",
+      "color": "#eae8e2",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "kit-natural-woods-walnut-7": {
+      "id": "kit-natural-woods-walnut-7",
+      "label": "Walnut 7",
+      "image": "/saloni-configurator/swatches/kit/kit-natural-woods-walnut-7.webp",
+      "color": "#6f4e38",
+      "roughness": 0.7,
+      "metalness": 0,
+      "textured": true
+    },
+    "silver-traverten": {
+      "id": "silver-traverten",
+      "label": "Silver Traverten",
+      "image": "/saloni-configurator/swatches/dining/silver-traverten.jpg",
+      "color": "#a79b8c",
+      "roughness": 0.86,
+      "metalness": 0,
+      "textured": true
+    },
+    "noir-desir": {
+      "id": "noir-desir",
+      "label": "Noir Desir",
+      "image": "/saloni-configurator/swatches/dining/noir-desir.jpg",
+      "color": "#443b38",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "ceramic-preview": {
+      "id": "ceramic-preview",
+      "label": "Декор по согласованию",
+      "image": "",
+      "color": "#a29e96",
+      "roughness": 0.48,
+      "metalness": 0,
+      "textured": false
+    },
+    "acid-glass-preview": {
+      "id": "acid-glass-preview",
+      "label": "Цвет по согласованию",
+      "image": "",
+      "color": "#878a86",
+      "roughness": 0.43,
+      "metalness": 0,
+      "textured": false
+    },
+    "espresso": {
+      "id": "espresso",
+      "label": "Espresso",
+      "image": "/saloni-configurator/swatches/dining/espresso.jpg",
+      "color": "#786a5b",
+      "roughness": 0.71,
+      "metalness": 0,
+      "textured": true
+    },
+    "rdrp": {
+      "id": "rdrp",
+      "label": "R.DE REX PERLA · SPA6-RDRP-SHN",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-RDRP-SHN"
+    },
+    "vam": {
+      "id": "vam",
+      "label": "VERDE ALPI · SPA6-VAM-MAT",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.94,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-VAM-MAT"
+    },
+    "beige": {
+      "id": "beige",
+      "label": "Beige",
+      "image": "/saloni-configurator/swatches/dining/beige.jpg",
+      "color": "#786a5b",
+      "roughness": 0.78,
+      "metalness": 0,
+      "textured": true
+    },
+    "picasso": {
+      "id": "picasso",
+      "label": "Picasso",
+      "image": "/saloni-configurator/swatches/dining/picasso.jpg",
+      "color": "#786a5b",
+      "roughness": 0.72,
+      "metalness": 0,
+      "textured": true
+    },
+    "oxy-06-traverten": {
+      "id": "oxy-06-traverten",
+      "label": "Oxy 06 (Traverten)",
+      "image": "/saloni-configurator/swatches/dining/oxy-06-traverten.jpg",
+      "color": "#786a5b",
+      "roughness": 0.82,
+      "metalness": 0,
+      "textured": true
+    },
+    "ela": {
+      "id": "ela",
+      "label": "ALMOND · SPA6-ELA-SHN",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-ELA-SHN"
+    },
+    "bcap": {
+      "id": "bcap",
+      "label": "BRÈCHE CAPRAIA · SPA6-BCAP-SHN",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-BCAP-SHN"
+    },
+    "cgold": {
+      "id": "cgold",
+      "label": "CALACATTA GOLD · SPA6-CGOLD-SHN",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-CGOLD-SHN"
+    },
+    "chmb": {
+      "id": "chmb",
+      "label": "P. CHARM AMBER · SPA6-CHMB-MAT",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.94,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-CHMB-MAT"
+    },
+    "algt": {
+      "id": "algt",
+      "label": "GOLD TRAVERTINE · SPA6-ALGT-MAT",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.94,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-ALGT-MAT"
+    },
+    "loos": {
+      "id": "loos",
+      "label": "LES ORIGINES OR · SPA6-LOOS-SHN",
+      "image": "",
+      "color": "#786a5b",
+      "roughness": 0.2,
+      "metalness": 0,
+      "textured": true,
+      "cabinetDecor": "SPA6-LOOS-SHN"
+    },
+    "nmr": {
+      "id": "nmr",
+      "label": "Nature Mood Riverbed (Nmr)",
+      "image": "/saloni-configurator/swatches/dining/nmr.jpg",
+      "color": "#786a5b",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "sli": {
+      "id": "sli",
+      "label": "Sensi Lithos Ivory (Sli)",
+      "image": "/saloni-configurator/swatches/dining/sli.jpg",
+      "color": "#786a5b",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "els": {
+      "id": "els",
+      "label": "Smoky Black (Els)",
+      "image": "/saloni-configurator/swatches/dining/els.jpg",
+      "color": "#786a5b",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "wlfb": {
+      "id": "wlfb",
+      "label": "Woodslate Life Bark (Wlfb)",
+      "image": "/saloni-configurator/swatches/dining/wlfb.jpg",
+      "color": "#786a5b",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "dbrt": {
+      "id": "dbrt",
+      "label": "DBRT",
+      "image": "/saloni-configurator/swatches/dining/dbrt.jpg",
+      "color": "#786a5b",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "black": {
+      "id": "black",
+      "label": "Black",
+      "image": "/saloni-configurator/swatches/dining/black.jpg",
+      "color": "#786a5b",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "stga": {
+      "id": "stga",
+      "label": "Amaranto Grana (Stga)",
+      "image": "/saloni-configurator/swatches/dining/stga.jpg",
+      "color": "#786a5b",
+      "roughness": 0.44,
+      "metalness": 0,
+      "textured": true
+    },
+    "olvc": {
+      "id": "olvc",
+      "label": "OLVC",
+      "image": "/saloni-configurator/swatches/dining/olvc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "bgec": {
+      "id": "bgec",
+      "label": "BGEC",
+      "image": "/saloni-configurator/swatches/dining/bgec.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "dbrc": {
+      "id": "dbrc",
+      "label": "DBRC",
+      "image": "/saloni-configurator/swatches/dining/dbrc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "whtc": {
+      "id": "whtc",
+      "label": "WHTC",
+      "image": "/saloni-configurator/swatches/dining/whtc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "brdc": {
+      "id": "brdc",
+      "label": "BRDC",
+      "image": "/saloni-configurator/swatches/dining/brdc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "blkc": {
+      "id": "blkc",
+      "label": "BLKC",
+      "image": "/saloni-configurator/swatches/dining/blkc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "vmsc": {
+      "id": "vmsc",
+      "label": "VMSC",
+      "image": "/saloni-configurator/swatches/dining/vmsc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "grpc": {
+      "id": "grpc",
+      "label": "GRPC",
+      "image": "/saloni-configurator/swatches/dining/grpc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "brwc": {
+      "id": "brwc",
+      "label": "BRWC",
+      "image": "/saloni-configurator/swatches/dining/brwc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "cbrc": {
+      "id": "cbrc",
+      "label": "CBRC",
+      "image": "/saloni-configurator/swatches/dining/cbrc.jpg",
+      "color": "#786a5b",
+      "roughness": 0.45,
+      "metalness": 0,
+      "textured": true
+    },
+    "fusion-glass": {
+      "id": "fusion-glass",
+      "label": "Fusion Glass",
+      "image": "/saloni-configurator/swatches/dining/fusion-glass.jpg",
+      "color": "#786a5b",
+      "roughness": 0.65,
+      "metalness": 0,
+      "textured": true
+    },
+    "walnut-wooden-clad-metal": {
+      "id": "walnut-wooden-clad-metal",
+      "label": "Walnut Wooden-Clad Metal",
+      "image": "/saloni-configurator/swatches/dining/walnut-wooden-clad-metal.jpg",
+      "color": "#786a5b",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    },
+    "antique-brass": {
+      "id": "antique-brass",
+      "label": "Antique Brass",
+      "image": "/saloni-configurator/swatches/dining/antique-brass.jpg",
+      "color": "#786a5b",
+      "roughness": 0.87,
+      "metalness": 0.2,
+      "textured": true
+    }
+  }
+}

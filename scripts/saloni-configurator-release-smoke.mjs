@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {request as httpRequest} from 'node:http';
 
 const [origin, norrOrigin] = process.argv.slice(2);
@@ -36,7 +37,7 @@ async function quote(model, articles, options = {}) {
   });
   assert.equal(response.status, 200, model);
   const result = await response.json();
-  assert.ok(Number.isSafeInteger(result.priceInCents) && result.priceInCents > 0, `Missing Saloni price for ${model}`);
+  assert.ok(Number.isSafeInteger(result.priceInCents) && result.priceInCents > 0, `Missing Saloni price for ${model} / ${articles.join(', ')}`);
   assert.ok(result.rate?.quote?.rublesPerEuro > 0, 'Saloni needs a rate to show the price in rubles');
   return result.priceInCents;
 }
@@ -77,4 +78,28 @@ const bedWithNightstand = await quote('alfa-bedstead', alfa, {
 });
 assert.equal(bedWithNightstand, bed + nightstand, 'Alfa must include the selected nightstand');
 
-console.log('Saloni and NORR MEGA verified: pages, branding, shared prices, planner and 3D assets, fabric markup and bedside option.');
+const dining = JSON.parse(await readFile(new URL('../room-design-planner/saloni-dining-tables.json', import.meta.url), 'utf8'));
+const pietra = dining.models.find(model => model.id === 'pietra-table');
+assert.ok(pietra?.extendable);
+const tableQuery = 'type=dining_table&model=pietra-table';
+const tablesPath = `/catalog/configurator/saloni?${tableQuery}`;
+const tableFile = '/saloni-configurator/models/dining/' + pietra.offers[0].sizes[0].file + '.glb';
+const cherryRed = dining.finishes.crs.image;
+const modelsToPrice = dining.models.map(model => {
+  const offer = model.offers.flatMap(item => item.sizes).find(size => size.article);
+  assert.ok(offer?.article, `Missing Saloni price reference for ${model.id}`);
+  return [model.id, offer.article];
+});
+for (const norr of [false, true]) {
+  const view = norr ? '/room-design-planner/saloni' : '/room-design-planner/view';
+  const page = await (await request(tablesPath, {norr})).text();
+  assert.ok(page.includes(`src="${view}?saloni=1&amp;type=dining_table&amp;model=pietra-table"`), view);
+  await request(tableFile, {norr, method: 'HEAD'});
+  await request(cherryRed, {norr, method: 'HEAD'});
+}
+for (const [model, article] of modelsToPrice) {
+  const saloni = await quote(model, [article]);
+  assert.equal(await quote(model, [article], {norr: true}), saloni, model);
+}
+
+console.log('Saloni and NORR MEGA verified: branding, planner, 3D assets, dining table prices, fabric markup and bedside option.');

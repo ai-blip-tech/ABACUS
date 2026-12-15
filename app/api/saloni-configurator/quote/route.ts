@@ -1,5 +1,6 @@
 import {getCabinetEuroRate} from '@/lib/cabinet-euro-rate';
 import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
+import diningCatalog from '@/room-design-planner/saloni-dining-tables.json';
 import {readSaloniPrices} from '@/lib/saloni-price-data';
 import {loadSaloniSelection, saloniFabricGroups} from '@/lib/saloni-source';
 import {saloniLeatherModuleArticles, saloniTableFinishOptions, saloniWoodModuleFinishes} from '@/lib/saloni-module-finishes';
@@ -38,6 +39,18 @@ export async function POST(request: Request) {
     || payload.lines.length > (payload.model === saloniAlfaBedId ? alfaPanelLimit + 2 : modularSofaMaximumModules)
     || !payload.lines.every(isLine)) {
     return new Response(null, {status: 400});
+  }
+
+  const dining = diningCatalog.models.find(item => item.id === payload.model);
+  if (dining) {
+    const article = payload.lines[0].article;
+    if (payload.lines.length !== 1 || !dining.offers.some(offer => offer.sizes.some(size => 'article' in size && size.article === article))) {
+      return new Response(null, {status: 400});
+    }
+    const factoryPrices = await readSaloniPrices('factory');
+    const cents = factoryPrices?.[dining.id]?.find(item => item.article === article)?.cents;
+    if (!cents) return Response.json({priceInCents: null});
+    return Response.json({priceInCents: Math.round(cents * .6 * 5.5), estimated: false, rate: await getCabinetEuroRate()});
   }
 
   const modulePrices = await readSaloniPrices('module');
