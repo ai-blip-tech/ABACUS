@@ -93,7 +93,13 @@ const modelsToPrice = dining.models.map(model => {
 for (const norr of [false, true]) {
   const view = norr ? '/room-design-planner/saloni' : '/room-design-planner/view';
   const page = await (await request(tablesPath, {norr})).text();
-  assert.ok(page.includes(`src="${view}?saloni=1&amp;type=dining_table&amp;model=pietra-table"`), view);
+  const frameSrc = page.match(/<iframe\b[^>]*\bsrc="([^"]+)"/)?.[1];
+  assert.ok(frameSrc, `Missing dining configurator frame for ${view}`);
+  const frame = new URL(frameSrc.replaceAll('&amp;', '&'), origin);
+  assert.equal(frame.pathname, view);
+  for (const [name, value] of new URLSearchParams('saloni=1&' + tableQuery)) {
+    assert.equal(frame.searchParams.get(name), value, frame.href);
+  }
   await request(tableFile, {norr, method: 'HEAD'});
   await request(cherryRed, {norr, method: 'HEAD'});
 }
