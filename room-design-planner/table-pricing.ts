@@ -15,13 +15,13 @@ export const oklahomaVariants=[
  {diameterMm:1000,article:'CT-RN100',prices:[176,197,283,338]},
 ] as const;
 export const neoArticle='CT HYD LIFT';
-const neoPrices=[233,237,246,255] as const;
+const neoPrices=[268,272,279,286] as const;
 
-// Sonorous price list, p. 70, and factory quote for Mushroom Ø800.
+// Sonorous price list, p. 70, and factory quote for the large Mushroom.
 export const mushroomVariants={
  mushroom:{article:'CT-SET-CN-B',diameterMm:490,heightMm:480,prices:[118,124,137,148]},
  'ct-set-cn-a':{article:'CT-SET-CN-A',diameterMm:490,heightMm:580,prices:[121,127,139,148]},
- 'mushroom-80':{article:undefined,diameterMm:800,heightMm:414,prices:[230,243,302,310]},
+ 'mushroom-80':{article:undefined,diameterMm:780,heightMm:414,prices:[230,243,302,310]},
 } as const;
 export type MushroomVariant=keyof typeof mushroomVariants;
 export const defaultMushroomVariant='mushroom';

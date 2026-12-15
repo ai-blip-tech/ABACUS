@@ -229,9 +229,9 @@ function useEklipseMotion(model:Group,opened:boolean|undefined,onSettled:Eklipse
  });
 }
 
-function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,liftHeightMm,onLiftSettled,motionControl,eklipse}:{
+function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfGloss,diameterMm,modelId,widthMm,heightMm,measurements,onMaterialsReady,needsTop,needsMetal,verticalFinish,nominalSize,liftHeightMm,onLiftSettled,motionControl,eklipse,resizeTopOnly}:{
  source:Group;bounds:Vector3;top?:CabinetSample;front?:CabinetSample;shelf?:CabinetSample;metal?:CabinetSample;
- gloss:boolean;frontGloss:boolean;shelfGloss:boolean;diameterMm?:number;widthMm?:number;
+ gloss:boolean;frontGloss:boolean;shelfGloss:boolean;diameterMm?:number;widthMm?:number;resizeTopOnly?:boolean;
  needsTop:boolean;needsMetal:boolean;verticalFinish:boolean;modelId:TableModel;heightMm?:number;
  liftHeightMm?:number;onLiftSettled:(heightMm:number)=>void;motionControl?:ReactNode;eklipse?:EklipseInteraction;
  nominalSize?:Pick<CatalogFurniture,'widthMm'|'heightMm'|'depthMm'>;measurements?:[number,number,number];onMaterialsReady:(ready:boolean)=>void}){
@@ -337,7 +337,7 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
  },[model,dining]);
  useLayoutEffect(()=>{
   if(diameterMm!==undefined){
-   if(isOklahoma||isMushroom){
+   if(isOklahoma||isMushroom&&!resizeTopOnly){
     const diameter=diameterMm/1000;
     model.scale.set(diameter/bounds.x,height/bounds.y,diameter/bounds.z);
    }else{
@@ -374,7 +374,7 @@ function TableScene({source,bounds,top,front,shelf,metal,gloss,frontGloss,shelfG
    topSize.current={widthMm:bounds.x*1000,depthMm:finishDepth*1000};
   }
   if(slabMap.current)fitSlabMap(slabMap.current,topSize.current);
- },[model,modelId,bounds,diameterMm,height,isOklahoma,isMushroom,fixedParts,dining,widthMm,finishDepth,nominalSize]);
+ },[model,modelId,bounds,diameterMm,height,isOklahoma,isMushroom,fixedParts,dining,widthMm,finishDepth,nominalSize,resizeTopOnly]);
  useEffect(()=>{
   if(!(camera instanceof PerspectiveCamera))return;
   const vertical=camera.fov*Math.PI/180;
@@ -620,15 +620,15 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const shelfFinish=shelf&&{sample:shelf,glassFinish:shelfDraft.glassFinish};
  const selectedTable=tables[kind].find(table=>table.id===cardId);
  const categoryTitle=t(tableConfiguratorKinds[kind]);
- const variantName=mushroom?mushroom.article??'80×80':family&&coffee?t(coffee.name):undefined;
+ const variantName=mushroom?mushroom.article??`Ø${mushroom.diameterMm}`:family&&coffee?t(coffee.name):undefined;
  const productName=selectedTable&&variantName?`${selectedTable.name} · ${variantName}`:selectedTable?.name;
  const price=catalog?tableRetailPrice(draft.model,sizeValue,draft.diningShape,top,draft.glassFinish,draft.mushroomVariant,frontFinish):undefined;
  const unavailable=!!price&&'reason' in price&&price.unavailable===true;
  const size=dimensions&&{width:Math.round(dimensions[0]*1000),height:Math.round(dimensions[1]*1000),depth:Math.round(dimensions[2]*1000)};
  const details=size&&catalog&&(!allowTop||top)&&(!allowMetal||metal)&&(!separateFront||frontFinish)&&(!hasGlassShelf||shelfFinish)?tableSpecificationDetails(draft.model,size,draft.diningShape,top,draft.glassFinish,metal,
   !!price&&'priceInCents' in price,draft.mushroomVariant,frontFinish,shelfFinish):undefined;
- // Keep each variant's existing favorites separate, including the formerly standalone cards.
- const fingerprintSize=mushroom&&assetId!==defaultMushroomVariant?null:sizeValue;
+ // Preserve the older CT-SET-CN-A key. The large Mushroom now uses its size to distinguish it from saved Ø800 items.
+ const fingerprintSize=assetId==='ct-set-cn-a'?null:sizeValue;
  const fingerprint=JSON.stringify(['table',assetId,fingerprintSize,shape??null,top?.id,
   topKind==='glass'?draft.glassFinish:null,metal?.id,
   ...(separateFront?[front?.id,front?.kind==='glass'?frontDraft.glassFinish:null]:[]),
@@ -819,7 +819,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
       <Lightformer intensity={2} position={[0,3,1]} rotation={[Math.PI/2,0,0]} scale={[4,3,1]}/>
       <Lightformer intensity={1.2} position={[-3,1,2]} rotation={[0,Math.PI/2,0]} scale={[4,3,1]}/>
      </Environment>
-     <TableScene source={source} bounds={bounds} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
+     <TableScene source={source} bounds={bounds} resizeTopOnly={assetId==='mushroom-80'} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
       frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions&&!eklipseMoving?dimensions:undefined}
       liftHeightMm={liftHeightMm} onLiftSettled={setSettledLiftHeight}
       motionControl={isEklipse?<TableMotionButton label={t(openedEklipse?'Сложить стол':'Разложить стол')}

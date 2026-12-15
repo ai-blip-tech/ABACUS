@@ -27,7 +27,7 @@ function shelf(name:string,article:string,widthMm:number,depthMm:number,heightMm
 type PriceGroups = readonly [number,number,number,number];
 
 export const eklipseArticle='CLOUD9';
-const eklipsePrices:PriceGroups=[668,690,766,790];
+const eklipsePrices:PriceGroups=[557,575,638,658];
 
 function box(article:string,widthMm:number,depthMm:number,body:PriceGroups,front:PriceGroups):CatalogFurniture{
  // Sonorous p. 68 gives separate prices for the body and a surcharge for each of the two identical fronts.
