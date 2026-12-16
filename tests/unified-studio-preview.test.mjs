@@ -124,6 +124,8 @@ test("plan mode reuses technical-lighting grid, live measurements and render act
   assert.match(css, /planogram-live-measurements/);
   assert.match(css, /planogram-relative-measurements/);
   assert.match(css, /plan-render-button/);
+  assert.match(css, /data-studio-mode="plan"\] \.planogram-editor-scroll\s*\{[^}]*container-type: size/);
+  assert.match(css, /data-studio-mode="plan"\] \.planogram-dimensioned-board\s*\{[^}]*width:[^}]*100cqw[^}]*100cqh[^}]*--planogram-room-ratio[^}]*--planogram-zoom/);
 });
 
 test("upscale status is independent from ordinary rendering", () => {
@@ -141,14 +143,14 @@ test("point orbit and catalog reuse the approved visual patterns", () => {
   assert.match(page, /studio-bottom-catalog/);
   assert.match(page, /studio-catalog-bar/);
   assert.match(page, /aria-label="Категории мебели"/);
-  assert.match(css, /inspector:has\(\.studio-bottom-catalog\)[\s\S]*height: 238px/);
-  assert.match(css, /studio-bottom-catalog \.furniture-catalog-grid[\s\S]*overflow-x: auto/);
+  assert.match(css, /inspector:has\(\.studio-bottom-catalog\)\s*\{[^}]*height: var\(--studio-catalog-dock-height\)/);
+  assert.match(css, /inspector:has\(\.studio-bottom-catalog\) \.furniture-catalog-grid\s*\{[^}]*grid-auto-rows: var\(--studio-catalog-card-height\)[^}]*overflow-y: auto/);
   assert.match(css, /room-canvas:has\(\.studio-point-menu\) \.material-brush-trigger svg[\s\S]*translate\(-50%,-50%\)/);
   assert.match(css, /@media \(min-width: 768px\)[\s\S]*inspector:has\(\.studio-bottom-catalog\)[\s\S]*inset: auto 0 0!important/);
-  assert.match(css, /furniture-catalog-card > span img[\s\S]*transform: scale\(1\.35\)/);
+  assert.match(css, /studio-bottom-catalog \.furniture-catalog-card > span img\s*\{[^}]*object-fit: contain/);
   assert.match(css, /furniture-catalog-card > b[\s\S]*font-size: 7\.5px/);
   assert.match(css, /studio-point-actions button:hover:not\(\.deactivated\),[\s\S]*background: var\(--studio-burgundy\)/);
-  assert.match(css, /:has\(\.studio-bottom-catalog:not\(\.catalog-fullscreen\)\) \.canvas-area[\s\S]*padding-bottom: clamp\(218px,26dvh,250px\)/);
+  assert.match(css, /:has\(\.studio-bottom-catalog:not\(\.catalog-fullscreen\)\) \.canvas-area\s*\{[^}]*padding-bottom: var\(--studio-catalog-dock-height\)/);
   assert.match(page, /room-open-furniture-catalog/);
   assert.match(page, /Загрузить референс/);
   assert.match(page, /"Создать рендер"/);
@@ -189,7 +191,7 @@ test("preview separates the full catalog from the current project material rail"
   assert.match(css, /room-catalog-page/);
   assert.match(css, /studio-material-actions/);
   assert.match(css, /studio-source-rail[\s\S]*overflow-y: auto;[\s\S]*overflow-x: hidden;[\s\S]*scrollbar-gutter: stable/);
-  assert.match(css, /:has\(\.studio-bottom-catalog:not\(\.catalog-fullscreen\)\) \.studio-source-rail[\s\S]*height: calc\(100% - clamp\(218px,26dvh,250px\)\)[\s\S]*align-self: start/);
+  assert.match(css, /:has\(\.studio-bottom-catalog:not\(\.catalog-fullscreen\)\) \.studio-source-rail\s*\{[^}]*height: calc\(100% - var\(--studio-catalog-dock-height\)\)[^}]*align-self: start/);
   assert.match(css, /\.unified-studio-preview[\s\S]*height: 100dvh;[\s\S]*display: flex;[\s\S]*flex-direction: column/);
   assert.match(css, /:has\(\.studio-material-tray\) \.studio-source-rail[\s\S]*margin-bottom: var\(--studio-material-tray-height\)[\s\S]*scroll-padding-bottom: 24px/);
   assert.match(css, /room-catalog-grid[\s\S]*repeat\(4,minmax\(0,1fr\)\)/);
