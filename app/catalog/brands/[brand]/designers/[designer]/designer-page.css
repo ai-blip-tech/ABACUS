@@ -89,3 +89,6 @@
     width: min(100%, 330px);
   }
 }
+
+.lumen-designer-editorial { padding: 0 clamp(20px, 6vw, 100px) 60px; }
+.lumen-designer-editorial .lumen-designer-works { margin-inline: 0; }

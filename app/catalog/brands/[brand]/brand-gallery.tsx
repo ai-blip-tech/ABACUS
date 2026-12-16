@@ -3,12 +3,17 @@
 import { useState } from "react";
 import type { BrandGalleryPhoto } from "@/lib/public-brand-profiles";
 import ProductPhotoViewer from "../../product-photo-viewer";
+import "./brand-gallery.css";
 
-export default function BrandGallery({ photos, brand }: { photos: BrandGalleryPhoto[]; brand: string }) {
+export default function BrandGallery({ photos, brand, presentation }: {
+  photos: BrandGalleryPhoto[];
+  brand: string;
+  presentation?: "editorial" | "archive";
+}) {
   const [active, setActive] = useState<number | null>(null);
   return (
     <>
-      <div className="brand-editorial-grid">
+      <div className={presentation ? `brand-editorial-grid brand-editorial-grid--${presentation}` : "brand-editorial-grid"}>
         {photos.map((photo, index) => (
           <figure key={photo.src}>
             <button type="button" aria-haspopup="dialog" aria-label={`Увеличить фото: ${photo.alt}`} onClick={() => setActive(index)}>

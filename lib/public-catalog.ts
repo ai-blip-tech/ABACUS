@@ -9,6 +9,7 @@ const latinBrandSlugs:Record<string,string>={
   "norr carpets":"norr-carpets",
   "seyvaa paris":"seyvaa-paris",
   "mobliberica":"mobliberica",
+  "giovannetti collezioni":"giovannetti",
 };
 
 export const normalizeCatalogText=(value:string)=>value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/[^a-zа-я0-9ø]+/g," ").trim();

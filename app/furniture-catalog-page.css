@@ -95,3 +95,6 @@
     text-align: left;
   }
 }
+
+.room-catalog-page .room-catalog-brands .room-catalog-brand-public--wordmark { justify-content: center; }
+.room-catalog-brand-public--wordmark img { display: block; width: 100%; max-width: 96px; height: auto; }

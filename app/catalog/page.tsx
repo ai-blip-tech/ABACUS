@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { catalogCollectionsHref, catalogCollectionSiteMode, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
 import { readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
+import { giovannettiHref, giovannettiLogo, giovannettiName } from "@/lib/giovannetti";
 import FurnitureCatalogPage from "../furniture-catalog-page";
 
 export const metadata: Metadata = { title: "Каталог мебели | Room Design" };
@@ -13,5 +14,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     : undefined;
   const initialCategory = type === "dresser" || type === "tv_stand" ? type : "all";
   const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
-  return <FurnitureCatalogPage key={initialCategory} initialCategory={initialCategory} initialPage={firstPage} headerAction={collectionsLink} />;
+  const editorialBrand = { href: giovannettiHref, logo: giovannettiLogo, name: giovannettiName };
+  return <FurnitureCatalogPage key={initialCategory} initialCategory={initialCategory} initialPage={firstPage}
+    headerAction={collectionsLink} editorialBrand={editorialBrand} />;
 }

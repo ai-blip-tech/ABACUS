@@ -1,0 +1,120 @@
+.public-catalog-shell.brands-directory {
+  background: #fff;
+}
+
+.brands-directory > .public-brands-hero {
+  width: min(100%, 1520px);
+  margin-inline: auto;
+  padding-block: clamp(34px, 5vw, 64px) clamp(26px, 4vw, 44px);
+}
+
+.brands-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
+  gap: clamp(10px, 1.55vw, 22px);
+  width: min(100%, 1520px);
+  margin-inline: auto;
+  padding: 0 clamp(16px, 6vw, 100px) 64px;
+}
+
+.brands-directory-card {
+  display: grid;
+  grid-template-rows: minmax(0, 76px) minmax(36px, auto);
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 148px;
+  padding: 14px clamp(14px, 2.3vw, 32px);
+  border: 1px solid #e0ddda;
+  border-radius: 999px;
+  background: #fff;
+  color: #292521;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.brands-directory-card:where(:hover, :focus-visible) {
+  border-color: #9b233d;
+  box-shadow: 0 6px 20px rgb(60 34 27 / .07);
+}
+.brands-directory-card:focus-visible {
+  outline: 2px solid #9b233d;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .brands-directory-card:hover {
+    border-color: transparent;
+    background-image:
+      radial-gradient(ellipse at center, #fff 38%, rgb(255 255 255 / .8) 100%),
+      linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 320% 100%;
+    background-position: center, 0% 50%;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brands-directory-card:hover {
+    animation: brands-directory-gradient 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes brands-directory-gradient {
+  from { background-position: center, 0% 50%; }
+  to { background-position: center, 100% 50%; }
+}
+
+.brands-directory-logo {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: min(100%, 172px);
+  height: 76px;
+  overflow: hidden;
+}
+
+.brands-directory-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brands-directory-card:is([data-brand="naturedesign"], [data-brand="laudarte"], [data-brand="united-alabaster"]) img {
+  object-fit: cover;
+}
+.brands-directory-card[data-brand="united-alabaster"] img { object-position: center 73%; }
+.brands-directory-logo b {
+  color: #83152b;
+  font: 500 31px/1 var(--font-cormorant-garamond), Georgia, serif;
+  text-transform: uppercase;
+}
+
+.brands-directory-card h2 {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: #524b45;
+  font: 500 13px/18px var(--font-manrope), Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .brands-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brands-directory-card {
+    grid-template-rows: 57px minmax(32px, auto);
+    min-height: 116px;
+    padding: 10px 13px;
+    gap: 6px;
+  }
+  .brands-directory-logo { height: 57px; }
+  .brands-directory-card h2 { font-size: 11px; line-height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-directory-card { transition: none; }
+}

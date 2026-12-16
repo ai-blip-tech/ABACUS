@@ -1,4 +1,6 @@
 import SiteNavigation from "@/app/site-navigation";
+import DesignerCard from "@/app/designer-card";
+import "@/app/designers/designers.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +44,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 }
 
 function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; name: string; count: number }) {
-  const facts = [...(profile?.facts.slice(0, 2) ?? []), { value: count.toLocaleString("ru-RU"), label: "товаров в Room Design" }, ...(profile?.facts.slice(2) ?? [])];
+  const facts = profile?.catalogPending ? profile.facts : [...(profile?.facts.slice(0, 2) ?? []), { value: count.toLocaleString("ru-RU"), label: "товаров в Room Design" }, ...(profile?.facts.slice(2) ?? [])];
   return (
     <section className="brand-about" id="brand-catalog" aria-labelledby="brand-about-title">
       <div className="brand-about-intro">
@@ -56,9 +58,9 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
           {profile?.timeline && <ol className="brand-timeline">
             {profile.timeline.map(({ year, text }) => <li key={year}><strong>{year}</strong> {text}</li>)}
           </ol>}
-          <dl className="brand-facts">
+          {facts.length > 0 && <dl className="brand-facts">
             {facts.map(fact => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
-          </dl>
+          </dl>}
           {profile?.factsSource && <p className="brand-facts-source">
             <a href={profile.factsSource} target="_blank" rel="noreferrer">Данные о производстве — по сведениям {name} ↗</a>
           </p>}
@@ -68,7 +70,10 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
             <BrandGallery photos={profile.aboutGallery} brand={name} />
           </div>
         ) : (
-          profile.aboutImage.mobileSrc ? (
+          profile.aboutImage.caption ? <figure className="brand-history-figure">
+            <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} loading="lazy" />
+            <figcaption>{profile.aboutImage.caption}</figcaption>
+          </figure> : profile.aboutImage.mobileSrc ? (
             <picture>
               <source media="(max-width: 540px)" srcSet={profile.aboutImage.mobileSrc} />
               <img className="brand-about-cover" src={profile.aboutImage.src} alt={profile.aboutImage.alt} loading="lazy" />
@@ -95,12 +100,19 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
               </article>)}
             </div>}
             <p>{section.text}</p>
+            {!!section.photos?.length && <BrandGallery photos={section.photos} brand={name}
+              presentation={section.compactPhotos ? "archive" : "editorial"} />}
+            {section.archivePhoto && <BrandGallery photos={[section.archivePhoto]} brand={name} presentation="archive" />}
             {links.length > 0 && <ul className="brand-about-links">
               {links.map(link => <li key={link.href}><Link href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}
             </ul>}
           </section>
         );
       })}
+      {!!profile?.designers?.length && <section className="brand-about-section brand-designers" id="brand-designers" aria-labelledby="brand-designers-title">
+        <h2 id="brand-designers-title">Дизайнеры</h2>
+        <div className="rd-designers-grid">{profile.designers.map(designer => <DesignerCard key={designer.href} designer={designer} />)}</div>
+      </section>}
       {!!profile?.gallery.length && (
         <section className="brand-about-section" aria-labelledby="brand-gallery-title">
           <h2 id="brand-gallery-title">Как работает фабрика</h2>
@@ -138,10 +150,11 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     : brand === saloniSlug && saloniConfiguratorEnabled() ? saloniFurnitureFactory.href
     : furnitureConfiguratorFactories.find(factory => factory.value === brand)?.href;
   const titleInLogo = Boolean(logo && profile?.titleInLogo);
+  const catalogPending = profile?.catalogPending;
   const cubic = brand === saloniSlug ? await loadSaloniProduct("cubic") : null;
 
   return (
-    <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}`}>
+    <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}${catalogPending ? " brand-page--editorial" : ""}`}>
       <SiteNavigation section="brands" />
       <div className="brand-container">
         <nav className="brand-breadcrumb" aria-label="Возврат к списку брендов">
@@ -153,16 +166,21 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
               {logo ? <div className={profile?.logoInset ? "brand-identity-logo brand-identity-logo--inset" : "brand-identity-logo"}><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
               {profile && (
                 <div className="brand-identity-copy">
+                  {catalogPending && <p className="brand-kicker">{profile.origin.join(" · ")}</p>}
                   <h1 id="brand-title" className={titleInLogo && !profile.manufacturer ? "sr-only" : undefined}>
                     {profile.manufacturer ? <>{profile.manufacturer}<span className="sr-only"> {name}</span></> : profile.heading ?? name}
                   </h1>
-                  <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>
+                  {!catalogPending && <p>{profile.origin.map(line => <span key={line}>{line}</span>)}</p>}
                 </div>
               )}
             </div>
             {!profile && <h1 id="brand-title">{name}</h1>}
+            {profile?.tagline && <p className="brand-hero-tagline">{profile.tagline}</p>}
             {profile && <p>{profile.intro}</p>}
-            <Link className="brand-hero-cta" href={`${listUrl}#brand-catalog`}>Смотреть товары <span aria-hidden="true">↓</span></Link>
+            {catalogPending ? <div className="brand-hero-actions">
+              <a className="brand-hero-cta" href="#brand-catalog">О фабрике <span aria-hidden="true">↓</span></a>
+              {!!profile?.designers?.length && <a className="brand-hero-author-link" href="#brand-designers">Дизайнеры</a>}
+            </div> : <Link className="brand-hero-cta" href={`${listUrl}#brand-catalog`}>Смотреть товары <span aria-hidden="true">↓</span></Link>}
           </div>
           {hero && <div className="brand-hero-image">
             {"src" in hero
@@ -175,8 +193,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           </div>}
         </section>
         <nav className="brand-tabs" aria-label={`Страница ${name}`}>
-          <Link href={listUrl} scroll={false} aria-current={about ? undefined : "page"}>Товары</Link>
-          <Link href={aboutUrl} scroll={false} aria-current={about ? "page" : undefined}>О фабрике</Link>
+          {catalogPending ? <a href="#brand-catalog" aria-current="page">О фабрике</a> : <>
+            <Link href={listUrl} scroll={false} aria-current={about ? undefined : "page"}>Товары</Link>
+            <Link href={aboutUrl} scroll={false} aria-current={about ? "page" : undefined}>О фабрике</Link>
+          </>}
           {configuratorHref && <Link className="brand-configurator" href={configuratorHref}>Конфигуратор фабрики</Link>}
           {profile && <a className="brand-official" href={profile.officialUrl} target="_blank" rel="noreferrer">Сайт производителя <span aria-hidden="true">↗</span></a>}
         </nav>

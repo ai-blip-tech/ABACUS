@@ -145,7 +145,7 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
 export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const profile = publicBrandProfile(brand);
   if (brand === saloniSlug && !profile) return null;
-  const items = await brandData(brand);
+  const items = profile?.catalogPending ? [] : await brandData(brand);
   const name = brand === saloniSlug ? profile?.displayName : items[0]?.brand ?? profile?.displayName;
   if (!name) return null;
   const base = publicBrandHref(name);
@@ -154,7 +154,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const type = typeof search.type === "string" && types.some(option => option.type === search.type) ? search.type : "";
   const sort = typeof search.sort === "string" && sortOptions.some(option => option.value === search.sort) ? search.sort : "";
   const stock = search.stock === "1";
-  const about = search.tab === "about";
+  const about = Boolean(profile?.catalogPending) || search.tab === "about";
   const collection = typeof search.collection === "string" ? search.collection.slice(0, 256) : "";
   const collectionItems = collection ? items.filter(product => publicProductCollection(product)?.key === collection) : items;
   const collectionName = collection && collectionItems[0] ? publicProductCollection(collectionItems[0])?.name : undefined;

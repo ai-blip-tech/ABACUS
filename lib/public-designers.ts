@@ -5,6 +5,8 @@ import francoMarabelli from "@/assets/brands/laudarte/designers/franco-marabelli
 import olgaPodolskaya from "@/assets/brands/laudarte/designers/olga-podolskaya.webp";
 import giovanniMalerba from "@/assets/brands/laudarte/designers/giovanni-maria-malerba-di-busca.webp";
 import mingottiGiordano from "@/assets/brands/laudarte/designers/mingotti-e-giordano-architetti.webp";
+import { giovannettiDesignerCards, giovannettiDesignerProfile, giovannettiSlug } from "./giovannetti";
+import type { BrandGalleryPhoto } from "./public-brand-profiles";
 import { caliaItaliaDesignerCards, caliaItaliaDesignerProfile } from "./calia-italia-designers";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
@@ -22,7 +24,8 @@ export type PublicDesignerCard = Omit<DesignerCardData, "image" | "originalName"
 export type PublicDesignerProfile = PublicDesignerCard & {
   bio: string;
   previewOnly?: boolean;
-  factories: readonly { name: string; source: string }[];
+  factories: readonly { name: string; source: string; backlinkLabel?: string }[];
+  editorialWorks?: { title: string; photos: BrandGalleryPhoto[] };
   more?: { label: string; href: string };
 };
 
@@ -157,6 +160,7 @@ const unitedAlabasterDesigners = {
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
   if (brand === caliaItaliaSlug) return caliaItaliaDesignerProfile(slug);
+  if (brand === giovannettiSlug) return giovannettiDesignerProfile(slug);
   if (brand === "naturedesign" && slug === carolloSlug && naturedesignEnabled()) return carolloProfile;
   if (brand === "naturedesign" && slug === lucatelloSlug && naturedesignCatalogEnabled()) return lucatelloProfile;
   if (brand === "laudarte" && Object.hasOwn(laudarteDesigners, slug)) {
@@ -187,6 +191,7 @@ export function publicDesignerCards(): PublicDesignerCard[] {
     }),
     ...Object.keys(laudarteDesigners).map(laudarteDesignerProfile),
     ...caliaItaliaDesignerCards(),
+    ...giovannettiDesignerCards(),
     ...(naturedesignEnabled() ? [carolloProfile] : []),
     ...(naturedesignCatalogEnabled() ? [lucatelloProfile] : []),
     ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),

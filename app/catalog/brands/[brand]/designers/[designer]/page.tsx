@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicBrandHref } from "@/lib/public-catalog";
 import { publicDesignerProfile, publicDesignerWorks } from "@/lib/public-designers";
+import BrandGallery from "../../brand-gallery";
 import "./designer-page.css";
 
 type DesignerPageProps = { params: Promise<{ brand: string; designer: string }> };
@@ -23,14 +24,14 @@ export default async function DesignerPage({ params }: DesignerPageProps) {
   const { brand, designer } = await params;
   const profile = publicDesignerProfile(brand, designer);
   if (!profile) notFound();
-  const works = await publicDesignerWorks(profile, designer);
+  const works = profile.editorialWorks ? [] : await publicDesignerWorks(profile, designer);
 
   return (
     <main className="public-catalog-shell">
       <SiteNavigation section="designers" />
       <nav className="public-product-breadcrumb lumen-designer-backlinks" aria-label="Навигация профиля">
         <Link href="/designers"><span aria-hidden="true">← </span>Все дизайнеры</Link>
-        {profile.factories.map(factory => <Link key={factory.name} href={publicBrandHref(factory.name)}>Каталог {factory.name}</Link>)}
+        {profile.factories.map(factory => <Link key={factory.name} href={publicBrandHref(factory.name)}>{factory.backlinkLabel ?? `Каталог ${factory.name}`}</Link>)}
       </nav>
       <section className="lumen-designer-profile" aria-labelledby="lumen-designer-name">
         {profile.image ? <figure>
@@ -51,6 +52,10 @@ export default async function DesignerPage({ params }: DesignerPageProps) {
           </div>
         </div>
       </section>
+      {profile.editorialWorks && <section className="lumen-designer-editorial" aria-labelledby="lumen-designer-editorial-title">
+        <h2 className="lumen-designer-works" id="lumen-designer-editorial-title">{profile.editorialWorks.title}</h2>
+        <BrandGallery photos={profile.editorialWorks.photos} brand={profile.brand} presentation="editorial" />
+      </section>}
       {works.length > 0 && <section aria-labelledby="lumen-designer-works">
         <h2 className="lumen-designer-works" id="lumen-designer-works">{designer === "lumen-center" ? "Товары Lumen Center" : "Работы в каталоге Room Design"}</h2>
         <div className="public-product-grid">
