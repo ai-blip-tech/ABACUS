@@ -1,0 +1,63 @@
+import { publicCatalogImageResponse } from "@/lib/public-catalog-image";
+import { publicProductHref } from "@/lib/public-catalog";
+import type { FurnitureCatalogSource } from "@/lib/furniture-catalog";
+import { catalogDetailFinishes, loadPublicProductDetail } from "@/lib/public-product-detail";
+
+export const runtime = "nodejs";
+
+const sources = new Set<string>([
+  "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni",
+] satisfies FurnitureCatalogSource[]);
+
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams;
+  const source = query.get("source") ?? "";
+  const id = query.get("product") ?? "";
+  const variant = query.get("variant") ?? undefined;
+  const fabric = query.get("fabric") ?? undefined;
+  const requestedFinishes = query.get("finishes") ?? "";
+  if (!sources.has(source) || !/^[a-z\d._-]{1,140}$/i.test(id) || (variant?.length ?? 0) > 200
+      || (fabric?.length ?? 0) > 200 || requestedFinishes.length > 800) {
+    return Response.json({ error: "Не указан товар для примерки." }, { status: 400 });
+  }
+
+  try {
+    const product = await loadPublicProductDetail(source, id, variant, fabric);
+    if (!product || product.ceramic) return Response.json({ error: "Товар не найден в каталоге мебели." }, { status: 404 });
+
+    const finishes = catalogDetailFinishes(product, requestedFinishes);
+    const photo = finishes?.image || product.selection?.image || product.image;
+    if (!photo) return Response.json({ error: "У товара нет изображения для примерки." }, { status: 404 });
+
+    if (query.get("image") === "1") return await publicCatalogImageResponse(photo, 15 * 1024 * 1024);
+
+    const returnParams = new URLSearchParams();
+    const current = new URL(product.variants.current.href, "https://roomdesign.com.ru");
+    const currentVariant = current.searchParams.get("variant");
+    if (currentVariant) returnParams.set("variant", currentVariant);
+    if (fabric) returnParams.set("fabric", fabric);
+    if (finishes?.query) returnParams.set("finishes", finishes.query);
+    const pathname = publicProductHref(product.card);
+    const productPage = returnParams.size ? `${pathname}?${returnParams}` : pathname;
+
+    const imageParams = new URLSearchParams({ source, product: id, image: "1" });
+    if (variant) imageParams.set("variant", variant);
+    if (fabric) imageParams.set("fabric", fabric);
+    if (finishes?.query) imageParams.set("finishes", finishes.query);
+    const image = photo.startsWith("/") && !photo.startsWith("//")
+      ? photo : `/api/catalog/room-reference?${imageParams}`;
+
+    const dimensions = product.selection?.dimensionsMm;
+    const factory = product.variant?.dimensionsMm;
+    const size = product.selection
+      ? { width: dimensions?.width ?? null, depth: dimensions?.depth ?? null, height: dimensions?.height ?? null }
+      : { width: factory?.[0] ?? product.widthMm, depth: factory?.[1] ?? product.depthMm, height: factory?.[2] ?? product.heightMm };
+    const description = [product.brand, product.variants.current.dimensions, product.variants.current.finish, fabric, finishes?.label]
+      .filter(Boolean).join(" · ");
+
+    return Response.json({ productPage, product: { name: product.name, image, size, description } },
+      { headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return Response.json({ error: "Не удалось подготовить товар для In My Room." }, { status: 502 });
+  }
+}

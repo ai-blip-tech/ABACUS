@@ -5,6 +5,7 @@ import {caliaItaliaPublished,caliaItaliaSlug} from "@/lib/calia-italia";
 import {loadFurnitureCatalog} from "@/lib/furniture-catalog";
 import {mergeFugaCatalogCards} from "@/lib/fuga-catalog-groups";
 import {publicProductHref} from "@/lib/public-catalog";
+import {ceramicBrandProfiles} from "@/lib/ceramic-brands";
 import {publicBrandDirectory} from "@/lib/public-brand-profiles";
 import {saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,visibleEditorialCollections} from "@/lib/editorial-catalog-collections";
@@ -14,6 +15,9 @@ const origin="https://roomdesign.com.ru";
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  await connection();
  const staticPages:MetadataRoute.Sitemap=["","/catalog","/catalog/brands","/templates"].map(path=>({url:origin+path,changeFrequency:"daily",priority:path===""?1:.8}));
+ for(const [slug,profile] of Object.entries(ceramicBrandProfiles)){
+  if(!profile.previewOnly) staticPages.push({url:origin+`/catalog/brands/${slug}`,changeFrequency:"daily",priority:.75});
+ }
  try{
   const catalog=await loadFurnitureCatalog();
   const products=catalog.products.filter(product=>(product.source!==caliaItaliaSlug||caliaItaliaPublished())

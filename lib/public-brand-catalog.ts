@@ -3,6 +3,8 @@ import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
 import { loadNaturedesignCatalog } from "./naturedesign-source";
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
+import { isCeramicBrand } from "./ceramic-brands";
+import { ceramicProductDetails, loadCeramicBrandCatalog } from "./public-ceramic-catalog";
 import { matchesCatalogType } from "./catalog-filter";
 import { normalizeCatalogText, publicBrandHref, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
@@ -66,6 +68,7 @@ const localFactoryCatalogs = new Map([
 ] satisfies [string, () => Promise<FurnitureCatalogProduct[]>][]);
 
 const brandData = cache(async (slug: string) => {
+  if (isCeramicBrand(slug)) return loadCeramicBrandCatalog(slug).catch(() => []);
   if (slug === saloniSlug) {
     const [factoryItems, savedItems] = await Promise.all([
       loadSaloniCatalog(),
@@ -96,7 +99,7 @@ function brandTypes(items: FurnitureCatalogProduct[]) {
   return types.sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
 }
 
-function filterProducts(items: FurnitureCatalogProduct[], query: string, type: string, stock: boolean) {
+function filterProducts(items: FurnitureCatalogProduct[], query: string, type: string, stock: boolean, ceramic = false) {
   const terms = normalizeCatalogText(query).split(" ").filter(Boolean);
   const acceptedTypes = type === "tables" ? tableTypes : [type];
   return items.filter(product => {
@@ -104,7 +107,7 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
     const local = product.source === "lumen-center" ? lumenProduct(product.sourceId)
       : product.source === "laudarte" ? laudarteProduct(product.sourceId)
       : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined;
-    if (type && (local ? type !== `light-${local.type}` : !acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
+    if (type && (ceramic ? type !== product.subtype : local ? type !== `light-${local.type}` : !acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
       ? value === product.catalogType : matchesCatalogType(product, value, product._trail || "")))) return false;
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? []),
       ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));
@@ -112,12 +115,14 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
   });
 }
 
-function sortProducts(products: FurnitureCatalogProduct[], sort: string, featured: string[] = []) {
+function sortProducts(products: FurnitureCatalogProduct[], sort: string, featured: string[] = [], ceramic = false) {
   if (sort === "name") return products.sort((first, second) => first.name.localeCompare(second.name, "ru"));
   if (sort === "price-asc" || sort === "price-desc") {
     return products.sort((first, second) => {
-      if (first.price <= 0 || second.price <= 0) return Number(second.price > 0) - Number(first.price > 0);
-      return sort === "price-asc" ? first.price - second.price : second.price - first.price;
+      const firstPrice = ceramic ? ceramicProductDetails(first).price : first.price;
+      const secondPrice = ceramic ? ceramicProductDetails(second).price : second.price;
+      if (firstPrice <= 0 || secondPrice <= 0) return Number(secondPrice > 0) - Number(firstPrice > 0);
+      return sort === "price-asc" ? firstPrice - secondPrice : secondPrice - firstPrice;
     });
   }
   if (!featured.length) return products;
@@ -126,7 +131,8 @@ function sortProducts(products: FurnitureCatalogProduct[], sort: string, feature
   return products.sort((first, second) => rank(first) - rank(second));
 }
 
-function brandCard(product: FurnitureCatalogProduct): BrandCard {
+function brandCard(product: FurnitureCatalogProduct, ceramic: boolean): BrandCard {
+  const surface = ceramic ? ceramicProductDetails(product) : undefined;
   const dimensions = [product.widthMm, product.depthMm, product.heightMm];
   return {
     id: product.id,
@@ -135,10 +141,10 @@ function brandCard(product: FurnitureCatalogProduct): BrandCard {
     image: product.image,
     available: product.available,
     hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
-    type: product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
-    dimensions: dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : "",
+    type: surface ? product.subtype : product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
+    dimensions: surface?.dimensions ?? (dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : ""),
     article: product.article,
-    price: product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу",
+    price: surface?.priceLabel ?? (product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу"),
   };
 }
 
@@ -149,7 +155,11 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const name = brand === saloniSlug ? profile?.displayName : items[0]?.brand ?? profile?.displayName;
   if (!name) return null;
   const base = publicBrandHref(name);
-  const types = brandTypes(items);
+  const ceramic = isCeramicBrand(brand);
+  const types = ceramic
+    ? [...new Set(items.map(item => item.subtype).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "ru")).map(name => ({ type: name, name }))
+    : brandTypes(items);
   const query = typeof search.q === "string" ? search.q.trim().slice(0, 100) : "";
   const type = typeof search.type === "string" && types.some(option => option.type === search.type) ? search.type : "";
   const sort = typeof search.sort === "string" && sortOptions.some(option => option.value === search.sort) ? search.sort : "";
@@ -158,7 +168,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const collection = typeof search.collection === "string" ? search.collection.slice(0, 256) : "";
   const collectionItems = collection ? items.filter(product => publicProductCollection(product)?.key === collection) : items;
   const collectionName = collection && collectionItems[0] ? publicProductCollection(collectionItems[0])?.name : undefined;
-  const filtered = sortProducts(mergeFugaCatalogCards(filterProducts(collectionItems, query, type, stock)), sort, profile?.featuredSourceIds);
+  const filtered = sortProducts(mergeFugaCatalogCards(filterProducts(collectionItems, query, type, stock, ceramic)), sort, profile?.featuredSourceIds, ceramic);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const requestedPage = typeof search.page === "string" && /^[1-9]\d*$/.test(search.page) ? Number(search.page) : 1;
   if (!about && requestedPage > pages) return null;
@@ -180,10 +190,10 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const featureFeed = brandEditorialFeed(filtered, Boolean(sort));
   const chunk: BrandChunk = {
     products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage }) => {
-      const card = brandCard(product);
+      const card = brandCard(product, ceramic);
       if (!editorialImage) return card;
       const moria = product.brand === "FUGA" && product.article === "FUG00051";
-      const description = (moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."
+      const description = (ceramic ? [publicProductCollection(product)?.name, ceramicProductDetails(product).finish || undefined, card.dimensions].filter(Boolean).join(" · ") : moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."
         : fugaEditorialDescription(product, items)).replace(/\s+/g, " ").trim();
       const excerpt = description.length > 200 ? description.slice(0, 200).replace(/\s+\S*$/, "") + "…" : description;
       return {

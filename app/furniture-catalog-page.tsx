@@ -31,17 +31,17 @@ export type Filters = { designs:string[]; colors:string[]; formats:string[]; typ
 const initialFilters: Filters = {designs:[],colors:[],formats:[],type:"sofa",format:"",brands:[],query:"",subtype:"",color:"",recliner:"",sleeper:"",ottoman:"",available:false,model3d:false,sort:"",priceMin:"",priceMax:"",widthMin:"",widthMax:"",page:1};
 const brandLogos:Record<string,string> = {"brand:calia italia":caliaItaliaLogo.src,"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:norr carpets":"/catalog-brands/norr-carpets.png","brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
 
-export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage,editorialBrand}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage;editorialBrand?:{href:string;name:string;logo:string}}) {
+export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",initialBrandId,requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage,editorialBrand}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;initialBrandId?:string;requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage;editorialBrand?:{href:string;name:string;logo:string}}) {
   const browseOnly = !onClose;
   const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
   const categories = browseOnly ? furnitureCatalogCategories.filter(({ type }) => !["technical_light", "porcelain", "sanitary"].includes(type)) : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
     : furnitureCatalogCategories.some(category=>category.type===initialCategory) ? initialCategory : "sofa";
-  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
+  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,brands:initialBrandId?[initialBrandId]:[],format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
   const firstFilters = useRef(initialPage ? filters : null);
   const coveringHistory=useCoveringHistory();
   const [tileDesignOptions,setTileDesignOptions]=useState<string[]>([]);
-  const recentIds=surfaceOnly&&surfaceDetails?coveringHistory.products.filter(p=>p.category==='tile').map(p=>p.id).join(','):'';
+  const recentIds=!browseOnly&&surfaceOnly&&surfaceDetails?coveringHistory.products.filter(p=>p.category==='tile').map(p=>p.id).join(','):'';
   const selectProduct=(product:CatalogProduct,category:string)=>{onSelect?.(product,category);if(category==='porcelain')try{void coveringHistory.remember(productFromTile(product));}catch{}};
   const [searchInput,setSearchInput]=useState("");
   const [products,setProducts]=useState<CatalogProduct[]>(initialPage?.products ?? []);
@@ -65,7 +65,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   useEffect(()=>{if(surfaceOnly&&surfaceDetails)return;const escape=(event:KeyboardEvent)=>{if(event.key!=="Escape")return;if(detail)setDetail(null);else onClose?.();};window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape);},[detail,onClose,surfaceOnly,surfaceDetails]);
   useEffect(()=>{const timer=window.setTimeout(()=>setFilters(current=>current.query===searchInput.trim()?current:{...current,query:searchInput.trim(),page:1}),300);return()=>window.clearTimeout(timer);},[searchInput]);
   useEffect(()=>{
-    if(surfaceOnly&&surfaceDetails&&!coveringHistory.ready)return;
+    if(!browseOnly&&surfaceOnly&&surfaceDetails&&!coveringHistory.ready)return;
     if(filters===firstFilters.current)return;
     const controller=new AbortController();setLoading(true);setError("");
     const params=new URLSearchParams({type:filters.type,page:String(filters.page),limit:String(furnitureCatalogPageSize)});
@@ -109,7 +109,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
     { value: "discount_desc", label: "По величине скидки" },
   ];
 
-  if(surfaceOnly&&surfaceDetails&&onClose)return <TileCatalogView designs={tileDesignOptions} products={products} brands={brands} colors={categoryColors[filters.type]||[]} formats={tileFormats} filters={filters} search={searchInput} onSearch={setSearchInput} update={update} reset={reset} total={total} loading={loading} error={error} notice={catalogNotice} retry={()=>setRetry(v=>v+1)} more={()=>setFilters(current=>({...current,page:current.page+1}))} onClose={onClose} onSelect={selectProduct} selectedIds={selectedIds} requiredFormat={requiredFormat}/>;
+  if(surfaceOnly&&surfaceDetails)return <TileCatalogView designs={tileDesignOptions} products={products} brands={browseOnly?brands.filter(brand=>brand.count>0||filters.brands.includes(brand.id)):brands} colors={categoryColors[filters.type]||[]} formats={tileFormats} filters={filters} search={searchInput} onSearch={setSearchInput} update={update} reset={reset} total={total} loading={loading} error={error} notice={catalogNotice} retry={()=>setRetry(v=>v+1)} more={()=>setFilters(current=>({...current,page:current.page+1}))} onClose={onClose} onSelect={onSelect?selectProduct:undefined} selectedIds={selectedIds} requiredFormat={requiredFormat}/>;
 
   return <section className={"room-catalog-page"+(surfaceOnly?" room-catalog-surfaces":"")+(onClose?"":" room-catalog-browse")}
     role={onClose?"dialog":undefined} aria-modal={onClose?true:undefined} aria-labelledby="room-catalog-title">

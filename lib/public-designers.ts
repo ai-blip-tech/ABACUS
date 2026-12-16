@@ -1,3 +1,5 @@
+import { ceramicDesigners, ceramicDesignerProfile, ceramicProductDesigner, isCeramicBrand } from "./ceramic-brands";
+import { loadCeramicBrandCatalog } from "./public-ceramic-catalog";
 import ginoCarollo from "@/assets/brands/naturedesign/designers/gino-carollo.webp";
 import carlosSalvador from "@/assets/brands/united-alabaster/designers/carlos-salvador.webp";
 import byblascoTeam from "@/assets/brands/united-alabaster/designers/byblasco-team.webp";
@@ -159,6 +161,7 @@ const unitedAlabasterDesigners = {
 } satisfies Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">>;
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+  if (isCeramicBrand(brand)) return ceramicDesignerProfile(brand, slug);
   if (brand === caliaItaliaSlug) return caliaItaliaDesignerProfile(slug);
   if (brand === giovannettiSlug) return giovannettiDesignerProfile(slug);
   if (brand === "naturedesign" && slug === carolloSlug && naturedesignEnabled()) return carolloProfile;
@@ -192,6 +195,7 @@ export function publicDesignerCards(): PublicDesignerCard[] {
     ...Object.keys(laudarteDesigners).map(laudarteDesignerProfile),
     ...caliaItaliaDesignerCards(),
     ...giovannettiDesignerCards(),
+    ...Object.values(ceramicDesigners),
     ...(naturedesignEnabled() ? [carolloProfile] : []),
     ...(naturedesignCatalogEnabled() ? [lucatelloProfile] : []),
     ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),
@@ -216,6 +220,12 @@ export function publicCatalogDesigner(product: FurnitureCatalogProduct) {
 }
 
 export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: string) {
+  const brand = publicBrandSlug(profile.brand);
+  if (isCeramicBrand(brand)) {
+    const products = await loadCeramicBrandCatalog(brand).catch(() => []);
+    return products.filter(product => ceramicProductDesigner(product)?.href === profile.href)
+      .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }));
+  }
   if (profile.href.startsWith(`/catalog/brands/${caliaItaliaSlug}/designers/`)) {
     const products = await loadCaliaItaliaCatalog();
     return products.filter(product => caliaItaliaProduct(product.sourceId)?.designers.some(credit => credit.slug === slug))

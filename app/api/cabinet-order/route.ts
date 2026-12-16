@@ -14,6 +14,7 @@ import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniSelection } from "@/lib/saloni-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
+import { ceramicProductDetails, findPublicCeramicProduct } from "@/lib/public-ceramic-catalog";
 import { publicProductByRoute, publicProductHref } from "@/lib/public-catalog";
 import { catalogFactoryBaseSelection, catalogFactoryVariant } from "@/lib/public-product-variants";
 
@@ -95,6 +96,7 @@ export async function POST(request: Request) {
   let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection>> = null;
   let saloni: Awaited<ReturnType<typeof loadSaloniSelection>> = null;
   let catalogProduct: FurnitureCatalogProduct | null = null;
+  let ceramic: ReturnType<typeof ceramicProductDetails> | undefined;
   if (isModelRequest || catalogSource || catalogId) {
     if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "saloni") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
@@ -120,8 +122,15 @@ export async function POST(request: Request) {
         catalogProduct = matrixProduct?.product ?? null;
       } else {
         const { products, unavailableSources } = await loadFurnitureCatalog();
-        if (unavailableSources.includes(catalogSource)) throw new Error("Source unavailable");
         catalogProduct = publicProductByRoute(products, catalogSource, catalogId);
+        if (!catalogProduct && catalogSource === "norrmobler" && !isModelRequest && !catalogVariant && !catalogFinishes && /^\d{1,20}$/.test(catalogId)) {
+          const tile = await findPublicCeramicProduct(catalogId);
+          if (tile) {
+            catalogProduct = tile;
+            ceramic = ceramicProductDetails(tile);
+          }
+        }
+        if (!ceramic && unavailableSources.includes(catalogSource)) throw new Error("Source unavailable");
         if (catalogProduct && catalogVariant) catalogProduct = fugaCatalogMember(products, catalogProduct, catalogVariant) ?? catalogProduct;
       }
     } catch {
@@ -192,11 +201,12 @@ export async function POST(request: Request) {
       ...matrixProduct.variant.specs.map(({ name, value }) => [name, value]),
       ["Статус", matrixProduct.product.price ? "Наличие уточняется" : "Запрос на уточнение"],
     ] : []),
-    ["Ш × Г × В", matrixProduct ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : "")],
+    [ceramic ? "Формат" : "Ш × Г × В", ceramic?.dimensions ?? (matrixProduct ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : ""))],
+    ["Поверхность", ceramic?.finish],
     ["Отделка по прайсу", variant?.finish],
     ["Размер", selection?.size], [configurable ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
     ["Материал", variant || selection || matrixProduct ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
-    ["Стоимость", catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : ""],
+    ["Стоимость", ceramic?.priceLabel ?? (catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : "")],
     ["Курс ЦБ от", matrixProduct?.effectiveDate ?? quote?.effectiveDate],
     ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(card ?? catalogProduct)}${cardParams.size ? `?${cardParams}` : ""}`],
     ["Карточка партнёра", catalogProduct.url], ["Фото", finishes?.image ?? selection?.image ?? catalogProduct.image],

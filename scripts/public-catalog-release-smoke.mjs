@@ -6,7 +6,7 @@ assert.ok(base, "Pass the Room Design origin to check");
 
 async function request(path, options = {}) {
   // The factory directory builds from the live supplier feeds on a cold process.
-  const timeout = path === "/catalog/brands" ? 90_000 : 30_000;
+  const timeout = path.startsWith("/catalog/brands?category=") ? 90_000 : 30_000;
   try {
     return await fetch(new URL(path, base), { signal: AbortSignal.timeout(timeout), ...options });
   } catch (cause) {
@@ -31,7 +31,8 @@ function assertFactoryPhotosBelowSlider(html, path) {
 }
 
 await page("/", 'href="/catalog/brands">Бренды</a>', "INTERIORS &amp; OBJECTS", 'href="/designers"');
-await page("/catalog/brands", '>ROOMDESIGN</a>', 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
+await page("/catalog/brands", '>ROOMDESIGN</a>', "Мебель и свет", "Керамогранит", "Поиск по названию бренда");
+await page("/catalog/brands?category=furniture", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const norrBrand = "/catalog/brands/norr-mobler";
 await page("/catalog", `href="${norrBrand}"`);
 await page(norrBrand, "NORR Møbler", "Товары NORR Møbler", "Конфигуратор фабрики");
@@ -100,7 +101,7 @@ assert.match(photo.headers.get("content-type") || "", /^image\/webp/i);
 
 const nightstand = "/catalog/products/norrmobler/21808";
 const riviera = await page(nightstand, "FUG00002", "2000000078212/main/1.JPG", "Мрамор Riviera", "620 × 480 × 550 мм");
-const nightstandWood = await page(`${nightstand}?variant=FKDMS01-wood`, "FUG00261", "2000000160177/main/1.JPG", "tryProduct=32096", "520 × 480 × 550 мм", "О фабрике");
+const nightstandWood = await page(`${nightstand}?variant=FKDMS01-wood`, "FUG00261", "2000000160177/main/1.JPG", "/in-my-room/index.html?source=norrmobler&amp;product=32096", "520 × 480 × 550 мм", "О фабрике");
 assert.ok(retailPrice(riviera) > retailPrice(nightstandWood));
 const oldNightstand = await request("/catalog/products/norrmobler/32096", { redirect: "manual" });
 assert.equal(oldNightstand.status, 308);
@@ -139,14 +140,14 @@ assert.match(lumenPhoto.headers.get("content-type") || "", /^image\/webp/i);
 const laudarteBrand = "/catalog/brands/laudarte";
 const laudarte = await page(laudarteBrand, "Laudarte", "С 1992 года", "Подвесные светильники", "Показать ещё");
 assert.equal(cardIds(laudarte).length, 9);
-await page("/catalog/brands", `href="${laudarteBrand}"`);
+await page("/catalog/brands?category=furniture", `href="${laudarteBrand}"`);
 await page(`${laudarteBrand}?tab=about`, "За что здесь платят", 'href="/catalog/products/laudarte/arta"');
 const memoryPath = "/catalog/products/laudarte/memory";
 const memoryLargeSku = "memory-memory-d-60";
 const memory = await page(memoryPath, "Ø 450", "1220 лм", "Есть у поставщика", "Запросить",
   "Технический паспорт производителя", "Бриан Расмуссен", "Примерить в интерьере");
 assertFactoryPhotosBelowSlider(memory, memoryPath);
-const memoryLarge = await page(`${memoryPath}?variant=${memoryLargeSku}`, "Ø 600", "1550 лм", `tryVariant=${memoryLargeSku}`);
+const memoryLarge = await page(`${memoryPath}?variant=${memoryLargeSku}`, "Ø 600", "1550 лм", `/in-my-room/index.html?source=laudarte&amp;product=memory&amp;variant=${memoryLargeSku}`);
 assert.ok(retailPrice(memoryLarge, "Laudarte") > retailPrice(memory, "Laudarte"));
 const memorySelection = await request(`/api/catalog?scope=furniture&ids=laudarte%3Amemory&variant=${memoryLargeSku}`);
 assert.equal(memorySelection.status, 200);
@@ -172,7 +173,7 @@ assert.match(memoryPhoto.headers.get("content-type") || "", /^image\/webp/i);
 
 const unitedBrand = "/catalog/brands/united-alabaster";
 const unitedProduct = "/catalog/products/united-alabaster/";
-await page("/catalog/brands", `href="${unitedBrand}"`);
+await page("/catalog/brands?category=furniture", `href="${unitedBrand}"`);
 assert.equal(cardIds(await page(unitedBrand, "United Alabaster", "Показать ещё")).length, 9);
 await page(`${unitedBrand}?tab=about`, "Фабрика света", "Свет, который рисует камень", "С 1969 года",
   "Panels · проект на заказ", "Wavy Desk · проект на заказ", "Solaris · обзор коллекции");
@@ -232,7 +233,7 @@ console.log("UNITED_ALABASTER_RELEASE_SMOKE=PASSED");
 
 const naturedesign = "/catalog/brands/naturedesign";
 const carollo = `${naturedesign}/designers/gino-carollo`;
-await page("/catalog/brands", `href="${naturedesign}"`);
+await page("/catalog/brands?category=furniture", `href="${naturedesign}"`);
 await page(`${naturedesign}?tab=about`, "С 1963 года", "Материалы и проекты фабрики", "Ethereal Light", "Образцы отделок Origin");
 await page("/designers?q=Gino%20Carollo", carollo, "Джино Каролло");
 const natureProduct = "/catalog/products/naturedesign/";

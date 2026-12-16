@@ -413,3 +413,23 @@
   .brand-page--editorial .brand-hero { grid-template-columns: minmax(0, 1fr); }
   .brand-page--editorial .brand-hero-image img { max-height: none; }
 }
+
+.brand-page--ceramic .brand-hero--profile .brand-identity {
+  display: block;
+}
+
+.brand-page--ceramic .brand-hero--profile .brand-identity-logo {
+  display: flex;
+  align-items: center;
+  width: clamp(156px, 20vw, 288px);
+  max-width: 100%;
+  aspect-ratio: auto;
+  min-height: 72px;
+  margin-bottom: 12px;
+}
+
+.brand-page--ceramic .brand-hero--profile .brand-identity-logo img {
+  width: 100%;
+  height: auto;
+  transform: none;
+}

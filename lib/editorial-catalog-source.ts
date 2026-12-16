@@ -96,7 +96,7 @@ export async function resolveEditorialCollection(collection: EditorialCatalogCol
       image: product.image,
       price: product.price,
       href: publicProductHref(product),
-      tryHref: catalogTryOnHref({ source, studioId: product.id, variant: configuration.variant }),
+      tryHref: catalogTryOnHref({ source, id: product.sourceId, variant: configuration.variant }),
       size: configuration.size,
       detail: configuration.detail,
       sectionId: section?.id,

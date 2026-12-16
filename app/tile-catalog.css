@@ -12,3 +12,14 @@
 .rd-tile-catalog-header h1{margin-top:0}
 
 .rd-tile-filterbar{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:800px){.rd-tile-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.rd-tile-brands-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #83152b;
+  text-decoration: none;
+}
+
+.rd-tile-brands-back:hover {
+  text-decoration: underline;
+}

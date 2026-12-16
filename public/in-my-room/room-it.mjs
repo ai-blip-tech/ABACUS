@@ -103,5 +103,10 @@ export const italianRoomCopy = {
   "The furniture preview could not be loaded. Open In My Room from the configurator again.": "Impossibile caricare l’anteprima del mobile. Riapri In My Room dal configuratore.",
   "Kelvin": "kelvin",
   "K": "K",
-  "mm": "mm"
+  "mm": "mm",
+  "← Product page": "← Scheda prodotto",
+  "Open product page": "Apri scheda prodotto",
+  "Loading your catalog product…": "Caricamento del prodotto dal catalogo…",
+  "Open In My Room from the product page.": "Apri In My Room dalla scheda prodotto.",
+  "The product preview could not be loaded. Open In My Room again from the product page.": "Impossibile caricare il prodotto. Riapri In My Room dalla scheda prodotto.",
 };

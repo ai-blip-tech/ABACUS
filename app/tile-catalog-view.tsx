@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import type {CatalogProduct,Filters} from './furniture-catalog-page';
 import './tile-catalog.css';
@@ -6,8 +7,8 @@ import './tile-catalog.css';
 type Facet='color'|'format'|'design'|'brand'|'price';
 type Props={designs:string[];products:CatalogProduct[];brands:{id:string;name:string;count:number}[];colors:string[];formats:string[];
  filters:Filters;search:string;onSearch:(v:string)=>void;update:(v:Partial<Filters>)=>void;reset:()=>void;
- total:number;loading:boolean;error:string;notice:string;retry:()=>void;more:()=>void;onClose:()=>void;
- onSelect:(product:CatalogProduct,category:string)=>void;selectedIds:string[];requiredFormat:string};
+ total:number;loading:boolean;error:string;notice:string;retry:()=>void;more:()=>void;onClose?:()=>void;
+ onSelect?:(product:CatalogProduct,category:string)=>void;selectedIds:string[];requiredFormat:string};
 const money=(value:number)=>new Intl.NumberFormat('ru-RU').format(value);
 const format=(value:string)=>value.replace('x',' × ')+' мм';
 const groups={color:'Цвет',format:'Формат',design:'Дизайн',brand:'Бренд',price:'Цена'};
@@ -19,10 +20,11 @@ export default function TileCatalogView(p:Props){
  const root=useRef<HTMLElement>(null),buttons=useRef<Partial<Record<Facet,HTMLButtonElement|null>>>({}),id=useId();
  useEffect(()=>{setPrice([p.filters.priceMin,p.filters.priceMax]);setPriceError('');},[p.filters.priceMin,p.filters.priceMax]);
  useEffect(()=>{setWidth([p.filters.widthMin,p.filters.widthMax]);setWidthError('');},[p.filters.widthMin,p.filters.widthMax]);
- useEffect(()=>{root.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();},[]);
+ const picker = Boolean(p.onClose);
+ useEffect(()=>{if(picker)root.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();},[picker]);
  useEffect(()=>{
   const outside=(e:PointerEvent)=>{if(open&&e.target instanceof Element&&!e.target.closest('[data-tile-facet="'+open+'"]'))setOpen(null);};
-  const key=(e:KeyboardEvent)=>{if(e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();if(open){buttons.current[open]?.focus();setOpen(null);}else p.onClose();};
+  const key=(e:KeyboardEvent)=>{if(e.key!=='Escape'||(!open&&!p.onClose))return;e.preventDefault();e.stopImmediatePropagation();if(open){buttons.current[open]?.focus();setOpen(null);}else p.onClose?.();};
   document.addEventListener('pointerdown',outside,true);window.addEventListener('keydown',key,true);
   return()=>{document.removeEventListener('pointerdown',outside,true);window.removeEventListener('keydown',key,true);};
  },[open,p.onClose]);
@@ -41,9 +43,13 @@ export default function TileCatalogView(p:Props){
   const values=key==='design'?p.filters.designs:key==='color'?p.filters.colors:key==='brand'?p.filters.brands:p.requiredFormat?[p.requiredFormat]:p.filters.formats;
   return values.length>1?groups[key]+' · '+values.length:values.length?key==='format'?format(values[0]):key==='brand'?p.brands.find(b=>b.id===values[0])?.name||values[0]:values[0]:groups[key];
  };
- const choose=async(product:CatalogProduct)=>{if(choosing)return;setChoosing(product.id);setChoiceError('');try{await p.onSelect(product,'porcelain');}catch(e){setChoiceError((e as Error).message);}finally{setChoosing('');}};
+ const choose=async(product:CatalogProduct)=>{if(choosing)return;setChoosing(product.id);setChoiceError('');try{await p.onSelect?.(product,'porcelain');}catch(e){setChoiceError((e as Error).message);}finally{setChoosing('');}};
  return <section className="rd-tile-catalog" ref={root} aria-label="Каталог плитки и керамогранита">
-  <header className="rd-tile-catalog-header"><div><h1>Плитка и керамогранит</h1></div><button type="button" className="rd-tile-close" aria-label="Закрыть каталог" onClick={p.onClose}>×</button></header>
+  <header className="rd-tile-catalog-header">
+   {!p.onClose && <Link className="rd-tile-brands-back" href="/catalog/brands?category=porcelain">← Бренды керамогранита</Link>}
+   <div><h1>Плитка и керамогранит</h1></div>
+   {p.onClose && <button type="button" className="rd-tile-close" aria-label="Закрыть каталог" onClick={p.onClose}>×</button>}
+  </header>
   <div className="rd-tile-catalog-content">
    <div className="rd-tile-catalog-tools">
     <label className="rd-tile-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Название, бренд или артикул" aria-label="Название, бренд или артикул" value={p.search} onChange={e=>p.onSearch(e.target.value)}/></label>
@@ -69,7 +75,7 @@ export default function TileCatalogView(p:Props){
      <div className="rd-tile-card-image"><div className="rd-tile-sample" style={{'--tile-ratio':(product.widthMm||1)/(product.depthMm||1)} as CSSProperties}>{product.image?<img src={product.image} alt={product.name} loading="lazy"/>:<span>Нет изображения</span>}</div></div>
      <div className="rd-tile-card-info"><small className="rd-tile-brand">{product.brand}</small><h2 title={product.name}>{product.name}</h2><p>{product.widthMm&&product.depthMm?`${product.widthMm} × ${product.depthMm} мм`:'Формат не указан'}{product.heightMm?` · Толщина ${product.heightMm} мм`:''}</p><p className="rd-tile-article">Арт. {product.article||'не указан'}</p>
       <div className="rd-tile-card-price"><strong>{product.price>0?<>{money(product.price)} <small>₽/м²</small></>:'Цена по запросу'}</strong><span>{product.available?'В наличии':'Под заказ'}</span></div>
-      <button className="room-catalog-choose rd-tile-choose" type="button" disabled={!!choosing} onClick={()=>void choose(product)}>{choosing===product.id?'Выбираем…':p.selectedIds.includes(product.id)?'✓ Выбрано':'Выбрать'}</button>
+      {p.onSelect && <button className="room-catalog-choose rd-tile-choose" type="button" disabled={!!choosing} onClick={()=>void choose(product)}>{choosing===product.id?'Выбираем…':p.selectedIds.includes(product.id)?'✓ Выбрано':'Выбрать'}</button>}
      </div>
     </article>)}
    </div>}

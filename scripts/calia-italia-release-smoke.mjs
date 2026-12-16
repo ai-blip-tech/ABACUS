@@ -54,7 +54,7 @@ for (const item of catalog) {
 }
 
 await Promise.all([
-  page("/catalog/brands", `href="${brand}"`),
+  page("/catalog/brands?category=furniture", `href="${brand}"`),
   page(brand, "Calia Italia", "С 1965 года", "Показать ещё"),
   page(`${brand}?tab=about`, "Мягкая мебель из Матеры", "I Sassi на выставке"),
   page("/designers", "Саверио Калиа", "Грация Лионетти", "Bunker Studio Firenze"),
@@ -69,7 +69,7 @@ const selectedPath = `${productRoute}i-sassi?variant=${selectedId}`;
 const [{ products: [selected] }, selectedHtml, sitemap, photo] = await Promise.all([
   request(`${catalogApi}&ids=calia-italia%3Ai-sassi&variant=${selectedId}`).then(response => response.json()),
   page(selectedPath, "F2742-354", "2450 × 1040 × 760 мм", "Фотографии от Calia Italia", "Примерить в интерьере",
-    `tryVariant=${selectedId}`, `href="${brand}/designers/bunker-studio-firenze"`),
+    `/in-my-room/index.html?source=calia-italia&amp;product=i-sassi&amp;variant=${selectedId}`, `href="${brand}/designers/bunker-studio-firenze"`),
   (await request("/sitemap.xml")).text(),
   request(entries.get("i-sassi").image, "HEAD"),
 ]);

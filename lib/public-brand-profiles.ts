@@ -17,6 +17,7 @@ import type { PublicDesignerCard } from "./public-designers";
 import { caliaItaliaLogoSrc, caliaItaliaProfile } from "./calia-italia-profile";
 import { caliaItaliaCatalogEnabled, caliaItaliaSlug } from "./calia-italia";
 import { naturedesignEnabled, naturedesignWebsite } from "./naturedesign";
+import { ceramicBrandProfiles } from "./ceramic-brands";
 import { publicBrandSlug } from "./public-catalog";
 import { saloniLogo, saloniPreview, saloniProfile, saloniPublished, saloniSlug } from "./saloni-brand";
 import { unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog";
@@ -72,6 +73,12 @@ export type PublicBrandProfile = {
 };
 
 const publicBrandLogos: Record<string, string> = {
+  "ascale": "/catalog-brand-photos/ceramics/ascale-logo.webp",
+  "cifre": "/catalog-brand-photos/ceramics/cifre-logo.webp",
+  "geotiles": "/catalog-brand-photos/ceramics/geotiles-logo.webp",
+  "mayolica": "/catalog-brand-photos/ceramics/mayolica-logo.webp",
+  "nadis-design": "/catalog-brand-photos/ceramics/nadis-design-logo.webp",
+  "nanogress": "/catalog-brand-photos/ceramics/nanogress-logo.webp",
   fuga: "/catalog-brands/fuga.png",
   "leve-home": "/catalog-brands/leve-home.png",
   "norr-mobler": "/catalog-brands/norr-mobler.png",
@@ -95,6 +102,7 @@ const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
 const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  ...ceramicBrandProfiles,
   [caliaItaliaSlug]: caliaItaliaProfile,
   [saloniSlug]: saloniProfile,
   [giovannettiSlug]: giovannettiProfile,

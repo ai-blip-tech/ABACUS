@@ -232,17 +232,23 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   padding: 11px 19px;
   font: 600 13px var(--font-manrope), sans-serif;
 }
-.public-product-actions > .public-view-product:is(:hover, :focus-visible) {
+.public-product-actions > .public-view-product:not(:disabled):is(:hover, :focus-visible) {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
+}
+.public-product-actions > .public-view-product:disabled {
+  border-color: #d6cec4;
+  background: transparent;
+  color: #736a60;
+  cursor: default;
 }
 .public-product-actions > .public-view-product:focus-visible {
   outline: 2px solid #8f1b30;
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .public-product-actions > .public-view-product:is(:hover, :focus-visible) {
+  .public-product-actions > .public-view-product:not(:disabled):is(:hover, :focus-visible) {
     background-size: 320% 100%;
     animation: public-interior-gradient 4s ease-in-out infinite alternate;
   }

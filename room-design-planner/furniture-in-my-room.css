@@ -8,19 +8,24 @@
   margin-left: 0;
 }
 
-.rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger {
+.rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger,
+.brands-directory-categories .rd-in-my-room-trigger {
   display: inline-grid;
   place-items: center;
   width: 100%;
   padding: 7px 12px;
   border: 1px solid transparent;
   border-radius: 999px;
+  font: 600 13px var(--in-my-room-font, 'RD Manrope'), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger,
+.brands-directory-categories .rd-in-my-room-trigger[aria-current="page"] {
   color: #fff;
   background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
   background-size: 320% 100%;
-  font: 600 13px 'RD Manrope', sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 @keyframes rd-in-my-room-gradient {
@@ -29,14 +34,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger:enabled {
+  .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger:enabled,
+  .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"] {
     animation: rd-in-my-room-gradient 4s ease-in-out infinite alternate;
   }
 }
 
 .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-entry > .rd-in-my-room-trigger:enabled:is(:hover, :focus-visible) {
   animation: none;
-  background: var(--cabinet-ruby);
+  background: var(--cabinet-ruby, #92142d);
   color: #fff;
 }
 

@@ -104,4 +104,9 @@ export const russianRoomCopy = {
   "Kelvin": "кельвинов",
   "K": "К",
   "mm": "мм",
+  "← Product page": "← Карточка товара",
+  "Open product page": "Открыть карточку товара",
+  "Loading your catalog product…": "Загружаем товар из каталога…",
+  "Open In My Room from the product page.": "Откройте In My Room из карточки товара.",
+  "The product preview could not be loaded. Open In My Room again from the product page.": "Не удалось загрузить товар. Откройте In My Room из карточки товара ещё раз.",
 };

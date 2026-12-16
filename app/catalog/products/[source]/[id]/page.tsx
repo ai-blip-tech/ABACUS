@@ -1,31 +1,25 @@
-import {headers} from "next/headers";
-import {isNorrConfiguratorHost} from "@/lib/configurator-account";
-import {saloniModelName} from "@/lib/saloni-mega-model-names";
+import {catalogDetailFinishes,loadPublicProductDetail} from "@/lib/public-product-detail";
+import {catalogFactoryBaseSelection} from "@/lib/public-product-variants";
+import CeramicProduct from "../../../ceramic-product";
 import SiteNavigation from "@/app/site-navigation";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound,permanentRedirect} from "next/navigation";
 import {catalogHasModel3D} from "@/lib/catalog-model3d";
-import {fugaEditorialDescription} from "@/lib/fuga-editorial-description";
 import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
-import {fugaCatalogGroup,fugaCatalogMember} from "@/lib/fuga-catalog-groups";
+import {fugaCatalogGroup} from "@/lib/fuga-catalog-groups";
 import {editorialProductCollectionReturn} from "@/lib/editorial-catalog-collections";
 import {caliaItaliaPreviewEnabled} from "@/lib/calia-italia";
-import {loadCaliaItaliaCatalog,loadCaliaItaliaSelection} from "@/lib/calia-italia-source";
-import {loadNaturedesignCatalog,loadNaturedesignSelection} from "@/lib/naturedesign-source";
 import {saloniPreview,saloniPublished,saloniSlug} from "@/lib/saloni-brand";
-import {loadSaloniCatalog,loadSaloniSelection} from "@/lib/saloni-source";
-import {loadFurnitureCatalog,type FurnitureCatalogProduct} from "@/lib/furniture-catalog";
-import {loadLumenCenterCatalog,lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
-import {loadLaudarteCatalog,laudarteProduct,laudarteRetailQuote} from "@/lib/laudarte-source";
-import {loadUnitedAlabasterCatalog,unitedAlabasterProduct,unitedAlabasterRetailQuote} from "@/lib/united-alabaster-source";
-import {laudarteFinishes} from "@/lib/laudarte-catalog";
+import type {FurnitureCatalogProduct} from "@/lib/furniture-catalog";
+import {lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
+import {laudarteRetailQuote} from "@/lib/laudarte-source";
+import {unitedAlabasterRetailQuote} from "@/lib/united-alabaster-source";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
 import {publicCatalogDesigner,publicDesignerProfile} from "@/lib/public-designers";
-import {publicBrandHref,publicBrandSlug,publicProductByRoute,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
+import {publicBrandHref,publicBrandSlug,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
 import {publicCollectionProducts} from "@/lib/public-product-collection";
-import {catalogFactoryBaseSelection,catalogFactoryVariant,catalogMatrixVariants,lumenProductVariants,publicProductVariants} from "@/lib/public-product-variants";
 import CatalogProductActions from "../../../catalog-product-actions";
 import CatalogProductOptions from "../../../catalog-product-options";
 import ProductPhotoSlider from "../../../product-photo-slider";
@@ -35,84 +29,38 @@ import CatalogProductShelf, {type ShelfProduct} from "../../../catalog-product-s
 import RecentlyViewedProducts from "../../../recently-viewed-products";
 import CollectionBackLink from "../../../collections/collection-back-link";
 
-type PageProps={params:Promise<{source:string;id:string}>;searchParams:Promise<{from?:string|string[];variant?:string|string[];finishes?:string|string[];fabric?:string|string[]}>};
+type PageProps={params:Promise<{source:string;id:string}>;searchParams:Promise<{from?:string|string[];variant?:string|string[];finishes?:string|string[];fabric?:string|string[];inMyRoom?:string}>};
 const collectionShelfSize = 12;
 
 function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
  return {href:publicProductHref(product),name:product.name,image:product.image,brand:product.brand,article:product.article};
 }
 
-async function productData(source:string,id:string,variantId?:string,fabric?:string){
- if(source==="calia-italia"){
-  const caliaItalia=await loadCaliaItaliaSelection(decodeURIComponent(id),variantId);
-  if(!caliaItalia)return null;
-  const {item,variant,product}=caliaItalia;
-  return {...product,caliaItalia,naturedesign:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
-   catalog:await loadCaliaItaliaCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await loadPublicProductDetail(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};
+ if(product.ceramic){
+  const ceramic=product.ceramic;
+  return {title:`${ceramic.name} | Room Design`,description:ceramic.description || `${ceramic.brand} · ${ceramic.article}`,
+   alternates:{canonical:`https://roomdesign.com.ru${publicProductHref(ceramic)}`},
+   ...(process.env.NODE_ENV !== "production" ? {robots:{index:false,follow:false}} : {})};
  }
- if(source==="naturedesign"){
-  const naturedesign=await loadNaturedesignSelection(decodeURIComponent(id),variantId);
-  if(!naturedesign)return null;
-  const {item,variant,product}=naturedesign;
-  return {...product,naturedesign,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
-   catalog:await loadNaturedesignCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
- }
- if(source===saloniSlug){
-  const saloni=await loadSaloniSelection(decodeURIComponent(id),variantId,fabric);
-  if(!saloni)return null;
-  const {product:original,options,variant,item}=saloni;
-  const mega=isNorrConfiguratorHost((await headers()).get('host'));
-  const name=saloniModelName(item.id,item.name,mega);
-  const product=mega ? {...original,name:`${item.label ?? 'Диван'} ${name}`,brand:'MEGA'} : original;
-  const variants=variant
-   ? {...catalogMatrixVariants(product,options,variant.id),configurations:undefined}
-   : publicProductVariants(product,[]);
-  return {...product,saloni,naturedesign:undefined,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,
-   selection:undefined,catalog:await loadSaloniCatalog(),card:product,alias:false,customFinish:false,variants};
- }
- const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
- const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
- if(!product)return null;
- const laudarte=product.source==="laudarte"?laudarteProduct(product.sourceId):undefined;
- const unitedAlabaster=product.source==="united-alabaster"?unitedAlabasterProduct(product.sourceId):undefined;
- const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte??unitedAlabaster;
- if(local){
-  const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
-  if(!selection)return null;
-  const cover = unitedAlabaster && selection.image
-   ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
-   : {};
-  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
-   variants:lumenProductVariants(product,local,selection.sku)};
- }
- const card=fugaCatalogMember(products,product) ?? product;
- const alias=card.sourceId!==product.sourceId;
- const selectedId=variantId ?? (alias ? catalogFactoryBaseSelection(product) : undefined);
- const variant=selectedId?catalogFactoryVariant(card,selectedId):undefined;
- if(selectedId&&!variant)return null;
- const published=variant&&fugaCatalogMember(products,card,variant.id);
- const selected=published||card;
- const customFinish=Boolean(variant&&!published&&fugaCatalogGroup(card));
- return {...selected,name:card.name,variant,naturedesign:undefined,caliaItalia:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
-  description:fugaEditorialDescription(selected,products),variants:publicProductVariants(card,products,undefined,variant?.id)};
-}
-export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},robots:(product.caliaItalia&&caliaItaliaPreviewEnabled()||product.source===saloniSlug&&saloniPreview()&&!saloniPublished())?{index:false,follow:false}:undefined,openGraph:{title:product.name,images:[product.image],url:canonical}};}
+ const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},robots:(product.caliaItalia&&caliaItaliaPreviewEnabled()||product.source===saloniSlug&&saloniPreview()&&!saloniPublished())?{index:false,follow:false}:undefined,openGraph:{title:product.name,images:[product.image],url:canonical}};}
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
  if((source==="naturedesign" || source==="calia-italia" || source===saloniSlug) && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
  if(source===saloniSlug && Array.isArray(query.fabric))notFound();
  if((source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
- const product=await productData(source,id,typeof query.variant==="string"?query.variant:undefined,
+ const product=await loadPublicProductDetail(source,id,typeof query.variant==="string"?query.variant:undefined,
   typeof query.fabric==="string"?query.fabric:undefined);
  if(!product)notFound();
+ if(product.ceramic) return <CeramicProduct product={product.ceramic} from={typeof query.from==="string"?query.from:undefined} />;
  const {variant,naturedesign,caliaItalia,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
  const matrixProduct=naturedesign??caliaItalia;
  const saloni = "saloni" in product ? product.saloni : undefined;
  const saloniFabric = !!saloni?.variant?.finish;
  const saloniFinishQuery = saloni?.selectedFabric ? new URLSearchParams({fabric:saloni.selectedFabric}).toString() : undefined;
  const configurable=laudarte??unitedAlabaster;
- const finishes=configurable ? laudarteFinishes(configurable,typeof query.finishes==="string"?query.finishes:"") : undefined;
+ const finishes=catalogDetailFinishes(product,typeof query.finishes==="string"?query.finishes:"");
  const requestedReturn=typeof query.from==="string"?query.from:undefined;
  const collectionReturn=editorialProductCollectionReturn(requestedReturn,card.id);
  const type=publicProductType(product),from=collectionReturn??safeCatalogReturn(requestedReturn,product.brand);
@@ -219,10 +167,10 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
     {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
     {local && !local.diagram && <p className="public-product-variant-note">{unitedAlabaster?.photoNote ?? "Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных."}</p>}
-    <CatalogProductActions key={product.variants.current.href+(finishes?.query??saloniFinishQuery??"")}
+    <CatalogProductActions key={product.variants.current.href+(finishes?.query??saloniFinishQuery??"")} room={query.inMyRoom}
      product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:saloni ? [product.widthMm,product.depthMm,product.heightMm].filter(Boolean).join(" × ") : product.variants.current.dimensions,
       finish:[product.variants.current.finish,saloni?.selectedFabric,saloni?.variant?.entry.label,finishes?.label].filter(Boolean).join(" · "),construction:"",price}}
-     catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query??saloniFinishQuery,image:photos[0]??product.image,studioId:product.id}}/>
+     catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query??saloniFinishQuery,image:photos[0]??product.image}}/>
     <dl>
      <div><dt>3D-модель</dt><dd className="public-model-request-cell">
       <span className={hasModel?"public-model-available":undefined}>{modelStatus}</span>

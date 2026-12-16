@@ -9,6 +9,7 @@ import { publicBrandLogo, type PublicBrandProfile } from "@/lib/public-brand-pro
 import { laudarteProduct } from "@/lib/laudarte-source";
 import { saloniSlug } from "@/lib/saloni-brand";
 import { loadSaloniProduct } from "@/lib/saloni-source";
+import { isCeramicBrand } from "@/lib/ceramic-brands";
 import { publicProductHref } from "@/lib/public-catalog";
 import { headers } from "next/headers";
 import { saloniConfiguratorEnabled } from "@/lib/saloni-configurator";
@@ -145,6 +146,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   if (!catalog) notFound();
   const { name, base, profile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
   const logo = publicBrandLogo(brand);
+  const ceramicBrand = isCeramicBrand(brand);
+  const brandsHref = ceramicBrand ? "/catalog/brands?category=porcelain" : "/catalog/brands";
   const configuratorHref = brand === "calia-italia" && caliaConfiguratorEnabled(host)
     ? caliaConfiguratorHref
     : brand === saloniSlug && saloniConfiguratorEnabled() ? saloniFurnitureFactory.href
@@ -154,16 +157,16 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const cubic = brand === saloniSlug ? await loadSaloniProduct("cubic") : null;
 
   return (
-    <main className={`public-catalog-shell brand-page${configuratorHref ? " brand-page--configurator" : ""}${catalogPending ? " brand-page--editorial" : ""}`}>
+    <main className={`public-catalog-shell brand-page${ceramicBrand ? " brand-page--ceramic" : ""}${configuratorHref ? " brand-page--configurator" : ""}${catalogPending ? " brand-page--editorial" : ""}`}>
       <SiteNavigation section="brands" />
       <div className="brand-container">
         <nav className="brand-breadcrumb" aria-label="Возврат к списку брендов">
-          <Link href="/catalog/brands"><span aria-hidden="true">← </span>Все бренды</Link>
+          <Link href={brandsHref}><span aria-hidden="true">← </span>Все бренды</Link>
         </nav>
         <section className={profile ? "brand-hero brand-hero--profile" : "brand-hero"} aria-labelledby="brand-title">
           <div className="brand-hero-text">
             <div className={titleInLogo ? "brand-identity brand-identity--logo-title" : "brand-identity"}>
-              {logo ? <div className={profile?.logoInset ? "brand-identity-logo brand-identity-logo--inset" : "brand-identity-logo"}><img src={logo} alt={name} /></div> : <strong>{name}</strong>}
+              {logo ? <div className={profile?.logoInset ? "brand-identity-logo brand-identity-logo--inset" : "brand-identity-logo"}><img src={logo} alt={name} /></div> : profile ? null : <strong>{name}</strong>}
               {profile && (
                 <div className="brand-identity-copy">
                   {catalogPending && <p className="brand-kicker">{profile.origin.join(" · ")}</p>}
@@ -217,7 +220,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       <footer className="brand-footer">
         <div className="brand-container">
           <Link href="/" className="brand-wordmark">ROOM DESIGN</Link>
-          <Link href="/catalog/brands">Все бренды <span aria-hidden="true">→</span></Link>
+          <Link href={brandsHref}>Все бренды <span aria-hidden="true">→</span></Link>
         </div>
       </footer>
     </main>

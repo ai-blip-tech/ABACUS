@@ -1,0 +1,82 @@
+import "server-only";
+import { headers } from "next/headers";
+import { isNorrConfiguratorHost } from "./configurator-account";
+import { saloniModelName } from "./saloni-mega-model-names";
+import { saloniSlug } from "./saloni-brand";
+import { loadCaliaItaliaCatalog, loadCaliaItaliaSelection } from "./calia-italia-source";
+import { loadNaturedesignCatalog, loadNaturedesignSelection } from "./naturedesign-source";
+import { loadSaloniCatalog, loadSaloniSelection } from "./saloni-source";
+import { loadFurnitureCatalog } from "./furniture-catalog";
+import { findPublicCeramicProduct } from "./public-ceramic-catalog";
+import { loadLumenCenterCatalog, lumenProduct } from "./lumen-center-source";
+import { loadLaudarteCatalog, laudarteProduct } from "./laudarte-source";
+import { loadUnitedAlabasterCatalog, unitedAlabasterProduct } from "./united-alabaster-source";
+import { laudarteFinishes } from "./laudarte-catalog";
+import { catalogFactoryBaseSelection, catalogFactoryVariant, catalogMatrixVariants, lumenProductVariants, publicProductVariants } from "./public-product-variants";
+import { fugaCatalogGroup, fugaCatalogMember } from "./fuga-catalog-groups";
+import { fugaEditorialDescription } from "./fuga-editorial-description";
+import { publicProductByRoute } from "./public-catalog";
+
+export async function loadPublicProductDetail(source:string,id:string,variantId?:string,fabric?:string){
+ if(source==="calia-italia"){
+  const caliaItalia=await loadCaliaItaliaSelection(decodeURIComponent(id),variantId);
+  if(!caliaItalia)return null;
+  const {item,variant,product}=caliaItalia;
+  return {...product,caliaItalia,naturedesign:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
+   catalog:await loadCaliaItaliaCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+ }
+ if(source==="naturedesign"){
+  const naturedesign=await loadNaturedesignSelection(decodeURIComponent(id),variantId);
+  if(!naturedesign)return null;
+  const {item,variant,product}=naturedesign;
+  return {...product,naturedesign,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
+   catalog:await loadNaturedesignCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+ }
+ if(source===saloniSlug){
+  const saloni=await loadSaloniSelection(decodeURIComponent(id),variantId,fabric);
+  if(!saloni)return null;
+  const {product:original,options,variant,item}=saloni;
+  const mega=isNorrConfiguratorHost((await headers()).get('host'));
+  const name=saloniModelName(item.id,item.name,mega);
+  const product=mega ? {...original,name:`${item.label ?? 'Диван'} ${name}`,brand:'MEGA'} : original;
+  const variants=variant
+   ? {...catalogMatrixVariants(product,options,variant.id),configurations:undefined}
+   : publicProductVariants(product,[]);
+  return {...product,saloni,naturedesign:undefined,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,
+   selection:undefined,catalog:await loadSaloniCatalog(),card:product,alias:false,customFinish:false,variants};
+ }
+ const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
+ const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
+ if(!product){
+  const ceramic=source==="norrmobler" && /^\d{1,20}$/.test(id) ? await findPublicCeramicProduct(id) : undefined;
+  return ceramic ? {ceramic} : null;
+ }
+ const laudarte=product.source==="laudarte"?laudarteProduct(product.sourceId):undefined;
+ const unitedAlabaster=product.source==="united-alabaster"?unitedAlabasterProduct(product.sourceId):undefined;
+ const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte??unitedAlabaster;
+ if(local){
+  const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
+  if(!selection)return null;
+  const cover = unitedAlabaster && selection.image
+   ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
+   : {};
+  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+   variants:lumenProductVariants(product,local,selection.sku)};
+ }
+ const card=fugaCatalogMember(products,product) ?? product;
+ const alias=card.sourceId!==product.sourceId;
+ const selectedId=variantId ?? (alias ? catalogFactoryBaseSelection(product) : undefined);
+ const variant=selectedId?catalogFactoryVariant(card,selectedId):undefined;
+ if(selectedId&&!variant)return null;
+ const published=variant&&fugaCatalogMember(products,card,variant.id);
+ const selected=published||card;
+ const customFinish=Boolean(variant&&!published&&fugaCatalogGroup(card));
+ return {...selected,name:card.name,variant,naturedesign:undefined,caliaItalia:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,catalog:products,card,alias,customFinish,
+  description:fugaEditorialDescription(selected,products),variants:publicProductVariants(card,products,undefined,variant?.id)};
+}
+type CatalogDetail = Exclude<NonNullable<Awaited<ReturnType<typeof loadPublicProductDetail>>>, { ceramic: object }>;
+
+export function catalogDetailFinishes(product: CatalogDetail, query = "") {
+  const configurable = product.laudarte ?? product.unitedAlabaster;
+  return configurable ? laudarteFinishes(configurable, query) : undefined;
+}

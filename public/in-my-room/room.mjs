@@ -1,4 +1,5 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
+import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
 import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
 import { configuratorReturnUrl, norrConfiguratorOrigin, roomDesignOrigin, roomReadyMessage, roomTransferMessage } from "./handoff.mjs";
 
@@ -10,7 +11,7 @@ import { mountFurnitureLanguagePicker } from "./language-picker.mjs";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const [roomId, transferId] = location.hash.slice(1).split("/");
+let [roomId, transferId] = location.hash.slice(1).split("/");
 const demoRoom = new URL("./assets/room-demo-scene-1.jpg", location.href).href;
 const background = $("#roomBackground");
 const canvas = $("#roomCanvas");
@@ -23,7 +24,7 @@ const temperatureMatrix = $("#roomTemperatureMatrix");
 const lightPreview = $("#roomLightPreview");
 const historyList = $("#renderHistoryList");
 const defaultLighting = { timeOfDay: "day", cctK: 3500 };
-let reference, returnUrl, room, point, action, busy = false, uploading = false, version = 0, toastTimer;
+let reference, returnUrl, room, point, action, catalogReference = false, busy = false, uploading = false, version = 0, toastTimer;
 
 let language = readFurnitureLanguage();
 let lightboxEntry;
@@ -387,13 +388,20 @@ async function renderRoom() {
       const targetName = replace && target !== "existing" ? items[Number(target)]?.name : undefined;
       if (targetName) items[Number(target)] = item;
       else items.push(item);
+      const dimensions = Object.entries(item.size).filter(([, value]) => Number.isFinite(value) && value > 0);
+      const hasExactSize = dimensions.length === 3;
+      const catalogBrief = !hasExactSize && catalogReference
+        ? [item.description, dimensions.length && `Confirmed dimensions: ${dimensions.map(([axis, value]) => `${axis} ${value} mm`).join(", ")}.`, "Preserve the proportions in the catalogue photo."].filter(Boolean).join(" ")
+        : "";
       Object.assign(payload, {
         operation: replace ? "replace" : "place",
         ...(replace ? { replacement: { name: targetName || "the furniture under the marker" } } : { placement: position }),
         referenceImage: await imageData(reference.image),
-        furnitureReference: { name: item.name, description: item.description, widthMm: item.size.width, depthMm: item.size.depth, heightMm: item.size.height },
+        ...((hasExactSize || !catalogReference) ? { furnitureReference: {
+          name: item.name, description: item.description, widthMm: item.size.width, depthMm: item.size.depth, heightMm: item.size.height,
+        } } : {}),
         pointEdit: { ...position, markedImage: markedRoomImage(background, position) },
-        additionalInstruction: lightInstruction,
+        additionalInstruction: [lightInstruction, catalogBrief].filter(Boolean).join(" "),
       });
     }
     const response = await fetch("/api/generate", {
@@ -475,7 +483,8 @@ function syncProductCopy() {
   $("#backToConfigurator").href = $("#editConfiguration").href = returnUrl.href;
 
   const name = reference.name.split(" · ")[0].replace(/^(Диван|Кресло|Стол|Столик|Sofa|Armchair|Table)\s+/i, "");
-  const size = [reference.size.width, reference.size.depth, reference.size.height].join(" × ") + " " + roomCopy("mm");
+  const dimensions = [reference.size.width, reference.size.depth, reference.size.height];
+  const size = dimensions.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " " + roomCopy("mm") : "";
   $$("[data-product-copy]").forEach(node => { node.textContent = roomCopy(node.dataset.productCopy).replace("{product}", name); });
   $$("[data-product-label]").forEach(node => node.setAttribute("aria-label", roomCopy(node.dataset.productLabel).replace("{product}", name)));
   $("#roomTitle").classList.toggle("long-product-name", name.length > 12);
@@ -486,18 +495,36 @@ function syncProductCopy() {
   $("#roomProductImage").alt = name;
   $("#roomCatalogLabel").textContent = roomCopy(reference.name);
   $("#roomCatalogDimensions").textContent = size;
+  if (catalogReference) {
+    $("#backToConfigurator").textContent = roomCopy("← Product page");
+    $("#editConfiguration").textContent = roomCopy("Open product page");
+  }
 }
 
 async function initialize() {
-  if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
-  const transfer = await receiveSelection();
+  const url = new URL(location.href);
+  let transfer;
+  if (url.searchParams.has("product")) {
+    setCopy("#roomLoadingStatus", "Loading your catalog product…");
+    transfer = await loadCatalogReference(url.searchParams);
+    if (!isRoomId(roomId)) roomId = crypto.randomUUID();
+    transferId = crypto.randomUUID();
+    await writeRoomRecord(`transfer:${transferId}`, transfer);
+    for (const key of ["source", "product", "variant", "finishes", "fabric"]) url.searchParams.delete(key);
+    url.hash = `${roomId}/${transferId}`;
+    history.replaceState(history.state, "", url);
+  } else {
+    if (!isRoomId(roomId) || !isRoomId(transferId)) throw new Error("Open In My Room from a furniture configurator.");
+    transfer = await receiveSelection();
+  }
   if (!transfer?.product) throw new Error(transfer?.error || "The furniture preview could not be loaded. Open In My Room from the configurator again.");
   reference = transfer.product;
   room = await readRoomRecord(`room:${roomId}`) || {
     source: demoRoom, isDemo: true, items: [], history: [], lighting: { ...defaultLighting },
     appliedLighting: { ...defaultLighting }, prompt: "", uploadLabel: "Upload your own room",
   };
-  returnUrl = configuratorReturnUrl(transfer.configurator);
+  catalogReference = Boolean(transfer.productPage);
+  returnUrl = catalogReference ? catalogProductReturnUrl(transfer.productPage) : configuratorReturnUrl(transfer.configurator);
   const productUrl = URL.createObjectURL(reference.image);
   $("#roomProductImage").src = $("#roomCatalogImage").src = productUrl;
   syncProductCopy();

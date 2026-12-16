@@ -94,6 +94,7 @@ function factoryVariants(product: FurnitureCatalogProduct) {
       code,
       finish: grouped && finish === "marble-rivera" ? "Мрамор Riviera" : finishLabels[finish],
       dimensions: formatDimensions(size ?? [product.widthMm, product.depthMm, product.heightMm]),
+      dimensionsMm: size ?? [product.widthMm, product.depthMm, product.heightMm],
     }));
   });
 }
