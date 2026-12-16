@@ -5,8 +5,8 @@ const base = process.argv[2];
 assert.ok(base, "Pass the Room Design origin to check");
 
 async function request(path, options = {}) {
-  // The factory directory builds from the live supplier feeds on a cold process.
-  const timeout = path.startsWith("/catalog/brands?category=") ? 90_000 : 30_000;
+  const isDirectory = path === "/catalog/brands" || path.startsWith("/catalog/brands?");
+  const timeout = isDirectory ? 90_000 : 30_000;
   try {
     return await fetch(new URL(path, base), { signal: AbortSignal.timeout(timeout), ...options });
   } catch (cause) {
@@ -31,7 +31,9 @@ function assertFactoryPhotosBelowSlider(html, path) {
 }
 
 await page("/", 'href="/catalog/brands">Бренды</a>', "INTERIORS &amp; OBJECTS", 'href="/designers"');
-await page("/catalog/brands", '>ROOMDESIGN</a>', "Мебель и свет", "Керамогранит", "Поиск по названию бренда");
+const brandDirectory = await page("/catalog/brands", '>ROOMDESIGN</a>', "Керамогранит", "Поиск по названию бренда",
+  'aria-label="Бренды мебели и света"', 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
+assert.match(brandDirectory, /<a\b[^>]*aria-current="page"[^>]*>Мебель и свет<\/a>/);
 await page("/catalog/brands?category=furniture", 'href="/catalog/brands/fuga"', 'href="/catalog/brands/lumen-center"');
 const norrBrand = "/catalog/brands/norr-mobler";
 await page("/catalog", `href="${norrBrand}"`);

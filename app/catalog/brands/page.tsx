@@ -47,48 +47,46 @@ async function loadBrandNames(category: Category) {
 
 const normalizeBrand = (value: string) => normalizeCatalogText(value.toLocaleLowerCase("ru").replaceAll("ø", "o"));
 
-async function BrandGrid({ category, query }: { category?: Category; query: string }) {
-  const groups = await Promise.all((category ? [category] : categories.map(({ id }) => id))
-    .map(async id => ({ id, brands: await loadBrandNames(id).catch(() => null) })));
+async function BrandGrid({ category, query }: { category: Category; query: string }) {
+  const brands = await loadBrandNames(category).catch(() => null);
+  if (brands === null) {
+    return (
+      <p className="brands-directory-status" role="status">
+        {category === "porcelain" ? "Каталог керамогранита временно недоступен." : "Каталог мебели и света временно недоступен."}
+      </p>
+    );
+  }
+
   const terms = normalizeBrand(query).split(" ").filter(Boolean);
-  const results = groups.flatMap(({ id, brands }) => [...(brands ?? [])]
+  const results = [...brands]
     .filter(([, name]) => !query || (terms.length > 0 && terms.every(term => normalizeBrand(name).includes(term))))
-    .map(([slug, name]) => ({ id, slug, name })))
-    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  const unavailable = groups.filter(({ brands }) => brands === null);
+    .sort(([, first], [, second]) => first.localeCompare(second, "ru"));
+  if (!results.length) {
+    return (
+      <p className="brands-directory-status" role="status">
+        {query ? "Бренды не найдены." : "В этой категории пока нет брендов."}
+      </p>
+    );
+  }
 
   return (
-    <>
-      {unavailable.map(({ id }) => (
-        <p className="brands-directory-status" role="status" key={id}>
-          {id === "porcelain" ? "Каталог керамогранита временно недоступен." : "Каталог мебели и света временно недоступен."}
-        </p>
-      ))}
-      {!!results.length && (
-        <section className="brands-directory-grid" aria-label={
-          category === "porcelain" ? "Бренды керамогранита" : category === "furniture" ? "Бренды мебели и света" : "Результаты поиска брендов"
-        }>
-          {results.map(({ id, slug, name }) => {
-            const logo = publicBrandLogo(slug);
-            const href = publicBrandHref(name);
+    <section className="brands-directory-grid" aria-label={
+      category === "porcelain" ? "Бренды керамогранита" : "Бренды мебели и света"
+    }>
+      {results.map(([slug, name]) => {
+        const logo = publicBrandLogo(slug);
+        const href = publicBrandHref(name);
 
-            return (
-              <Link href={href} key={`${id}:${slug}`} className="brands-directory-card" data-brand={slug}>
-                <span className="brands-directory-logo" aria-hidden="true">
-                  {logo ? <img src={logo} alt="" /> : <b>{name.slice(0, 2)}</b>}
-                </span>
-                <span className="brands-directory-name">{name}</span>
-              </Link>
-            );
-          })}
-        </section>
-      )}
-      {!results.length && unavailable.length < groups.length && (
-        <p className="brands-directory-status" role="status">
-          {query ? "Бренды не найдены." : "В этой категории пока нет брендов."}
-        </p>
-      )}
-    </>
+        return (
+          <Link href={href} key={slug} className="brands-directory-card" data-brand={slug}>
+            <span className="brands-directory-logo" aria-hidden="true">
+              {logo ? <img src={logo} alt="" /> : <b>{name.slice(0, 2)}</b>}
+            </span>
+            <span className="brands-directory-name">{name}</span>
+          </Link>
+        );
+      })}
+    </section>
   );
 }
 
@@ -98,7 +96,7 @@ export default async function BrandsPage({ searchParams }: {
   await connection();
   const { category, q } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
-  const selected = categories.find(({ id }) => id === category)?.id;
+  const selected = categories.find(({ id }) => id === category)?.id ?? "furniture";
 
   return (
     <main className="public-catalog-shell brands-directory">
@@ -117,15 +115,13 @@ export default async function BrandsPage({ searchParams }: {
             {label}
           </Link>
         ))}
-        <BrandsDirectorySearch key={selected ?? "all"} category={selected} query={query} />
+        <BrandsDirectorySearch key={selected} category={selected} query={query} />
       </nav>
-      {(selected || query) && (
-        <div className="brands-directory-results">
-          <Suspense key={selected} fallback={<p className="brands-directory-status" role="status">Загружаем бренды…</p>}>
-            <BrandGrid category={selected} query={query} />
-          </Suspense>
-        </div>
-      )}
+      <div className="brands-directory-results">
+        <Suspense key={selected} fallback={<p className="brands-directory-status" role="status">Загружаем бренды…</p>}>
+          <BrandGrid category={selected} query={query} />
+        </Suspense>
+      </div>
     </main>
   );
 }
