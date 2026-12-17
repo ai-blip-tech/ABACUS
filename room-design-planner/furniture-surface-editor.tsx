@@ -31,6 +31,7 @@ import {FurnitureViewTools} from './cabinet-specification-controls';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {useFurnitureDraftAutosave} from './furniture-configurator-draft';
 import {furnitureSurfaces,updateFurnitureSurfaces} from './furniture-surface-geometry.mjs';
 import './cabinet-configurator.css';
 
@@ -129,6 +130,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
  const [error,setError]=useState('');
  const [pending,setPending]=useState(false);
  const [savedDraft,setSavedDraft]=useState(false);
+ useFurnitureDraftAutosave(configuration,catalogSession?.save,()=>setError('Не удалось сохранить черновик в этом браузере.'));
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
  const [openingOrder,setOpeningOrder]=useState(false);
  const [photoReady,setPhotoReady]=useState(false);

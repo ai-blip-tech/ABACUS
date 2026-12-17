@@ -1,6 +1,7 @@
 import {saloniModelName} from '../lib/saloni-mega-model-names';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {readFurnitureDraft,rememberFurnitureModel,useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
 import {useFurnitureLanguage} from './furniture-language';
 import {FurnitureModelPicker} from './calia-models';
 import {FurnitureModuleCards} from './calia-modular-sofa-modules';
@@ -109,6 +110,7 @@ const requestedType = typeFromQuery === 'bedroom' ? 'bed' : isSaloniProductType(
 const requestedModel = query.get('model');
 const productGroup = (type: SaloniProductType) => type === 'nightstand' ? 'bed' : type;
 const savedKey = 'roomdesign:saloni:configuration';
+const modelDraftKey = (model:string) => savedKey + ':' + model;
 const noModules: SaloniModule[] = [];
 const factoryCornerModels = new Set(['havana-modular-sofa', 'plus-poufy-modular-sofa', 'valencia-modular-sofa']);
 const correctedJointsModels = new Set(['le-mans-comfort-sofa', 'morocco-modular-sofa']);
@@ -143,12 +145,13 @@ function clearUnavailableAlfaLeather(draft: Draft, product?: Model): Draft {
  return {...draft, collection: '', fabric: '', alfaLeatherCleared: true};
 }
 
-function initialDraft(): Draft {
- let saved: Partial<Draft> & {romaNightstands?: Partial<Record<BedNightstandSide, boolean>>} = {};
- try { saved = JSON.parse(localStorage.getItem(savedKey) ?? '{}') ?? {}; } catch { /* Storage is optional. */ }
- const product = models.find(item => item.id === requestedModel && productGroup(item.type) === productGroup(requestedType))
-  ?? models.find(item => item.id === saved.model && item.type === requestedType)
-  ?? models.find(item => item.type === requestedType) ?? models[0];
+function initialDraft(model = requestedModel, type = requestedType): Draft {
+ type StoredDraft = Partial<Draft> & {romaNightstands?: Partial<Record<BedNightstandSide, boolean>>};
+ const legacy = readFurnitureDraft<StoredDraft>(savedKey);
+ const product = models.find(item => item.id === model && productGroup(item.type) === productGroup(type))
+  ?? models.find(item => item.id === legacy?.model && item.type === type)
+  ?? models.find(item => item.type === type) ?? models[0];
+ const saved = readFurnitureDraft<StoredDraft>(modelDraftKey(product.id)) ?? legacy ?? {};
  const retained = product?.id === saved.model;
  const modules = product && saloniModules[product.id];
  const restoreModules = retained && Array.isArray(saved.modules) ? saved.modules : undefined;
@@ -236,7 +239,7 @@ export function SaloniConfigurator() {
  const dialog = useRef<HTMLDialogElement>(null);
  const sidebarPanel = useRef<HTMLDivElement>(null);
  const viewport = useRef<HTMLDivElement>(null);
- const [draft, setDraft] = useState(initialDraft);
+ const [draft, setDraft] = useState(() => initialDraft());
  const [panel, setPanel] = useState<Panel>(() => saloniModules[draft.model] || (productGroup(requestedType) === 'bed' || requestedType === 'dining_table') ? 'geometry' : 'model');
  const copiedModule = useRef<ModularSofaPlacement | undefined>(undefined);
  const capture = useRef<CaptureCabinet>(null);
@@ -571,6 +574,7 @@ export function SaloniConfigurator() {
   return () => editor?.close();
  }, []);
  useEffect(() => { setSaved(false); }, [draft]);
+ useFurnitureDraftAutosave(draft, persistDraft, () => setError('Не удалось сохранить комплектацию.'));
  useEffect(() => {
   if (!quoteKey) return;
   const request = new AbortController();
@@ -678,10 +682,13 @@ export function SaloniConfigurator() {
  }
 
  function selectModel(model: string) {
-  if (saloniModules[model] || models.some(item => item.id === model && productGroup(item.type) === 'bed')) setPanel('geometry');
+  const selected = models.find(item => item.id === model);
+  if (!selected) return;
+  if (saloniModules[model] || productGroup(selected.type) === 'bed') setPanel('geometry');
   setUpholsteryTab(undefined);
   setUpholsterySurface('sofa');
-  setDraft({model, geometry: '', collection: '', fabric: '', support: '', modules: initialSaloniModules(saloniModules[model] ?? noModules)});
+  rememberFurnitureModel(selected.type, model);
+  setDraft(initialDraft(model, selected.type));
   resetScene();
  }
  function changeType(value: string) {
@@ -691,16 +698,18 @@ export function SaloniConfigurator() {
   selectModel(firstModel.id);
   if (value === 'bed' || !saloniModules[firstModel.id]) setPanel('model');
  }
+ function persistDraft(value: Draft) {
+  const bonBon = value.model === 'bon-bon';
+  writeFurnitureDraft(modelDraftKey(value.model), {...value, curvedLayout: bonBon, fittedJoints: bonBon,
+   frontAlignedJoints: bonBon, angledJoints: angledSofaModels.has(value.model),
+   factoryCornerJoints: factoryCornerModels.has(value.model), valenciaLivingJoints: value.model === 'valencia-modular-sofa',
+   tableJointClearance: value.model === 'da-vinci-modular-sofa', iconaBackrestJoints: value.model === 'icona-modular-sofa',
+   kyotoTableJoints: value.model === 'kyoto-modular-sofa', luganoOuterJoints: value.model === 'lugano-modular-sofa',
+   leMansMoroccoJoints: correctedJointsModels.has(value.model)});
+ }
  function save() {
-  const bonBon = draft.model === 'bon-bon';
   try {
-   localStorage.setItem(savedKey, JSON.stringify({...draft, curvedLayout: bonBon, fittedJoints: bonBon,
-    frontAlignedJoints: bonBon, angledJoints: angledSofaModels.has(draft.model),
-    factoryCornerJoints: factoryCornerModels.has(draft.model),
-    valenciaLivingJoints: draft.model === 'valencia-modular-sofa',
-    tableJointClearance: draft.model === 'da-vinci-modular-sofa', iconaBackrestJoints: draft.model === 'icona-modular-sofa',
-    kyotoTableJoints: draft.model === 'kyoto-modular-sofa', luganoOuterJoints: draft.model === 'lugano-modular-sofa',
-    leMansMoroccoJoints: correctedJointsModels.has(draft.model)}));
+   persistDraft(draft);
    setSaved(true);
   }
   catch { setError('Не удалось сохранить комплектацию.'); }

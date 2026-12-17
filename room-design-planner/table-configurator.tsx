@@ -8,6 +8,7 @@ import {tableConfiguratorKinds,type TableConfiguratorKind} from '../lib/planning
 import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configurator-kinds';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {rememberFurnitureModel,useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
 import {FurnitureTableSize} from './furniture-table-size';
 import {cabinetCatalog,type CabinetCatalog,type CabinetSample} from './modular-cabinets';
 import {cabinetTexturedMetalFinishes,DEFAULT_CABINET_METAL} from './cabinet-metal-finishes.mjs';
@@ -100,8 +101,7 @@ function savedSize(value:unknown,{min,max,step,original}:typeof roundDiningTable
  return typeof value==='number'&&Number.isInteger(value)&&value>=min&&value<=max&&(value-min)%step===0?value:original;
 }
 
-function readDraft(kind:TableConfiguratorKind,key:string):Draft{
- const fallback={...defaultDraft,model:tables[kind][0].id};
+function readDraft(kind:TableConfiguratorKind,key:string,fallback:Draft={...defaultDraft,model:tables[kind][0].id}):Draft{
  try{
   const draft=JSON.parse(localStorage.getItem(key)||'null');
   if(!draft)return fallback;
@@ -498,7 +498,15 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const dialog=useRef<HTMLDialogElement>(null);
  const capturePhoto=useRef<CaptureCabinet|null>(null);
  const storageKey='roomdesign:catalog-table:'+kind;
- const [draft,setDraft]=useState(()=>readDraft(kind,storageKey));
+ const modelDraftKey=(card:TableCardId)=>storageKey+':'+card;
+ const [draft,setDraft]=useState(()=>{
+  const previous=readDraft(kind,storageKey);
+  const requested=new URLSearchParams((window.top??window).location.search).get('model');
+  const card=tables[kind].find(item=>item.id===requested)?.id;
+  if(!card||card===(coffeeFamilyFor(previous.model)??previous.model))return previous;
+  const model=isCoffeeFamily(card)?coffeeFamilies[card].models[0]:card;
+  return readDraft(kind,modelDraftKey(card),{...defaultDraft,model});
+ });
  const [panel,setPanel]=useState<Panel>('models');
  const [finishTarget,setFinishTarget]=useState<FinishTarget>('front');
  const [catalog,setCatalog]=useState<CabinetCatalog>();
@@ -506,6 +514,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  const [error,setError]=useState('');
  const [assetError,setAssetError]=useState('');
  const [saved,setSaved]=useState(false);
+ useFurnitureDraftAutosave(draft,persistDraft,()=>setError('Не удалось сохранить конфигурацию.'));
  const [photoReady,setPhotoReady]=useState(false);
  const [materialsReady,setMaterialsReady]=useState(false);
  const [showDimensions,setShowDimensions]=useState(false);
@@ -564,6 +573,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   return {value,label};
  });
  const cardId=familyId??draft.model;
+ useLayoutEffect(()=>{rememberFurnitureModel(kind,cardId);},[kind,cardId]);
  const bounds=useMemo(()=>source&&new Box3().setFromObject(source,true).getSize(new Vector3()),[source]);
  const dimensions:[number,number,number]|undefined=bounds&&[
   sizeValue===undefined?(coffee?coffee.widthMm/1000:bounds.x):sizeValue/1000,
@@ -672,13 +682,18 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  function chooseModel(card:TableCardId){
   const model=isCoffeeFamily(card)?coffeeFamilies[card].models[0]:card;
   const next=fixedDiningTable(model);
-  if(!next){update({model});return;}
-  update({model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
+  const fallback:Draft=next?{...draft,model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
    diningShape:next.shapes.includes(draft.diningShape)?draft.diningShape:next.shapes[0],
-   top:next.onlySixMmCeramic?'ceramic':draft.top});
+   top:next.onlySixMmCeramic?'ceramic':draft.top}:{...draft,model};
+  setDraft(readDraft(kind,modelDraftKey(card),fallback));
+  setSaved(false);
+ }
+ function persistDraft(value:Draft){
+  writeFurnitureDraft(modelDraftKey(coffeeFamilyFor(value.model)??value.model),value);
+  writeFurnitureDraft(storageKey,value);
  }
  function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify(draft));setSaved(true);setError('');}
+  try{persistDraft(draft);setSaved(true);setError('');}
   catch{setError('Не удалось сохранить конфигурацию.');}
  }
  async function openOrder(){

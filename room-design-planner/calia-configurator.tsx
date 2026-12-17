@@ -1,5 +1,5 @@
 import {useFurnitureLanguage} from './furniture-language';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {CALIA_PRODUCTS,CALIA_VARIANTS} from '../public/calia-configurator/calia-assets.mjs';
 import {caliaSofaArticle,caliaSofaConfigurations,caliaSofaGroups,taylorReclinerDepthMm,taylorSlideTravelMm,type CaliaSofaConfiguration,
  type CaliaSofaGroup} from '../lib/calia-sofa-configurations';
@@ -21,6 +21,7 @@ import {CabinetSelect} from './cabinet-select';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {FurnitureViewTools} from './cabinet-specification-controls';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {readFurnitureDraft,rememberFurnitureModel,useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {CaliaUpholstery,caliaUpholsterySample} from './calia-upholstery-picker';
 import {elisirDefaultMetalFinish,puellaDefaultMetalFinish,resolveCaliaMetalFinish,specialMetalFinishes,standardMetalFinishes,
@@ -32,6 +33,7 @@ import './calia-configurator.css';
 type ProductType='sofa'|'armchair';
 type Draft={
  shape:CaliaShape;width:number;fabric:string;mirrored:boolean;removable:boolean;sofaOption?:string;baseFinish?:CaliaMetalFinish['id'];
+ extendedSeats?:Record<TaylorSeatSide,boolean>;
 };
 const defaultShape={sofa:'straight',armchair:'puella-armchair'} as const;
 const technical={
@@ -43,12 +45,12 @@ const closedSeats={left:false,right:false};
 const seatNames={left:'Левое сиденье',right:'Правое сиденье'};
 const panels=[['models','Модели'],['shape','Комплектация'],['fabric','Обивка']] as const;
 
-function readDraft(type:ProductType,key:string,modelId?:string):Draft{
+function readDraft(type:ProductType,key:string,modelId?:string,legacy?:Draft):Draft{
  const nativeSofa=modelId==='taylor'||modelId==='elisir'?modelId:undefined;
  const shape=type==='sofa'&&nativeSofa?CALIA_PRODUCTS[nativeSofa].variants[0] as CaliaShape:defaultShape[type];
  const fallback:Draft={shape,width:CALIA_VARIANTS[shape].defaultWidth,fabric:'beige',mirrored:false,removable:false};
  try{
-  const saved=JSON.parse(localStorage.getItem(key)||'null') as Draft|null;
+  const saved=readFurnitureDraft<Draft>(key)??legacy;
   if(!saved||!Object.hasOwn(CALIA_VARIANTS,saved.shape))return fallback;
   const variant=CALIA_VARIANTS[saved.shape];
   if(CALIA_PRODUCTS[variant.product].kind!==type||!variant.widths.includes(saved.width)||
@@ -60,11 +62,20 @@ function readDraft(type:ProductType,key:string,modelId?:string):Draft{
 }
 
 export function CaliaConfigurator({initialType,initialModelId}:{initialType:ProductType;initialModelId?:string}){
- const [modelId,setModelId]=useState(initialModelId??'');
+ const [modelId,setModelId]=useState(()=>{
+  if(initialType==='armchair')return initialModelId&&caliaArmchair(initialModelId)?initialModelId:'puella';
+  if(initialModelId&&(initialModelId==='taylor'||initialModelId==='elisir'||caliaFactorySofa(initialModelId)))return initialModelId;
+  const previous=readDraft(initialType,'roomdesign:calia:'+initialType);
+  return CALIA_VARIANTS[previous.shape].product;
+ });
  const factoryModel=initialType==='armchair'?caliaArmchair(modelId):caliaFactorySofa(modelId);
+ function selectModel(id:string){
+  rememberFurnitureModel(initialType,id);
+  setModelId(id);
+ }
  if(factoryModel&&factoryModel.id!=='puella')return <CaliaFactoryModelConfigurator key={factoryModel.id}
-  type={initialType} model={factoryModel} onSelect={setModelId}/>;
- return <CaliaExistingConfigurator initialType={initialType} initialModelId={modelId} onSelectModel={setModelId}/>;
+  type={initialType} model={factoryModel} onSelect={selectModel}/>;
+ return <CaliaExistingConfigurator key={modelId} initialType={initialType} initialModelId={modelId} onSelectModel={selectModel}/>;
 }
 
 function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
@@ -74,15 +85,20 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  const dialog=useRef<HTMLDialogElement>(null);
  const capture=useRef<CaptureCabinet|null>(null);
  const type=initialType;
- const storageKey='roomdesign:calia:'+type;
- const [draft,setDraft]=useState(()=>readDraft(initialType,'roomdesign:calia:'+initialType,initialModelId));
+ const legacyKey='roomdesign:calia:'+type;
+ const storageKey=legacyKey+':'+initialModelId;
+ const [draft,setDraft]=useState(()=>readDraft(initialType,storageKey,initialModelId,readFurnitureDraft<Draft>(legacyKey)));
  const [panel,setPanel]=useState<typeof panels[number][0]>('models');
  const [saved,setSaved]=useState(false);
- const [extendedSeats,setExtendedSeats]=useState(closedSeats);
+ const [extendedSeats,setExtendedSeats]=useState(()=>({
+  left:draft.extendedSeats?.left===true,right:draft.extendedSeats?.right===true,
+ }));
  const [swivelAngle,setSwivelAngle]=useState(0);
  const [ready,setReady]=useState(false);
  const [assetError,setAssetError]=useState('');
  const [error,setError]=useState('');
+ const draftSnapshot=useMemo(()=>({...draft,extendedSeats}),[draft,extendedSeats]);
+ useFurnitureDraftAutosave(draftSnapshot,persistDraft,()=>setError('Не удалось сохранить комплектацию.'));
  const [showDimensions,setShowDimensions]=useState(false);
  const [opening,setOpening]=useState(false);
  const [order,setOrder]=useState<{product:CabinetOrderProduct;photo:Blob}|null>(null);
@@ -211,8 +227,9 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
  function changeProductType(value:string){
   if(value!==type)window.top?.location.assign(`/catalog/configurator/calia-italia${value==='armchair'?'?type=armchair':''}`);
  }
+ function persistDraft(value:Draft){writeFurnitureDraft(storageKey,value);}
  function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify(draft));setSaved(true);}
+  try{persistDraft(draftSnapshot);setSaved(true);}
   catch{setError('Не удалось сохранить комплектацию.');}
  }
  async function photograph(){
@@ -261,9 +278,7 @@ function CaliaExistingConfigurator({initialType,initialModelId,onSelectModel}:{
      {panel==='models'?<section>
       <h3>{t(type==='sofa'?'Диваны':'Кресла')}</h3>
       <CaliaModels type={type} selected={product} onSelect={id=>{
-       if(id===product)return;
-       if(id==='taylor'||id==='elisir')changeShape(CALIA_PRODUCTS[id].variants[0] as CaliaShape);
-       else onSelectModel(id);
+       if(id!==product)onSelectModel(id);
       }}/>
      </section>:<section>
       <p className="rd-cabinet-model-code">{family.label}</p>

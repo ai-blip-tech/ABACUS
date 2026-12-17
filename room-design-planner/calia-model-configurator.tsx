@@ -15,6 +15,7 @@ import {useCaliaQuote} from './use-calia-quote';
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureViewTools} from './cabinet-specification-controls';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
+import {useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 
@@ -41,10 +42,14 @@ function readDraft(model:CaliaFactoryModel,storageKey:string,modularSofa?:Modula
    const relaxMode:RelaxMode=saved.relaxMode==='modules'||saved.relaxMode==='recliner'||saved.relaxMode==='overview'
     ?saved.relaxMode:option.id.startsWith('electric-')?'recliner':legacyModules?'modules':'overview';
    return {option,fabricId:typeof saved.fabric==='string'?saved.fabric:'',baseFinishId:typeof saved.baseFinish==='string'?saved.baseFinish:'',
-    composition:modularSofa?readModularSofaComposition(modularSofa,saved.composition??legacyModules):initialModularSofaComposition,relaxMode};
+    composition:modularSofa?readModularSofaComposition(modularSofa,saved.composition??legacyModules):initialModularSofaComposition,relaxMode,
+    open:saved.open===true,
+    openRecliners:new Set<ReclinerSide>((Array.isArray(saved.openRecliners)?saved.openRecliners:[])
+     .filter((side:unknown)=>side==='left'||side==='right'))};
   }
  }catch{}
- return {option:model.options[0],fabricId:'',baseFinishId:'',composition:initialModularSofaComposition,relaxMode:'overview' as RelaxMode};
+ return {option:model.options[0],fabricId:'',baseFinishId:'',composition:initialModularSofaComposition,relaxMode:'overview' as RelaxMode,
+  open:false,openRecliners:new Set<ReclinerSide>()};
 }
 
 export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:CaliaFactoryModel;onSelect:(id:string)=>void;type:'sofa'|'armchair'}){
@@ -58,8 +63,8 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
  const [draft,setDraft]=useState(()=>readDraft(model,storageKey,moduleLibrary));
  const modularSofa=!isFoxTrotRelax||draft.relaxMode==='modules'?moduleLibrary:undefined;
  const [panel,setPanel]=useState<typeof panels[number][0]>(modularSofa?'shape':'models');
- const [open,setOpen]=useState(false);
- const [openRecliners,setOpenRecliners]=useState<ReadonlySet<ReclinerSide>>(()=>new Set());
+ const [open,setOpen]=useState(draft.open);
+ const [openRecliners,setOpenRecliners]=useState<ReadonlySet<ReclinerSide>>(draft.openRecliners);
  const singleReclinerSide=useRef<ReclinerSide>(draft.option.id==='electric-right'?'right':'left');
  const [swivelAngle,setSwivelAngle]=useState(0);
  const [saved,setSaved]=useState(false);
@@ -94,6 +99,10 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
  const sizeLabel=dimensions.every(Boolean)?`${size.width} × ${size.depth} × ${size.height} мм`:'';
  const baseOptions=useMemo(()=>sofa?caliaBaseFinishes(option.baseFinishIds??[]):caliaArmchairBaseFinishes(model.id,option.article),[sofa,model.id,option]);
  const baseFinish=baseOptions.find(finish=>finish.id===draft.baseFinishId)??baseOptions[0];
+ const draftSnapshot=useMemo(()=>({option:option.id,fabric:sample?.id??'',baseFinish:baseFinish?.id??'',
+  ...(moduleLibrary?{composition:draft.composition}:{}),...(isFoxTrotRelax?{relaxMode:draft.relaxMode}:{}),open,openRecliners:[...openRecliners],
+ }),[option.id,sample?.id,baseFinish?.id,moduleLibrary,draft.composition,isFoxTrotRelax,draft.relaxMode,open,openRecliners]);
+ useFurnitureDraftAutosave(draftSnapshot,persistDraft,()=>setError('Не удалось сохранить комплектацию.'));
  const finish=sample?fabricLabel(sample):'Уточняется';
  const chair=useMemo<CaliaChairAsset>(()=>({
   file:open&&option.openAsset?option.openAsset:option.asset,depth:(hasOpenRecliner?option.openDepth??size.depth:size.depth)/10,
@@ -245,9 +254,9 @@ export function CaliaFactoryModelConfigurator({model,onSelect,type}:{model:Calia
    selectModule(undefined);
   }
  }
+ function persistDraft(value:typeof draftSnapshot){writeFurnitureDraft(storageKey,value);}
  function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify({option:option.id,fabric:sample?.id??'',baseFinish:baseFinish?.id??'',
-   ...(moduleLibrary?{composition:draft.composition}:{}),...(isFoxTrotRelax?{relaxMode:draft.relaxMode}:{})}));setSaved(true);}
+  try{persistDraft(draftSnapshot);setSaved(true);}
   catch{setError('Не удалось сохранить комплектацию.');}
  }
  async function photograph(){
