@@ -40,7 +40,8 @@ export function FurnitureConfiguratorHeader({
   saveAction: ReactNode;
   children: ReactNode;
 }) {
-  const {t}=useFurnitureLanguage();
+  const {t,language}=useFurnitureLanguage();
+  const byLabel = new Intl.Collator(language, {sensitivity: 'base', numeric: true});
   const norr = furnitureConfiguratorFactories[0];
   const caliaAvailable = !planner && new URLSearchParams(location.search).get('calia') === '1';
   const saloniAvailable = !planner && document.documentElement.dataset.saloniConfigurator === '1';
@@ -73,7 +74,7 @@ export function FurnitureConfiguratorHeader({
           </div>
           <div className="rd-cabinet-category">
             <span>{t('Тип товара')}</span>
-            <CabinetSelect label={t('Тип товара')} value={productType} options={productTypes} onChange={onProductTypeChange} showAllOptions />
+            <CabinetSelect label={t('Тип товара')} value={productType} options={[...productTypes].sort((a,b) => byLabel.compare(t(a.label), t(b.label)))} onChange={onProductTypeChange} showAllOptions />
           </div>
         </div>
       </div>

@@ -25,5 +25,7 @@ export const saloniFurnitureFactory = {
   label: 'Saloni',
   href: '/catalog/configurator/saloni',
   productTypes: [{value: 'sofa', label: 'Диваны'}, {value: diningTables, label: 'Обеденные столы'},
-    {value: 'armchair', label: 'Кресла'}, {value: 'chair', label: 'Стулья'}, {value: 'bed', label: 'Спальни'}],
+    {value: 'coffee_table', label: 'Журнальные и приставные столики'}, {value: 'armchair', label: 'Кресла'},
+    {value: 'pouf', label: 'Пуфы и банкетки'}, {value: 'chair', label: 'Стулья'}, {value: 'bed', label: 'Спальни'},
+    {value: 'console', label: 'Консоли'}, {value: 'shelving', label: 'Стеллажи'}],
 };

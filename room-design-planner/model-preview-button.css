@@ -1,0 +1,15 @@
+.rd-model-preview {
+  position: fixed;
+  z-index: 1100;
+  visibility: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: min(184px, calc(100vw - 16px));
+  height: min(130px, calc(100vh - 16px));
+  object-fit: contain;
+  padding: 5px;
+  background: white;
+  border: 1px solid #e4dbd1;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgb(56 36 24 / 14%);
+}

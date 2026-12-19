@@ -1,6 +1,9 @@
 import {getCabinetEuroRate} from '@/lib/cabinet-euro-rate';
 import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 import diningCatalog from '@/room-design-planner/saloni-dining-tables.json';
+import accentCatalog from '@/room-design-planner/saloni-accent-tables.json';
+import consoleShelvingCatalog from '@/room-design-planner/saloni-console-shelving.json';
+import poufCatalog from '@/room-design-planner/saloni-poufs.json';
 import {readSaloniPrices} from '@/lib/saloni-price-data';
 import {loadSaloniSelection, saloniFabricGroups} from '@/lib/saloni-source';
 import {saloniLeatherModuleArticles, saloniTableFinishOptions, saloniWoodModuleFinishes} from '@/lib/saloni-module-finishes';
@@ -41,7 +44,8 @@ export async function POST(request: Request) {
     return new Response(null, {status: 400});
   }
 
-  const dining = diningCatalog.models.find(item => item.id === payload.model);
+  const dining = [...diningCatalog.models, ...accentCatalog.models, ...consoleShelvingCatalog.consoles,
+    ...consoleShelvingCatalog.shelving].find(item => item.id === payload.model);
   if (dining) {
     const article = payload.lines[0].article;
     if (payload.lines.length !== 1 || !dining.offers.some(offer => offer.sizes.some(size => 'article' in size && size.article === article))) {
@@ -50,7 +54,29 @@ export async function POST(request: Request) {
     const factoryPrices = await readSaloniPrices('factory');
     const cents = factoryPrices?.[dining.id]?.find(item => item.article === article)?.cents;
     if (!cents) return Response.json({priceInCents: null});
-    return Response.json({priceInCents: Math.round(cents * .6 * 5.5), estimated: false, rate: await getCabinetEuroRate()});
+    // The factory quotes both Ludo tables as one set. Each height is sold separately.
+    const unitCents = dining.id === 'ludo-side-table' && article === '100000038114' ? cents / 2 : cents;
+    return Response.json({priceInCents: Math.round(unitCents * .6 * 5.5), estimated: false, rate: await getCabinetEuroRate()});
+  }
+
+  const pouf = poufCatalog.find(item => item.id === payload.model);
+  if (pouf) {
+    const {article, category} = payload.lines[0];
+    const variant = pouf.variants.find(item => item.article === article
+      || ('leatherArticle' in item && item.leatherArticle === article)
+      || ('poufPatchworkArticle' in item && item.poufPatchworkArticle === article));
+    if (payload.lines.length !== 1 || !variant) return new Response(null, {status: 400});
+    const leather = 'leatherArticle' in variant && variant.leatherArticle === article;
+    const factoryPrices = await readSaloniPrices('factory');
+    const cents = factoryPrices?.[variant.priceSource]?.find(item => item.article === article)?.cents;
+    if (!cents) return Response.json({priceInCents: null});
+    const fixedPrice = leather || ('flatUpholsteryPrice' in pouf && pouf.flatUpholsteryPrice === true);
+    const fabric = fixedPrice ? undefined : saloniFabricGroups.find(([name]) => name === category);
+    return Response.json({
+      priceInCents: Math.round(cents * .6 * 5.5 * (1 + (fabric?.[1] ?? 0) / 100)),
+      estimated: !fixedPrice && !fabric,
+      rate: await getCabinetEuroRate(),
+    });
   }
 
   const modulePrices = await readSaloniPrices('module');

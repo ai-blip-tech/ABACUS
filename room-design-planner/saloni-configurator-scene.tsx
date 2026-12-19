@@ -35,6 +35,7 @@ export type SaloniGeometry = {
  armrestPatchworkArticle?: string;
  base?: "wood" | "swivel";
  insertUpholstery?: boolean;
+ poufPatchworkArticle?: string;
  bolsterUpholstery?: boolean;
  piping?: boolean | 'leather';
  seatMeasurements?: {depth?: number; armrestWidth?: number};
@@ -464,6 +465,17 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
      const scale = Math.max(diningTopSize.depthMm / width, diningTopSize.widthMm / height);
      fitSlabMap({texture: loaded, widthMm: topFinish.slabWidthMm ?? height * scale,
       heightMm: topFinish.slabHeightMm ?? width * scale}, diningTopSize);
+     // Factory reeded swatches run along V, parallel to Audrey's long edge.
+     if (topFinish.id.startsWith('reeded-glass-')) {
+      loaded.wrapS = loaded.wrapT = MirroredRepeatWrapping;
+      loaded.repeat.set(1.65, 1.65 * diningTopSize.widthMm / diningTopSize.depthMm * width / height);
+      loaded.offset.set(0, 0);
+     }
+     // Center the small Odin / ARC insert on the darker vein of the BCAP slab.
+     if (file.endsWith('/odin-animated.glb') && topFinish.cabinetDecor === 'SPA6-BCAP-SHN') {
+      const {x: u, y: v} = loaded.repeat;
+      loaded.offset.set(Math.min(1 - u, .72 - u / 2), Math.min(1 - v, .71 - v / 2));
+     }
     }
     for (const material of materials) {
      material.color.set('#fff');
@@ -493,7 +505,7 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
     texture.dispose();
    }
   };
- }, [surfaceFinishes, nightstandSurfaces, diningTop, diningTopSize, invalidate]);
+ }, [file, surfaceFinishes, nightstandSurfaces, diningTop, diningTopSize, invalidate]);
 
  useSurfaceFinish(upholstery, fabric, undefined, leatherOnly ? .7 : .95);
  useSurfaceFinish(bendingArmCover, insertFabric ?? fabric, undefined, (insertFabric ? insertLeather : leatherOnly) ? .7 : .95);
@@ -740,7 +752,7 @@ function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, sup
      <Suspense fallback={null}>
       <Furniture file={geometry.file} id={id} tableFinish={tableFinish ?? fixedWoodFinish} armrest={armrest} surfaceFinishes={diningFinishes ?? nightstandFinishes} diningTop={diningFinishes?.top}
        extensionOpen={geometry.extensionOpen} onExtensionSettled={onExtensionSettled} fabric={moduleFabric ?? (leatherOnly ? undefined : fabric)} leatherOnly={leatherOnly} insertFabric={insertFabric} backrestMotion={geometry.backrestMotion} armrestTravel={geometry.armrestTravel} selectsModuleOnDoubleClick={modular}
-       pipingFabric={pipingFabric} leatherPiping={geometry.piping === 'leather'} insertLeather={insertLeather} insertFollowsFabric={geometry.bolsterUpholstery}
+       pipingFabric={pipingFabric} leatherPiping={geometry.piping === 'leather'} insertLeather={insertLeather} insertFollowsFabric={geometry.bolsterUpholstery || !!geometry.poufPatchworkArticle}
        support={fixedWoodFinish || (tableFinish && !geometry.supports) ? undefined : support} metal={metal} castSupport={castSupport} onReady={onReady}/>
      </Suspense>
     </ModelError>

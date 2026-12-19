@@ -37,6 +37,8 @@ export async function cabinetCatalog():Promise<CabinetCatalog>{
  const assetUrl=(asset:string)=>new URL('/api/cabinet-library/'+manifest.revision+'/'+asset,location.origin).href;
  const modelsById=new Map(manifest.models.map(model=>[model.id,model]));
  const thumbnails=new Map(catalog.models.map(model=>[model.id,model.thumbnail]));
+ // Same 1300 × 590 × 450 cabinet and three drawer outlines, separate articles and 3D assets.
+ if(!thumbnails.has('130061'))thumbnails.set('130061',thumbnails.get('13061'));
  const texturesByName=new Map(manifest.textures.map(texture=>[texture.name,texture]));
  const base=modelsById.get('base01');
  const models=Object.entries(sonorousCatalogue).map(([id,entry])=>{

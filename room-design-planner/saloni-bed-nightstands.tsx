@@ -1,3 +1,4 @@
+import {ModelPreviewButton,modelPreview} from './model-preview-button';
 import {saloniModelName} from '../lib/saloni-mega-model-names';
 import {saloniNightstands, saloniNightstandSelection} from './saloni-nightstands';
 import {useFurnitureLanguage} from './furniture-language';
@@ -94,10 +95,10 @@ export function BedNightstandPicker({roma, onPick, onBack}: {
     <button type="button" className="rd-saloni-bed-nightstand-back" onClick={onBack}>{t('К комплектации кровати')}</button>
     <h3>{t('Прикроватные тумбы')}</h3>
     <div className="rd-table-model-list">
-      {roma && <button type="button" onClick={() => onPick(romaNightstandModel)}>{document.documentElement.dataset.saloniBrand === 'mega'
-        ? `${t('Тумба')} ${bedNightstandName({model: romaNightstandModel, variant: ''})}` : t('Штатная тумба Roma')}</button>}
+      {roma && <ModelPreviewButton preview={modelPreview('saloni','roma-nightstand')} type="button" onClick={() => onPick(romaNightstandModel)}>{document.documentElement.dataset.saloniBrand === 'mega'
+        ? `${t('Тумба')} ${bedNightstandName({model: romaNightstandModel, variant: ''})}` : t('Штатная тумба Roma')}</ModelPreviewButton>}
       {[...saloniNightstands.values()].filter(model => model.variants.some(variant => variant.file)).map(model =>
-        <button key={model.id} type="button" onClick={() => onPick(model.id)}>{model.name}</button>)}
+        <ModelPreviewButton preview={modelPreview('saloni',model.id)} key={model.id} type="button" onClick={() => onPick(model.id)}>{model.name}</ModelPreviewButton>)}
     </div>
   </section>;
 }

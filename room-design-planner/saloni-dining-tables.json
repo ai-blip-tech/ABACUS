@@ -102,7 +102,7 @@
                 750,
                 1100
               ],
-              "file": "brera-table-2000",
+              "file": "brera-table-2000-joined",
               "article": "100000051185"
             },
             {
@@ -111,7 +111,7 @@
                 750,
                 1100
               ],
-              "file": "brera-table-2200",
+              "file": "brera-table-2200-joined",
               "article": "100000051194"
             },
             {
@@ -120,7 +120,7 @@
                 750,
                 1100
               ],
-              "file": "brera-table-2400",
+              "file": "brera-table-2400-joined",
               "article": "100000051197"
             },
             {
@@ -129,7 +129,7 @@
                 750,
                 1100
               ],
-              "file": "brera-table-2750",
+              "file": "brera-table-2750-joined",
               "article": "100000051206"
             }
           ]
@@ -758,6 +758,66 @@
       ]
     },
     {
+      "id": "pandora-table",
+      "name": "Pandora",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "rdrn",
+            "ela",
+            "bcap",
+            "cgold",
+            "chmb",
+            "crs",
+            "algt",
+            "loos",
+            "nmr",
+            "rdrp",
+            "sli",
+            "els",
+            "wlfb",
+            "myms",
+            "myos"
+          ],
+          "feet": [
+            "qgtt",
+            "dbrt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                2200,
+                760,
+                1100
+              ],
+              "file": "pandora-table-2200",
+              "article": "100000051459"
+            },
+            {
+              "dimensions": [
+                2400,
+                760,
+                1100
+              ],
+              "file": "pandora-table-2400",
+              "article": "100000051460"
+            },
+            {
+              "dimensions": [
+                2750,
+                760,
+                1100
+              ],
+              "file": "pandora-table-2750",
+              "article": "100000051461",
+              "note": "Длина 2750 мм по чертежу Saloni. В прайсе артикул указан как 280 × 110 см."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pietra-table",
       "name": "Pietra",
       "extendable": true,
@@ -1029,6 +1089,15 @@
     }
   ],
   "finishes": {
+    "qgtt": {
+      "id": "qgtt",
+      "label": "QGTT",
+      "image": "/saloni-configurator/swatches/dining/qgtt.jpg",
+      "color": "#706456",
+      "roughness": 0.83,
+      "metalness": 0.18,
+      "textured": true
+    },
     "kit-natural-woods-walnut-3": {
       "id": "kit-natural-woods-walnut-3",
       "label": "Walnut 3",

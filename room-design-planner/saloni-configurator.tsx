@@ -3,6 +3,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {readFurnitureDraft,rememberFurnitureModel,useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
 import {useFurnitureLanguage} from './furniture-language';
+import {modelPreview} from './model-preview-button';
 import {FurnitureModelPicker} from './calia-models';
 import {FurnitureModuleCards} from './calia-modular-sofa-modules';
 import {FurnitureBaseFinishPicker} from './calia-base-finish-picker';
@@ -12,7 +13,7 @@ import {CabinetFavorites} from './cabinet-favorites';
 import {CabinetOrder} from './cabinet-order';
 import {CabinetPriceFooter, type FurnitureQuote} from './cabinet-price-footer';
 import {cabinetRubles, formatCabinetEuro, type CabinetEuroRate} from './cabinet-currency';
-import {FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureMotionButton, FurnitureViewTools} from './cabinet-specification-controls';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification} from './cabinet-specification';
 import type {CaptureCabinet} from './cabinet-photo';
@@ -38,6 +39,7 @@ import {alfaBedLayout, alfaBedVariants, isAlfaBed, readAlfaHeadboard, type AlfaH
 import {SaloniAlfaBedPanel, type AlfaConfigurationChange} from './saloni-alfa-bed-panel';
 import {atlantaBedLayout, atlantaBedVariants, atlantaBlackBedVariants, isAtlantaBed, readAtlantaHeadboard, SaloniAtlantaBedPanel, type AtlantaHeadboard} from './saloni-atlanta-bed';
 import {resolveSaloniDiningTop, saloniDiningModels, saloniDiningTables, SaloniDiningPanel, useSaloniDiningCeramics} from './saloni-dining-tables';
+import poufCatalog from './saloni-poufs.json';
 import './cabinet-configurator.css';
 import './table-configurator.css';
 import './calia-configurator.css';
@@ -50,12 +52,16 @@ const productTypeLabels = {
  chair: {plural: 'Стулья', name: 'Стул', tool: 'стул'},
  bed: {plural: 'Кровати', name: 'Кровать', tool: 'кровать'},
  dining_table: {plural: 'Обеденные столы', name: 'Стол', tool: 'стол'},
+ coffee_table: {plural: 'Журнальные и приставные столики', name: 'Столик', tool: 'стол'},
+ pouf: {plural: 'Пуфы и банкетки', name: 'Пуф', tool: 'пуф'},
+ console: {plural: 'Консоли', name: 'Консоль', tool: 'консоль'},
+ shelving: {plural: 'Стеллажи', name: 'Стеллаж', tool: 'стеллаж'},
  nightstand: {plural: 'Прикроватные тумбы', name: 'Тумба', tool: 'комод'},
 } as const;
 type SaloniProductType = keyof typeof productTypeLabels;
 type Model = {
  id: string; name: string; type: SaloniProductType; variants: SaloniGeometry[]; collection?: string;
- upholstery: Upholstery[]; legs: Support[]; defaultSupport?: string; castingFinishes?: Support[]; baseFinishSurface?: 'frame'; seatHeight?: number;
+ upholstery: Upholstery[]; flatUpholsteryPrice?: boolean; legs: Support[]; defaultSupport?: string; castingFinishes?: Support[]; baseFinishSurface?: 'frame'; seatHeight?: number;
 };
 type Draft = {
  model: string; geometry: string; collection: string; fabric: string; support: string;
@@ -76,7 +82,7 @@ type Panel = 'model' | 'geometry' | 'fabric' | 'tableFinish' | 'armrest' | 'bedN
 const armrestTabs = [['ceramic', 'Керамика'], ['leather', 'Кожа']] as const;
 type Quote = {priceInCents: number | null; rate?: CabinetEuroRate; estimated?: boolean; modulePricesInCents?: Record<string, number>};
 const categories = ['Standard', 'Elite', 'Luxury', 'King', 'Royal', 'Highlux', 'Highking', 'Категория уточняется'];
-const modelGroups = ['Модульные диваны', 'Диваны', 'Кресла', 'Стулья', 'Барные стулья', 'Кровати', 'Прикроватные тумбы', 'Обеденные столы'];
+const modelGroups = ['Модульные диваны', 'Диваны', 'Кресла', 'Стулья', 'Барные стулья', 'Кровати', 'Прикроватные тумбы', 'Обеденные столы', 'Журнальные и приставные столики', 'Пуфы', 'Банкетки', 'Консоли', 'Стеллажи'];
 const tabs: [Panel, string][] = [['model', 'Модели'], ['geometry', 'Комплектация'], ['fabric', 'Обивка']];
 const upholsteryTabs = [
  {label: 'Ткань 1', kind: 'fabric', insert: false},
@@ -96,10 +102,33 @@ const blackModel = atlantaBlack && {
  ...atlantaBlack, id: 'atlanta-black-bedstead', name: 'Atlanta Black',
  upholstery: [{name: 'Megasoft M-700', type: 'Ткань', priceGroups: [], samples: [atlantaBlackFabric]}],
 };
-const models = ([...products, ...(blackModel ? [blackModel] : []), ...bedProducts, ...saloniNightstandModels, ...saloniDiningModels] as unknown as Model[]).map(model =>
+const arisPoufId = 'aris-makeup-pouf';
+const arisUpholstery = (() => {
+ const collections = new Map<string, Upholstery>();
+ const seen = new Set<string>();
+ for (const model of [...products, ...bedProducts, ...poufCatalog]) {
+  for (const group of model.upholstery) {
+   if (group.type !== 'Ткань' && (group.type !== 'Кожа' || group.name !== 'Miura')) continue;
+   for (const sample of group.samples) {
+    if (seen.has(sample.id)) continue;
+    seen.add(sample.id);
+    const collection = collections.get(group.name) ?? {...group, samples: []};
+    collection.samples.push(sample);
+    collections.set(group.name, collection);
+   }
+  }
+ }
+ return [...collections.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+})();
+const legacyArisSwatches: Record<string, Pick<Draft, 'collection' | 'fabric'>> = {
+ 'aris-fabric-preview': {collection: 'Angel', fabric: '41393'},
+ 'aris-leather-preview': {collection: 'Miura', fabric: '34777'},
+};
+const models = ([...products, ...(blackModel ? [blackModel] : []), ...bedProducts, ...saloniNightstandModels, ...saloniDiningModels, ...poufCatalog] as unknown as Model[]).map(model =>
  isAlfaBed(model.id) ? {...model, variants: alfaBedVariants}
   : isAtlantaBed(model.id) ? {...model, variants: model.id === 'atlanta-black-bedstead' ? atlantaBlackBedVariants : atlantaBedVariants} : model,
-).map(model => ({...model, name: saloniModelName(model.id, model.name, mega)}));
+).map(model => ({...model, name: saloniModelName(model.id, model.name, mega),
+ ...(model.id === arisPoufId && {upholstery: arisUpholstery})}));
 const armrestLeather = models.find(model => model.id === 'da-vinci-modular-sofa')?.upholstery.find(group => group.name === 'Miura');
 const query = new URLSearchParams(location.search);
 function isSaloniProductType(type: string | null): type is SaloniProductType {
@@ -156,6 +185,8 @@ function initialDraft(model = requestedModel, type = requestedType): Draft {
  const modules = product && saloniModules[product.id];
  const restoreModules = retained && Array.isArray(saved.modules) ? saved.modules : undefined;
  const isBonBon = product?.id === 'bon-bon';
+ const restoredArisSwatch = retained && product.id === arisPoufId && saved.fabric
+  ? legacyArisSwatches[saved.fabric] : undefined;
  let placements = modules ? initialSaloniModules(modules) : [];
  if (product && modules && restoreModules) {
   const definition = saloniModuleDefinition(product.id, product.name, modules);
@@ -212,8 +243,8 @@ function initialDraft(model = requestedModel, type = requestedType): Draft {
   auraDrawers: retained && product?.id === saloniAuraBedId ? saved.auraDrawers : undefined,
   bedNightstands: retained && product?.type === 'bed'
    ? readBedNightstands(saved.bedNightstands, product.id === saloniRomaBedId, saved.romaNightstands) : undefined,
-  collection: retained ? saved.collection ?? '' : '',
-  fabric: retained ? saved.fabric ?? '' : '',
+  collection: restoredArisSwatch?.collection ?? (retained ? saved.collection ?? '' : ''),
+  fabric: restoredArisSwatch?.fabric ?? (retained ? saved.fabric ?? '' : ''),
   insert: retained ? saved.insert : undefined,
   piping: retained ? saved.piping : undefined,
   support: retained ? saved.support ?? '' : '',
@@ -240,7 +271,8 @@ export function SaloniConfigurator() {
  const sidebarPanel = useRef<HTMLDivElement>(null);
  const viewport = useRef<HTMLDivElement>(null);
  const [draft, setDraft] = useState(() => initialDraft());
- const [panel, setPanel] = useState<Panel>(() => saloniModules[draft.model] || (productGroup(requestedType) === 'bed' || requestedType === 'dining_table') ? 'geometry' : 'model');
+ const [panel, setPanel] = useState<Panel>(() => saloniModules[draft.model] || (productGroup(requestedType) === 'bed' || requestedType === 'dining_table' || requestedType === 'coffee_table' || requestedType === 'pouf'
+  || requestedType === 'console' || requestedType === 'shelving') ? 'geometry' : 'model');
  const copiedModule = useRef<ModularSofaPlacement | undefined>(undefined);
  const capture = useRef<CaptureCabinet>(null);
  const [error, setError] = useState('');
@@ -262,21 +294,28 @@ export function SaloniConfigurator() {
  const [retry, setRetry] = useState(0);
  const product = models.find(item => item.id === draft.model);
  const type = product?.type ?? requestedType;
- const productLabels = productTypeLabels[type];
+ const productLabels = product?.id.endsWith('-bench')
+  ? {...productTypeLabels.pouf, name: 'Банкетка', tool: 'банкетку' as const}
+  : productTypeLabels[type];
  const dining = saloniDiningTables.get(product?.id ?? '');
  const diningVariant = dining?.variants.find(item => item.id === draft.geometry) ?? dining?.variants[0];
  const extensionOpen = diningVariant?.extensionOpen;
  const otherExtension = extensionOpen === undefined ? undefined : dining?.variants.find(item =>
   item.extensionOpen === !extensionOpen && item.finishes.top.id === diningVariant?.finishes.top.id &&
   item.finishes.feet.id === diningVariant?.finishes.feet.id);
+ const toggleExtension = () => {
+  if (!otherExtension) return;
+  setExtensionSettled(undefined);
+  setDraft(value => ({...value, geometry: otherExtension.id}));
+ };
  const diningCeramics = useSaloniDiningCeramics(Boolean(dining));
  const diningFinishes = useMemo(() => {
   const finishes = diningVariant?.finishes;
   return finishes && {...finishes, top: resolveSaloniDiningTop(finishes.top, diningCeramics)};
  }, [diningVariant, diningCeramics]);
  const diningDetails = diningVariant && diningFinishes ? [
-  {surface: t('Столешница'), material: [t(diningVariant.topMaterial), t(diningFinishes.top.label)].join(' · ')},
-  {surface: t('Опора'), material: [diningFinishes.feet.label, !diningVariant.bodyLabel && diningFinishes.body?.label].filter(Boolean).join(' + ')},
+  {surface: t(dining?.topLabel ?? (type === 'shelving' ? 'Корпус и полки' : 'Столешница')), material: [t(diningVariant.topMaterial), t(diningFinishes.top.label)].join(' · ')},
+  ...(type !== 'shelving' ? [{surface: t(dining?.supportLabel ?? 'Опора'), material: [diningFinishes.feet.label, !diningVariant.bodyLabel && diningFinishes.body?.label].filter(Boolean).join(' + ')}] : []),
   ...(diningVariant.bodyLabel && diningFinishes.body ? [{surface: t(diningVariant.bodyLabel), material: diningFinishes.body.label}] : []),
  ] : undefined;
  const nightstand = saloniNightstands.get(product?.id ?? '');
@@ -290,9 +329,9 @@ export function SaloniConfigurator() {
  const atlantaHeadboard = useMemo(() => readAtlantaHeadboard(draft.atlantaHeadboard), [draft.atlantaHeadboard]);
  const atlantaLayout = useMemo(() => atlanta && geometry ? atlantaBedLayout(geometry, atlantaHeadboard) : undefined, [atlanta, geometry, atlantaHeadboard]);
  const alfaLayout = useMemo(() => alfa && geometry ? alfaBedLayout(geometry, headboard, false) : undefined, [alfa, geometry, headboard]);
- const availableUpholstery = useMemo(() => (alfaLayout && !alfaLayout.leatherAvailable) || (geometry?.bedSize && !geometry.leatherArticle)
+ const availableUpholstery = useMemo(() => (alfaLayout && !alfaLayout.leatherAvailable) || ((geometry?.bedSize || type === 'pouf') && !geometry?.leatherArticle)
   ? product?.upholstery.filter(group => group.type !== 'Кожа') ?? []
-  : product?.upholstery ?? [], [product, alfaLayout, geometry]);
+  : product?.upholstery ?? [], [product, alfaLayout, geometry, type]);
  const moduleCatalog = saloniModules[product?.id ?? ''];
  const moduleCards = useMemo(() => moduleCatalog?.filter(item => !item.alternativeFinish && !item.hiddenFromPicker)
   .map(item => ({
@@ -323,6 +362,9 @@ export function SaloniConfigurator() {
  const activeUpholsteryTab = geometry?.insertUpholstery
   ? upholsteryTab ?? upholsteryTabs[upholstery?.type === 'Кожа' ? 1 : 0] : undefined;
  const editingInsert = activeUpholsteryTab?.insert;
+ const poufPatchworkArticle = geometry?.poufPatchworkArticle;
+ const isPoufPatchwork = Boolean(poufPatchworkArticle && insertSample &&
+  (insertSample.id !== sample?.id || insertGroup?.name !== upholstery?.name));
  const fabricsById = useMemo(() => new Map(product?.upholstery.flatMap(group =>
   group.samples.map(item => [item.id, {sample: item, group}] as const))), [product]);
  const leatherPiping = geometry?.piping === 'leather';
@@ -414,7 +456,7 @@ export function SaloniConfigurator() {
  }) ?? (geometry?.file ? [{
   id: dining ? geometry.file : `${geometry.file}:${geometry.id}`, geometry, offset: [0, 0], rotationY: geometry.base ? 180 : 0,
   nightstandFinishes: nightstandSelection?.finishes, diningFinishes,
-  ...(type === 'chair' ? {fabric: sample, leatherOnly: upholstery?.type === 'Кожа'} : {}),
+  ...(type === 'chair' || product?.id === arisPoufId ? {fabric: sample, leatherOnly: upholstery?.type === 'Кожа'} : {}),
  }] : []);
  const pipingLabel = piping && parts.some(part => part.geometry.piping)
   ? `${piping.group.name} · ${piping.sample.label}` : undefined;
@@ -473,13 +515,16 @@ export function SaloniConfigurator() {
  const isArmrestPatchwork = Boolean(armrestPatchworkArticle && insertSample);
  const baseArticle = upholstery?.type === 'Кожа' ? geometry?.leatherArticle
   : geometry?.article ?? (!upholstery ? geometry?.leatherArticle : undefined);
- const article = definition || !matchesPricedSupport ? undefined : isArmrestPatchwork ? armrestPatchworkArticle : baseArticle;
+ const article = definition || !matchesPricedSupport ? undefined
+  : isArmrestPatchwork ? armrestPatchworkArticle : isPoufPatchwork ? poufPatchworkArticle : baseArticle;
  const priceArticle = matchesPricedSupport ? article ?? geometry?.priceReferenceArticle : undefined;
- const configuration = dining ? sizeLabel : nightstandSelection?.label || (definition ? t('Модули') : geometry ? (bedLayout?.twin ? '2 × ' : '') + t(geometryLabel(geometry)) : '');
- const fabricLabel = [upholstery?.name, sample?.label, upholstery?.priceGroups.length === 1 ? upholstery.priceGroups[0] : ''].filter(Boolean).join(' · ');
+ const configuration = dining ? [diningVariant?.label && t(diningVariant.label), sizeLabel].filter(Boolean).join(' · ') : nightstandSelection?.label || (definition ? t('Модули') : geometry ? (bedLayout?.twin ? '2 × ' : '') + t(geometryLabel(geometry)) : '');
+ const fabricLabel = [upholstery?.name, sample?.label,
+  !product?.flatUpholsteryPrice && upholstery?.priceGroups.length === 1 ? upholstery.priceGroups[0] : ''].filter(Boolean).join(' · ');
  const insertLabel = insertSample && (!hasBolsterUpholstery || parts.some(part => part.geometry.bolsterUpholstery))
   ? [insertGroup?.name, insertSample.label].filter(Boolean).join(' · ') : undefined;
- const insertSurfaceLabel = armrestPatchworkArticle ? 'Обивка подлокотников' : hasBolsterUpholstery ? 'Обивка валика' : 'Обивка вставок';
+ const insertSurfaceLabel = armrestPatchworkArticle ? 'Обивка подлокотников'
+  : hasBolsterUpholstery ? 'Обивка валика' : poufPatchworkArticle ? 'Обивка основания' : 'Обивка вставок';
  const tabletopFinishes = [...new Set(parts.flatMap(part => {
   const finish = part.tableFinish ?? part.fixedWoodFinish;
   return finish ? [t(finish.label)] : [];
@@ -493,6 +538,12 @@ export function SaloniConfigurator() {
    .map(item => item.label).join(', ')),
  ].filter(Boolean).join(' · ');
  const defaultCategory = upholstery?.priceGroups.length === 1 ? upholstery.priceGroups[0] : undefined;
+ const insertCategory = insertGroup?.priceGroups.length === 1 ? insertGroup.priceGroups[0] : undefined;
+ const pricedCategory = isPoufPatchwork
+  ? defaultCategory && insertCategory
+   ? categories[Math.max(categories.indexOf(defaultCategory), categories.indexOf(insertCategory))]
+   : undefined
+  : defaultCategory;
  const tablePricePending = parts.some(part => part.tableFinish && part.tableFinish.priceOnRequest);
  const bedPanelArticles = bedLayout?.panels.map(({geometry}) => geometry.article ?? geometry.priceReferenceArticle) ?? [];
  const lines = nightstandSelection ? priceArticle
@@ -507,7 +558,7 @@ export function SaloniConfigurator() {
   }
   const groups = fabricsById.get(item.fabricId ?? '')?.group.priceGroups;
   return [{article: finish?.baseArticle ?? item.code, category: groups ? groups.length === 1 ? groups[0] : undefined : defaultCategory}];
- }) : priceArticle ? [{article: priceArticle, category: defaultCategory}] : [];
+ }) : priceArticle ? [{article: priceArticle, category: pricedCategory}] : [];
  const externalNightstands = bedLayout ? bedNightstandSides.flatMap(side => {
   const choice = bedNightstands[side];
   return choice && choice.model !== romaNightstandModel ? [choice] : [];
@@ -846,7 +897,7 @@ export function SaloniConfigurator() {
   resetScene(Boolean(bedLayout));
   setDraft(value => ({
    ...value, geometry: id,
-   ...(next.bedSize && !next.leatherArticle && upholstery?.type === 'Кожа' ? {collection:'', fabric:''} : {}),
+   ...((next.bedSize || type === 'pouf') && !next.leatherArticle && upholstery?.type === 'Кожа' ? {collection:'', fabric:''} : {}),
   }));
  }
 
@@ -941,7 +992,7 @@ export function SaloniConfigurator() {
   <div className="rd-cabinet-workspace">
    <aside className="rd-cabinet-sidebar">
     <nav className="rd-cabinet-tabs" aria-label={t('Конфигуратор мебели') + ' ' + factoryName}>
-     {tabs.filter(([id]) => id !== 'fabric' || type !== 'nightstand' && type !== 'dining_table' && (type !== 'chair' || availableUpholstery.length > 0))
+     {tabs.filter(([id]) => id !== 'fabric' || type !== 'nightstand' && !dining && (type !== 'chair' || availableUpholstery.length > 0))
       .map(([id, label]) => <button key={id} type="button" aria-pressed={panel === id || (id === 'geometry' &&
        (panel === 'tableFinish' || panel === 'armrest' || panel === 'bedNightstandList' || panel === 'bedNightstandOptions'))}
       onClick={() => {
@@ -958,8 +1009,9 @@ export function SaloniConfigurator() {
       <FurnitureModelPicker key={productGroup(type)} collections={modelGroups} selected={product?.id ?? ''} onSelect={id => {
        if (id !== product?.id) selectModel(id);
       }} models={models.filter(item => productGroup(item.type) === productGroup(type)).map(item => ({
-       id: item.id, label: item.name,
-       collection: item.collection ?? (item.id in saloniModules ? 'Модульные диваны' : productTypeLabels[item.type].plural),
+       id: item.id, label: item.name, preview: modelPreview('saloni',item.id),
+       collection: item.type === 'pouf' ? (item.id.endsWith('-bench') ? 'Банкетки' : 'Пуфы')
+        : item.collection ?? (item.id in saloniModules ? 'Модульные диваны' : productTypeLabels[item.type].plural),
       }))}/>
      </section>}
      {panel === 'geometry' && product && geometry && activeAlfaLayout && <SaloniAlfaBedPanel
@@ -1001,7 +1053,7 @@ export function SaloniConfigurator() {
      </div>}
      {panel === 'geometry' && nightstand && nightstandSelection && <SaloniNightstandPanel
       model={nightstand} variant={nightstandSelection.variant} onSelect={selectGeometry}/>}
-     {panel === 'geometry' && dining && diningVariant && <SaloniDiningPanel model={dining} variant={diningVariant} ceramics={diningCeramics}
+     {panel === 'geometry' && dining && diningVariant && <SaloniDiningPanel model={dining} name={product?.name ?? dining.name} variant={diningVariant} ceramics={diningCeramics}
       onSelect={id => setDraft(value => ({...value, geometry: id}))}/>}
      {!dining && !nightstand && !bedLayout && (panel === 'geometry' || panel === 'tableFinish' && !tableFinish) && <section>
       {moduleCards ? <FurnitureModuleCards label={product?.name ?? ''} moduleCount={draft.modules.length} prices={modulePrices}
@@ -1071,10 +1123,13 @@ export function SaloniConfigurator() {
       </div>}
       {activeUpholsteryTab && <div className="rd-table-material-types rd-puella-material-types"
        role="group" aria-label={t('Материал обивки')}>
-       {upholsteryTabs.map(tab => <button key={tab.label} type="button" aria-pressed={activeUpholsteryTab === tab}
-        onClick={() => setUpholsteryTab(tab)}>{t(tab.label)}</button>)}
+       {upholsteryTabs.filter(tab => !poufPatchworkArticle || tab.kind === 'fabric')
+        .map(tab => <button key={tab.label} type="button" aria-pressed={activeUpholsteryTab === tab}
+         onClick={() => setUpholsteryTab(tab)}>{t(poufPatchworkArticle ? tab.insert ? 'Основание' : 'Сиденье' : tab.label)}</button>)}
       </div>}
-      {activeUpholsteryTab && <p className="rd-puella-current">{t(editingInsert ? 'Обивка вставок' : 'Основная обивка')}</p>}
+      {activeUpholsteryTab && <p className="rd-puella-current">{t(editingInsert ? insertSurfaceLabel : poufPatchworkArticle ? 'Обивка сиденья' : 'Основная обивка')}</p>}
+      {poufPatchworkArticle && editingInsert && <button type="button" className="rd-calia-use-default-fabric"
+       aria-pressed={!insertSample} onClick={() => chooseFabric('', '')}>{t('В цвет сиденья')}</button>}
       {editingPiping && <button type="button" className="rd-calia-use-default-fabric" aria-pressed={!piping}
        onClick={() => chooseFabric('', '')}>{t(leatherPiping ? 'Стандартный цвет канта' : 'Кант в цвет обивки')}</button>}
       {(editingBolster || editingArmrests) && <button type="button" className={`rd-calia-use-default-fabric${editingArmrests ? ' rd-saloni-armrest-reset' : ''}`} aria-pressed={!insertSample}
@@ -1085,7 +1140,7 @@ export function SaloniConfigurator() {
        onClick={() => chooseFabric('', '')}>{t('Сбросить обивку')}</button>}
       {(editingLeather ? fabricOptions.some(option => option.kind === 'leather') : fabricOptions.length > 0) ? <FurnitureUpholsteryPicker key={editedModule?.id ?? (showUpholsterySurfaces ? upholsterySurface : 'all')}
        current={current && {...current, collection: currentGroup?.name, kind: currentGroup?.type === 'Кожа' ? 'leather' : 'fabric'}}
-       collections={fabricOptions} categories={categories}
+       collections={fabricOptions} categories={categories} showPriceCategories={!product?.flatUpholsteryPrice}
        emptyLabel={editingPiping ? (leatherPiping ? 'Выберите кожу для канта' : 'Выберите ткань для канта') : editingBolster ? 'Выберите ткань для валика' : undefined}
        materialKind={editingPiping ? (leatherPiping ? 'leather' : 'fabric') : editingBolster || (armrestUpholstery && !editingArmrests) ? 'fabric' : editingLeather ? 'leather' : activeUpholsteryTab?.kind} onSelect={chooseFabric}/>
        : <p>{t('Список обивок уточняется у фабрики.')}</p>}
@@ -1118,18 +1173,18 @@ export function SaloniConfigurator() {
      support={supportAppearance} metal={support?.kind === 'metal'} castSupport={castAppearance}
      onReady={markReady} onError={markFailed} capture={capture} ready={modelReady}
      onExtensionSettled={setExtensionSettled}
-     extensionAction={otherExtension && modelReady && !failed && <button type="button" className="rd-cabinet-ruler"
-      title={t(extensionOpen ? 'Сложить стол' : 'Разложить стол')}
-      aria-label={t(extensionOpen ? 'Сложить стол' : 'Разложить стол')}
-      onPointerDown={event => event.stopPropagation()} onClick={() => {
-       setExtensionSettled(undefined);
-       setDraft(value => ({...value, geometry: otherExtension.id}));
-      }}>
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
-       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-       <path d={extensionOpen ? 'M3 12h7m-3-3 3 3-3 3m14-3h-7m3-3-3 3 3 3' : 'M10 12H3m3-3-3 3 3 3m8-3h7m-3-3 3 3-3 3'}/>
-      </svg>
-     </button>}
+     extensionAction={otherExtension && modelReady && !failed && (type === 'console'
+      ? <FurnitureMotionButton label={t(extensionOpen ? 'Сложить консоль' : 'Разложить консоль')}
+       raised={Boolean(extensionOpen)} onToggle={toggleExtension}/>
+      : <button type="button" className="rd-cabinet-ruler"
+       title={t(extensionOpen ? 'Сложить стол' : 'Разложить стол')}
+       aria-label={t(extensionOpen ? 'Сложить стол' : 'Разложить стол')}
+       onPointerDown={event => event.stopPropagation()} onClick={toggleExtension}>
+       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={extensionOpen ? 'M3 12h7m-3-3 3 3-3 3m14-3h-7m3-3-3 3 3 3' : 'M10 12H3m3-3-3 3 3 3m8-3h7m-3-3 3 3-3 3'}/>
+       </svg>
+      </button>)}
      interaction={definition && composition ? {sofa: definition, layout: composition.layout, selected,
       onSelect: selectSceneModule, onPlace: placeModule} : undefined}
      headboardInteraction={headboardRow ? {

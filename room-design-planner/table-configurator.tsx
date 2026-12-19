@@ -9,6 +9,7 @@ import {cabinetConfiguratorOptions} from '../lib/planning-plan/cabinet-configura
 import {CabinetSelect} from './cabinet-select';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
 import {rememberFurnitureModel,useFurnitureDraftAutosave,writeFurnitureDraft} from './furniture-configurator-draft';
+import {ModelPreviewButton,modelPreview} from './model-preview-button';
 import {FurnitureTableSize} from './furniture-table-size';
 import {cabinetCatalog,type CabinetCatalog,type CabinetSample} from './modular-cabinets';
 import {cabinetTexturedMetalFinishes,DEFAULT_CABINET_METAL} from './cabinet-metal-finishes.mjs';
@@ -19,7 +20,7 @@ import {CabinetPhoto,type CaptureCabinet} from './cabinet-photo';
 import {CabinetPriceFooter} from './cabinet-price-footer';
 import {CabinetDimensions} from './cabinet-dimensions';
 import {CabinetFavorites} from './cabinet-favorites';
-import {FurnitureViewTools} from './cabinet-specification-controls';
+import {FurnitureMotionButton, FurnitureViewTools} from './cabinet-specification-controls';
 import {catalogSpecificationScope,type CabinetSpecification} from './cabinet-specification';
 import {useFurnitureSpecification} from './use-furniture-specification';
 import {cabinetEuro,cabinetRubles,formatCabinetEuro,useCabinetEuroRate} from './cabinet-currency';
@@ -101,6 +102,13 @@ function savedSize(value:unknown,{min,max,step,original}:typeof roundDiningTable
  return typeof value==='number'&&Number.isInteger(value)&&value>=min&&value<=max&&(value-min)%step===0?value:original;
 }
 
+function modelDefaults(model:TableModel,draft:Omit<Draft,'model'>):Draft{
+  const next=fixedDiningTable(model);
+  return next?{...draft,model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
+   diningShape:next.shapes.includes(draft.diningShape)?draft.diningShape:next.shapes[0],
+   top:next.onlySixMmCeramic?'ceramic':draft.top}:{...draft,model};
+}
+
 function readDraft(kind:TableConfiguratorKind,key:string,fallback:Draft={...defaultDraft,model:tables[kind][0].id}):Draft{
  try{
   const draft=JSON.parse(localStorage.getItem(key)||'null');
@@ -171,17 +179,6 @@ function tableFinishMaterial(sample:CabinetSample|undefined,gloss:boolean){
   clearcoat:matteCeramic?0:gloss?0.75:0.05,
   specularIntensity:matteCeramic?0:1,
  });
-}
-
-function TableMotionButton({label,description,raised,onToggle}:{label:string;description?:string;raised:boolean;onToggle:()=>void}){
- return <button type="button" className="rd-cabinet-ruler"
-  title={description?`${label} · ${description}`:label} aria-label={label} aria-description={description}
-  onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()} onClick={onToggle}>
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
-   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-   <path d={raised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
-  </svg>
- </button>;
 }
 
 type EklipseInteraction={opened:boolean;toggle:()=>void;onSettled:(opened:boolean|undefined)=>void};
@@ -505,7 +502,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
   const card=tables[kind].find(item=>item.id===requested)?.id;
   if(!card||card===(coffeeFamilyFor(previous.model)??previous.model))return previous;
   const model=isCoffeeFamily(card)?coffeeFamilies[card].models[0]:card;
-  return readDraft(kind,modelDraftKey(card),{...defaultDraft,model});
+  return readDraft(kind,modelDraftKey(card),modelDefaults(model,defaultDraft));
  });
  const [panel,setPanel]=useState<Panel>('models');
  const [finishTarget,setFinishTarget]=useState<FinishTarget>('front');
@@ -681,11 +678,7 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
  }
  function chooseModel(card:TableCardId){
   const model=isCoffeeFamily(card)?coffeeFamilies[card].models[0]:card;
-  const next=fixedDiningTable(model);
-  const fallback:Draft=next?{...draft,model,diningWidthMm:savedSize(draft.diningWidthMm,next.width),
-   diningShape:next.shapes.includes(draft.diningShape)?draft.diningShape:next.shapes[0],
-   top:next.onlySixMmCeramic?'ceramic':draft.top}:{...draft,model};
-  setDraft(readDraft(kind,modelDraftKey(card),fallback));
+  setDraft(readDraft(kind,modelDraftKey(card),modelDefaults(model,draft)));
   setSaved(false);
  }
  function persistDraft(value:Draft){
@@ -757,8 +750,8 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
        <CabinetSelect label={t(modelVariantLabel)} value={draft.model}
         options={variantOptions} onChange={chooseVariant}/>
       </div>}
-      <div className="rd-table-model-list">{modelCards.map(table=><button key={table.id} type="button" aria-pressed={table.id===cardId}
-       onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></button>)}</div>
+      <div className="rd-table-model-list">{modelCards.map(table=><ModelPreviewButton preview={modelPreview('norr',table.id)} key={table.id} type="button" aria-pressed={table.id===cardId}
+       onClick={()=>{if(table.id!==cardId)chooseModel(table.id);}}><span>{table.name}</span></ModelPreviewButton>)}</div>
      </section>:<section aria-label={t(activePanel==='top'?(separateFront?'Отделка':cladding?'Корпус и фасады':frameFinish?'Отделка рамы':'Отделка столешницы'):metalLabel)}>
       <h3>{t(activePanel==='top'?tabletopLabel:metalLabel)}</h3>
       {activePanel==='top'&&!frameFinish&&<>
@@ -826,9 +819,9 @@ export function TableConfigurator({kind}:{kind:TableConfiguratorKind}){
      <TableScene source={source} bounds={bounds} resizeTopOnly={assetId==='mushroom-80'} top={top} front={front} shelf={shelf} metal={metal} gloss={glossyFinish(top,draft.glassFinish)}
       frontGloss={glossyFinish(front,frontDraft.glassFinish)} shelfGloss={shelfDraft.glassFinish==='gloss'} diameterMm={diameterMm} modelId={draft.model} heightMm={heightMm} measurements={showDimensions&&!eklipseMoving?dimensions:undefined}
       liftHeightMm={liftHeightMm} onLiftSettled={setSettledLiftHeight}
-      motionControl={isEklipse?<TableMotionButton label={t(openedEklipse?'Сложить стол':'Разложить стол')}
+      motionControl={isEklipse?<FurnitureMotionButton label={t(openedEklipse?'Сложить стол':'Разложить стол')}
        raised={openedEklipse} onToggle={toggleEklipse}/>
-       :liftHeightDescription&&<TableMotionButton label={liftLabel} description={liftHeightDescription} raised={liftRaised}
+       :liftHeightDescription&&<FurnitureMotionButton label={liftLabel} description={liftHeightDescription} raised={liftRaised}
         onToggle={()=>{setSettledLiftHeight(undefined);update({[liftDraftKey]:!liftRaised});}}/>}
       eklipse={isEklipse?{opened:openedEklipse,toggle:toggleEklipse,onSettled:setSettledEklipse}:undefined}
       widthMm={widthMm} nominalSize={kind==='coffee_table'&&!isEklipse?coffee:undefined} onMaterialsReady={setMaterialsReady} needsTop={allowTop} needsMetal={allowMetal} verticalFinish={frameFinish}/>

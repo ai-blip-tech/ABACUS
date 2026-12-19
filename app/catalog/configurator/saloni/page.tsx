@@ -18,7 +18,7 @@ export default async function SaloniConfiguratorPage({searchParams}: {
   const {type, model} = await searchParams;
   const query = new URLSearchParams({saloni: '1',
     type: type === 'armchair' || type === 'chair' || type === 'bed' || type === 'nightstand' || type === 'bedroom'
-      || type === 'dining_table' ? type : 'sofa'});
+      || type === 'dining_table' || type === 'coffee_table' || type === 'pouf' || type === 'console' || type === 'shelving' ? type : 'sofa'});
   if (model && /^[a-z0-9-]+$/.test(model)) query.set('model', model);
   if (caliaConfiguratorEnabled(host)) query.set('calia', '1');
   const norr = isNorrConfiguratorHost(host);

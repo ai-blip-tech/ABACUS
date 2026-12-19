@@ -60180,7 +60180,24 @@
         "bytes": 213592,
         "module": false,
         "article": "100000005107",
-        "leatherArticle": "100000004708"
+        "leatherArticle": "100000004708",
+        "label": "Гладкая спинка (Non-Quilted)"
+      },
+      {
+        "id": "quilted",
+        "file": "/saloni-configurator/models/spider-armchair/2-quilted-preview.glb",
+        "dimensions": [
+          780,
+          760,
+          670
+        ],
+        "upholstery": true,
+        "supports": true,
+        "bytes": 2044404,
+        "module": false,
+        "article": "100000005106",
+        "leatherArticle": "100000044791",
+        "label": "Спинка с пуговицами (Quilted)"
       }
     ],
     "upholstery": [

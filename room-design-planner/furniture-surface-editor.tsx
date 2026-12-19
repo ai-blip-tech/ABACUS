@@ -1,3 +1,4 @@
+import {ModelPreviewButton} from './model-preview-button';
 import {useFurnitureLanguage} from './furniture-language';
 import {plannerFurnitureNode} from '../lib/planning-plan/planner-adapter';
 import type {FurnitureViewPose} from '../lib/planning-plan/furniture-view-placement';
@@ -719,7 +720,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
    </div>}
    <div className="rd-cabinet-model-cards">
     {catalogCards.map(({item,tooWide,conflict,missing,sizeConflict})=>(
-     <button type="button" key={item.id} disabled={pending||tooWide||!!conflict||missing}
+     <ModelPreviewButton preview={item.thumbnail&&cabinetURL(item.thumbnail)} type="button" key={item.id} disabled={pending||tooWide||!!conflict||missing}
       className={sizeConflict?'rd-cabinet-size-blocked':undefined} aria-describedby={sizeConflict?sizeWarningId:undefined}
       aria-label={t((replacing?'Заменить на модуль':'Добавить модуль')+' '+item.id)}
       title={conflict?t(conflict):missing?t('Ожидается 3D-модель по этой схеме'):tooWide?t('Достигнута максимальная ширина композиции'):undefined} onClick={()=>chooseModule(item.id)}>
@@ -727,7 +728,7 @@ function FurnitureSurfaceEditor({id,creation,catalogSession,resolvePlacement,req
       <b>{item.fixedFront==='transparent-glass'?t('Прозрачная дверца'):t(`Модуль ${item.widthMm/10} см`)}</b><small>{item.widthMm/10} × {item.heightMm/10} × {item.depthMm/10}{t(" см")}</small><small>{t("арт. ")}{item.id}</small>
       {category==='tv'&&<small>{item.categories?.includes('tv')?t('ТВ-модуль'):t('Модуль комода')}</small>}
       {missing&&<small>{t("Ожидается 3D")}</small>}
-     </button>
+     </ModelPreviewButton>
     ))}
    </div>
    </div>

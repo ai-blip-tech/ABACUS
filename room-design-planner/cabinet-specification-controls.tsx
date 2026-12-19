@@ -2,11 +2,11 @@ import {useFurnitureLanguage} from './furniture-language';
 import type {ReactNode} from 'react';
 
 export function FurnitureViewTools({product,showDimensions,canMeasure,onMeasure,selected,canFavorite,onFavorite,count,children}:{
- product:'стол'|'комод'|'диван'|'кресло'|'товар'|'стул'|'кровать';showDimensions:boolean;canMeasure:boolean;onMeasure:()=>void;
+ product:'стол'|'комод'|'диван'|'кресло'|'товар'|'стул'|'кровать'|'пуф'|'банкетку'|'консоль'|'стеллаж';showDimensions:boolean;canMeasure:boolean;onMeasure:()=>void;
  selected:boolean;canFavorite:boolean;onFavorite:()=>void;count:number;children?:ReactNode;
 }){
  const {t,language}=useFurnitureLanguage();
- const productGenitive={стол:'стола',комод:'комода',диван:'дивана',кресло:'кресла',товар:'товара',стул:'стула',кровать:'кровати'}[product];
+ const productGenitive={стол:'стола',комод:'комода',диван:'дивана',кресло:'кресла',товар:'товара',стул:'стула',кровать:'кровати',пуф:'пуфа',банкетку:'банкетки',консоль:'консоли',стеллаж:'стеллажа'}[product];
  const dimensionsLabel=language==='en'? `${showDimensions?'Hide':'Show'} ${t(product).toLowerCase()} dimensions`
   :language==='it'?(showDimensions?'Nascondi le ':'Mostra le ')+t('Размеры '+productGenitive).toLowerCase()
   :(showDimensions?'Скрыть размеры ':'Показать размеры ')+productGenitive;
@@ -24,4 +24,15 @@ export function FurnitureViewTools({product,showDimensions,canMeasure,onMeasure,
   </div>
   {showDimensions&&children}
  </div>;
+}
+
+export function FurnitureMotionButton({label,description,raised,onToggle}:{label:string;description?:string;raised:boolean;onToggle:()=>void}){
+ return <button type="button" className="rd-cabinet-ruler"
+  title={description?`${label} · ${description}`:label} aria-label={label} aria-description={description}
+  onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()} onClick={onToggle}>
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+   <path d={raised?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5'}/>
+  </svg>
+ </button>;
 }

@@ -1,0 +1,1950 @@
+{
+  "models": [
+    {
+      "id": "allegro-coffee-table-set",
+      "name": "Allegro",
+      "offers": [
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "file": "allegro-middle",
+              "dimensions": [
+                900,
+                380,
+                900
+              ],
+              "article": "100000035661",
+              "label": "Журнальный",
+              "variantKey": "100000035661"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Основание из травертина"
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "file": "allegro-45",
+              "dimensions": [
+                400,
+                453,
+                400
+              ],
+              "article": "100000034149",
+              "label": "Приставной 45 см",
+              "variantKey": "100000034149"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Основание из травертина"
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "file": "allegro-51",
+              "dimensions": [
+                400,
+                513,
+                400
+              ],
+              "article": "100000034150",
+              "label": "Приставной 51 см",
+              "variantKey": "100000034150"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Основание из травертина"
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "file": "allegro-56",
+              "dimensions": [
+                400,
+                563,
+                400
+              ],
+              "article": "100000034145",
+              "label": "Приставной 56 см",
+              "variantKey": "100000034145"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Основание из травертина"
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "file": "allegro-set",
+              "dimensions": [
+                855,
+                563,
+                821
+              ],
+              "article": "100000006884",
+              "label": "Комплект Zigon",
+              "variantKey": "100000006884"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Основание из травертина"
+        }
+      ]
+    },
+    {
+      "id": "arel-middle-coffee-table",
+      "name": "Arel",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "accent-breche"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1050,
+                310,
+                1050
+              ],
+              "article": "100000006873",
+              "file": "arel-middle-coffee-table-2",
+              "variantKey": "100000006873",
+              "label": "Журнальный"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arel-low",
+              "dimensions": [
+                500,
+                429,
+                500
+              ],
+              "article": "100000035651",
+              "label": "Приставной низкий",
+              "variantKey": "100000035651"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arel-high",
+              "dimensions": [
+                500,
+                491,
+                500
+              ],
+              "article": "100000035650",
+              "label": "Приставной высокий",
+              "variantKey": "100000035650"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arte-coffe-table-set",
+      "name": "Arte",
+      "offers": [
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arte-h39",
+              "dimensions": [
+                700,
+                390,
+                736
+              ],
+              "article": "100000036402",
+              "label": "Высота 39 см",
+              "variantKey": "100000036402"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arte-h43",
+              "dimensions": [
+                457,
+                430,
+                698
+              ],
+              "article": "100000036399",
+              "label": "Высота 43 см",
+              "variantKey": "100000036399"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arte-h48",
+              "dimensions": [
+                605,
+                480,
+                750
+              ],
+              "article": "100000036401",
+              "label": "Высота 48 см",
+              "variantKey": "100000036401"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audrey-sofa-back-coffee-table",
+      "name": "Audrey",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "bcap"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "file": "audrey-back",
+              "dimensions": [
+                950,
+                595,
+                300
+              ],
+              "article": "100000036290",
+              "label": "За диваном",
+              "variantKey": "100000036290"
+            }
+          ],
+          "body": "accent-walnut-3",
+          "bodyLabel": "Корпус"
+        },
+        {
+          "topMaterial": "Рифлёное стекло",
+          "tops": [
+            "reeded-glass-21",
+            "reeded-glass-22",
+            "reeded-glass-25",
+            "reeded-glass-26",
+            "reeded-glass-27",
+            "reeded-glass-28",
+            "reeded-glass-29",
+            "reeded-glass-30",
+            "reeded-glass-31"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "file": "audrey-back",
+              "dimensions": [
+                950,
+                595,
+                300
+              ],
+              "article": "100000036290",
+              "label": "За диваном",
+              "variantKey": "100000036290"
+            }
+          ],
+          "body": "accent-walnut-3",
+          "bodyLabel": "Корпус"
+        }
+      ]
+    },
+    {
+      "id": "balloon-coffee-table-set",
+      "name": "Balloon",
+      "offers": [
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-mousse"
+          ],
+          "feet": [
+            "balloon-mousse"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-middle-solid",
+              "dimensions": [
+                1580,
+                300,
+                900
+              ],
+              "article": "100000057036",
+              "label": "Журнальный",
+              "variantKey": "100000057036"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-browni"
+          ],
+          "feet": [
+            "balloon-browni"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-middle-solid",
+              "dimensions": [
+                1580,
+                300,
+                900
+              ],
+              "article": "100000057036",
+              "label": "Журнальный",
+              "variantKey": "100000057036"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-mousse"
+          ],
+          "feet": [
+            "balloon-mousse"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-short-solid",
+              "dimensions": [
+                370,
+                470,
+                350
+              ],
+              "article": "100000057038",
+              "label": "Приставной низкий",
+              "variantKey": "100000057038"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-browni"
+          ],
+          "feet": [
+            "balloon-browni"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-short-solid",
+              "dimensions": [
+                370,
+                470,
+                350
+              ],
+              "article": "100000057038",
+              "label": "Приставной низкий",
+              "variantKey": "100000057038"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-mousse"
+          ],
+          "feet": [
+            "balloon-mousse"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-long-solid",
+              "dimensions": [
+                450,
+                520,
+                430
+              ],
+              "article": "100000057039",
+              "label": "Приставной высокий",
+              "variantKey": "100000057039"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Матовая отделка",
+          "tops": [
+            "balloon-browni"
+          ],
+          "feet": [
+            "balloon-browni"
+          ],
+          "sizes": [
+            {
+              "file": "balloon-long-solid",
+              "dimensions": [
+                450,
+                520,
+                430
+              ],
+              "article": "100000057039",
+              "label": "Приставной высокий",
+              "variantKey": "100000057039"
+            }
+          ]
+        }
+      ],
+      "topLabel": "Цвет столика"
+    },
+    {
+      "id": "bambi-side-table",
+      "name": "Bambi",
+      "offers": [
+        {
+          "topMaterial": "Окрашенная поверхность",
+          "tops": [
+            "accent-white"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                359,
+                504,
+                716
+              ],
+              "article": "100000006829",
+              "file": "bambi-side-table-1",
+              "variantKey": "100000006829"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Окрашенная поверхность",
+          "topColor": "#432b24",
+          "tops": [
+            "accent-red-brown"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                359,
+                504,
+                716
+              ],
+              "article": "100000006830",
+              "file": "bambi-side-table-1",
+              "variantKey": "100000006830"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barcelona-middle-coffee-table",
+      "name": "Barcelona",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-5"
+          ],
+          "feet": [
+            "accent-walnut-5"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1367,
+                309,
+                741
+              ],
+              "article": "100000005430",
+              "file": "barcelona-middle-coffee-table-1",
+              "variantKey": "100000005430"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-5"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                644,
+                467,
+                412
+              ],
+              "article": "100000005438",
+              "file": "barcelona-middle-coffee-table-3",
+              "variantKey": "100000005438"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bloom-coffee-table-set",
+      "name": "Bloom",
+      "offers": [
+        {
+          "topMaterial": "Окрашенная поверхность",
+          "tops": [
+            "accent-moonstone"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1400,
+                304,
+                1400
+              ],
+              "article": "100000006772",
+              "file": "bloom-coffee-table-set-1",
+              "variantKey": "100000006772"
+            },
+            {
+              "dimensions": [
+                700,
+                304,
+                1400
+              ],
+              "article": "100000006787",
+              "file": "bloom-coffee-table-set-2",
+              "variantKey": "100000006787"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bodrum-2",
+      "name": "Bodrum",
+      "offers": [
+        {
+          "topMaterial": "Литьевой травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-oak"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1050,
+                310,
+                1050
+              ],
+              "article": "100000006849",
+              "file": "bodrum-centre-factory-size",
+              "variantKey": "100000006849"
+            },
+            {
+              "dimensions": [
+                430,
+                470,
+                430
+              ],
+              "article": "100000006811",
+              "file": "bodrum-side-factory-size",
+              "variantKey": "100000006811"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capella-middle-coffee-table",
+      "name": "Capella",
+      "offers": [
+        {
+          "topMaterial": "Глянцевое стекло",
+          "tops": [
+            "accent-blk"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1050,
+                360,
+                1050
+              ],
+              "article": "100000006765",
+              "file": "capella-middle-coffee-table-1-factory-size",
+              "variantKey": "100000006765"
+            },
+            {
+              "dimensions": [
+                800,
+                430,
+                800
+              ],
+              "article": "100000006776",
+              "file": "capella-middle-coffee-table-2-factory-size",
+              "variantKey": "100000006776"
+            },
+            {
+              "dimensions": [
+                500,
+                530,
+                500
+              ],
+              "article": "100000006790",
+              "file": "capella-middle-coffee-table-3-factory-size",
+              "variantKey": "100000006790"
+            },
+            {
+              "dimensions": [
+                500,
+                480,
+                500
+              ],
+              "article": "100000006798",
+              "file": "capella-middle-coffee-table-4-factory-size",
+              "variantKey": "100000006798"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Камень",
+          "tops": [
+            "accent-capella-stone"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1050,
+                360,
+                1050
+              ],
+              "article": "100000006764",
+              "file": "capella-stone-1-factory-size",
+              "variantKey": "100000006764"
+            },
+            {
+              "dimensions": [
+                800,
+                430,
+                800
+              ],
+              "article": "100000006775",
+              "file": "capella-stone-2-factory-size",
+              "variantKey": "100000006775"
+            },
+            {
+              "dimensions": [
+                500,
+                530,
+                500
+              ],
+              "article": "100000039317",
+              "file": "capella-stone-3-factory-size",
+              "variantKey": "100000039317"
+            },
+            {
+              "dimensions": [
+                500,
+                480,
+                500
+              ],
+              "article": "100000039318",
+              "file": "capella-stone-4-factory-size",
+              "variantKey": "100000039318"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forte-middle-coffee-table",
+      "name": "Forte",
+      "offers": [
+        {
+          "topMaterial": "Меламин",
+          "tops": [
+            "accent-aral"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1051,
+                343,
+                1051
+              ],
+              "article": "100000006777",
+              "file": "forte-middle-coffee-table-3",
+              "variantKey": "100000006777"
+            },
+            {
+              "dimensions": [
+                601,
+                433,
+                601
+              ],
+              "article": "100000006778",
+              "file": "forte-middle-coffee-table-4",
+              "variantKey": "100000006778"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1051,
+                343,
+                1051
+              ],
+              "article": "100000006779",
+              "file": "forte-middle-coffee-table-3",
+              "variantKey": "100000006779"
+            },
+            {
+              "dimensions": [
+                601,
+                433,
+                601
+              ],
+              "article": "100000006780",
+              "file": "forte-middle-coffee-table-4",
+              "variantKey": "100000006780"
+            },
+            {
+              "dimensions": [
+                451,
+                493,
+                451
+              ],
+              "article": "100000006800",
+              "file": "forte-middle-coffee-table-1",
+              "variantKey": "100000006800"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hector-middle-coffee-table",
+      "name": "Hector",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1400,
+                350,
+                886
+              ],
+              "article": "100000005491",
+              "file": "hector-medium",
+              "variantKey": "100000005491"
+            },
+            {
+              "dimensions": [
+                1414,
+                350,
+                1400
+              ],
+              "article": "100000005490",
+              "file": "hector-large",
+              "variantKey": "100000005490"
+            },
+            {
+              "dimensions": [
+                415,
+                501,
+                390
+              ],
+              "article": "100000005496",
+              "file": "hector-side",
+              "variantKey": "100000005496"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heritage-middle-coffee-table",
+      "name": "Heritage",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-gold"
+          ],
+          "sizes": [
+            {
+              "file": "heritage-0",
+              "dimensions": [
+                1373,
+                273,
+                422
+              ],
+              "article": "100000005499",
+              "label": "Журнальный",
+              "variantKey": "100000005499"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Стекло",
+          "tops": [
+            "accent-smoked-glass"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "file": "heritage-0",
+              "dimensions": [
+                1373,
+                273,
+                422
+              ],
+              "article": "100000005513",
+              "label": "Журнальный",
+              "variantKey": "100000005513"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-gold"
+          ],
+          "sizes": [
+            {
+              "file": "ariel-side",
+              "dimensions": [
+                670,
+                460,
+                670
+              ],
+              "article": "100000005509",
+              "label": "Приставной",
+              "variantKey": "100000005509"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Стекло",
+          "tops": [
+            "accent-smoked-glass"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "file": "ariel-side",
+              "dimensions": [
+                670,
+                460,
+                670
+              ],
+              "article": "100000005523",
+              "label": "Приставной",
+              "variantKey": "100000005523"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lagom-middle-coffee-table",
+      "name": "Lagom",
+      "hidden": true,
+      "offers": [
+        {
+          "topMaterial": "Окрашенная поверхность",
+          "tops": [
+            "accent-aged-white"
+          ],
+          "feet": [
+            "accent-aged-white"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1030,
+                359,
+                1030
+              ],
+              "article": "100000006907",
+              "file": "lagom-middle-coffee-table-1",
+              "variantKey": "100000006907"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Окрашенная поверхность",
+          "tops": [
+            "accent-red-brown"
+          ],
+          "feet": [
+            "accent-red-brown"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1030,
+                359,
+                1030
+              ],
+              "article": "100000006908",
+              "file": "lagom-middle-coffee-table-1",
+              "variantKey": "100000006908"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ludo-side-table",
+      "name": "Ludo",
+      "offers": [
+        {
+          "topMaterial": "Стекло",
+          "tops": [
+            "accent-fusion"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "ludo-high",
+              "dimensions": [
+                400,
+                430,
+                400
+              ],
+              "article": "100000038114",
+              "label": "Высокий",
+              "variantKey": "high"
+            },
+            {
+              "file": "ludo-low",
+              "dimensions": [
+                400,
+                370,
+                400
+              ],
+              "article": "100000038114",
+              "label": "Низкий",
+              "variantKey": "low"
+            }
+          ],
+          "body": "accent-empt",
+          "bodyLabel": "Металлические стойки"
+        }
+      ]
+    },
+    {
+      "id": "luis-coffee-table",
+      "name": "Luis",
+      "offers": [
+        {
+          "topMaterial": "Глянцевое стекло",
+          "tops": [
+            "accent-blk"
+          ],
+          "feet": [
+            "accent-aral"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1399,
+                330,
+                1000
+              ],
+              "article": "100000005568",
+              "file": "luis-coffee-table-1",
+              "variantKey": "100000005568"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Глянцевое стекло",
+          "tops": [
+            "accent-blk"
+          ],
+          "feet": [
+            "accent-nevada"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1399,
+                330,
+                1000
+              ],
+              "article": "100000005582",
+              "file": "luis-coffee-table-1",
+              "variantKey": "100000005582"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maris-side-table",
+      "name": "Maris",
+      "offers": [
+        {
+          "topMaterial": "Композит",
+          "tops": [
+            "accent-ral-1013"
+          ],
+          "feet": [
+            "accent-ral-1013"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                377,
+                400,
+                377
+              ],
+              "article": "100000038505",
+              "file": "maris-side-table-1",
+              "variantKey": "100000038505"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max-2",
+      "name": "Max",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-black-oak"
+          ],
+          "feet": [
+            "accent-black-oak"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1000,
+                390,
+                1000
+              ],
+              "article": "100000006866",
+              "file": "max-centre",
+              "variantKey": "100000006866"
+            },
+            {
+              "dimensions": [
+                570,
+                520,
+                450
+              ],
+              "article": "100000006824",
+              "file": "max-side",
+              "variantKey": "100000006824"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "melody-coffee-table-set",
+      "name": "Melody",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-oak"
+          ],
+          "feet": [
+            "accent-oxy-06"
+          ],
+          "sizes": [
+            {
+              "file": "melody-310",
+              "dimensions": [
+                1595,
+                310,
+                1052
+              ],
+              "article": "100000006867",
+              "label": "Журнальный",
+              "variantKey": "100000006867"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-oak"
+          ],
+          "sizes": [
+            {
+              "file": "melody-450",
+              "dimensions": [
+                425,
+                450,
+                425
+              ],
+              "article": "100000035678",
+              "label": "Приставной низкий",
+              "variantKey": "100000035678"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-oak"
+          ],
+          "sizes": [
+            {
+              "file": "melody-520",
+              "dimensions": [
+                425,
+                520,
+                425
+              ],
+              "article": "100000035679",
+              "label": "Приставной высокий",
+              "variantKey": "100000035679"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mergui-middle-coffee-table",
+      "name": "Mergui",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-mergui-walnut"
+          ],
+          "feet": [
+            "accent-gold"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1040,
+                346,
+                1040
+              ],
+              "article": "100000006771",
+              "file": "mergui-middle-coffee-table-1",
+              "variantKey": "100000006771"
+            },
+            {
+              "dimensions": [
+                490,
+                578,
+                490
+              ],
+              "article": "100000006797",
+              "file": "mergui-middle-coffee-table-2",
+              "variantKey": "100000006797"
+            },
+            {
+              "dimensions": [
+                490,
+                498,
+                490
+              ],
+              "article": "100000006805",
+              "file": "mergui-middle-coffee-table-3",
+              "variantKey": "100000006805"
+            },
+            {
+              "dimensions": [
+                790,
+                437,
+                790
+              ],
+              "article": "100000006786",
+              "file": "mergui-middle-coffee-table-4",
+              "variantKey": "100000006786"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nota-coffee-table-set",
+      "name": "Nota",
+      "offers": [
+        {
+          "topMaterial": "Травертин",
+          "tops": [
+            "accent-oxy-06"
+          ],
+          "feet": [
+            "accent-oak"
+          ],
+          "sizes": [
+            {
+              "file": "nota-0",
+              "dimensions": [
+                448,
+                462,
+                448
+              ],
+              "article": "100000006825",
+              "label": "Приставной",
+              "variantKey": "100000006825"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-oak"
+          ],
+          "feet": [
+            "accent-oxy-06"
+          ],
+          "sizes": [
+            {
+              "file": "nota-1",
+              "dimensions": [
+                1194,
+                299,
+                1194
+              ],
+              "article": "100000006868",
+              "label": "Журнальный · Note",
+              "variantKey": "100000006868"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pingui-side-table",
+      "name": "Pingui",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-gold"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                480,
+                577,
+                480
+              ],
+              "article": "100000006836",
+              "file": "pingui-side-table-1",
+              "variantKey": "100000006836"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                480,
+                577,
+                480
+              ],
+              "article": "100000006837",
+              "file": "pingui-side-table-1",
+              "variantKey": "100000006837"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pino-side-table",
+      "name": "Pino",
+      "offers": [
+        {
+          "topMaterial": "Металл",
+          "tops": [
+            "accent-empt"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                300,
+                480,
+                300
+              ],
+              "article": "100000039181",
+              "file": "pino-side-table-1",
+              "variantKey": "100000039181"
+            },
+            {
+              "dimensions": [
+                300,
+                550,
+                300
+              ],
+              "article": "100000036720",
+              "file": "pino-side-table-2",
+              "variantKey": "100000036720"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sail-middle-coffee-table",
+      "name": "Sail",
+      "offers": [
+        {
+          "topMaterial": "Глянцевое стекло",
+          "tops": [
+            "accent-fusion"
+          ],
+          "feet": [
+            "accent-empt"
+          ],
+          "body": "accent-walnut-3",
+          "bodyLabel": "Корпус",
+          "sizes": [
+            {
+              "dimensions": [
+                1400,
+                224,
+                1400
+              ],
+              "article": "100000039319",
+              "file": "sail-middle-coffee-table-1",
+              "variantKey": "100000039319"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solid-middle-coffee-table",
+      "name": "Solid",
+      "offers": [
+        {
+          "topMaterial": "Тонированное стекло",
+          "tops": [
+            "accent-smoked-glass"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                975,
+                378,
+                975
+              ],
+              "article": "100000036300",
+              "file": "solid-small",
+              "variantKey": "100000036300"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                1200,
+                255,
+                1200
+              ],
+              "article": "100000036299",
+              "file": "solid-large",
+              "variantKey": "100000036299"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solo-side-table",
+      "name": "Solo",
+      "offers": [
+        {
+          "topMaterial": "Металл",
+          "tops": [
+            "accent-black-9005"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                300,
+                479,
+                451
+              ],
+              "article": "100000006822",
+              "file": "solo-side-table-1",
+              "variantKey": "100000006822"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Металл",
+          "tops": [
+            "accent-antique-brass"
+          ],
+          "feet": [
+            "accent-antique-brass"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                300,
+                479,
+                451
+              ],
+              "article": "100000006823",
+              "file": "solo-side-table-1",
+              "variantKey": "100000006823"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "westone-side-table",
+      "name": "Westone",
+      "offers": [
+        {
+          "topMaterial": "Натуральный камень",
+          "tops": [
+            "accent-travertine"
+          ],
+          "feet": [
+            "accent-greige"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                340,
+                566,
+                340
+              ],
+              "article": "100000038506",
+              "file": "westone-side-table-1",
+              "variantKey": "100000038506"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoda-middle-coffee-table",
+      "name": "Yoda",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-black-oak"
+          ],
+          "feet": [
+            "accent-black-9005"
+          ],
+          "sizes": [
+            {
+              "dimensions": [
+                500,
+                529,
+                500
+              ],
+              "article": "100000006795",
+              "file": "yoda-middle-coffee-table-1",
+              "variantKey": "100000006795"
+            },
+            {
+              "dimensions": [
+                500,
+                479,
+                500
+              ],
+              "article": "100000006803",
+              "file": "yoda-middle-coffee-table-2",
+              "variantKey": "100000006803"
+            },
+            {
+              "dimensions": [
+                850,
+                429,
+                850
+              ],
+              "article": "100000006785",
+              "file": "yoda-middle-coffee-table-3",
+              "variantKey": "100000006785"
+            },
+            {
+              "dimensions": [
+                1030,
+                354,
+                1030
+              ],
+              "article": "100000006770",
+              "file": "yoda-middle-coffee-table-4",
+              "variantKey": "100000006770"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finishes": {
+    "accent-black-9005": {
+      "id": "accent-black-9005",
+      "label": "Black (RAL 9005)",
+      "color": "#202120",
+      "roughness": 0.37,
+      "metalness": 0.4
+    },
+    "accent-empt": {
+      "id": "accent-empt",
+      "label": "Empt",
+      "color": "#918172",
+      "roughness": 0.42,
+      "metalness": 0.6
+    },
+    "accent-antique-brass": {
+      "id": "accent-antique-brass",
+      "label": "Antique Brass",
+      "color": "#8d7144",
+      "roughness": 0.39,
+      "metalness": 0.65
+    },
+    "accent-gold": {
+      "id": "accent-gold",
+      "label": "Gold",
+      "color": "#b69a5f",
+      "roughness": 0.36,
+      "metalness": 0.65
+    },
+    "accent-oak": {
+      "id": "accent-oak",
+      "label": "Oak",
+      "color": "#ad8a60",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-oak.webp",
+      "textured": true
+    },
+    "accent-oxy-06": {
+      "id": "accent-oxy-06",
+      "label": "Oxy 06 (Traverten)",
+      "color": "#c5b59d",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-oxy-06.webp",
+      "textured": true
+    },
+    "accent-walnut-3": {
+      "id": "accent-walnut-3",
+      "label": "Walnut 3",
+      "color": "#775442",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-walnut-3.webp",
+      "textured": true
+    },
+    "accent-walnut-5": {
+      "id": "accent-walnut-5",
+      "label": "Walnut 5",
+      "color": "#6e4c3b",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-walnut-5.webp",
+      "textured": true
+    },
+    "accent-black-oak": {
+      "id": "accent-black-oak",
+      "label": "Black Oak",
+      "color": "#302c26",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-black-oak.webp",
+      "textured": true
+    },
+    "accent-blk": {
+      "id": "accent-blk",
+      "label": "BLK",
+      "color": "#25262a",
+      "roughness": 0.1,
+      "metalness": 0.22
+    },
+    "accent-capella-stone": {
+      "id": "accent-capella-stone",
+      "label": "Black Grey",
+      "color": "#656364",
+      "roughness": 0.74,
+      "metalness": 0
+    },
+    "accent-moonstone": {
+      "id": "accent-moonstone",
+      "label": "Moonstone",
+      "color": "#d9d1c1",
+      "roughness": 0.62,
+      "metalness": 0
+    },
+    "accent-greige": {
+      "id": "accent-greige",
+      "label": "Greige (RAL 7006)",
+      "color": "#8b7d66",
+      "roughness": 0.47,
+      "metalness": 0.45
+    },
+    "accent-red-brown": {
+      "id": "accent-red-brown",
+      "label": "Red Brown",
+      "color": "#733e35",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "accent-white": {
+      "id": "accent-white",
+      "label": "White",
+      "color": "#eae5d9",
+      "roughness": 0.53,
+      "metalness": 0
+    },
+    "accent-travertine": {
+      "id": "accent-travertine",
+      "label": "Traverten",
+      "color": "#d4c3a7",
+      "roughness": 0.72,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-travertine.webp",
+      "textured": true
+    },
+    "accent-aral": {
+      "id": "accent-aral",
+      "label": "Aral",
+      "color": "#8e7a69",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-aral.webp",
+      "textured": true
+    },
+    "accent-nevada": {
+      "id": "accent-nevada",
+      "label": "Nevada",
+      "color": "#716745",
+      "roughness": 0.55,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-nevada.webp",
+      "textured": true
+    },
+    "accent-breche": {
+      "id": "accent-breche",
+      "label": "Breche Capraia (BCAP)",
+      "color": "#e6dbce",
+      "roughness": 0.21,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-breche.webp",
+      "textured": true,
+      "cabinetDecor": "SPA6-BCAP-SHN"
+    },
+    "accent-fusion": {
+      "id": "accent-fusion",
+      "label": "Fusion Glass",
+      "color": "#514d42",
+      "roughness": 0.15,
+      "metalness": 0.16
+    },
+    "accent-smoked-glass": {
+      "id": "accent-smoked-glass",
+      "label": "Smoked Glass",
+      "color": "#514842",
+      "roughness": 0.12,
+      "metalness": 0.16
+    },
+    "accent-ral-1013": {
+      "id": "accent-ral-1013",
+      "label": "RAL 1013",
+      "color": "#dfd8c5",
+      "roughness": 0.64,
+      "metalness": 0
+    },
+    "accent-aged-white": {
+      "id": "accent-aged-white",
+      "label": "Tumbled White",
+      "color": "#ddd5c7",
+      "roughness": 0.75,
+      "metalness": 0
+    },
+    "accent-mergui-walnut": {
+      "id": "accent-mergui-walnut",
+      "label": "Herringbone-Coated American Freeze",
+      "color": "#85654d",
+      "roughness": 0.6,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/accent-mergui-walnut.webp",
+      "textured": true
+    },
+    "browni": {
+      "id": "browni",
+      "label": "Browni",
+      "color": "#703d31",
+      "roughness": 0.82,
+      "metalness": 0
+    },
+    "mousse": {
+      "id": "mousse",
+      "label": "Mousse",
+      "color": "#af967c",
+      "roughness": 0.82,
+      "metalness": 0
+    },
+    "reeded-glass-21": {
+      "id": "reeded-glass-21",
+      "label": "21 N Gray",
+      "color": "#484848",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-21.jpg",
+      "textured": true
+    },
+    "reeded-glass-22": {
+      "id": "reeded-glass-22",
+      "label": "22 N Bordo",
+      "color": "#583838",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-22.jpg",
+      "textured": true
+    },
+    "reeded-glass-25": {
+      "id": "reeded-glass-25",
+      "label": "25 N Black",
+      "color": "#181818",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-25.jpg",
+      "textured": true
+    },
+    "reeded-glass-26": {
+      "id": "reeded-glass-26",
+      "label": "26 N Olive",
+      "color": "#888878",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-26.jpg",
+      "textured": true
+    },
+    "reeded-glass-27": {
+      "id": "reeded-glass-27",
+      "label": "27 N Brown",
+      "color": "#584828",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-27.jpg",
+      "textured": true
+    },
+    "reeded-glass-28": {
+      "id": "reeded-glass-28",
+      "label": "28 N Latte",
+      "color": "#887858",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-28.jpg",
+      "textured": true
+    },
+    "reeded-glass-29": {
+      "id": "reeded-glass-29",
+      "label": "29 N Beige",
+      "color": "#b8b8a8",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-29.jpg",
+      "textured": true
+    },
+    "reeded-glass-30": {
+      "id": "reeded-glass-30",
+      "label": "30 N Cream",
+      "color": "#b8b8a8",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-30.jpg",
+      "textured": true
+    },
+    "reeded-glass-31": {
+      "id": "reeded-glass-31",
+      "label": "31 N White",
+      "color": "#c8c8c8",
+      "roughness": 0.17,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/reeded-glass-31.jpg",
+      "textured": true
+    },
+    "balloon-mousse": {
+      "id": "balloon-mousse",
+      "label": "Mousse",
+      "color": "#a98167",
+      "image": "/saloni-configurator/swatches/balloon-mousse.jpg",
+      "roughness": 0.76,
+      "metalness": 0
+    },
+    "balloon-browni": {
+      "id": "balloon-browni",
+      "label": "Browni",
+      "color": "#624337",
+      "image": "/saloni-configurator/swatches/balloon-browni.jpg",
+      "roughness": 0.76,
+      "metalness": 0
+    }
+  }
+}

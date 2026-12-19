@@ -1,0 +1,351 @@
+{
+  "consoles": [
+    {
+      "id": "arte-console-table",
+      "name": "Arte",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "arte-console",
+              "dimensions": [
+                1500,
+                803,
+                450
+              ],
+              "article": "100000006750"
+            }
+          ],
+          "body": "accent-oxy-06",
+          "bodyLabel": "Декор опоры",
+          "note": "Металлические детали · Antique Brass"
+        }
+      ]
+    },
+    {
+      "id": "max-console-table",
+      "name": "Max",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-black-oak"
+          ],
+          "feet": [
+            "accent-black-oak"
+          ],
+          "sizes": [
+            {
+              "file": "max-console",
+              "dimensions": [
+                1500,
+                750,
+                450
+              ],
+              "article": "100000006747"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-oak"
+          ],
+          "feet": [
+            "accent-oak"
+          ],
+          "sizes": [
+            {
+              "file": "max-console",
+              "dimensions": [
+                1500,
+                750,
+                450
+              ],
+              "article": "100000036713"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metis-console-table",
+      "name": "Metis",
+      "offers": [
+        {
+          "topMaterial": "Окрашенный шпон",
+          "tops": [
+            "metis-black-oak"
+          ],
+          "feet": [
+            "metis-black-oak"
+          ],
+          "sizes": [
+            {
+              "file": "metis-console",
+              "dimensions": [
+                1500,
+                761,
+                451
+              ],
+              "article": "100000006748"
+            }
+          ],
+          "note": "Зеркало приобретается отдельно."
+        }
+      ]
+    },
+    {
+      "id": "odin-console-table",
+      "name": "Odin",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "accent-breche"
+          ],
+          "feet": [
+            "odin-burgundy"
+          ],
+          "sizes": [
+            {
+              "file": "odin-animated",
+              "dimensions": [
+                1140,
+                800,
+                400
+              ],
+              "article": "100000006749",
+              "label": "Сложена",
+              "variantKey": "odin-closed",
+              "extensionOpen": false
+            },
+            {
+              "file": "odin-animated",
+              "dimensions": [
+                1580,
+                800,
+                400
+              ],
+              "article": "100000006749",
+              "label": "Разложена",
+              "variantKey": "odin-open",
+              "extensionOpen": true
+            }
+          ],
+          "note": "Металлические детали · Antique Brass"
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "accent-breche"
+          ],
+          "feet": [
+            "odin-latte"
+          ],
+          "sizes": [
+            {
+              "file": "odin-animated",
+              "dimensions": [
+                1140,
+                800,
+                400
+              ],
+              "article": "100000033913",
+              "label": "Сложена",
+              "variantKey": "odin-closed",
+              "extensionOpen": false
+            },
+            {
+              "file": "odin-animated",
+              "dimensions": [
+                1580,
+                800,
+                400
+              ],
+              "article": "100000033913",
+              "label": "Разложена",
+              "variantKey": "odin-open",
+              "extensionOpen": true
+            }
+          ],
+          "note": "Металлические детали · Antique Brass"
+        }
+      ],
+      "topLabel": "Керамическая вставка",
+      "supportLabel": "Корпус",
+      "extendable": true
+    },
+    {
+      "id": "stone-console-table",
+      "name": "Stone",
+      "offers": [
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "stga"
+          ],
+          "feet": [
+            "browni"
+          ],
+          "sizes": [
+            {
+              "file": "stone-preview",
+              "dimensions": [
+                1600,
+                800,
+                400
+              ],
+              "article": "100000056040",
+              "label": "Browni · Amaranto Grana",
+              "variantKey": "100000056040"
+            }
+          ]
+        },
+        {
+          "topMaterial": "Керамогранит",
+          "tops": [
+            "algt"
+          ],
+          "feet": [
+            "accent-greige"
+          ],
+          "sizes": [
+            {
+              "file": "stone-preview",
+              "dimensions": [
+                1600,
+                800,
+                400
+              ],
+              "article": "100000057524",
+              "label": "RAL 7006 · Gold Travertine",
+              "variantKey": "100000057524"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "shelving": [
+    {
+      "id": "gama-bookshelve",
+      "name": "Gama",
+      "offers": [
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "gama-walnut-open",
+              "dimensions": [
+                1060,
+                900,
+                302
+              ],
+              "article": "100000037561",
+              "label": "Открытый",
+              "variantKey": "gama-walnut-open"
+            }
+          ],
+          "body": "accent-walnut-3",
+          "note": "Навесной модуль."
+        },
+        {
+          "topMaterial": "Натуральный шпон",
+          "tops": [
+            "accent-walnut-3"
+          ],
+          "feet": [
+            "accent-walnut-3"
+          ],
+          "sizes": [
+            {
+              "file": "gama-walnut-glass",
+              "dimensions": [
+                1060,
+                900,
+                302
+              ],
+              "article": "100000037562",
+              "label": "Со стеклянной дверцей",
+              "variantKey": "gama-walnut-glass"
+            }
+          ],
+          "body": "accent-walnut-3",
+          "note": "Навесной модуль."
+        }
+      ],
+      "topLabel": "Корпус"
+    },
+    {
+      "id": "nova-bookshelf",
+      "name": "Nova",
+      "offers": [
+        {
+          "topMaterial": "Меламин",
+          "tops": [
+            "accent-aral"
+          ],
+          "feet": [
+            "accent-aral"
+          ],
+          "sizes": [
+            {
+              "file": "nova-glass-270",
+              "dimensions": [
+                900,
+                2700,
+                350
+              ],
+              "article": "100000005635",
+              "label": "Со стеклом"
+            }
+          ],
+          "body": "accent-aral"
+        }
+      ]
+    }
+  ],
+  "finishes": {
+    "odin-burgundy": {
+      "id": "odin-burgundy",
+      "label": "Burgundy",
+      "color": "#63252d",
+      "roughness": 0.58,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/odin-burgundy.jpg",
+      "textured": false
+    },
+    "odin-latte": {
+      "id": "odin-latte",
+      "label": "Latte",
+      "color": "#7b705e",
+      "roughness": 0.51,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/odin-latte.jpg",
+      "textured": false
+    },
+    "metis-black-oak": {
+      "id": "metis-black-oak",
+      "label": "Black Oak",
+      "color": "#252422",
+      "roughness": 0.58,
+      "metalness": 0,
+      "image": "/saloni-configurator/swatches/metis-black-oak.jpg",
+      "textured": true
+    }
+  }
+}

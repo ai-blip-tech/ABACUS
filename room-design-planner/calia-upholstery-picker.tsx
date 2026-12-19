@@ -48,13 +48,16 @@ export type FurnitureUpholsteryCollection={
  colors:FurnitureUpholsterySample[];
 };
 
-export function FurnitureUpholsteryPicker({current,collections,categories,onSelect,materialKind,emptyLabel='Выберите обивку'}:{
+export function FurnitureUpholsteryPicker({
+ current,collections,categories,onSelect,materialKind,emptyLabel='Выберите обивку',showPriceCategories=true,
+}:{
  current?:{id:string;label:string;collection?:string;code?:string;kind?:string};
  collections:readonly FurnitureUpholsteryCollection[];
  categories:readonly string[];
  onSelect:(id:string,collection:string)=>void;
  materialKind?:FinishKind;
  emptyLabel?:string;
+ showPriceCategories?:boolean;
 }){
  const {t}=useFurnitureLanguage();
  const [kind,setKind]=useState<FinishKind>(current?.kind==='leather'?'leather':'fabric');
@@ -68,11 +71,12 @@ export function FurnitureUpholsteryPicker({current,collections,categories,onSele
   </div>}
   <p className="rd-puella-current" aria-live="polite">{current?[current.collection,current.code,t(current.label)].filter(Boolean).join(' · '):t(emptyLabel)}</p>
   <div className="rd-puella-collections" key={visibleKind}>
-   {categories.map(category=>{
-    const group=collections.filter(collection=>collection.category===category&&collection.kind===visibleKind);
+   {(showPriceCategories ? categories : ['']).map(category=>{
+    const group=collections.filter(collection=>collection.kind===visibleKind&&(!showPriceCategories||collection.category===category));
     if(!group.length)return null;
-    return <section className="rd-puella-category" key={category} aria-label={t(`Ценовая категория ${category}`)}>
-     <h4>{t("Категория ")}{category}</h4>
+    return <section className="rd-puella-category" key={category}
+     aria-label={showPriceCategories ? t(`Ценовая категория ${category}`) : undefined}>
+     {showPriceCategories && <h4>{t("Категория ")}{category}</h4>}
      {group.map(({name:collection,colors})=><details key={collection} name="puella-upholstery">
       <summary><span>{collection}</span><small>{colors.length}</small></summary>
       <div className="rd-furniture-texture-samples rd-puella-swatches" role="group" aria-label={collection}>
