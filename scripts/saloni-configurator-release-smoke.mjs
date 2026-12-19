@@ -78,6 +78,19 @@ const bedWithNightstand = await quote('alfa-bedstead', alfa, {
 });
 assert.equal(bedWithNightstand, bed + nightstand, 'Alfa must include the selected nightstand');
 
+// Check every newly supported product family before switching the running site.
+for (const [model, article] of [
+  ['tommy-bench', '100000034366'], ['tommy-bench', '100000039179'],
+  ['smurf-pouf', '100000057028'], ['aris-makeup-pouf', '100000062194'],
+  ['odin-console-table', '100000006749'], ['gama-bookshelve', '100000037561'],
+  ['nova-bookshelf', '100000005635'], ['spider-armchair', '100000005106'],
+  ['allegro-coffee-table-set', '100000035661'], ['ludo-side-table', '100000038114'],
+]) await quote(model, [article]);
+for (const norr of [false, true]) {
+  await request('/saloni-configurator/models/accent/tommy-bench-1400.glb', {norr, method:'HEAD'});
+  await request('/_next/static/room-design-planner/model-previews/v1/saloni/tommy-bench.webp', {norr, method:'HEAD'});
+}
+
 const dining = JSON.parse(await readFile(new URL('../room-design-planner/saloni-dining-tables.json', import.meta.url), 'utf8'));
 const pietra = dining.models.find(model => model.id === 'pietra-table');
 assert.ok(pietra?.extendable);

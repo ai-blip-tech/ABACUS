@@ -110,21 +110,40 @@ try:
 except (OSError, EOFError, ValueError):
     raise SystemExit("Missing or invalid private Calia Italia configurator prices") from None
 print("CALIA_CONFIGURATOR_PRIVATE_PRICES=verified")
-saloni_price_data = os.environ.get("ROOM_DESIGN_SALONI_PRICES", "").strip() or next(
+current_saloni_data = next(
     (line.partition("=")[2].strip() for line in lines if line.startswith("ROOM_DESIGN_SALONI_PRICES=")), ""
 )
+saloni_price_data = os.environ.get("ROOM_DESIGN_SALONI_PRICES", "").strip() or current_saloni_data
 try:
-    if saloni_price_data:
-        saloni_prices = json.loads(gzip.decompress(base64.b64decode(saloni_price_data, validate=True)))
-    else:
+    def unpack_saloni(value):
+        return json.loads(gzip.decompress(base64.b64decode(value, validate=True)))
+
+    saloni_prices = unpack_saloni(saloni_price_data) if saloni_price_data else None
+    # An additive release must retain the server's module, bed and nightstand prices.
+    if isinstance(saloni_prices, dict) and set(saloni_prices) == {"factory_additions"}:
+        additions = saloni_prices["factory_additions"]
+        if not current_saloni_data or not isinstance(additions, dict) or not additions:
+            raise ValueError
+        saloni_prices = unpack_saloni(current_saloni_data)
+        for model, rows in additions.items():
+            existing = saloni_prices["factory"].setdefault(model, [])
+            articles = {row.get("article") for row in existing}
+            for row in rows:
+                article = row["article"]
+                if not re.fullmatch(r"[0-9]{12}", article):
+                    raise ValueError
+                if article not in articles:
+                    existing.append(row)
+                    articles.add(article)
+    elif not saloni_price_data:
         storage = Path(sys.argv[2]) / "storage"
         saloni_prices = {
             group: json.loads((storage / f"saloni-{group}-prices.json").read_text(encoding="utf-8"))
             for group in ("factory", "module")
         }
-        saloni_price_data = base64.b64encode(gzip.compress(
-            json.dumps(saloni_prices, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0
-        )).decode("ascii")
+    saloni_price_data = base64.b64encode(gzip.compress(
+        json.dumps(saloni_prices, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0
+    )).decode("ascii")
     if not isinstance(saloni_prices, dict) or set(saloni_prices) != {"factory", "module"}:
         raise ValueError
     factory_prices, module_prices = saloni_prices["factory"], saloni_prices["module"]
@@ -143,7 +162,7 @@ try:
             for article, cents in entries.items()
         ):
             raise ValueError
-except (OSError, EOFError, ValueError):
+except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
     raise SystemExit("Missing or invalid private Saloni prices") from None
 print("SALONI_PRIVATE_PRICES=verified")
 updates = {
