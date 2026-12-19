@@ -232,6 +232,14 @@ jobs:
             PY
             }
 
+            # The staged Saloni payload can be a delta. Next and PM2 must receive
+            # the complete validated table, including after a rollback.
+            load_saloni_prices() {
+              ROOM_DESIGN_SALONI_PRICES="$(sed -n 's/^ROOM_DESIGN_SALONI_PRICES=//p' "$env_file")"
+              test -n "$ROOM_DESIGN_SALONI_PRICES"
+              export ROOM_DESIGN_SALONI_PRICES
+            }
+
             rollback_release() {
               result=$?
               trap - ERR INT TERM
@@ -245,6 +253,7 @@ jobs:
               fi
               if [ -n "$env_backup" ] && [ -f "$env_backup" ]; then
                 cp "$env_backup" "$env_file"
+                load_saloni_prices
                 echo "PRODUCTION_ENV_RESTORED=${env_backup}"
               fi
               if [ "$catalog_snapshot_replaced" = "1" ]; then
@@ -300,6 +309,7 @@ jobs:
             prepare_env_script="$(git show "$release_sha:scripts/prepare-production-env.py")"
             printf '%s\n' "$prepare_env_script" | python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" "$release_sha"
             chmod 600 "$env_file"
+            load_saloni_prices
             grep -qx "ROOM_DESIGN_DATA_DIR=$data_dir" "$env_file"
             grep -qx 'OPENAI_TEXT_MODEL=gpt-6.1-sol' "$env_file"
             grep -qx 'NEXT_PUBLIC_ONO_V2_ENABLED=true' "$env_file"
