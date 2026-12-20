@@ -1,8 +1,8 @@
 import type {CabinetCatalog,CabinetConfig} from './modular-cabinets';
 import {cabinetFrontFinish,glassCabinetArticle,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 
-import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification, type Finish, type ModuleFinish} from '../lib/specification-item';
-export {catalogSpecificationScope, saloniSpecificationScope, isCaliaSpecification, type CabinetSpecification} from '../lib/specification-item';
+import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification, type Finish, type ModuleFinish} from '../lib/specification-item.ts';
+export {catalogSpecificationScope, saloniSpecificationScope, isCaliaSpecification, type CabinetSpecification} from '../lib/specification-item.ts';
 
 type StoredPhoto = {bytes: ArrayBuffer; type: string};
 type StoredCabinetSpecification = Omit<CabinetSpecification, 'photos'> & {

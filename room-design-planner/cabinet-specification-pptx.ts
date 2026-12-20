@@ -2,7 +2,7 @@ import PptxGenJS from 'pptxgenjs';
 import {PROPOSAL_BRAND,type ProposalFactoryProfile} from '../lib/proposal-brand';
 import {CABINET_ORDER_RECIPIENT} from '../lib/cabinet-order';
 import {cabinetEuroCents,cabinetRateLabel,cabinetRubles,formatCabinetEuro,type CabinetEuroRate} from './cabinet-currency';
-import {isCaliaSpecification,type CabinetSpecification} from '../lib/specification-item';
+import {isCaliaSpecification,type CabinetSpecification} from '../lib/specification-item.ts';
 import type {FurnitureLanguage} from './furniture-language';
 import {furnitureLanguages} from '../public/in-my-room/furniture-locale.mjs';
 import {translateFurnitureText} from '../public/in-my-room/furniture-text.mjs';
