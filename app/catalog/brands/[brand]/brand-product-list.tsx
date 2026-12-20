@@ -14,7 +14,7 @@ type ReturnState = {
 };
 
 function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: string }) {
-  const href = `${product.href}?from=${encodeURIComponent(listUrl)}`;
+  const href = `${product.href}${product.href.includes("?") ? "&" : "?"}from=${encodeURIComponent(listUrl)}`;
   const [unusableImage, setUnusableImage] = useState<string>();
   const editorial = product.editorial?.image === unusableImage ? undefined : product.editorial;
   if (editorial) {
@@ -37,7 +37,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
           <p className="brand-kicker">{editorial.byline}</p>
           <h3><Link href={href} prefetch={false}>{editorial.heading}</Link></h3>
           {editorial.description && <p className="brand-editorial-description">{editorial.description}</p>}
-          <strong>{product.price}</strong>
+          <strong className={product.priceOnRequest ? "brand-in-stock" : undefined}>{product.price}</strong>
           <Link className="brand-view" href={href} prefetch={false} aria-label={`Выбрать ${product.name}`}>Выбрать <span aria-hidden="true">↗</span></Link>
         </div>
       </article>
@@ -53,7 +53,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
       <h3><Link href={href} prefetch={false}>{product.name}</Link></h3>
       {product.dimensions && <p className="brand-product-dimensions">{product.dimensions}</p>}
       {product.article && <p className="brand-product-article">Арт. {product.article}</p>}
-      <strong>{product.price}</strong>
+      <strong className={product.priceOnRequest ? "brand-in-stock" : undefined}>{product.price}</strong>
       <Link className="brand-view" href={href} prefetch={false} aria-label={`Посмотреть товар ${product.name} ${product.article}`}>
         Посмотреть <span aria-hidden="true">↗</span>
       </Link>

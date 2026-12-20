@@ -1,3 +1,4 @@
+import { lightingProfiles } from "./lighting-profiles";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
 import laudarteAstraOval from "@/assets/brands/laudarte/astra-oval.webp";
 import laudarteArta from "@/assets/brands/laudarte/arta.webp";
@@ -73,6 +74,9 @@ export type PublicBrandProfile = {
 };
 
 const publicBrandLogos: Record<string, string> = {
+  flos: "/catalog-brand-photos/flos/logo.svg",
+  artemide: "/catalog-brand-photos/artemide/logo.svg",
+  vibia: "/catalog-brand-photos/vibia/logo.svg",
   "ascale": "/catalog-brand-photos/ceramics/ascale-logo.webp",
   "cifre": "/catalog-brand-photos/ceramics/cifre-logo.webp",
   "geotiles": "/catalog-brand-photos/ceramics/geotiles-logo.webp",
@@ -102,6 +106,7 @@ const laudarteHistory = `${laudarteSite}/en/lighting-and-interior-design/`;
 const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
+  ...lightingProfiles,
   ...ceramicBrandProfiles,
   [caliaItaliaSlug]: caliaItaliaProfile,
   [saloniSlug]: saloniProfile,

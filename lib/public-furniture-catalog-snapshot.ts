@@ -45,7 +45,7 @@ const snapshotPath = () => resolve(
   process.env.ROOM_DESIGN_DATA_DIR || process.env.DATA_DIR || "data",
   "storage", "public-furniture-catalog-v1.json",
 );
-const visibility = () => [lumenCatalogEnabled(), laudarteCatalogEnabled(), unitedAlabasterCatalogEnabled(), naturedesignCatalogEnabled()].join(",");
+const visibility = () => ["lighting-vibia-families-v2", lumenCatalogEnabled(), laudarteCatalogEnabled(), unitedAlabasterCatalogEnabled(), naturedesignCatalogEnabled()].join(",");
 
 export function preparePublicFurnitureProducts<T extends StudioCatalogProduct>(products: T[]) {
   return applyFugaCatalogPrices(products.filter(product =>
@@ -62,6 +62,7 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
     "calia-italia": "calia_italia_price_list",
     saloni: "saloni_manufacturer_catalog",
     "united-alabaster": "united_alabaster_price_list",
+    flos: "flos_catalog", artemide: "artemide_catalog", vibia: "vibia_catalog",
     laudarte: "laudarte_price_list",
     "lumen-center": "lumen_center_price_list",
     gomoon: "gomoon_yml",

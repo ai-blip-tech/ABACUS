@@ -1,3 +1,4 @@
+import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-source";
 import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
@@ -52,6 +53,7 @@ export type BrandCard = {
   dimensions: string;
   article: string;
   price: string;
+  priceOnRequest?: boolean;
   editorial?: { image: string; heading: string; byline: string; description: string };
 };
 export type BrandChunk = {
@@ -62,6 +64,9 @@ export type BrandChunk = {
 const localFactoryCatalogs = new Map([
   [caliaItaliaSlug, loadCaliaItaliaCatalog],
   ["naturedesign", loadNaturedesignCatalog],
+  ["flos", () => loadLightingBrand("flos")],
+  ["artemide", () => loadLightingBrand("artemide")],
+  ["vibia", () => loadLightingBrand("vibia")],
   ["lumen-center", loadLumenCenterCatalog],
   ["laudarte", loadLaudarteCatalog],
   ["united-alabaster", loadUnitedAlabasterCatalog],
@@ -82,7 +87,11 @@ const brandData = cache(async (slug: string) => {
 });
 
 function brandTypes(items: FurnitureCatalogProduct[]) {
-  if (items[0]?.source === "lumen-center" || items[0]?.source === "laudarte" || items[0]?.source === "united-alabaster") {
+  if (items[0]?.source === "vibia") {
+    return [...new Set(items.map(item => item.collection).filter((name): name is string => !!name))]
+      .sort((a,b) => a.localeCompare(b,"en")).map(name => ({type: normalizeCatalogText(name), name}));
+  }
+  if (isLightingBrand(items[0]?.source) || items[0]?.source === "lumen-center" || items[0]?.source === "laudarte" || items[0]?.source === "united-alabaster") {
     const available = new Set(items.map(item => item.subtype));
     return Object.entries(lumenProductTypes).filter(([, entry]) => available.has(entry.label))
       .map(([type, { label: name }]) => ({ type: `light-${type}`, name }))
@@ -104,10 +113,10 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
   const acceptedTypes = type === "tables" ? tableTypes : [type];
   return items.filter(product => {
     if (stock && !product.available) return false;
-    const local = product.source === "lumen-center" ? lumenProduct(product.sourceId)
+    const local = lightingModel(product.source, product.sourceId) ?? (product.source === "lumen-center" ? lumenProduct(product.sourceId)
       : product.source === "laudarte" ? laudarteProduct(product.sourceId)
-      : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined;
-    if (type && (ceramic ? type !== product.subtype : local ? type !== `light-${local.type}` : !acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
+      : product.source === "united-alabaster" ? unitedAlabasterProduct(product.sourceId) : undefined);
+    if (type && (product.source === "vibia" ? type !== normalizeCatalogText(product.collection ?? "") : ceramic ? type !== product.subtype : local ? type !== `light-${local.type}` : !acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
       ? value === product.catalogType : matchesCatalogType(product, value, product._trail || "")))) return false;
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.map(option => option.sku) ?? []),
       ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));
@@ -131,20 +140,23 @@ function sortProducts(products: FurnitureCatalogProduct[], sort: string, feature
   return products.sort((first, second) => rank(first) - rank(second));
 }
 
-function brandCard(product: FurnitureCatalogProduct, ceramic: boolean): BrandCard {
+function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: string): BrandCard {
+  const code = product.source === "vibia" && query.match(/\b\d{4}\b/)?.[0];
+  const choice = code ? lightingModel(product.source, product.sourceId)?.variants.find(v => v.sku === code) : undefined;
   const surface = ceramic ? ceramicProductDetails(product) : undefined;
   const dimensions = [product.widthMm, product.depthMm, product.heightMm];
   return {
     id: product.id,
-    href: publicProductHref(product),
+    href: publicProductHref(product) + (choice ? "?variant=" + choice.sku : ""),
     name: product.name,
-    image: product.image,
+    image: choice?.image ?? product.image,
     available: product.available,
-    hideStock: product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
-    type: surface ? product.subtype : product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
+    hideStock: isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
+    type: surface ? product.subtype : isLightingBrand(product.source) || product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: surface?.dimensions ?? (dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : ""),
-    article: product.article,
-    price: surface?.priceLabel ?? (product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : "Цена по запросу"),
+    article: product.source === "vibia" ? "" : product.article,
+    priceOnRequest: isLightingBrand(product.source) && !product.price,
+    price: surface?.priceLabel ?? (product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : isLightingBrand(product.source) ? "По запросу" : "Цена по запросу"),
   };
 }
 
@@ -163,7 +175,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const query = typeof search.q === "string" ? search.q.trim().slice(0, 100) : "";
   const type = typeof search.type === "string" && types.some(option => option.type === search.type) ? search.type : "";
   const sort = typeof search.sort === "string" && sortOptions.some(option => option.value === search.sort) ? search.sort : "";
-  const stock = search.stock === "1";
+  const stock = !isLightingBrand(brand) && search.stock === "1";
   const about = Boolean(profile?.catalogPending) || search.tab === "about";
   const collection = typeof search.collection === "string" ? search.collection.slice(0, 256) : "";
   const collectionItems = collection ? items.filter(product => publicProductCollection(product)?.key === collection) : items;
@@ -190,7 +202,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const featureFeed = brandEditorialFeed(filtered, Boolean(sort));
   const chunk: BrandChunk = {
     products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage }) => {
-      const card = brandCard(product, ceramic);
+      const card = brandCard(product, ceramic, query);
       if (!editorialImage) return card;
       const moria = product.brand === "FUGA" && product.article === "FUG00051";
       const description = (ceramic ? [publicProductCollection(product)?.name, ceramicProductDetails(product).finish || undefined, card.dimensions].filter(Boolean).join(" · ") : moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."

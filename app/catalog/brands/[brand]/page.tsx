@@ -1,3 +1,4 @@
+import { isLightingBrand } from "@/lib/lighting-source";
 import SiteNavigation from "@/app/site-navigation";
 import DesignerCard from "@/app/designer-card";
 import "@/app/designers/designers.css";
@@ -211,7 +212,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
             </div>
             {profile?.catalogIntro && <p className="brand-catalog-intro">{profile.catalogIntro}</p>}
             {!total && profile?.emptyCatalogText ? <p className="brand-empty">{profile.emptyCatalogText}</p> : <>
-              <BrandFilters {...{ base, types, sortOptions, query, type, sort, stock, collection }} />
+              <BrandFilters unpriced={isLightingBrand(brand)} sortOptions={isLightingBrand(brand) ? sortOptions.filter(option => !option.value.startsWith("price")) : sortOptions} {...{ base, types, query, type, sort, stock, collection }} />
               <BrandProductList key={listUrl} initial={chunk} listUrl={listUrl} startUrl={startUrl} />
             </>}
           </section>

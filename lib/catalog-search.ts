@@ -1,8 +1,8 @@
-type SearchProduct={name:string;article:string;brand:string;subtype:string;color:string;material:string};
+type SearchProduct={variantCodes?: string[];name:string;article:string;brand:string;subtype:string;color:string;material:string};
 const normalize=(value:string)=>value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/\s+/g," ").trim();
 
 export function matchesCatalogSearch(product:SearchProduct,query:string) {
-  const haystack=normalize(`${product.name} ${product.article} ${product.brand} ${product.subtype} ${product.color} ${product.material}`);
+  const haystack=normalize(`${product.name} ${product.article} ${product.brand} ${product.subtype} ${product.color} ${product.material} ${product.variantCodes?.join(" ") ?? ""}`);
   return normalize(query).split(" ").every(token=>haystack.includes(token));
 }
 

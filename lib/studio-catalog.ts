@@ -1,3 +1,4 @@
+import { isCollectionImage } from "./lumen-center-catalog.ts";
 import { isSaloniCatalogImage } from "./saloni-brand.ts";
 import {isCaliaItaliaCatalogImage} from "./calia-italia.ts";
 import {matchesCatalogType} from './catalog-filter.ts';
@@ -13,7 +14,7 @@ export type StudioCatalogProduct = Omit<FurnitureCatalogProduct,"source"> & {sou
 export const lightingSubtypeLabels:Record<LightingProductType,string> = {track:"Треки",track_fixture:"Трековые светильники",fixture:"Светильники",power:"Источники питания",accessory:"Комплектующие"};
 
 export function catalogProductHasPhoto(product:{image:string}) {
-  if (isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
+  if (isCollectionImage(product.image) || isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))
     || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(product.image))
     || isCaliaItaliaCatalogImage(product.image) || isSaloniCatalogImage(product.image)) return true;

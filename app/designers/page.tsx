@@ -24,7 +24,7 @@ export default async function DesignersPage({ searchParams }: { searchParams: Pr
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const search = searchText(query);
   const designers = publicDesignerCards()
-    .filter(({ name, originalName, searchAliases = [] }) => searchText([name, originalName, ...searchAliases].join(" ")).includes(search))
+    .filter(({ name, brand, originalName, searchAliases = [] }) => searchText([name, brand, originalName, ...searchAliases].join(" ")).includes(search))
     .sort((first, second) => first.name.localeCompare(second.name, "ru"));
 
   return (

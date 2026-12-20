@@ -1,3 +1,4 @@
+import { isLightingBrand, lightingDimensions, lightingModel, loadLightingBrand } from "./lighting-source";
 import "server-only";
 import { headers } from "next/headers";
 import { isNorrConfiguratorHost } from "./configurator-account";
@@ -45,7 +46,13 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   return {...product,saloni,naturedesign:undefined,caliaItalia:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,
    selection:undefined,catalog:await loadSaloniCatalog(),card:product,alias:false,customFinish:false,variants};
  }
- const products=source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
+ // Keep links to the earlier per-code Vibia cards usable.
+ const legacy = source === "vibia" && /^(.+)-(\d{4})$/.exec(id);
+ if (legacy) {
+  id = legacy[1];
+  variantId ??= legacy[2];
+ }
+ const products=isLightingBrand(source)?await loadLightingBrand(source):source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
  const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
  if(!product){
   const ceramic=source==="norrmobler" && /^\d{1,20}$/.test(id) ? await findPublicCeramicProduct(id) : undefined;
@@ -53,14 +60,14 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
  }
  const laudarte=product.source==="laudarte"?laudarteProduct(product.sourceId):undefined;
  const unitedAlabaster=product.source==="united-alabaster"?unitedAlabasterProduct(product.sourceId):undefined;
- const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte??unitedAlabaster;
+ const local=product.source==="lumen-center"?lumenProduct(product.sourceId):laudarte??unitedAlabaster??lightingModel(product.source,product.sourceId);
  if(local){
   const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
   if(!selection)return null;
-  const cover = unitedAlabaster && selection.image
+  const cover = isLightingBrand(source) ? {...lightingDimensions(selection),image:selection.image || local.image,images:local.mainPhotos ?? []} : unitedAlabaster && selection.image
    ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
    : {};
-  return {...product,...cover,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  return {...product,...cover,url:selection.official ?? product.url,parameters:selection.specs,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;

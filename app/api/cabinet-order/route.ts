@@ -1,3 +1,4 @@
+import { lightingCard, lightingModel, isLightingBrand } from "@/lib/lighting-source";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -98,7 +99,7 @@ export async function POST(request: Request) {
   let catalogProduct: FurnitureCatalogProduct | null = null;
   let ceramic: ReturnType<typeof ceramicProductDetails> | undefined;
   if (isModelRequest || catalogSource || catalogId) {
-    if ((catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "saloni") || !catalogId) {
+    if ((!isLightingBrand(catalogSource) && catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "saloni") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
     }
     try {
@@ -111,6 +112,8 @@ export async function POST(request: Request) {
         saloni = await loadSaloniSelection(catalogId, catalogVariant || undefined, fabric ?? undefined);
         if (!saloni && (catalogVariant || fabric)) return Response.json({ error: "Эта комплектация недоступна. Выберите вариант снова." }, { status: 400 });
         catalogProduct = saloni?.product ?? null;
+      } else if (isLightingBrand(catalogSource)) {
+        catalogProduct = await lightingCard(catalogSource, catalogId, catalogVariant);
       } else if (catalogSource === "laudarte") {
         catalogProduct = await loadLaudarteCatalogProduct(catalogId);
       } else if (catalogSource === "united-alabaster") {
@@ -143,7 +146,7 @@ export async function POST(request: Request) {
   const laudarte = catalogProduct?.source === "laudarte" ? laudarteProduct(catalogProduct.sourceId) : undefined;
   const unitedAlabaster = catalogProduct?.source === "united-alabaster" ? unitedAlabasterProduct(catalogProduct.sourceId) : undefined;
   const configurable = laudarte ?? unitedAlabaster;
-  const local = catalogProduct?.source === "lumen-center" ? lumenProduct(catalogProduct.sourceId) : configurable;
+  const local = catalogProduct?.source === "lumen-center" ? lumenProduct(catalogProduct.sourceId) : configurable ?? (catalogProduct && lightingModel(catalogProduct.source, catalogProduct.sourceId));
   const finishes = configurable ? laudarteFinishes(configurable, catalogFinishes) : undefined;
   if (!saloni && catalogFinishes && (!finishes?.query || [...new URLSearchParams(catalogFinishes)].length !== finishes.selected.length)) {
     return Response.json({ error: "Обновите карточку и выберите отделки снова." }, { status: 400 });
@@ -174,7 +177,7 @@ export async function POST(request: Request) {
   const priceEur = isModelRequest || !catalogProduct ? undefined
     : catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(catalogProduct));
   const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
-  const quote = selection && !isModelRequest && !finishes?.query ? await lightingQuote(selection.sku)
+  const quote = catalogProduct && isLightingBrand(catalogProduct.source) ? null : selection && !isModelRequest && !finishes?.query ? await lightingQuote(selection.sku)
     : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
   const catalogPrice = isModelRequest || finishes?.query ? undefined
     : variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
@@ -188,7 +191,7 @@ export async function POST(request: Request) {
   if (finishes?.query) cardParams.set("finishes", finishes.query);
   if (saloni?.selectedFabric) cardParams.set("fabric", saloni.selectedFabric);
   const productRows = catalogProduct ? [
-    ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], [customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул", selection?.article ?? selection?.sku ?? catalogProduct.article],
+    ["Товар", catalogProduct.name], ["Бренд", catalogProduct.brand], [catalogSource === "vibia" ? "Базовый код" : customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул", selection?.article ?? selection?.sku ?? catalogProduct.article],
     ["Код фабрики", variant?.code],
     ["Комплектация Saloni", saloni?.variant?.entry.label],
     ["Категория ткани", saloni?.variant?.finish],
@@ -204,7 +207,7 @@ export async function POST(request: Request) {
     [ceramic ? "Формат" : "Ш × Г × В", ceramic?.dimensions ?? (matrixProduct ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : ""))],
     ["Поверхность", ceramic?.finish],
     ["Отделка по прайсу", variant?.finish],
-    ["Размер", selection?.size], [configurable ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
+    ["Размер", isLightingBrand(catalogSource) ? selection?.specs.find(spec => spec.name === "Размеры")?.value : selection?.size], [configurable || isLightingBrand(catalogSource) ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
     ["Материал", variant || selection || matrixProduct ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
     ["Стоимость", ceramic?.priceLabel ?? (catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : "")],
     ["Курс ЦБ от", matrixProduct?.effectiveDate ?? quote?.effectiveDate],

@@ -9,7 +9,7 @@ import { registerTechnicalLightingOperation } from "@/lib/technical-lighting-ope
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
+import { isCollectionImage, isLumenCatalogImage, lumenCatalogEnabled } from "@/lib/lumen-center-catalog";
 import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "@/lib/united-alabaster-catalog";
 import { isCaliaItaliaCatalogImage } from "@/lib/calia-italia";
 import { isNaturedesignCatalogImage, naturedesignCatalogEnabled } from "@/lib/naturedesign";
@@ -456,7 +456,7 @@ async function generateResponse(request: Request) {
     if (dimensions && (!dimensions.width || !dimensions.height)) throw new Error(`Некорректное изображение: ${label}.`);
     return dimensions;
   };
-  const isLocalCatalogImage = (source: string) => (lumenCatalogEnabled() && isLumenCatalogImage(source))
+  const isLocalCatalogImage = (source: string) => isCollectionImage(source) || (lumenCatalogEnabled() && isLumenCatalogImage(source))
     || (laudarteCatalogEnabled() && isLaudarteCatalogImage(source))
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(source))
     || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(source))

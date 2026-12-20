@@ -1,8 +1,10 @@
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 
-export type LumenProductType = "pendant" | "wall" | "ceiling" | "wall-ceiling" | "table" | "floor" | "outdoor" | "accessory" | "spot" | "picture";
+export type LumenProductType = "fixture" | "portable" | "pendant" | "wall" | "ceiling" | "wall-ceiling" | "table" | "floor" | "outdoor" | "accessory" | "spot" | "picture";
 
 export const lumenProductTypes: Record<LumenProductType, { label: string; name: string }> = {
+  fixture: { label: "Светильники", name: "Светильник" },
+  portable: { label: "Переносные светильники", name: "Переносной светильник" },
   pendant: { label: "Подвесные светильники", name: "Подвесной светильник" },
   wall: { label: "Настенные светильники", name: "Настенный светильник" },
   ceiling: { label: "Потолочные светильники", name: "Потолочный светильник" },
@@ -16,9 +18,12 @@ export const lumenProductTypes: Record<LumenProductType, { label: string; name: 
 };
 
 export type LumenSelection = {
+  official?: string;
+  photos?: string[];
   sku: string;
   article?: string;
   image?: string;
+  technicalDrawing?: string;
   datasheet?: string;
   dimensionsMm?: { width: number | null; depth: number | null; height: number | null };
   finish: string;
@@ -68,7 +73,7 @@ export function lumenFurnitureProduct(item: LumenProduct, price: number): Furnit
   return lightingFurnitureProduct(item, price, "lumen-center", "Lumen Center");
 }
 
-export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "lumen-center" | "laudarte" | "united-alabaster", brand: string): FurnitureCatalogProduct {
+export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "flos" | "artemide" | "vibia" | "lumen-center" | "laudarte" | "united-alabaster", brand: string): FurnitureCatalogProduct {
   const base = item.variants[0];
   const dims = base.dimensionsMm;
   return {
@@ -96,4 +101,8 @@ export function lightingFurnitureProduct(item: LumenProduct, price: number, sour
     description: item.description,
     parameters: item.designerProfile ? [...base.specs, { name: "Профиль дизайнера", value: item.designerProfile }] : base.specs,
   };
+}
+
+export function isCollectionImage(src: string) {
+  return /^\/catalog-brand-photos\/(artemide|flos|vibia)\/[0-9a-f]{20}\.webp$/.test(src);
 }

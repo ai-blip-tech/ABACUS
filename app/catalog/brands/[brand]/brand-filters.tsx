@@ -10,6 +10,7 @@ const clientHydrated = () => true;
 const serverHydrated = () => false;
 
 type Props = {
+  unpriced?: boolean;
   base: string;
   types: { type: string; name: string }[];
   sortOptions: { value: string; label: string }[];
@@ -20,7 +21,7 @@ type Props = {
   collection: string;
 };
 
-export default function BrandFilters({ base, types, sortOptions, query, type, sort, stock, collection }: Props) {
+export default function BrandFilters({ unpriced, base, types, sortOptions, query, type, sort, stock, collection }: Props) {
   const router = useRouter();
   const enhanced = useSyncExternalStore(subscribeToHydration, clientHydrated, serverHydrated);
   const formRef = useRef<HTMLFormElement>(null);
@@ -85,13 +86,13 @@ export default function BrandFilters({ base, types, sortOptions, query, type, so
           />
         </span>
       </label>
-      <BrandFilterMenu name="type" label="Тип товара" value={type} enhanced={enhanced} onApply={apply}
+      <BrandFilterMenu name="type" label={base === "/catalog/brands/vibia" ? "Коллекция" : "Тип товара"} value={type} enhanced={enhanced} onApply={apply}
         options={[{ value: "", label: "Все категории" }, ...types.map(({ type, name }) => ({ value: type, label: name }))]} />
       <BrandFilterMenu name="sort" label="Сортировка" value={sort} enhanced={enhanced} onApply={apply} options={sortOptions} />
-      <label className="brand-stock-filter">
+      {!unpriced && <label className="brand-stock-filter">
         <input type="checkbox" name="stock" value="1" key={String(stock)} defaultChecked={stock} onChange={event => apply(event.currentTarget.form!)}/>
         <span>Только в наличии</span>
-      </label>
+      </label>}
       <Link className="brand-reset" href={base} scroll={false} onClick={() => {
         clearTimeout(timer.current);
         if (searchRef.current) searchRef.current.value = "";

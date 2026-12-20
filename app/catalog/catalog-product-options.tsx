@@ -10,6 +10,7 @@ type Props = {
   from: string;
   upholstered: boolean;
   lighting?: boolean;
+  lightingSize?: string;
   namedConfigurations?: boolean;
   dimensionLabel?: string;
   finishLabel?: string;
@@ -66,7 +67,7 @@ function FinishSwatch({ image, label }: { image: string; label: string }) {
   );
 }
 
-export default function CatalogProductOptions({ variants, from, upholstered, lighting, namedConfigurations, dimensionLabel, finishLabel, hideFinish, fabric, configurationOnly, finishGroups, finishes = "" }: Props) {
+export default function CatalogProductOptions({ variants, from, upholstered, lighting, lightingSize, namedConfigurations, dimensionLabel, finishLabel, hideFinish, fabric, configurationOnly, finishGroups, finishes = "" }: Props) {
   const router = useRouter();
   const { current, allFinishes, sizes, lights, configurations } = variants;
   const navigate = (target: string, selected: string, selectedFabric?: string) => {
@@ -82,12 +83,16 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
   );
   const selected = new URLSearchParams(finishes);
 
+  const selectedSize = lightingSize && <OptionRow label="Размеры" value={current.href} onSelect={onSelect}
+    choices={[{ href: current.href, label: lightingSize }]} wrapValue/>;
+
   if (configurationOnly && configurations?.length) {
     return <section className="public-product-options" aria-label="Комплектация">
-      <OptionRow label="Схема" value={current.href} onSelect={onSelect}
+      <OptionRow label={finishLabel ?? "Схема"} value={current.href} onSelect={onSelect}
         choices={configurations.map(option => ({ href: option.href, label: option.finish }))}/>
-      <OptionRow label={dimensionLabel ?? "Размеры (Ш × Г × В)"} value={current.href} onSelect={onSelect}
-        choices={[{ href: current.href, label: current.dimensions }]} wrapValue/>
+      {selectedSize}
+      {(!lighting || current.dimensions) && <OptionRow label={dimensionLabel ?? "Размеры (Ш × Г × В)"} value={current.href} onSelect={onSelect}
+        choices={[{ href: current.href, label: current.dimensions }]} wrapValue/>}
     </section>;
   }
 
@@ -102,6 +107,7 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
       {!!fabric?.options.length && <OptionRow label="Ткань" value={fabric.selected ?? ""}
         onSelect={value => navigate(current.href, finishes, value)}
         choices={[{ href: "", label: "Выбрать ткань" }, ...fabric.options.map(option => ({ href: option, label: option }))]}/>}
+      {selectedSize}
       {(!lighting || sizes.some(option => option.dimensions)) && <OptionRow label={dimensionLabel ?? (lighting ? "Размер" : "Размеры (Ш × Г × В)")} value={current.href} onSelect={onSelect} wrapValue={lighting}
         choices={sizes.map(option => ({ href: option.href, label: option.dimensions || (lighting ? "Уточняется" : "Уточняются"),
           disabled: "disabled" in option && option.disabled === true }))}/>}

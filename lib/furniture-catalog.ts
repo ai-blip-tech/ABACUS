@@ -1,3 +1,4 @@
+import { loadLightingBrand } from "./lighting-source.ts";
 import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
 import { loadNaturedesignCatalog } from "./naturedesign-source.ts";
 import { loadLumenCenterCatalog } from "./lumen-center-source.ts";
@@ -5,7 +6,7 @@ import { loadUnitedAlabasterCatalog } from "./united-alabaster-source.ts";
 import { loadLaudarteCatalog } from "./laudarte-source.ts";
 import { loadSaloniCatalog } from "./saloni-source.ts";
 
-export type FurnitureCatalogSource = "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni";
+export type FurnitureCatalogSource = "flos" | "artemide" | "vibia" | "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni";
 
 type Category = { id: string; parentId: string; name: string };
 
@@ -117,7 +118,7 @@ async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[nu
 export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
   const savedFeeds = refreshFeeds ? [] : await import("./public-furniture-catalog-snapshot.ts")
     .then(module => module.readSavedFurnitureFeeds());
-  const [results, lumen, laudarte, unitedAlabaster, naturedesign, caliaItalia, saloni] = await Promise.all([
+  const [results, lumen, laudarte, unitedAlabaster, naturedesign, caliaItalia, saloni, lighting] = await Promise.all([
     Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(source => {
       const saved = savedFeeds.filter(product => product.source === source.id);
       return loadFurnitureSource(source, refreshFeeds, saved).catch(error => {
@@ -134,8 +135,9 @@ export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
     loadNaturedesignCatalog(),
     loadCaliaItaliaCatalog(),
     loadSaloniCatalog(),
+    loadLightingBrand(),
   ]);
-  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte, ...unitedAlabaster, ...naturedesign, ...caliaItalia, ...saloni];
+  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte, ...unitedAlabaster, ...naturedesign, ...caliaItalia, ...saloni, ...lighting];
   if (!products.length) throw new Error("No furniture feeds are available");
   const unavailableSources: FurnitureCatalogSource[] = results.flatMap((result, index) => result.status === "rejected" ? [FURNITURE_CATALOG_SOURCES[index].id] : []);
   return { products, unavailableSources };

@@ -1,3 +1,5 @@
+import { lightingCredits } from "@/lib/lighting-designers";
+import { isLightingBrand } from "@/lib/lighting-source";
 import {catalogDetailFinishes,loadPublicProductDetail} from "@/lib/public-product-detail";
 import {catalogFactoryBaseSelection} from "@/lib/public-product-variants";
 import CeramicProduct from "../../../ceramic-product";
@@ -49,7 +51,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
  if((source==="naturedesign" || source==="calia-italia" || source===saloniSlug) && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
  if(source===saloniSlug && Array.isArray(query.fabric))notFound();
- if((source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
+ if((isLightingBrand(source) || source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
  const product=await loadPublicProductDetail(source,id,typeof query.variant==="string"?query.variant:undefined,
   typeof query.fabric==="string"?query.fabric:undefined);
  if(!product)notFound();
@@ -77,29 +79,32 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const modelStatus = hasModel ? "Есть у поставщика" : "Не указано поставщиком";
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
  const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
- const retailQuote = selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+ const retailQuote = isLightingBrand(source) ? null : selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
  const quote = matrixProduct ?? saloni ?? retailQuote;
  const priceRub = local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
  const configuredPrice = finishes?.query ? 0 : priceRub;
- const articleLabel = customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
- const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : "Цена по запросу";
+ const articleLabel = source==="vibia" ? "Базовый код" : customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
+ const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : isLightingBrand(source) ? "По запросу" : "Цена по запросу";
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
  const manufacturer = fugaProductGallery(product);
- const manufacturerPhotos = (matrixProduct?.item.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
+ const manufacturerPhotos = (matrixProduct?.item.photos ?? selection?.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
  const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
  const designer = publicCatalogDesigner(card);
+ const lightingSize = isLightingBrand(source) ? selection?.specs.find(spec => spec.name === "Размеры")?.value : undefined;
  const caliaDesigners = caliaItalia?.item.designers.flatMap(({slug,role})=>{
   const profile=publicDesignerProfile("calia-italia",slug);
   return profile?[{...profile,creditRole:role}]:[];
  }) ?? [];
  const documents = local?.documents;
  const documentRows = [
+  { name: "Производитель", label: "Страница на сайте фабрики", href: isLightingBrand(source) ? selection?.official ?? local?.official : undefined },
   { name: "Размеры и комплектации", label: "Технический каталог Saloni (PDF)", href: saloni?.item.technical },
   { name: "Спецификация", label: "Спецификация Saloni (PDF)", href: saloni?.item.specification },
   { name: "Файлы 3D", label: "Архив 3D-моделей Saloni", href: saloni?.item.model },
   { name: "Производитель", label: "Модель в каталоге Saloni", href: saloni?.item.url },
+  { name: "Исполнение", label: "Карточка Flos", href: source==="flos" ? selection?.datasheet : undefined },
   { name: "Инструкции", label: "Инструкция по монтажу", href: documents?.manual, prominent: true },
-  { name: "Паспорт", label: unitedAlabaster && documents?.datasheet ? "Технический PDF семейства Moon" : "Технический паспорт производителя", href: selection?.datasheet ?? documents?.datasheet },
+  { name: "Паспорт", label: unitedAlabaster && documents?.datasheet ? "Технический PDF семейства Moon" : "Технический паспорт производителя", href: source==="flos" ? selection?.technicalDrawing : selection?.datasheet ?? documents?.datasheet },
   ...((caliaItalia?.item.technical ?? []).map((href,index) => ({
    name:index===0?"Паспорт":"Дополнительный паспорт",label:index===0?"Технический паспорт производителя (PDF)":"Дополнительные схемы производителя (PDF)",href,prominent:false,
   }))),
@@ -132,7 +137,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
   ...(selection?.specs.map(({name,value})=>[name,value])??[]),
   ...(saloni ? product.parameters.map(({name,value})=>[name,value]) : []),
  ].filter(([,value]) => Boolean(value));
- const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:product.article||(laudarte||matrixProduct||saloni?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!saloni&&!unitedAlabaster&&!matrixProduct&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
+ const jsonLd={"@context":"https://schema.org","@type":"Product",name:product.name,image:photos,sku:isLightingBrand(source)?(source==="vibia"?undefined:product.article||undefined):product.article||(laudarte||matrixProduct||saloni?undefined:product.sourceId),brand:{"@type":"Brand",name:product.brand},description:!variant&&product.description||undefined,offers:!saloni&&!unitedAlabaster&&!matrixProduct&&!variant&&configuredPrice>0?{"@type":"Offer",priceCurrency:"RUB",price:configuredPrice,availability:product.available?"https://schema.org/InStock":"https://schema.org/PreOrder",url:`https://roomdesign.com.ru${publicProductHref(product)}`}:undefined};
  return <main className="public-catalog-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replaceAll("<","\\u003c")}}/>
   <SiteNavigation />
   <nav className="public-product-breadcrumb" aria-label="Возврат в каталог">
@@ -146,29 +151,30 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {manufacturerPhotos.length > 0 && <section id="factory-photos" className="public-product-photos">
      <h2>{`Фотографии от ${product.brand}`}</h2>
      <p>{matrixProduct ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
-     <ProductFactoryPhotos key={product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
+     <ProductFactoryPhotos key={source==="vibia" ? selection?.sku : product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
     </section>}
    </div>
    <article>
     <small><a className="public-product-brand-link" href={product.brand==="MEGA" ? "/catalog/configurator/saloni" : publicBrandHref(product.brand)}>{product.brand}</a></small>
     <h1>{product.name}</h1>
     {product.article && <p>{articleLabel}: <b>{product.article}</b></p>}
-    <strong>{price}</strong>
+    <strong style={isLightingBrand(source) && !configuredPrice ? {color:"#426d50"} : undefined}>{price}</strong>
     {matrixProduct && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    {!unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
+    {!isLightingBrand(source) && !unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {saloni && quote?.stale && quote.effectiveDate && <span className="order">{`Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    <CatalogProductOptions fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
-     finishLabel={saloniFabric ? "Категория ткани" : undefined} hideFinish={!!saloni && !saloniFabric}
-     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
+    <CatalogProductOptions lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
+     finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : undefined} hideFinish={!!saloni && !saloniFabric}
+     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
     {saloni?.variant && <p className="public-product-variant-note">Отделка и состав на фото могут отличаться от выбранной комплектации.</p>}
     {naturedesign && <p className="public-product-variant-note">Фото показывают модель в одной из отделок.{naturedesign.item.note && ` ${naturedesign.item.note}`}</p>}
     {caliaItalia && <p className="public-product-variant-note">Фото показывают модель в одной из комплектаций. Размеры и цена указаны для выбранной версии и категории обивки.</p>}
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}
+    {source==="vibia" && <p className="public-product-variant-note">Для заказа нужно уточнить полный артикул и отделку.</p>}
     {local?.diagram && <p className="public-product-variant-note">На изображении — чертёж фабрики.</p>}
     {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
     {local && !local.diagram && <p className="public-product-variant-note">{unitedAlabaster?.photoNote ?? "Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных."}</p>}
     <CatalogProductActions key={product.variants.current.href+(finishes?.query??saloniFinishQuery??"")} room={query.inMyRoom}
-     product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:saloni ? [product.widthMm,product.depthMm,product.heightMm].filter(Boolean).join(" × ") : product.variants.current.dimensions,
+     product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:saloni ? [product.widthMm,product.depthMm,product.heightMm].filter(Boolean).join(" × ") : lightingSize ?? product.variants.current.dimensions,
       finish:[product.variants.current.finish,saloni?.selectedFabric,saloni?.variant?.entry.label,finishes?.label].filter(Boolean).join(" · "),construction:"",price}}
      catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query??saloniFinishQuery,image:photos[0]??product.image}}/>
     <dl>
@@ -177,6 +183,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
       <ProductModelRequest key={product.variants.current.href+(finishes?.query??saloniFinishQuery??"")} product={{name:product.name,article:customConfiguration?(variant?.code||product.article):product.article,source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query??saloniFinishQuery}}/>
      </dd></div>
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+     {lightingCredits(card.id).map(credit => <div key={credit.href}><dt>{credit.role}</dt><dd><Link className="public-product-spec-link" href={credit.href}>{credit.name}</Link></dd></div>)}
      {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
      {caliaDesigners.map(person=><div key={person.href}><dt>{person.creditRole}</dt><dd><Link className="public-product-spec-link" href={person.href}>{person.name}</Link></dd></div>)}
      {!designer && naturedesign?.item.credit && <div><dt>Дизайнер</dt><dd>{naturedesign.item.credit}</dd></div>}
@@ -194,6 +201,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
       </li>)}
      </ul>
     </details>}
+    {!product.description && local?.descriptionNote && <p>{local.descriptionNote}</p>}
     {!customConfiguration&&product.description&&<div className="public-product-description">
      <h2>{descriptionTitle}</h2>
      <p>{product.description}</p>

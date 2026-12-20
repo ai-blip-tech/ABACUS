@@ -1,0 +1,3985 @@
+{
+  "designers": [
+    {
+      "slug": "elemental",
+      "name": "Elemental",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673774/elemental"
+      },
+      "bio": "Архитектурное бюро основано в 2001 году. Среди его руководителей — Алехандро Аравена, лауреат Притцкеровской премии 2016 года. Работы для Artemide — \"O\", Huara.",
+      "portrait": "/catalog-brand-photos/artemide/designers/elemental.jpg"
+    },
+    {
+      "slug": "pio-tito-toso",
+      "name": "Пио и Тито Тозо",
+      "role": "Дизайнеры",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/43518/pio-tito-toso"
+      },
+      "originalName": "Pio & Tito Toso",
+      "bio": "Братья из Венеции. Оба получили архитектурное образование в родном городе в 1998 году. Работы для Artemide — Aede, Melete, Meteorite sospensione, Meteorite Wall / ceiling.",
+      "portrait": "/catalog-brand-photos/artemide/designers/pio-tito-toso.jpg"
+    },
+    {
+      "slug": "carlotta-de-bevilacqua",
+      "name": "Карлотта де Бевилаква",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/19607/carlotta-de-bevilacqua"
+      },
+      "originalName": "Carlotta de Bevilacqua",
+      "bio": "Архитектор, дизайнер и преподаватель. Занимается проектированием светильников и разработкой световых систем. Работы для Artemide — Agathe, Altrove Wall / ceiling, Altrove Suspension, Come together.",
+      "portrait": "/catalog-brand-photos/artemide/designers/carlotta-de-bevilacqua.jpg"
+    },
+    {
+      "slug": "enzo-mari",
+      "name": "Энцо Мари",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/25703/enzo-mari"
+      },
+      "originalName": "Enzo Mari",
+      "bio": "Итальянский дизайнер и художник. Исследовал, как форма предмета связана с его назначением и способом производства. Проект для Artemide — Aggregato.",
+      "portrait": "/catalog-brand-photos/artemide/designers/enzo-mari.jpg"
+    },
+    {
+      "slug": "giancarlo-fassina",
+      "name": "Джанкарло Фассина",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/25709/giancarlo-fassina"
+      },
+      "originalName": "Giancarlo Fassina",
+      "bio": "Архитектор, выпускник Миланского политехнического университета. В 1989 году вместе с Микеле Де Лукки получил премию Compasso d’Oro за лампу Tolomeo. Работы для Artemide — Aggregato, Tolomeo Mega Floor, Tolomeo Basculante Floor, Tolomeo Floor.",
+      "portrait": "/catalog-brand-photos/artemide/designers/giancarlo-fassina.jpg"
+    },
+    {
+      "slug": "neil-poulton",
+      "name": "Нил Поултон",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3287/neil-poulton"
+      },
+      "originalName": "Neil Poulton",
+      "bio": "Шотландский промышленный дизайнер, работает в Париже. Работы для Artemide — Alambicco, Calipso, Calipso Linear Stand Alone, Calipso Linear System.",
+      "portrait": "/catalog-brand-photos/artemide/designers/neil-poulton.jpg"
+    },
+    {
+      "slug": "gae-aulenti",
+      "name": "Гаэ Ауленти",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/32774/gae-aulenti"
+      },
+      "originalName": "Gae Aulenti",
+      "bio": "Итальянский архитектор и дизайнер родом из Палаццоло-делло-Стелла. Работала с архитектурой, интерьерами и предметами освещения. Работы для Artemide — Alcinoo, Patroclo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gae-aulenti.jpg"
+    },
+    {
+      "slug": "hassell",
+      "name": "Hassell",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673784/hassell"
+      },
+      "bio": "Международное архитектурное бюро со студиями в Австралии, Китае и Юго-Восточной Азии. Проект для Artemide — ALE.01.",
+      "portrait": "/catalog-brand-photos/artemide/designers/hassell.jpg"
+    },
+    {
+      "slug": "sergio-mazza",
+      "name": "Серджо Мацца",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/31929/sergio-mazza"
+      },
+      "originalName": "Sergio Mazza",
+      "bio": "Итальянский дизайнер, родился в Милане в 1931 году. В 1955 году начал самостоятельную практику. Проект для Artemide — Alfa.",
+      "portrait": "/catalog-brand-photos/artemide/designers/sergio-mazza.jpg"
+    },
+    {
+      "slug": "big-bjarke-ingels-group",
+      "name": "BIG",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3398000/big-bjarke-ingels-group"
+      },
+      "originalName": "BIG - Bjarke Ingels Group",
+      "bio": "Архитектурное бюро Бьярке Ингельса разработало для Artemide систему Alphabet of Light. Прямые и изогнутые модули позволяют собирать светящиеся буквы, окружности и протяжённые линии.",
+      "portrait": "/catalog-brand-photos/artemide/designers/big-bjarke-ingels-group.jpg"
+    },
+    {
+      "slug": "naoto-fukasawa",
+      "name": "Наото Фукасава",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/38066/naoto-fukasawa"
+      },
+      "originalName": "Naoto Fukasawa",
+      "bio": "Японский дизайнер родом из префектуры Яманаси. Изучал предметный дизайн в Университете искусств Тама. Работы для Artemide — Amàmi, Athena, Demetra Table, Demetra Wall.",
+      "portrait": "/catalog-brand-photos/artemide/designers/naoto-fukasawa.jpg"
+    },
+    {
+      "slug": "mercedes-benz-style",
+      "name": "Mercedes-Benz Style",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3397961/mercedes-benz-style"
+      },
+      "bio": "С 2010 года команда дизайнеров Mercedes-Benz разрабатывает также предметы для интерьера. Проект для Artemide — Ameluna."
+    },
+    {
+      "slug": "ludovica-roberto-palomba",
+      "name": "Людовика и Роберто Паломба",
+      "role": "Дизайнеры",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673777/ludovicaroberto-palomba"
+      },
+      "originalName": "Ludovica+Roberto Palomba",
+      "bio": "Итальянский дуэт архитекторов и дизайнеров. Людовика Серафини и Роберто Паломба работают вместе в студии Palomba Serafini Associati. Проект для Artemide — Arrival.",
+      "portrait": "/catalog-brand-photos/artemide/designers/ludovica-roberto-palomba.jpg"
+    },
+    {
+      "slug": "gianfranco-frattini",
+      "name": "Джанфранко Фраттини",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/22595/gianfranco-frattini"
+      },
+      "originalName": "Gianfranco Frattini",
+      "bio": "Итальянский архитектор и дизайнер мебели, родился в Падуе. Вместе с Ливио Кастильони создал гибкий светильник Boalum. Работы для Artemide — Boalum, Megaron.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gianfranco-frattini.jpg"
+    },
+    {
+      "slug": "livio-castiglioni",
+      "name": "Ливио Кастильони",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/31883/livio-castiglioni"
+      },
+      "originalName": "Livio Castiglioni",
+      "bio": "Миланский архитектор. В работе над Boalum вместе с Джанфранко Фраттини предложил поместить источники света внутрь гибкой трубки. Проект для Artemide — Boalum.",
+      "portrait": "/catalog-brand-photos/artemide/designers/livio-castiglioni.jpg"
+    },
+    {
+      "slug": "herzog-de-meuron",
+      "name": "Herzog & de Meuron",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/5549/herzog-de-meuron"
+      },
+      "bio": "Швейцарское архитектурное бюро с главной студией в Базеле. Работы для Artemide — Boltons, El Porís, Pipe Floor, Pipe Wall / ceiling.",
+      "portrait": "/catalog-brand-photos/artemide/designers/herzog-de-meuron.jpg"
+    },
+    {
+      "slug": "attila-veress",
+      "name": "Аттила Верешш",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673788/attila-veress"
+      },
+      "originalName": "Attila Veress",
+      "bio": "Промышленный дизайнер, родился в Трансильвании и вырос в Объединённых Арабских Эмиратах. Проект для Artemide — Bontà.",
+      "portrait": "/catalog-brand-photos/artemide/designers/attila-veress.jpg"
+    },
+    {
+      "slug": "davide-oldani",
+      "name": "Давиде Ольдани",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673787/davide-oldani"
+      },
+      "originalName": "Davide Oldani",
+      "bio": "Итальянский шеф-повар и создатель концепции Cucina POP. Вместе с Аттилой Верешшем объединил в светильнике Bontà подсветку стола и посуду для сервировки. Проект для Artemide — Bontà.",
+      "portrait": "/catalog-brand-photos/artemide/designers/davide-oldani.jpg"
+    },
+    {
+      "slug": "eric-sole",
+      "name": "Эрик Соле",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/8979/eric-sole"
+      },
+      "originalName": "Eric Solè",
+      "bio": "Парижский дизайнер. В ранних проектах исследовал технические свойства материалов и конструкций. Работы для Artemide — Cabildo, Mesmeri.",
+      "portrait": "/catalog-brand-photos/artemide/designers/eric-sole.jpg"
+    },
+    {
+      "slug": "karim-rashid",
+      "name": "Карим Рашид",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/37978/karim-rashid"
+      },
+      "originalName": "Karim Rashid",
+      "bio": "Промышленный дизайнер. В торшере Cadmo изогнутая оболочка скрывает источник света, оставляя узкий вертикальный просвет. Проект для Artemide — Cadmo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/karim-rashid.jpg"
+    },
+    {
+      "slug": "ettore-sottsass",
+      "name": "Этторе Соттсасс",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/31643/ettore-sottsass"
+      },
+      "originalName": "Ettore Sottsass",
+      "bio": "Архитектор и дизайнер, родился в Инсбруке. Получил архитектурное образование в Туринском политехническом университете. Работы для Artemide — Callimaco, Hera, Pausania.",
+      "portrait": "/catalog-brand-photos/artemide/designers/ettore-sottsass.jpg"
+    },
+    {
+      "slug": "huub-ubbens",
+      "name": "Хюб Уббенс",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/22822/huub-ubbens"
+      },
+      "originalName": "Huub Ubbens",
+      "bio": "Предметный дизайнер. Вместе с Микеле Де Лукки разработал семейство светильников Castore со сферическим рассеивателем. Работы для Artemide — Castore Sospensione, Castore Tavolo, Castore Terra.",
+      "portrait": "/catalog-brand-photos/artemide/designers/huub-ubbens.jpg"
+    },
+    {
+      "slug": "michele-de-lucchi",
+      "name": "Микеле Де Лукки",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/19658/michele-de-lucchi"
+      },
+      "originalName": "Michele De Lucchi",
+      "bio": "Итальянский архитектор и дизайнер. Вместе с Джанкарло Фассиной разработал для Artemide светильник Tolomeo с подвижными рычагами. Над коллекцией Castore работал с Хюбом Уббенсом.",
+      "portrait": "/catalog-brand-photos/artemide/designers/michele-de-lucchi.jpg"
+    },
+    {
+      "slug": "vico-magistretti",
+      "name": "Вико Маджистретти",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/21104/vico-magistretti"
+      },
+      "originalName": "Vico Magistretti",
+      "bio": "Итальянский архитектор и дизайнер, автор Eclisse для Artemide. Внутреннюю полусферу светильника можно поворачивать, постепенно закрывая источник света и меняя направление луча.",
+      "portrait": "/catalog-brand-photos/artemide/designers/vico-magistretti.jpg"
+    },
+    {
+      "slug": "ross-lovegrove",
+      "name": "Росс Лавгроув",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/39497/ross-lovegrove"
+      },
+      "originalName": "Ross Lovegrove",
+      "bio": "Промышленный дизайнер, в работах которого часто встречаются природные формы. В Chlorophilia свет проходит сквозь подвешенные полупрозрачные листья. Работы для Artemide — Chlorophilia, Chlorophilia 2, Cosmic Angel, Cosmic Leaf.",
+      "portrait": "/catalog-brand-photos/artemide/designers/ross-lovegrove.jpg"
+    },
+    {
+      "slug": "matteo-thun-partners",
+      "name": "Matteo Thun & Partners",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/38522/matteo-thun-partners"
+      },
+      "bio": "Архитектурная и дизайнерская студия с главным офисом в Милане. Работы для Artemide — Choose, Choose Mega, Laguna Tavolo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/matteo-thun-partners.jpg"
+    },
+    {
+      "slug": "paolo-dell-elce",
+      "name": "Паоло Делль’Эльче",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/69324/paolo-dellelce"
+      },
+      "originalName": "Paolo Dell'Elce",
+      "bio": "Предметный дизайнер, специализируется на мебели и осветительных приборах. Проект для Artemide — Copernico suspension.",
+      "portrait": "/catalog-brand-photos/artemide/designers/paolo-dell-elce.jpg"
+    },
+    {
+      "slug": "giulia-foscari-una-unless",
+      "name": "Джулия Фоскари, UNA / UNLESS",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673791/giulia-foscari-una-_-unless"
+      },
+      "originalName": "Giulia Foscari UNA / UNLESS",
+      "bio": "Архитектор и куратор, основала междисциплинарную студию UNA / UNLESS. Проект для Artemide — Criosfera.",
+      "portrait": "/catalog-brand-photos/artemide/designers/giulia-foscari-una-unless.jpg"
+    },
+    {
+      "slug": "davide-oppizzi",
+      "name": "Давиде Оппицци",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673778/davide-oppizzi"
+      },
+      "originalName": "Davide Oppizzi",
+      "bio": "Основатель студии DCUBE, работающей со светом и пространством. Проект для Artemide — Curiosity.",
+      "portrait": "/catalog-brand-photos/artemide/designers/davide-oppizzi.jpg"
+    },
+    {
+      "slug": "atelier-oi",
+      "name": "Atelier Oï",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/2578667/atelier-oï"
+      },
+      "bio": "Швейцарское бюро основано в 1991 году в городе Ла-Нёввиль. Работы для Artemide — Decomposé Light Table, Decomposé Light Floor, Decomposé Light Ceiling, Decomposé Light Suspension.",
+      "portrait": "/catalog-brand-photos/artemide/designers/atelier-oi.jpg"
+    },
+    {
+      "slug": "ernesto-gismondi",
+      "name": "Эрнесто Джисмонди",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/231/ernesto-gismondi"
+      },
+      "originalName": "Ernesto Gismondi",
+      "bio": "Сооснователь Artemide и автор серии Discovery. Светодиоды по краю тонкой рамки подсвечивают прозрачную поверхность, превращая её в большой рассеиватель.",
+      "portrait": "/catalog-brand-photos/artemide/designers/ernesto-gismondi.jpg"
+    },
+    {
+      "slug": "alessandro-mendini",
+      "name": "Алессандро Мендини",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/25168/alessandro-mendini"
+      },
+      "originalName": "Alessandro Mendini",
+      "bio": "Миланский архитектор, дизайнер, художник и критик. Проект для Artemide — Edge.",
+      "portrait": "/catalog-brand-photos/artemide/designers/alessandro-mendini.jpg"
+    },
+    {
+      "slug": "paola-di-arianello",
+      "name": "Паола ди Арианелло",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/71834/paola-di-arianello"
+      },
+      "originalName": "Paola di Arianello",
+      "bio": "Дизайнер из Генуи. Изучала промышленный дизайн и работала с Карлоттой де Бевилаква над светильниками Empatia. Работы для Artemide — Empatia table, Empatia wall / ceiling, Empatia suspension.",
+      "portrait": "/catalog-brand-photos/artemide/designers/paola-di-arianello.jpg"
+    },
+    {
+      "slug": "jean-nouvel",
+      "name": "Жан Нувель",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/1858548/jean-nouvel"
+      },
+      "originalName": "Jean Nouvel",
+      "bio": "Французский архитектор. В настольной лампе Equilibrist расположил на концах подвижной перекладины два источника света. Проект для Artemide — Equilibrist.",
+      "portrait": "/catalog-brand-photos/artemide/designers/jean-nouvel.jpg"
+    },
+    {
+      "slug": "bruno-munari",
+      "name": "Бруно Мунари",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4672606/bruno-munari"
+      },
+      "originalName": "Bruno Munari",
+      "bio": "Итальянский художник и дизайнер. Для светильника Falkland использовал эластичную ткань и кольца разного диаметра. Под собственным весом ткань образует плавный волнистый силуэт.",
+      "portrait": "/catalog-brand-photos/artemide/designers/bruno-munari.jpg"
+    },
+    {
+      "slug": "gio-ponti",
+      "name": "Джо Понти",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/32634/gio-ponti"
+      },
+      "originalName": "Gio Ponti",
+      "bio": "Миланский архитектор и предметный дизайнер. В светильнике Fato использовал металлические экраны, которые направляют свет в разные стороны. Проект для Artemide — Fato.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gio-ponti.jpg"
+    },
+    {
+      "slug": "mario-cucinella",
+      "name": "Марио Кучинелла",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673785/mario-cucinella"
+      },
+      "originalName": "Mario Cucinella",
+      "bio": "Архитектор и основатель бюро Mario Cucinella Architects. Проект для Artemide — Flexia.",
+      "portrait": "/catalog-brand-photos/artemide/designers/mario-cucinella.jpg"
+    },
+    {
+      "slug": "patrick-norguet",
+      "name": "Патрик Норге",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673772/patrick-norguet"
+      },
+      "originalName": "Patrick Norguet",
+      "bio": "Французский дизайнер. В работе над предметами интерьера уделяет особое внимание графике силуэта. Работы для Artemide — Giò light suspension, Giò light decentrata, Giò light cluster.",
+      "portrait": "/catalog-brand-photos/artemide/designers/patrick-norguet.jpg"
+    },
+    {
+      "slug": "foster-partners-industrial-design",
+      "name": "Foster + Partners Industrial Design",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3468715/foster-partners-industrial-design"
+      },
+      "bio": "Подразделение архитектурного бюро Foster + Partners, специализирующееся на промышленном дизайне. Работы для Artemide — Hoy Wall, Ixa, Orsa, Orsa Cluster.",
+      "portrait": "/catalog-brand-photos/artemide/designers/foster-partners-industrial-design.jpg"
+    },
+    {
+      "slug": "mimmo-paladino",
+      "name": "Миммо Паладино",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3564728/mimmo-paladino"
+      },
+      "originalName": "Mimmo Paladino",
+      "bio": "Итальянский художник родом из Падули. Начал работать в конце 1960-х годов. Проект для Artemide — Hsiang.",
+      "portrait": "/catalog-brand-photos/artemide/designers/mimmo-paladino.jpg"
+    },
+    {
+      "slug": "issey-miyake",
+      "name": "Иссей Мияке",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/2157356/issey-miyake"
+      },
+      "originalName": "Issey Miyake",
+      "bio": "Японский дизайнер, основатель Miyake Design Studio. В серии IN-EI использовал складки материала для создания объёмных абажуров. Работы для Artemide — Mendori, Minomushi, Tatsuno-Otoshigo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/issey-miyake.jpg"
+    },
+    {
+      "slug": "stephen-philips-arup",
+      "name": "Стивен Филипс, Arup",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673794/stephen-philips-arup"
+      },
+      "originalName": "Stephen Philips, Arup",
+      "bio": "Возглавляет направление предметного дизайна в лондонской команде Arup. Проект для Artemide — Internode.",
+      "portrait": "/catalog-brand-photos/artemide/designers/stephen-philips-arup.jpg"
+    },
+    {
+      "slug": "quaglio-simonelli",
+      "name": "Quaglio Simonelli",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/2569292/quaglio-simonelli"
+      },
+      "bio": "Дизайнерский дуэт Андреа Квальо и Мануэлы Симонелли. Работы для Artemide — La Petite Table, La Petite Floor, La Petite Wall.",
+      "portrait": "/catalog-brand-photos/artemide/designers/quaglio-simonelli.jpg"
+    },
+    {
+      "slug": "gio-forma",
+      "name": "Giò Forma",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673796/gio-forma"
+      },
+      "bio": "Студию основали в Милане в 1998 году Кристиана Пикко, Флориан Бойе и Клаудио Сантуччи. Проект для Artemide — Laya.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gio-forma.jpg"
+    },
+    {
+      "slug": "alberto-nason",
+      "name": "Альберто Назон",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/61324/alberto-nason"
+      },
+      "originalName": "Alberto Nason",
+      "bio": "Промышленный и световой дизайнер, родился в Венеции и вырос на острове Мурано. Работы для Artemide — Led Net line, Led Net circle.",
+      "portrait": "/catalog-brand-photos/artemide/designers/alberto-nason.jpg"
+    },
+    {
+      "slug": "angelo-mangiarotti",
+      "name": "Анджело Манджаротти",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/32670/angelo-mangiarotti"
+      },
+      "originalName": "Angelo Mangiarotti",
+      "bio": "Итальянский архитектор родом из Милана. Получил диплом архитектора в 1948 году. Проект для Artemide — Lesbo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/angelo-mangiarotti.jpg"
+    },
+    {
+      "slug": "gerhard-reichert",
+      "name": "Герхард Райхерт",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/19652/gerhard-reichert"
+      },
+      "originalName": "Gerhard Reichert",
+      "bio": "Промышленный дизайнер и основатель Reichert Design. С 2007 года преподаёт дизайн. Работы для Artemide — Logico wall, Logico ceiling, Logico suspension, Logico suspension 3 in linea.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gerhard-reichert.jpg"
+    },
+    {
+      "slug": "silvio-de-ponte",
+      "name": "Сильвио Де Понте",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673781/silvio-de-ponte"
+      },
+      "originalName": "Silvio De Ponte",
+      "bio": "Архитектор и светодизайнер, основал бюро De Ponte Studio Architects. Проект для Artemide — Look at Me.",
+      "portrait": "/catalog-brand-photos/artemide/designers/silvio-de-ponte.jpg"
+    },
+    {
+      "slug": "alida-catella",
+      "name": "Алида Кателла",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673780/alida-catella"
+      },
+      "originalName": "Alida Catella",
+      "bio": "Родилась на Сицилии, работает в Милане. Вместе с Сильвио Де Понте участвовала в создании серии Look at Me. Проект для Artemide — Look at Me.",
+      "portrait": "/catalog-brand-photos/artemide/designers/alida-catella.jpg"
+    },
+    {
+      "slug": "adrien-gardere",
+      "name": "Адриен Гардер",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/22965/adrien-gardere"
+      },
+      "originalName": "Adrien Gardère",
+      "bio": "Французский дизайнер. До обучения предметному дизайну изучал французскую литературу. Работы для Artemide — Melampo Wall, Melampo Table, Melampo Floor.",
+      "portrait": "/catalog-brand-photos/artemide/designers/adrien-gardere.jpg"
+    },
+    {
+      "slug": "santiago-calatrava",
+      "name": "Сантьяго Калатрава",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/30330/santiago-calatrava"
+      },
+      "originalName": "Santiago Calatrava",
+      "bio": "Архитектор, художник и инженер, родился в Валенсии в 1951 году. Проект для Artemide — Montjuic.",
+      "portrait": "/catalog-brand-photos/artemide/designers/santiago-calatrava.jpg"
+    },
+    {
+      "slug": "giancarlo-mattioli",
+      "name": "Джанкарло Маттиоли",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/23270/giancarlo-mattioli"
+      },
+      "originalName": "Giancarlo Mattioli",
+      "bio": "Итальянский архитектор, градостроитель и дизайнер из Болоньи. Над светильником Nesso работал вместе с группой Città Nuova. Работы для Artemide — Nessino, Nesso.",
+      "portrait": "/catalog-brand-photos/artemide/designers/giancarlo-mattioli.jpg"
+    },
+    {
+      "slug": "gruppo-architetti-urbanisti-citta-nuova",
+      "name": "Gruppo Architetti Urbanisti Città Nuova",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/23276/gruppo-architetti-urbanisti-citta-nuova"
+      },
+      "bio": "Объединение архитекторов и градостроителей. Вместе с Джанкарло Маттиоли группа разработала светильник Nesso. Работы для Artemide — Nessino, Nesso.",
+      "portrait": "/catalog-brand-photos/artemide/designers/gruppo-architetti-urbanisti-citta-nuova.jpg"
+    },
+    {
+      "slug": "neri-hu",
+      "name": "Neri&Hu",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4429527/nerihu"
+      },
+      "bio": "Бюро основали в 2004 году Линдон Нери и Россана Ху. Работы для Artemide — nh Suspension / Ceiling, nh1217, nh Wall, nh Floor.",
+      "portrait": "/catalog-brand-photos/artemide/designers/neri-hu.jpg"
+    },
+    {
+      "slug": "luciano-vistosi",
+      "name": "Лучано Вистози",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/21592/luciano-vistosi"
+      },
+      "originalName": "Luciano Vistosi",
+      "bio": "Мастер художественного стекла родом с острова Мурано. С техникой обработки стекла познакомился ещё в детстве. Проект для Artemide — Onfale.",
+      "portrait": "/catalog-brand-photos/artemide/designers/luciano-vistosi.jpg"
+    },
+    {
+      "slug": "giuseppe-maurizio-scutella",
+      "name": "Джузеппе Маурицио Скутелла",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/51355/giuseppe-maurizio-scutella"
+      },
+      "originalName": "Giuseppe Maurizio Scutellà",
+      "bio": "Промышленный дизайнер. В серии Pirce превратил плоский диск в спиральную конструкцию, отражающую свет. Работы для Artemide — Pirce, Pirce parete, Pirce soffitto.",
+      "portrait": "/catalog-brand-photos/artemide/designers/giuseppe-maurizio-scutella.jpg"
+    },
+    {
+      "slug": "mario-botta",
+      "name": "Марио Ботта",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/25662/mario-botta"
+      },
+      "originalName": "Mario Botta",
+      "bio": "Швейцарский архитектор, родился в Мендризио в 1943 году. Проект для Artemide — Shogun.",
+      "portrait": "/catalog-brand-photos/artemide/designers/mario-botta.jpg"
+    },
+    {
+      "slug": "laura-pessoni",
+      "name": "Лаура Пессони",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/1798350/laura-pessoni"
+      },
+      "originalName": "Laura Pessoni",
+      "bio": "Живёт в Милане, занимается предметным дизайном, освещением и интерьерами. Проект для Artemide — Silent Field 2.0.",
+      "portrait": "/catalog-brand-photos/artemide/designers/laura-pessoni.jpg"
+    },
+    {
+      "slug": "scott-wilson",
+      "name": "Скотт Уилсон",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/2306836/scott-wilson"
+      },
+      "originalName": "Scott Wilson",
+      "bio": "Американский дизайнер и предприниматель, лауреат премии музея дизайна Cooper Hewitt. Проект для Artemide — Sisifo.",
+      "portrait": "/catalog-brand-photos/artemide/designers/scott-wilson.jpg"
+    },
+    {
+      "slug": "philippe-rahm",
+      "name": "Филипп Рам",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/3360031/philippe-rahm"
+      },
+      "originalName": "Philippe Rahm",
+      "bio": "Швейцарский архитектор, руководитель парижского бюро Philippe Rahm architectes. Проект для Artemide — Spectral Light.",
+      "portrait": "/catalog-brand-photos/artemide/designers/philippe-rahm.jpg"
+    },
+    {
+      "slug": "arik-levy",
+      "name": "Арик Леви",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/2570389/arik-levy",
+        "vibia": "https://vibia.com/en/int/designers/arik-levy"
+      },
+      "originalName": "Arik Levy",
+      "bio": "Художник, фотограф и предметный дизайнер. В коллекции North разделил основание, стойку и плафон на самостоятельные регулируемые элементы. Проект для Artemide — Stablight. Работы для Vibia — Nexum, Sticks solo, Wireflow lineal, Wireflow chandelier.",
+      "portrait": "/catalog-brand-photos/artemide/designers/arik-levy.jpg"
+    },
+    {
+      "slug": "skidmore-owings-merrill-som",
+      "name": "Skidmore, Owings & Merrill",
+      "role": "Дизайн-студия",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/4673793/skidmore-owings-merrill-som"
+      },
+      "originalName": "Skidmore, Owings & Merrill (SOM)",
+      "bio": "Международное бюро, объединяющее архитекторов, дизайнеров, инженеров и градостроителей. Проект для Artemide — Tetras."
+    },
+    {
+      "slug": "richard-sapper",
+      "name": "Рихард Заппер",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/18875/richard-sapper"
+      },
+      "originalName": "Richard Sapper",
+      "bio": "Промышленный дизайнер, автор настольной лампы Tizio для Artemide. Противовесы удерживают подвижные рычаги, а сами рычаги проводят ток к источнику света.",
+      "portrait": "/catalog-brand-photos/artemide/designers/richard-sapper.jpg"
+    },
+    {
+      "slug": "carlo-colombo",
+      "name": "Карло Коломбо",
+      "role": "Дизайнер",
+      "sources": {
+        "artemide": "https://www.artemide.com/en/company/designers/77016/carlo-colombo"
+      },
+      "originalName": "Carlo Colombo",
+      "bio": "Окончил архитектурный факультет Миланского политехнического университета в 1993 году. Проект для Artemide — Zephyr.",
+      "portrait": "/catalog-brand-photos/artemide/designers/carlo-colombo.jpg"
+    },
+    {
+      "slug": "paolo-rizzatto",
+      "name": "Паоло Риццатто",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/paolo-rizzatto.html"
+      },
+      "originalName": "Paolo Rizzatto",
+      "bio": "Итальянский дизайнер. В настенном светильнике 265 использовал длинный поворотный рычаг с противовесом. Проект для Flos — 265.",
+      "portrait": "/catalog-brand-photos/flos/designers/paolo-rizzatto.png"
+    },
+    {
+      "slug": "achille-castiglioni",
+      "name": "Акилле Кастильони",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/a-and-pg-castiglioni.html"
+      },
+      "originalName": "Achille Castiglioni",
+      "bio": "Итальянский дизайнер. Вместе с братом Пьером Джакомо создал торшер Arco для Flos. Изогнутая стальная дуга позволяет расположить свет над столом без потолочного крепления.",
+      "portrait": "/catalog-brand-photos/flos/designers/achille-castiglioni.jpg"
+    },
+    {
+      "slug": "pier-giacomo-castiglioni",
+      "name": "Пьер Джакомо Кастильони",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/a-and-pg-castiglioni.html"
+      },
+      "originalName": "Pier Giacomo Castiglioni",
+      "bio": "Итальянский архитектор и дизайнер. Среди совместных проектов с братом Акилле для Flos — торшер Arco на мраморном основании и настольная лампа Gatto с тонкой оболочкой на проволочном каркасе.",
+      "portrait": "/catalog-brand-photos/flos/designers/pier-giacomo-castiglioni.jpg"
+    },
+    {
+      "slug": "tobia-scarpa",
+      "name": "Тобиа Скарпа",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/tobia-scarpa.html"
+      },
+      "originalName": "Tobia Scarpa",
+      "bio": "Итальянский архитектор и дизайнер. Лампа Biagio вырезана из цельного блока мрамора. Работы для Flos — Ariette, Biagio, Quarto Small, Seki-Han Floor.",
+      "portrait": "/catalog-brand-photos/flos/designers/tobia-scarpa.jpg"
+    },
+    {
+      "slug": "michael-anastassiades",
+      "name": "Майкл Анастассиадис",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/michael-anastassiades.html"
+      },
+      "originalName": "Michael Anastassiades",
+      "bio": "Дизайнер светильников Arrangements и Coordinates для Flos. В Arrangements подвесную композицию можно собрать из светящихся геометрических звеньев.",
+      "portrait": "/catalog-brand-photos/flos/designers/michael-anastassiades.jpg"
+    },
+    {
+      "slug": "edward-barber-jay-osgerby",
+      "name": "Эдвард Барбер и Джей Осгерби",
+      "role": "Дизайнеры",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/e-barber-and-j-osgerby.html"
+      },
+      "originalName": "Edward Barber & Jay Osgerby",
+      "bio": "Британский дизайнерский дуэт. В серии Bellhop источник света спрятан под широким округлым колпаком. Работы для Flos — Bellhop Unplugged, Bellhop Glass C2, Bellhop Glass T, Bellhop Wall Up.",
+      "portrait": "/catalog-brand-photos/flos/designers/edward-barber-jay-osgerby.jpg"
+    },
+    {
+      "slug": "philippe-starck",
+      "name": "Филипп Старк",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/philippe-starck.html"
+      },
+      "originalName": "Philippe Starck",
+      "bio": "Французский дизайнер. В торшере Bibliothèque Nationale вокруг стойки расположены небольшие полки для книг. Работы для Flos — Bibliotheque Nationale, Bon Jour, Bon Jour Unplugged, Ktribe Suspension.",
+      "portrait": "/catalog-brand-photos/flos/designers/philippe-starck.jpg"
+    },
+    {
+      "slug": "philippe-malouin",
+      "name": "Филипп Малуэн",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/philippe-malouin.html"
+      },
+      "originalName": "Philippe Malouin",
+      "bio": "Предметный дизайнер. В настольной лампе Bilboquet направление света можно менять с помощью шарового соединения. Проект для Flos — Bilboquet New.",
+      "portrait": "/catalog-brand-photos/flos/designers/philippe-malouin.jpg"
+    },
+    {
+      "slug": "konstantin-grcic",
+      "name": "Константин Грчич",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/konstantin-grcic.html"
+      },
+      "originalName": "Konstantin Grcic",
+      "bio": "Немецкий промышленный дизайнер. В переносной лампе Mayday крюк служит одновременно ручкой и держателем для провода. Работы для Flos — Black Flag, Mayday, Noctambule Suspension, Noctambule Floor.",
+      "portrait": "/catalog-brand-photos/flos/designers/konstantin-grcic.jpg"
+    },
+    {
+      "slug": "piero-lissoni",
+      "name": "Пьеро Лиссони",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/piero-lissoni.html"
+      },
+      "originalName": "Piero Lissoni",
+      "bio": "Итальянский архитектор и дизайнер. В потолочном светильнике Clara использовал широкий круглый рассеиватель. Работы для Flos — Button, Clara.",
+      "portrait": "/catalog-brand-photos/flos/designers/piero-lissoni.jpg"
+    },
+    {
+      "slug": "patricia-urquiola",
+      "name": "Патрисия Уркиола",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/patricia-urquiola.html"
+      },
+      "originalName": "Patricia Urquiola",
+      "bio": "Архитектор и дизайнер. В коллекции Tatou свет проходит сквозь узорчатую оболочку плафона. Работы для Flos — Chasen, Tatou Table, Tatou Suspension, Tatou Floor.",
+      "portrait": "/catalog-brand-photos/flos/designers/patricia-urquiola.jpg"
+    },
+    {
+      "slug": "mario-bellini",
+      "name": "Марио Беллини",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://professional.flos.com/en/global/model/chiara-table-model289/"
+      },
+      "originalName": "Mario Bellini",
+      "bio": "Итальянский архитектор и дизайнер. Корпус светильника Chiara образован свёрнутым листом металла. Работы для Flos — Chiara Table, Chiara Floor.",
+      "portrait": "/catalog-brand-photos/flos/designers/mario-bellini.jpg"
+    },
+    {
+      "slug": "antonio-citterio",
+      "name": "Антонио Читтерио",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/antonio-citterio.html"
+      },
+      "originalName": "Antonio Citterio",
+      "bio": "Итальянский архитектор и дизайнер. В серии Kelvin работает с направленным рабочим светом. Работы для Flos — Clessidra, Kelvin Edge, Kelvin Led.",
+      "portrait": "/catalog-brand-photos/flos/designers/antonio-citterio.jpg"
+    },
+    {
+      "slug": "jasper-morrison",
+      "name": "Джаспер Моррисон",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/jasper-morrison.html"
+      },
+      "originalName": "Jasper Morrison",
+      "bio": "Британский промышленный дизайнер. Для Flos разработал семейство Glo-Ball. Его объединяет слегка приплюснутый рассеиватель из опалового стекла.",
+      "portrait": "/catalog-brand-photos/flos/designers/jasper-morrison.jpg"
+    },
+    {
+      "slug": "toan-nguyen",
+      "name": "Тоан Нгуен",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://professional.flos.com/en/global/model/kelvin-led-model321/",
+        "vibia": "https://vibia.com/en/int/designers/toan-nguyen"
+      },
+      "originalName": "Toan Nguyen",
+      "bio": "Автор коллекции Algorithm для Vibia. Небольшие стеклянные плафоны можно расположить на разной высоте. В проекте Kelvin Led для Flos выступил ассистентом Антонио Читтерио.",
+      "portrait": "/catalog-brand-photos/flos/designers/toan-nguyen.jpg"
+    },
+    {
+      "slug": "ronan-bouroullec",
+      "name": "Ронан Буруллек",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/ronan-bouroullec.html"
+      },
+      "originalName": "Ronan Bouroullec",
+      "bio": "Французский предметный дизайнер. Вместе с братом Эрваном работал над подвесным светильником Luce Orizzontale. Работы для Flos — Luce Cilindrica, Luce Orizzontale New, Luce Sferica New, Aim.",
+      "portrait": "/catalog-brand-photos/flos/designers/ronan-bouroullec.jpg"
+    },
+    {
+      "slug": "erwan-bouroullec",
+      "name": "Эрван Буруллек",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/erwan-bouroullec.html"
+      },
+      "originalName": "Erwan Bouroullec",
+      "bio": "Французский дизайнер. В совместной работе с Ронаном Буруллеком над Luce Orizzontale использовал ряд цилиндрических стеклянных элементов. Работы для Flos — Luce Orizzontale New, Maap, Aim, Aim small.",
+      "portrait": "/catalog-brand-photos/flos/designers/erwan-bouroullec.jpg"
+    },
+    {
+      "slug": "pio-manzu",
+      "name": "Пио Манцу",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://professional.flos.com/en/global/model/parentesi-model340/"
+      },
+      "originalName": "Pio Manzù",
+      "bio": "Итальянский промышленный дизайнер. Его идея перемещения лампы по вертикальному тросу легла в основу светильника Parentesi. Проект для Flos — Parentesi.",
+      "portrait": "/catalog-brand-photos/flos/designers/pio-manzu.jpg"
+    },
+    {
+      "slug": "rodolfo-dordoni",
+      "name": "Родольфо Дордони",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/rodolfo-dordoni.html"
+      },
+      "originalName": "Rodolfo Dordoni",
+      "bio": "Итальянский архитектор и предметный дизайнер. В настенном светильнике Pochette отражённый свет направлен вверх. Проект для Flos — Pochette.",
+      "portrait": "/catalog-brand-photos/flos/designers/rodolfo-dordoni.jpg"
+    },
+    {
+      "slug": "marcel-wanders",
+      "name": "Марсель Вандерс",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/marcel-wanders.html"
+      },
+      "originalName": "Marcel Wanders",
+      "bio": "Нидерландский дизайнер. Внутренняя поверхность купола Skygarden украшена рельефным растительным орнаментом. Работы для Flos — Skygarden Suspension, Skynest Ceiling, Zeppelin, Skynest Suspension New.",
+      "portrait": "/catalog-brand-photos/flos/designers/marcel-wanders.jpg"
+    },
+    {
+      "slug": "formafantasma",
+      "name": "Formafantasma",
+      "role": "Дизайн-студия",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/formafantasma.html"
+      },
+      "bio": "Дизайнерский дуэт Андреа Тримарки и Симоне Фаррезина. В коллекции SuperWire тонкие линии света проходят внутри прозрачных стеклянных секций. Работы для Flos — SuperWire Table, SuperWire Floor, SuperWire Suspension, Wireline.",
+      "portrait": "/catalog-brand-photos/flos/designers/formafantasma.jpg"
+    },
+    {
+      "slug": "johanna-grawunder",
+      "name": "Джоанна Граундер",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/johanna-grawunder.html"
+      },
+      "originalName": "Johanna Grawunder",
+      "bio": "Архитектор и дизайнер освещения. Для серии Wan выбрала компактную полусферическую форму плафона. Работы для Flos — Wan Wall/Ceiling, Wan Suspension.",
+      "portrait": "/catalog-brand-photos/flos/designers/johanna-grawunder.jpg"
+    },
+    {
+      "slug": "gino-sarfatti",
+      "name": "Джино Сарфатти",
+      "role": "Дизайнер",
+      "sources": {
+        "flos": "https://flos.com/en/gb/designers/gino-sarfatti.html"
+      },
+      "originalName": "Gino Sarfatti",
+      "bio": "Итальянский светодизайнер, автор люстры 2097. От центральной стойки расходятся тонкие горизонтальные рожки, а свободно провисающие провода образуют контур люстры.",
+      "portrait": "/catalog-brand-photos/flos/designers/gino-sarfatti.jpg"
+    },
+    {
+      "slug": "ichiro-iwasaki",
+      "name": "Итиро Ивасаки",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/ichiro-iwasaki"
+      },
+      "originalName": "Ichiro Iwasaki",
+      "bio": "Японский дизайнер, автор коллекций Closer, Tube, Flat и Pin. Работает с японскими и зарубежными производителями. Работы для Vibia — Closer, Flat, Pin, Tube free.",
+      "portrait": "/catalog-brand-photos/vibia/designers/ichiro-iwasaki.jpg"
+    },
+    {
+      "slug": "antoni-arola",
+      "name": "Антони Арола",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/antoni-arola"
+      },
+      "originalName": "Antoni Arola",
+      "bio": "Испанский дизайнер освещения. В серии Palma совместил стеклянные рассеиватели и подвесные ёмкости для растений. Работы для Vibia — Asia, Circus solo, Flamingo mini, Flamingo.",
+      "portrait": "/catalog-brand-photos/vibia/designers/antoni-arola.jpg"
+    },
+    {
+      "slug": "diez-office",
+      "name": "Diez Office",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/diez-office"
+      },
+      "bio": "Студия промышленного дизайнера Штефана Дица. Он вырос в семье столяров и в своей практике опирается на ремесленные техники. Работы для Vibia — Plusminus solo, Guise.",
+      "portrait": "/catalog-brand-photos/vibia/designers/diez-office.jpg"
+    },
+    {
+      "slug": "holscher-design",
+      "name": "Holscher Design",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/holscher-design"
+      },
+      "bio": "Датская студия промышленного дизайна. Для Vibia разработала серию Pro. В коллекции представлены встраиваемые светильники с разными диаметрами и вариантами монтажа.",
+      "portrait": "/catalog-brand-photos/vibia/designers/holscher-design.jpg",
+      "alt": "Стиг Майлер, Holscher Design"
+    },
+    {
+      "slug": "umut-yamac",
+      "name": "Умут Ямач",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/umut-yamac"
+      },
+      "originalName": "Umut Yamac",
+      "bio": "Автор подвесных светильников Array для Vibia. Объём плафона образуют натянутые нити, сквозь которые проходит свет.",
+      "portrait": "/catalog-brand-photos/vibia/designers/umut-yamac.jpg"
+    },
+    {
+      "slug": "palomba-serafini-associati",
+      "name": "Palomba Serafini Associati",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/palomba-serafini-associati"
+      },
+      "bio": "Архитекторы Людовика Серафини и Роберто Паломба основали студию для совместной работы над предметами и интерьерами. Работы для Vibia — Alba, Dama, Lily.",
+      "portrait": "/catalog-brand-photos/vibia/designers/palomba-serafini-associati.jpg"
+    },
+    {
+      "slug": "martin-azua",
+      "name": "Мартин Асуа",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/martin-azua"
+      },
+      "originalName": "Martín Azúa",
+      "bio": "Совмещает промышленный дизайн с преподаванием. В коллекции Halo использует световые линии и кольца. Работы для Vibia — Dots, Dots outdoor, Bind solo, Dots glass.",
+      "portrait": "/catalog-brand-photos/vibia/designers/martin-azua.jpg"
+    },
+    {
+      "slug": "ramos-bassols",
+      "name": "Ramos & Bassols",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/ramos-and-bassols"
+      },
+      "bio": "Дизайнерский дуэт, работающий с мебелью и освещением. В серии Duo дерево размещено на внутренней поверхности плафона. Работы для Vibia — Duo petra, Duo, Spa, Top.",
+      "portrait": "/catalog-brand-photos/vibia/designers/ramos-bassols.jpg"
+    },
+    {
+      "slug": "victor-carrasco",
+      "name": "Виктор Карраско",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/victor-carrasco"
+      },
+      "originalName": "Víctor Carrasco",
+      "bio": "Промышленный дизайнер и креативный директор. В уличном светильнике Out использовал высокую изогнутую стойку. Проект для Vibia — Out.",
+      "portrait": "/catalog-brand-photos/vibia/designers/victor-carrasco.jpg"
+    },
+    {
+      "slug": "xucla",
+      "name": "Шукла",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/xucla"
+      },
+      "originalName": "Xuclà",
+      "bio": "Дизайнер интерьеров и освещения. Вместе с Алемани разработал уличные светильники Break и Break Plus. Работы для Vibia — Offset, Break plus, Empty, Palo alto.",
+      "portrait": "/catalog-brand-photos/vibia/designers/xucla.jpg"
+    },
+    {
+      "slug": "sebastian-herkner",
+      "name": "Себастьян Херкнер",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/sebastian-herkner"
+      },
+      "originalName": "Sebastian Herkner",
+      "bio": "Изучал предметный дизайн в Высшей школе дизайна Оффенбаха, где работал с материалами и цветом. Работы для Vibia — Class, Kontorno.",
+      "portrait": "/catalog-brand-photos/vibia/designers/sebastian-herkner.jpg"
+    },
+    {
+      "slug": "la-invisible",
+      "name": "La Invisible",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/la-invisible"
+      },
+      "bio": "Студию светодизайна основала Мария Гуэль в Барселоне в 2004 году. Проект для Vibia — Bigger."
+    },
+    {
+      "slug": "francisco-gomez-paz",
+      "name": "Франсиско Гомес Пас",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/francisco-gomez-paz"
+      },
+      "originalName": "Francisco Gomez Paz",
+      "bio": "Аргентинский промышленный дизайнер. В 2004 году открыл свою студию в Милане. Проект для Vibia — Africa.",
+      "portrait": "/catalog-brand-photos/vibia/designers/francisco-gomez-paz.jpg"
+    },
+    {
+      "slug": "meike-harde",
+      "name": "Майке Харде",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/meike-harde"
+      },
+      "originalName": "Meike Harde",
+      "bio": "Дизайнер коллекции Knit для Vibia. Вязаная оболочка натянута на каркас, а свет подчёркивает рисунок петель.",
+      "portrait": "/catalog-brand-photos/vibia/designers/meike-harde.jpg"
+    },
+    {
+      "slug": "jordi-vilardell",
+      "name": "Жорди Вилардель",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/jordi-vilardell"
+      },
+      "originalName": "Jordi Vilardell",
+      "bio": "Специалист по декоративному и техническому освещению. Часть коллекций создал вместе с Меричель Видаль. Работы для Vibia — Meridiano, Puck wall art, Slim, Puck.",
+      "portrait": "/catalog-brand-photos/vibia/designers/jordi-vilardell.jpg"
+    },
+    {
+      "slug": "meritxell-vidal",
+      "name": "Меричель Видаль",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/jordi-vilardell-and-meritxell-vidal"
+      },
+      "originalName": "Meritxell Vidal",
+      "bio": "Работает с Жорди Вилардель над предметами, которые совмещают функции мебели и освещения. Работы для Vibia — Meridiano, Suite.",
+      "portrait": "/catalog-brand-photos/vibia/designers/meritxell-vidal.jpg",
+      "alt": "Жорди Вилардель и Меричель Видаль"
+    },
+    {
+      "slug": "diego-fortunato",
+      "name": "Диего Фортунато",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/diego-fortunato"
+      },
+      "originalName": "Diego Fortunato",
+      "bio": "Автор коллекций Jazz, Mayfair и Mayfair Mini. В двух последних переосмыслил классический силуэт настольной лампы. Работы для Vibia — Mayfair mini, Mayfair, Jazz.",
+      "portrait": "/catalog-brand-photos/vibia/designers/diego-fortunato.jpg"
+    },
+    {
+      "slug": "lievore-altherr-molina",
+      "name": "Lievore Altherr Molina",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/lievore-altherr-molina"
+      },
+      "bio": "Студия занимается предметным дизайном, консультированием и художественным руководством. Работы для Vibia — Cosmos, Skan, Brisa, I.cono.",
+      "portrait": "/catalog-brand-photos/vibia/designers/lievore-altherr-molina.jpg"
+    },
+    {
+      "slug": "ramon-esteve",
+      "name": "Рамон Эстеве",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/ramon-esteve"
+      },
+      "originalName": "Ramón Esteve",
+      "bio": "Архитектор и дизайнер. В коллекции Origami из отдельных настенных светильников можно собирать композиции. Проект для Vibia — Origami."
+    },
+    {
+      "slug": "enric-rodriguez",
+      "name": "Энрик Родригес",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/antoni-arola-and-enric-rodriguez"
+      },
+      "originalName": "Enric Rodríguez",
+      "bio": "Вместе с Антони Аролой разработал коллекцию уличных светильников Bamboo в форме тонких стеблей. Проект для Vibia — Bamboo."
+    },
+    {
+      "slug": "vibia-design",
+      "name": "Vibia Design",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/collections/ceiling-lamps-funnel-ceiling"
+      },
+      "bio": "Команда дизайнеров фабрики Vibia. В серии Funnel рассеянный свет отражается от поверхности стены или потолка. Проект для Vibia — Funnel."
+    },
+    {
+      "slug": "lievore-altherr",
+      "name": "Lievore Altherr",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/lievore-altherr"
+      },
+      "bio": "Студия предметного дизайна и художественного руководства. В серии Tempo использует разные формы стеклянных рассеивателей. Проект для Vibia — Tempo.",
+      "portrait": "/catalog-brand-photos/vibia/designers/lievore-altherr.jpg"
+    },
+    {
+      "slug": "note-design-studio",
+      "name": "Note Design Studio",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/note-design-studio"
+      },
+      "bio": "Стокгольмская студия основана в 2008 году. В лампе Musa небольшой светящийся шар расположен в чаше отражателя. Проект для Vibia — Musa.",
+      "portrait": "/catalog-brand-photos/vibia/designers/note-design-studio.jpg"
+    },
+    {
+      "slug": "alemany",
+      "name": "Alemany",
+      "role": "Дизайнер",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/xucla-and-alemany"
+      },
+      "bio": "В соавторстве с Шукла разработал коллекции архитектурного освещения Break и Break Plus. Проект для Vibia — Break."
+    },
+    {
+      "slug": "emiliana-design-studio",
+      "name": "Emiliana Design Studio",
+      "role": "Дизайн-студия",
+      "sources": {
+        "vibia": "https://vibia.com/en/int/designers/emiliana-design-studio"
+      },
+      "bio": "Студия Анны Мир и Эмили Падроса. В коллекции June дизайнеры использовали мотив уличной гирлянды. Проект для Vibia — June."
+    }
+  ],
+  "credits": {
+    "artemide:o-4746349": [
+      [
+        "elemental",
+        ""
+      ]
+    ],
+    "artemide:aede-4403503": [
+      [
+        "pio-tito-toso",
+        ""
+      ]
+    ],
+    "artemide:agathe-4746509": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:aggregato-25697": [
+      [
+        "enzo-mari",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:alambicco-4746464": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:alcinoo-4746482": [
+      [
+        "gae-aulenti",
+        ""
+      ]
+    ],
+    "artemide:ale-01-4746391": [
+      [
+        "hassell",
+        ""
+      ]
+    ],
+    "artemide:alfa-31923": [
+      [
+        "sergio-mazza",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-circular-3382107": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-letters-3382265": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-linear-4356848": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-system-4746318": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-square-rectangular-4746425": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:alphabet-of-light-letters-mini-4746431": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:altrove-wall-ceiling-3393662": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:altrove-suspension-3394903": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:amami-4672418": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:ameluna-3380847": [
+      [
+        "mercedes-benz-style",
+        ""
+      ]
+    ],
+    "artemide:arctic-4746488": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:arrival-4746363": [
+      [
+        "ludovica-roberto-palomba",
+        ""
+      ]
+    ],
+    "artemide:athena-2566889": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:boalum-31877": [
+      [
+        "gianfranco-frattini",
+        ""
+      ],
+      [
+        "livio-castiglioni",
+        ""
+      ]
+    ],
+    "artemide:boltons-4746466": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:bonta-4746403": [
+      [
+        "attila-veress",
+        ""
+      ],
+      [
+        "davide-oldani",
+        ""
+      ]
+    ],
+    "artemide:cabildo-3481319": [
+      [
+        "eric-sole",
+        ""
+      ]
+    ],
+    "artemide:cadmo-37972": [
+      [
+        "karim-rashid",
+        ""
+      ]
+    ],
+    "artemide:calipso-4405472": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:calipso-linear-stand-alone-4746327": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:calipso-linear-system-4746328": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:calipso-suspension-4746365": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:callimaco-31637": [
+      [
+        "ettore-sottsass",
+        ""
+      ]
+    ],
+    "artemide:castore-sospensione-24759": [
+      [
+        "huub-ubbens",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:castore-tavolo-3493990": [
+      [
+        "huub-ubbens",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:castore-terra-3496240": [
+      [
+        "huub-ubbens",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:cetra-4746475": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:chimera-31959": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:chlorophilia-2358260": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:chlorophilia-2-3381295": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:choose-38516": [
+      [
+        "matteo-thun-partners",
+        ""
+      ]
+    ],
+    "artemide:choose-mega-40592": [
+      [
+        "matteo-thun-partners",
+        ""
+      ]
+    ],
+    "artemide:clitunno-4746489": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:come-together-4746320": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:copernico-suspension-71767": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ],
+      [
+        "paolo-dell-elce",
+        ""
+      ]
+    ],
+    "artemide:cosmic-angel-69396": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:cosmic-leaf-63280": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:criosfera-4746462": [
+      [
+        "giulia-foscari-una-unless",
+        ""
+      ]
+    ],
+    "artemide:curiosity-4746374": [
+      [
+        "davide-oppizzi",
+        ""
+      ]
+    ],
+    "artemide:dalu-27103": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:decompose-light-table-4056900": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:decompose-light-floor-4057661": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:decompose-light-ceiling-4058175": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:decompose-light-suspension-4058687": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:demetra-table-1543771": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-wall-1798015": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-faretto-1798025": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-reading-floor-1798034": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-micro-table-3360446": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-professional-table-3360597": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-micro-wall-3379216": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-professional-reading-floor-4019955": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:demetra-professional-wall-4021998": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:dioscuri-tavolo-25284": [
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:dioscuri-wall-ceiling-25733": [
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:discovery-space-2357859": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-wall-4039201": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-vertical-4746315": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-suspension-4746387": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-floor-4746409": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-spot-4746426": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:discovery-dialogue-4746461": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ],
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:droplet-39566": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:droplet-mini-60744": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:eclisse-32542": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:edge-25244": [
+      [
+        "alessandro-mendini",
+        ""
+      ]
+    ],
+    "artemide:el-poris-4746408": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:empatia-table-1548110": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ],
+      [
+        "paola-di-arianello",
+        ""
+      ]
+    ],
+    "artemide:empatia-wall-ceiling-1677421": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ],
+      [
+        "paola-di-arianello",
+        ""
+      ]
+    ],
+    "artemide:empatia-suspension-1677430": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ],
+      [
+        "paola-di-arianello",
+        ""
+      ]
+    ],
+    "artemide:equilibrist-1767719": [
+      [
+        "jean-nouvel",
+        ""
+      ]
+    ],
+    "artemide:falkland-floor-4702921": [
+      [
+        "bruno-munari",
+        ""
+      ]
+    ],
+    "artemide:falkland-suspension-4721956": [
+      [
+        "bruno-munari",
+        ""
+      ]
+    ],
+    "artemide:fato-32628": [
+      [
+        "gio-ponti",
+        ""
+      ]
+    ],
+    "artemide:febe-3359683": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:febe-suspension-4746316": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:flexia-4746404": [
+      [
+        "mario-cucinella",
+        ""
+      ]
+    ],
+    "artemide:gio-light-suspension-4746329": [
+      [
+        "patrick-norguet",
+        ""
+      ]
+    ],
+    "artemide:gio-light-decentrata-4746333": [
+      [
+        "patrick-norguet",
+        ""
+      ]
+    ],
+    "artemide:gio-light-cluster-4746334": [
+      [
+        "patrick-norguet",
+        ""
+      ]
+    ],
+    "artemide:gople-4746319": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:gople-portable-4746402": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:helgoland-floor-4746480": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:helgoland-suspension-4746510": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:hera-4746481": [
+      [
+        "ettore-sottsass",
+        ""
+      ]
+    ],
+    "artemide:hoy-wall-4746483": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:hsiang-3564794": [
+      [
+        "mimmo-paladino",
+        ""
+      ]
+    ],
+    "artemide:huara-4746350": [
+      [
+        "elemental",
+        ""
+      ]
+    ],
+    "artemide:ilio-1548185": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:ilio-mini-4746410": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:ilio-collection-4746452": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:mendori-2109898": [
+      [
+        "issey-miyake",
+        ""
+      ]
+    ],
+    "artemide:minomushi-2110061": [
+      [
+        "issey-miyake",
+        ""
+      ]
+    ],
+    "artemide:tatsuno-otoshigo-2110218": [
+      [
+        "issey-miyake",
+        ""
+      ]
+    ],
+    "artemide:internode-4746484": [
+      [
+        "stephen-philips-arup",
+        ""
+      ]
+    ],
+    "artemide:iperbole-4746507": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:ipno-suspension-4746325": [
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:itka-table-4673953": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:itka-wall-ceiling-4715077": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:itka-suspension-4722783": [
+      [
+        "naoto-fukasawa",
+        ""
+      ]
+    ],
+    "artemide:ixa-4746414": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:la-linea-4746317": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:la-linea-25-4746473": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:la-petite-table-2358338": [
+      [
+        "quaglio-simonelli",
+        ""
+      ]
+    ],
+    "artemide:la-petite-floor-3378567": [
+      [
+        "quaglio-simonelli",
+        ""
+      ]
+    ],
+    "artemide:la-petite-wall-3379426": [
+      [
+        "quaglio-simonelli",
+        ""
+      ]
+    ],
+    "artemide:laguna-tavolo-3498498": [
+      [
+        "matteo-thun-partners",
+        ""
+      ]
+    ],
+    "artemide:lampada-esagonale-4723264": [
+      [
+        "bruno-munari",
+        ""
+      ]
+    ],
+    "artemide:laya-4746492": [
+      [
+        "gio-forma",
+        ""
+      ]
+    ],
+    "artemide:led-net-line-75237": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "alberto-nason",
+        ""
+      ]
+    ],
+    "artemide:led-net-circle-75317": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "alberto-nason",
+        ""
+      ]
+    ],
+    "artemide:lesbo-32664": [
+      [
+        "angelo-mangiarotti",
+        ""
+      ]
+    ],
+    "artemide:logico-wall-19646": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:logico-ceiling-21633": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:logico-suspension-22481": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:logico-suspension-3-in-linea-22549": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:look-at-me-4746379": [
+      [
+        "silvio-de-ponte",
+        ""
+      ],
+      [
+        "alida-catella",
+        ""
+      ]
+    ],
+    "artemide:megaron-31758": [
+      [
+        "gianfranco-frattini",
+        ""
+      ]
+    ],
+    "artemide:melampo-wall-22959": [
+      [
+        "adrien-gardere",
+        ""
+      ]
+    ],
+    "artemide:melampo-table-23472": [
+      [
+        "adrien-gardere",
+        ""
+      ]
+    ],
+    "artemide:melampo-floor-27837": [
+      [
+        "adrien-gardere",
+        ""
+      ]
+    ],
+    "artemide:melete-78113": [
+      [
+        "pio-tito-toso",
+        ""
+      ]
+    ],
+    "artemide:mercury-mini-39491": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:mercury-39526": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:mesmeri-29700": [
+      [
+        "eric-sole",
+        ""
+      ]
+    ],
+    "artemide:metacolor-32071": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:meteorite-sospensione-1781896": [
+      [
+        "pio-tito-toso",
+        ""
+      ]
+    ],
+    "artemide:meteorite-wall-ceiling-1781907": [
+      [
+        "pio-tito-toso",
+        ""
+      ]
+    ],
+    "artemide:meteorite-table-1781918": [
+      [
+        "pio-tito-toso",
+        ""
+      ]
+    ],
+    "artemide:mezzachimera-31994": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:miconos-19123": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:microsurf-1548794": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:mimesi-731939": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:montjuic-30324": [
+      [
+        "santiago-calatrava",
+        ""
+      ]
+    ],
+    "artemide:nessino-23264": [
+      [
+        "giancarlo-mattioli",
+        ""
+      ],
+      [
+        "gruppo-architetti-urbanisti-citta-nuova",
+        ""
+      ]
+    ],
+    "artemide:nesso-32705": [
+      [
+        "giancarlo-mattioli",
+        ""
+      ],
+      [
+        "gruppo-architetti-urbanisti-citta-nuova",
+        ""
+      ]
+    ],
+    "artemide:new-nature-1555179": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:nh-suspension-ceiling-4746314": [
+      [
+        "neri-hu",
+        ""
+      ]
+    ],
+    "artemide:nh1217-4746366": [
+      [
+        "neri-hu",
+        ""
+      ]
+    ],
+    "artemide:nh-wall-4746367": [
+      [
+        "neri-hu",
+        ""
+      ]
+    ],
+    "artemide:nh-floor-4746386": [
+      [
+        "neri-hu",
+        ""
+      ]
+    ],
+    "artemide:nur-5807": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:nur-1618-29859": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:nur-mini-39958": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:nur-gloss-50355": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:nur-gloss-mini-60957": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:nur-acoustic-3381857": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:omega-4746478": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:onfale-21586": [
+      [
+        "luciano-vistosi",
+        ""
+      ]
+    ],
+    "artemide:orsa-3377884": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:orsa-cluster-4380503": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:patroclo-32768": [
+      [
+        "gae-aulenti",
+        ""
+      ]
+    ],
+    "artemide:pausania-1794787": [
+      [
+        "ettore-sottsass",
+        ""
+      ]
+    ],
+    "artemide:pipe-floor-5543": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:pipe-wall-ceiling-3360890": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:pipe-suspension-3360909": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:pirce-51349": [
+      [
+        "giuseppe-maurizio-scutella",
+        ""
+      ]
+    ],
+    "artemide:pirce-parete-69936": [
+      [
+        "giuseppe-maurizio-scutella",
+        ""
+      ]
+    ],
+    "artemide:pirce-soffitto-82439": [
+      [
+        "giuseppe-maurizio-scutella",
+        ""
+      ]
+    ],
+    "artemide:rea-1551572": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:ripple-4746381": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:scopas-1545420": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:shogun-25656": [
+      [
+        "mario-botta",
+        ""
+      ]
+    ],
+    "artemide:silent-field-2-0-3392064": [
+      [
+        "laura-pessoni",
+        ""
+      ],
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:sintesi-4746476": [
+      [
+        "ernesto-gismondi",
+        ""
+      ]
+    ],
+    "artemide:sisifo-2277128": [
+      [
+        "scott-wilson",
+        ""
+      ]
+    ],
+    "artemide:skydro-60628": [
+      [
+        "ross-lovegrove",
+        ""
+      ]
+    ],
+    "artemide:spectral-light-3360060": [
+      [
+        "philippe-rahm",
+        ""
+      ]
+    ],
+    "artemide:stablight-4048460": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "artemide:stellar-nebula-4746418": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:surf-wall-8061": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:takku-4746416": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:talak-professional-table-3377621": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:talo-suspension-3281": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:talo-wall-4298": [
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:tempio-4401627": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:teti-21098": [
+      [
+        "vico-magistretti",
+        ""
+      ]
+    ],
+    "artemide:tetras-4746490": [
+      [
+        "skidmore-owings-merrill-som",
+        ""
+      ]
+    ],
+    "artemide:tizio-18869": [
+      [
+        "richard-sapper",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mega-floor-1836545": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-basculante-floor-1844744": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-floor-1846322": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-micro-floor-1846336": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-basculante-reading-floor-2357536": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-maxi-4402609": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-wall-1836813": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-pinza-1846841": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-micro-wall-1849475": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-diffusore-wall-1849490": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mini-wall-1849509": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-braccio-1849528": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-basculante-wall-1851773": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mega-wall-1854723": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-faretto-1856872": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-micro-faretto-4746455": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-decentrata-suspension-1854962": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-basculante-suspension-due-bracci-1855136": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-due-bracci-suspension-1856374": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mega-suspension-1857007": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-micro-table-1834025": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-midi-table-1839720": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mini-table-1845006": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-table-1849546": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-basculante-table-1850900": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:tolomeo-mega-table-1851157": [
+      [
+        "michele-de-lucchi",
+        ""
+      ],
+      [
+        "giancarlo-fassina",
+        ""
+      ]
+    ],
+    "artemide:trois-rois-4746479": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:two-flags-wall-4721142": [
+      [
+        "ernesto-gismondi",
+        ""
+      ],
+      [
+        "neil-poulton",
+        ""
+      ]
+    ],
+    "artemide:ulrich-und-diotima-4746508": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:unterlinden-1774053": [
+      [
+        "herzog-de-meuron",
+        ""
+      ]
+    ],
+    "artemide:vea-4746459": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:vea-suspension-4746486": [
+      [
+        "foster-partners-industrial-design",
+        ""
+      ]
+    ],
+    "artemide:veil-4746430": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:vine-light-4746415": [
+      [
+        "big-bjarke-ingels-group",
+        ""
+      ]
+    ],
+    "artemide:vitruvio-4746376": [
+      [
+        "atelier-oi",
+        ""
+      ]
+    ],
+    "artemide:yang-led-4402254": [
+      [
+        "carlotta-de-bevilacqua",
+        ""
+      ]
+    ],
+    "artemide:yanzi-4420745": [
+      [
+        "neri-hu",
+        ""
+      ]
+    ],
+    "artemide:zephyr-4746437": [
+      [
+        "carlo-colombo",
+        ""
+      ]
+    ],
+    "artemide:logico-ceiling-3x120-22141": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "artemide:logico-suspension-3x120-22919": [
+      [
+        "gerhard-reichert",
+        ""
+      ],
+      [
+        "michele-de-lucchi",
+        ""
+      ]
+    ],
+    "flos:265-265": [
+      [
+        "paolo-rizzatto",
+        ""
+      ]
+    ],
+    "flos:arco-272": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:ariette-273": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:arrangements-274": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:bellhop-unplugged-856": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:bellhop-glass-c2-841": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:bellhop-glass-t-908": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:bellhop-wall-up-641": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:biagio-278": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:bibliotheque-nationale-279": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:bilboquet-new-693": [
+      [
+        "philippe-malouin",
+        ""
+      ]
+    ],
+    "flos:black-flag-730": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:bon-jour-281": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:bon-jour-unplugged-863": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:button-280": [
+      [
+        "piero-lissoni",
+        ""
+      ]
+    ],
+    "flos:chasen-287": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:chiara-table-289": [
+      [
+        "mario-bellini",
+        ""
+      ]
+    ],
+    "flos:chiara-floor-288": [
+      [
+        "mario-bellini",
+        ""
+      ]
+    ],
+    "flos:clara-290": [
+      [
+        "piero-lissoni",
+        ""
+      ]
+    ],
+    "flos:clessidra-291": [
+      [
+        "antonio-citterio",
+        ""
+      ]
+    ],
+    "flos:coordinates-suspension-295": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:coordinates-floor-296": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:copycat-292": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:frame-3x3-948": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:frisbi-301": [
+      [
+        "achille-castiglioni",
+        ""
+      ]
+    ],
+    "flos:gatto-304": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:glo-ball-wall-309": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:glo-ball-floor-307": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:glo-ball-suspension-305": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:glo-ball-table-306": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:ic-lights-wall-ceiling-313": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:kelvin-edge-320": [
+      [
+        "antonio-citterio",
+        ""
+      ]
+    ],
+    "flos:kelvin-led-321": [
+      [
+        "antonio-citterio",
+        ""
+      ],
+      [
+        "toan-nguyen",
+        "Ассистент дизайнера"
+      ]
+    ],
+    "flos:ktribe-suspension-324": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:ktribe-table-325": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:ktribe-wall-ceiling-323": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:la-plus-belle-327": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:lampadina-328": [
+      [
+        "achille-castiglioni",
+        ""
+      ]
+    ],
+    "flos:last-order-864": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:luce-cilindrica-899": [
+      [
+        "ronan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:luce-orizzontale-new-679": [
+      [
+        "ronan-bouroullec",
+        ""
+      ],
+      [
+        "erwan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:luce-sferica-new-900": [
+      [
+        "ronan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:luminator-331": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:maap-909": [
+      [
+        "erwan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:mayday-832": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:miss-k-343": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:my-disc-700": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:my-dome-768": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:my-lines-701": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:my-sphere-769": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:noctambule-suspension-334": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:noctambule-floor-335": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:nocturne-wall-new-911": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:nocturne-suspension-942": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:nocturne-floor-910": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:ok-337": [
+      [
+        "konstantin-grcic",
+        ""
+      ]
+    ],
+    "flos:overlap-339": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:parentesi-340": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pio-manzu",
+        ""
+      ]
+    ],
+    "flos:pochette-341": [
+      [
+        "rodolfo-dordoni",
+        ""
+      ]
+    ],
+    "flos:quarto-small-946": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:relay-950": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:rosy-angelis-353": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:seki-han-floor-867": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:seki-han-suspension-868": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:skygarden-suspension-356": [
+      [
+        "marcel-wanders",
+        ""
+      ]
+    ],
+    "flos:skynest-ceiling-702": [
+      [
+        "marcel-wanders",
+        ""
+      ]
+    ],
+    "flos:smithfield-ceiling-358": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:smithfield-suspension-357": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:snoopy-359": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:splugen-brau-360": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:string-light-363": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:stylos-364": [
+      [
+        "achille-castiglioni",
+        ""
+      ]
+    ],
+    "flos:superloon-383": [
+      [
+        "jasper-morrison",
+        ""
+      ]
+    ],
+    "flos:superwire-table-808": [
+      [
+        "formafantasma",
+        ""
+      ]
+    ],
+    "flos:superwire-floor-807": [
+      [
+        "formafantasma",
+        ""
+      ]
+    ],
+    "flos:superwire-suspension-862": [
+      [
+        "formafantasma",
+        ""
+      ]
+    ],
+    "flos:tab-table-367": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:tab-floor-366": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:taccia-368": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:taraxacum-369": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:taraxacum-88-wall-371": [
+      [
+        "achille-castiglioni",
+        ""
+      ]
+    ],
+    "flos:taraxacum-88-suspension-370": [
+      [
+        "achille-castiglioni",
+        ""
+      ]
+    ],
+    "flos:tatou-table-374": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:tatou-suspension-373": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:tatou-floor-372": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:tip-of-the-tongue-949": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:toio-375": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:viscontea-376": [
+      [
+        "achille-castiglioni",
+        ""
+      ],
+      [
+        "pier-giacomo-castiglioni",
+        ""
+      ]
+    ],
+    "flos:wan-wall-ceiling-378": [
+      [
+        "johanna-grawunder",
+        ""
+      ]
+    ],
+    "flos:wan-suspension-377": [
+      [
+        "johanna-grawunder",
+        ""
+      ]
+    ],
+    "flos:wireline-379": [
+      [
+        "formafantasma",
+        ""
+      ]
+    ],
+    "flos:zeppelin-381": [
+      [
+        "marcel-wanders",
+        ""
+      ]
+    ],
+    "flos:2097-18-266": [
+      [
+        "gino-sarfatti",
+        ""
+      ]
+    ],
+    "flos:2097-30-267": [
+      [
+        "gino-sarfatti",
+        ""
+      ]
+    ],
+    "flos:2097-50-268": [
+      [
+        "gino-sarfatti",
+        ""
+      ]
+    ],
+    "flos:2097-75-698": [
+      [
+        "gino-sarfatti",
+        ""
+      ]
+    ],
+    "flos:aim-270": [
+      [
+        "ronan-bouroullec",
+        ""
+      ],
+      [
+        "erwan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:aim-small-499": [
+      [
+        "ronan-bouroullec",
+        ""
+      ],
+      [
+        "erwan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:almendra-linear-new-634": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:almendra-organic-new-636": [
+      [
+        "patricia-urquiola",
+        ""
+      ]
+    ],
+    "flos:bellhop-glass-s1-840": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:bellhop-glass-s2-800": [
+      [
+        "edward-barber-jay-osgerby",
+        ""
+      ]
+    ],
+    "flos:captain-flint-286": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ceramique-801": [
+      [
+        "ronan-bouroullec",
+        ""
+      ]
+    ],
+    "flos:coordinates-ceiling-294": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:coordinates-wall-293": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:foglio-small-947": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:foglio-300": [
+      [
+        "tobia-scarpa",
+        ""
+      ]
+    ],
+    "flos:ic-lights-floor-316": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ic-10-anniversary-suspension-786": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ic-lights-suspension-314": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ic-10-anniversary-table-784": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ic-lights-table-315": [
+      [
+        "michael-anastassiades",
+        ""
+      ]
+    ],
+    "flos:ktribe-floor-326": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "flos:skynest-suspension-new-680": [
+      [
+        "marcel-wanders",
+        ""
+      ]
+    ],
+    "flos:superarchimoon-365": [
+      [
+        "philippe-starck",
+        ""
+      ]
+    ],
+    "vibia:closer": [
+      [
+        "ichiro-iwasaki",
+        ""
+      ]
+    ],
+    "vibia:nexum": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:asia": [
+      [
+        "antoni-arola",
+        ""
+      ]
+    ],
+    "vibia:plusminus-solo": [
+      [
+        "diez-office",
+        ""
+      ]
+    ],
+    "vibia:circus-solo": [
+      [
+        "antoni-arola",
+        ""
+      ]
+    ],
+    "vibia:pro": [
+      [
+        "holscher-design",
+        ""
+      ]
+    ],
+    "vibia:array": [
+      [
+        "umut-yamac",
+        ""
+      ]
+    ],
+    "vibia:alba": [
+      [
+        "palomba-serafini-associati",
+        ""
+      ]
+    ],
+    "vibia:dama": [
+      [
+        "palomba-serafini-associati",
+        ""
+      ]
+    ],
+    "vibia:lily": [
+      [
+        "palomba-serafini-associati",
+        ""
+      ]
+    ],
+    "vibia:dots": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:duo-petra": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:out": [
+      [
+        "victor-carrasco",
+        ""
+      ]
+    ],
+    "vibia:offset": [
+      [
+        "xucla",
+        ""
+      ]
+    ],
+    "vibia:class": [
+      [
+        "sebastian-herkner",
+        ""
+      ]
+    ],
+    "vibia:dots-outdoor": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:bind-solo": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:duo": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:bigger": [
+      [
+        "la-invisible",
+        ""
+      ]
+    ],
+    "vibia:africa": [
+      [
+        "francisco-gomez-paz",
+        ""
+      ]
+    ],
+    "vibia:algorithm-free": [
+      [
+        "toan-nguyen",
+        ""
+      ]
+    ],
+    "vibia:flamingo-mini": [
+      [
+        "antoni-arola",
+        ""
+      ]
+    ],
+    "vibia:dots-glass": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:knit": [
+      [
+        "meike-harde",
+        ""
+      ]
+    ],
+    "vibia:spa": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:sticks-solo": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:meridiano": [
+      [
+        "jordi-vilardell",
+        ""
+      ],
+      [
+        "meritxell-vidal",
+        ""
+      ]
+    ],
+    "vibia:algorithm-grid": [
+      [
+        "toan-nguyen",
+        ""
+      ]
+    ],
+    "vibia:top": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:flamingo": [
+      [
+        "antoni-arola",
+        ""
+      ]
+    ],
+    "vibia:halo": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:flat": [
+      [
+        "ichiro-iwasaki",
+        ""
+      ]
+    ],
+    "vibia:wireflow-lineal": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:mayfair-mini": [
+      [
+        "diego-fortunato",
+        ""
+      ]
+    ],
+    "vibia:palma": [
+      [
+        "antoni-arola",
+        ""
+      ]
+    ],
+    "vibia:mayfair": [
+      [
+        "diego-fortunato",
+        ""
+      ]
+    ],
+    "vibia:wireflow-chandelier": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:puck-wall-art": [
+      [
+        "jordi-vilardell",
+        ""
+      ]
+    ],
+    "vibia:wireflow": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:pin": [
+      [
+        "ichiro-iwasaki",
+        ""
+      ]
+    ],
+    "vibia:cosmos": [
+      [
+        "lievore-altherr-molina",
+        ""
+      ]
+    ],
+    "vibia:halo-jewel": [
+      [
+        "martin-azua",
+        ""
+      ]
+    ],
+    "vibia:break-plus": [
+      [
+        "xucla",
+        ""
+      ]
+    ],
+    "vibia:wireflow-free": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:origami": [
+      [
+        "ramon-esteve",
+        ""
+      ]
+    ],
+    "vibia:skan": [
+      [
+        "lievore-altherr-molina",
+        ""
+      ]
+    ],
+    "vibia:guise": [
+      [
+        "diez-office",
+        ""
+      ]
+    ],
+    "vibia:brisa": [
+      [
+        "lievore-altherr-molina",
+        ""
+      ]
+    ],
+    "vibia:bamboo": [
+      [
+        "antoni-arola",
+        ""
+      ],
+      [
+        "enric-rodriguez",
+        ""
+      ]
+    ],
+    "vibia:funnel": [
+      [
+        "vibia-design",
+        ""
+      ]
+    ],
+    "vibia:kontorno": [
+      [
+        "sebastian-herkner",
+        ""
+      ]
+    ],
+    "vibia:tempo": [
+      [
+        "lievore-altherr",
+        ""
+      ]
+    ],
+    "vibia:empty": [
+      [
+        "xucla",
+        ""
+      ]
+    ],
+    "vibia:i-cono": [
+      [
+        "lievore-altherr-molina",
+        ""
+      ]
+    ],
+    "vibia:north": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:musa": [
+      [
+        "note-design-studio",
+        ""
+      ]
+    ],
+    "vibia:ghost": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:jazz": [
+      [
+        "diego-fortunato",
+        ""
+      ]
+    ],
+    "vibia:slim": [
+      [
+        "jordi-vilardell",
+        ""
+      ]
+    ],
+    "vibia:up": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:palo-alto": [
+      [
+        "xucla",
+        ""
+      ]
+    ],
+    "vibia:break": [
+      [
+        "xucla",
+        ""
+      ],
+      [
+        "alemany",
+        ""
+      ]
+    ],
+    "vibia:warm": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:set": [
+      [
+        "xucla",
+        ""
+      ]
+    ],
+    "vibia:puck": [
+      [
+        "jordi-vilardell",
+        ""
+      ]
+    ],
+    "vibia:tube-free": [
+      [
+        "ichiro-iwasaki",
+        ""
+      ]
+    ],
+    "vibia:wind": [
+      [
+        "jordi-vilardell",
+        ""
+      ]
+    ],
+    "vibia:balance": [
+      [
+        "jordi-vilardell",
+        ""
+      ]
+    ],
+    "vibia:structural": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:rhythm-horizontal": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ],
+    "vibia:alpha": [
+      [
+        "ramos-bassols",
+        ""
+      ]
+    ],
+    "vibia:suite": [
+      [
+        "jordi-vilardell",
+        ""
+      ],
+      [
+        "meritxell-vidal",
+        ""
+      ]
+    ],
+    "vibia:june": [
+      [
+        "emiliana-design-studio",
+        ""
+      ]
+    ],
+    "vibia:rhythm-vertical": [
+      [
+        "arik-levy",
+        ""
+      ]
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+import { isLightingBrand, loadLightingBrand } from "./lighting-source";
+import { lightingDesigners, lightingDesignerProfile, lightingCredits } from "./lighting-designers";
 import { ceramicDesigners, ceramicDesignerProfile, ceramicProductDesigner, isCeramicBrand } from "./ceramic-brands";
 import { loadCeramicBrandCatalog } from "./public-ceramic-catalog";
 import ginoCarollo from "@/assets/brands/naturedesign/designers/gino-carollo.webp";
@@ -161,6 +163,7 @@ const unitedAlabasterDesigners = {
 } satisfies Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">>;
 
 export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+  if (isLightingBrand(brand)) return lightingDesignerProfile(brand, slug);
   if (isCeramicBrand(brand)) return ceramicDesignerProfile(brand, slug);
   if (brand === caliaItaliaSlug) return caliaItaliaDesignerProfile(slug);
   if (brand === giovannettiSlug) return giovannettiDesignerProfile(slug);
@@ -188,6 +191,7 @@ export function publicDesignerProfile(brand: string, slug: string): PublicDesign
 export function publicDesignerCards(): PublicDesignerCard[] {
   const lumenCards = lumenCatalogEnabled() ? lumenDesignerCards() : [];
   return [
+    ...lightingDesigners,
     ...lumenCards.map(card => {
       const factories = additionalFactories.get(card.href);
       return factories ? { ...card, brand: [card.brand, ...factories.map(factory => factory.name)].join(", ") } : card;
@@ -220,6 +224,11 @@ export function publicCatalogDesigner(product: FurnitureCatalogProduct) {
 }
 
 export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: string) {
+  if (lightingDesigners.some(person => person.href === profile.href)) {
+    return (await loadLightingBrand())
+      .filter(product => lightingCredits(product.id).some(credit => credit.href === profile.href))
+      .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }));
+  }
   const brand = publicBrandSlug(profile.brand);
   if (isCeramicBrand(brand)) {
     const products = await loadCeramicBrandCatalog(brand).catch(() => []);
