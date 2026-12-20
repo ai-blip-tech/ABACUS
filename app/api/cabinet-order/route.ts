@@ -180,6 +180,7 @@ export async function POST(request: Request) {
   const quote = catalogProduct && isLightingBrand(catalogProduct.source) ? null : selection && !isModelRequest && !finishes?.query ? await lightingQuote(selection.sku)
     : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
   const catalogPrice = isModelRequest || finishes?.query ? undefined
+    : catalogSource === "101-copenhagen" ? catalogProduct?.price
     : variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
   const selectedId = matrixProduct?.variant.id ?? saloni?.variant?.id ?? selection?.sku ?? variant?.id;
   const grouped = catalogProduct && fugaCatalogGroup(catalogProduct);

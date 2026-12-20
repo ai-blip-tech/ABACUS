@@ -1,3 +1,4 @@
+import { copenhagenPriceLookup } from "./copenhagen-prices.ts";
 import { previousLightingCard, isLightingBrand, lightingDimensions, lightingModel, loadLightingBrand } from "./lighting-source";
 import "server-only";
 import {catalogFactoryPriceEur,fugaRetailQuote} from "./fuga-catalog-price";
@@ -73,7 +74,8 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   const cover = isLightingBrand(source) ? {...lightingDimensions(selection),image:selection.image || local.image,images:local.mainPhotos ?? []} : unitedAlabaster && selection.image
    ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
    : {};
-  return {...product,...cover,description:selection.description ?? product.description,url:selection.official ?? product.url,parameters:selection.specs,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  const price = source === "101-copenhagen" ? (await copenhagenPriceLookup())(selection.sku) : product.price;
+  return {...product,...cover,price,description:selection.description ?? product.description,url:selection.official ?? product.url,parameters:selection.specs,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;
@@ -99,7 +101,7 @@ export async function catalogDetailPrice(product: CatalogDetail, onRequest: bool
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
  const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
  const retailQuote = isLightingBrand(source) ? null : selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
- const priceRub = local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
+ const priceRub = isLightingBrand(source) ? product.price : local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
  const configuredPrice = onRequest ? 0 : priceRub;
  return {retailQuote,configuredPrice};
 }

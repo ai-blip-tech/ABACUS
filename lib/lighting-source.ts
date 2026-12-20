@@ -1,3 +1,4 @@
+import { copenhagenPriceLookup, priceCopenhagenCards } from "./copenhagen-prices.ts";
 import block from "./lighting-block-models.json" with { type: "json" };
 import "server-only";
 import data from "./lighting-collections.json" with { type: "json" };
@@ -32,7 +33,7 @@ export function lightingModel(source: string, id: string) {
 }
 
 export async function loadLightingBrand(source?: string) {
-  return source ? listings.filter(item => item.source === source) : listings;
+  return priceCopenhagenCards(source ? listings.filter(item => item.source === source) : listings);
 }
 
 export async function lightingCard(source: string, id: string, sku?: string | null) {
@@ -47,7 +48,8 @@ export async function lightingCard(source: string, id: string, sku?: string | nu
   const variant = sku ? item.variants.find(option => option.sku === sku) : item.variants[0];
   if (!variant) return null;
   const image = variant.image || base.image;
-  return { ...base, ...lightingDimensions(variant), url: variant.official ?? base.url, article: variant.article ?? variant.sku, image, images: [image], parameters: variant.specs };
+  const price = source === "101-copenhagen" ? (await copenhagenPriceLookup())(variant.sku) : base.price;
+  return { ...base, price, ...lightingDimensions(variant), url: variant.official ?? base.url, article: variant.article ?? variant.sku, image, images: [image], parameters: variant.specs };
 }
 
 export function lightingDimensions(selection: LumenProduct["variants"][number]) {

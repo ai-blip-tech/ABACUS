@@ -1,3 +1,4 @@
+import { copenhagenPriceLookup } from "./copenhagen-prices";
 import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-source";
 import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
@@ -211,7 +212,14 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const collection = typeof search.collection === "string" ? search.collection.slice(0, 256) : "";
   const collectionItems = collection ? items.filter(product => publicProductCollection(product)?.key === collection) : items;
   const collectionName = collection && collectionItems[0] ? publicProductCollection(collectionItems[0])?.name : undefined;
-  const filtered = sortProducts(mergeFugaCatalogCards(filterProducts(collectionItems, query, type, stock, ceramic)), sort, profile?.featuredSourceIds, ceramic);
+  let matches = filterProducts(collectionItems, query, type, stock, ceramic);
+  const sku = brand === "101-copenhagen" && query.match(/\b\d{6}\b/)?.[0];
+  if (sku) {
+    const priceFor = await copenhagenPriceLookup();
+    matches = matches.map(product => lightingModel(product.source, product.sourceId)?.variants.some(v => v.sku === sku)
+      ? {...product, price:priceFor(sku)} : product);
+  }
+  const filtered = sortProducts(mergeFugaCatalogCards(matches), sort, profile?.featuredSourceIds, ceramic);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const requestedPage = typeof search.page === "string" && /^[1-9]\d*$/.test(search.page) ? Number(search.page) : 1;
   if (!about && requestedPage > pages) return null;

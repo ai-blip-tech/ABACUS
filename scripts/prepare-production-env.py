@@ -75,6 +75,22 @@ naturedesign_configurations = {
 if not set(naturedesign_prices) <= naturedesign_configurations:
     raise SystemExit("Naturedesign private prices refer to unknown configurations")
 print("NATUREDESIGN_PRIVATE_PRICES=verified")
+copenhagen_data = os.environ.get("ROOM_DESIGN_101_COPENHAGEN_PRICES", "").strip()
+try:
+    copenhagen_prices = json.loads(gzip.decompress(base64.b64decode(copenhagen_data, validate=True)))
+    if not isinstance(copenhagen_prices, dict) or any(
+        not key.isdigit() or type(price) is not int or price <= 0
+        for key, price in copenhagen_prices.items()
+    ):
+        raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private 101 Copenhagen price data") from None
+copenhagen_catalog = json.loads(subprocess.check_output([
+    "git", "show", f"{sys.argv[4]}:lib/lighting-block-models.json"
+]))["101-copenhagen"]
+if sum(v["sku"] in copenhagen_prices for model in copenhagen_catalog for v in model["variants"]) < 726:
+    raise SystemExit("Insufficient 101 Copenhagen price coverage")
+print("COPENHAGEN_PRIVATE_PRICES=verified")
 calia_italia_price_data = os.environ.get("ROOM_DESIGN_CALIA_ITALIA_PRICES", "").strip()
 try:
     calia_italia_prices = json.loads(gzip.decompress(base64.b64decode(calia_italia_price_data, validate=True)))
@@ -177,6 +193,7 @@ updates = {
     "ROOM_DESIGN_NATUREDESIGN_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_CATALOG_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_PRICES": naturedesign_price_data,
+    "ROOM_DESIGN_101_COPENHAGEN_PRICES": copenhagen_data,
     "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
     "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,
     "ROOM_DESIGN_CALIA_CONFIGURATOR_ENABLED": "1",

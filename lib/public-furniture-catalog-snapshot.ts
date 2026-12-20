@@ -1,3 +1,4 @@
+import { priceCopenhagenCards } from "./copenhagen-prices.ts";
 import { normalizeCarpetProduct } from "./bm-home.ts";
 import "server-only";
 
@@ -187,7 +188,7 @@ export async function loadPublicFurnitureSnapshot() {
   if (!state.snapshot && state.retryAt > Date.now()) throw new Error("Public furniture catalog refresh failed");
   const snapshot = state.snapshot ?? await refreshSnapshot();
   return {
-    products: snapshot.products,
+    products: await priceCopenhagenCards(snapshot.products),
     unavailableSources: snapshot.unavailableSources,
     catalogNotice: catalogNotice(snapshot),
   };
@@ -215,6 +216,7 @@ export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFir
   if (!snapshot) return undefined;
   return {
     ...snapshot.firstPage,
+    products: await priceCopenhagenCards(snapshot.firstPage.products),
     catalogNotice: catalogNotice(snapshot),
   };
 }
