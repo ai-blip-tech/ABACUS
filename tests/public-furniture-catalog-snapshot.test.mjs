@@ -44,8 +44,12 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   t.mock.method(Date, "now", () => now);
   let attempts = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {
-    attempts++;
     assert.ok(options.signal instanceof AbortSignal);
+    // The optional private price list triggers a separate exchange-rate refresh.
+    if (url instanceof URL && url.origin === "https://www.cbr.ru" && url.pathname === "/scripts/XML_daily.asp") {
+      return new Response(null, { status: 503 });
+    }
+    attempts++;
     if (String(url) === "https://norrmobler.ru/yml.php") return norr();
     assert.equal(String(url), "https://rom-divan.ru/xml/leve.xml");
     return new Response(offer("leve", levePrice).replace(/<\/?yml_catalog>/g, ""));
