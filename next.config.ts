@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
       source, destination: "/catalog/brands/bm-home", permanent: true,
     }));
   },
+  // Keep compilation isolated even with the custom browser plugin below.
+  experimental: {
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
+    cpus: 1,
+  },
   turbopack: {},
   webpack(config, {isServer, webpack}) {
     // Webpack resolves node: before the browser exclusions in pptxgenjs.
