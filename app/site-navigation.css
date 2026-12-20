@@ -1,7 +1,8 @@
 .site-navigation {
   --navigation-accent: #83152b;
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
   align-items: center;
   gap: 24px;

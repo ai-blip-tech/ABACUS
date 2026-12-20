@@ -1,3 +1,4 @@
+import ProductFavorite from "@/app/catalog/product-favorite";
 import Link from "next/link";
 
 export type ShelfProduct = {
@@ -25,6 +26,7 @@ export default function CatalogProductShelf({ id, title, products, moreHref }: {
       <ul className="public-product-shelf-list">
         {products.map(product => (
           <li key={product.href}>
+            <ProductFavorite product={product} />
             <Link href={product.href} prefetch={false}>
               <img src={product.image} alt="" loading="lazy" />
               <span className="public-product-shelf-model">{product.name}</span>

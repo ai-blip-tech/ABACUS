@@ -14,6 +14,7 @@ export type ProposalFactoryProfile = {
   logo: string;
   origin: string[];
   intro: string;
+  selection?: { image: Blob; caption: string };
   hero?: { src: string; alt: string; caption: string };
 };
 

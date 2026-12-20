@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
       source, destination: "/catalog/brands/bm-home", permanent: true,
     }));
   },
+  turbopack: {},
+  webpack(config, {isServer, webpack}) {
+    // Webpack resolves node: before the browser exclusions in pptxgenjs.
+    if (!isServer) config.plugins.push(new webpack.IgnorePlugin({
+      resourceRegExp: /^node:(fs|https)$/,
+      contextRegExp: /[\\/]pptxgenjs[\\/]dist$/,
+    }));
+    return config;
+  },
   poweredByHeader: false,
   devIndicators: false,
 };

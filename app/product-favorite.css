@@ -1,0 +1,48 @@
+:where(.brand-product-card, .brand-editorial-card, .public-product-grid > article,
+  .public-product-shelf-list > li, .public-product-media, .room-catalog-card, .rd-tile-card,
+  .favorite-page li):has(> .product-favorite) {
+  position: relative;
+}
+
+button.product-favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #94162f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #94162f;
+  background: #fffdfaf5;
+  cursor: pointer;
+}
+
+button.product-favorite:hover { background: #fcecef; }
+button.product-favorite:focus-visible { outline: 2px solid #94162f; outline-offset: 2px; }
+.favorite-warning {
+  position: absolute;
+  z-index: 4;
+  top: 54px;
+  right: 8px;
+  max-width: min(230px, 95%);
+  padding: 10px;
+  background: white;
+  color: #94162f;
+  font-size: 13px;
+}
+
+@media (min-width: 761px) {
+  .brand-editorial-card > .product-favorite { right: calc(42.5% + 10px); }
+}
+.room-catalog-card:has(> .product-favorite) .room-catalog-discount { right: 58px; }
+.rd-tile-catalog-header:has(.rd-tile-brands-back) {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #faf8f3;
+}
+@media print { button.product-favorite { display: none; } }

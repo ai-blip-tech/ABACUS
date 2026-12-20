@@ -1,4 +1,6 @@
 'use client';
+import {publicProductHref} from "@/lib/public-catalog";
+import ProductFavorite from "@/app/catalog/product-favorite";
 import Link from 'next/link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import type {CatalogProduct,Filters} from './furniture-catalog-page';
@@ -72,6 +74,9 @@ export default function TileCatalogView(p:Props){
    {p.notice&&<p className="rd-tile-notice" role="status">{p.notice}</p>}{choiceError&&<p role="alert" className="rd-tile-notice">{choiceError}</p>}
    {p.error&&p.filters.page===1?<div className="rd-tile-empty" role="alert"><h2>Каталог не загрузился</h2><p>{p.error}</p><button type="button" onClick={p.retry}>Повторить</button></div>:<div className="rd-tile-cards" aria-busy={p.loading}>
     {p.loading&&p.filters.page===1?Array.from({length:8},(_,i)=><div className="rd-tile-skeleton" key={i}/>):p.products.map(product=><article className="rd-tile-card" key={product.id}>
+     {!p.onClose && product.source && product.source !== "gomoon" && product.sourceId &&
+       <ProductFavorite product={{ name: product.name, brand: product.brand, article: product.article, image: product.image,
+         href: publicProductHref({ source: product.source, sourceId: product.sourceId }) }} />}
      <div className="rd-tile-card-image"><div className="rd-tile-sample" style={{'--tile-ratio':(product.widthMm||1)/(product.depthMm||1)} as CSSProperties}>{product.image?<img src={product.image} alt={product.name} loading="lazy"/>:<span>Нет изображения</span>}</div></div>
      <div className="rd-tile-card-info"><small className="rd-tile-brand">{product.brand}</small><h2 title={product.name}>{product.name}</h2><p>{product.widthMm&&product.depthMm?`${product.widthMm} × ${product.depthMm} мм`:'Формат не указан'}{product.heightMm?` · Толщина ${product.heightMm} мм`:''}</p><p className="rd-tile-article">Арт. {product.article||'не указан'}</p>
       <div className="rd-tile-card-price"><strong>{product.price>0?<>{money(product.price)} <small>₽/м²</small></>:'Цена по запросу'}</strong><span>{product.available?'В наличии':'Под заказ'}</span></div>

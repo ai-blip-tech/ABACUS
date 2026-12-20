@@ -43,6 +43,7 @@ const tableTypes = ["dining_table", "coffee_table", "desk_table"];
 
 export type BrandSearch = Record<string, string | string[] | undefined>;
 export type BrandCard = {
+  brand: string;
   id: string;
   href: string;
   name: string;
@@ -176,6 +177,7 @@ function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: st
   const dimensions = size ? [size.width, size.depth, size.height] : [product.widthMm, product.depthMm, product.heightMm];
   return {
     id: product.id,
+    brand: product.brand,
     href: publicProductHref(product) + (choice ? "?variant=" + choice.sku : ""),
     name: product.name,
     image: choice?.image ?? product.image,

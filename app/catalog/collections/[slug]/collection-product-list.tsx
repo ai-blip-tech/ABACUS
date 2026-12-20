@@ -1,5 +1,6 @@
 "use client";
 
+import ProductFavorite from "@/app/catalog/product-favorite";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -36,6 +37,7 @@ function ProductGrid({ cards, heading, pages, grouped = false, onOpenProduct }: 
         const href = `${card.href}?from=${encodeURIComponent(from)}`;
         return (
           <article key={card.id}>
+            <ProductFavorite product={card} />
             <a id={`${anchor}-image`} data-collection-product className="public-product-image" href={href}>
               <Image fill src={card.image} alt={card.name} sizes="(max-width: 440px) 90vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 22vw" />
             </a>

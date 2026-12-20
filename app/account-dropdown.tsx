@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, 
 import { useAccountPlacement } from "./account-placement";
 
 type AccountSection = "profile" | "plan" | "purchase" | "tokens" | "renders" | "payments" | "settings" | "security";
-type AccountLink = { label: string; href: string; anchor?: AccountSection; feature?: "purchase" | "payments" };
+type AccountLink = { label: string; href: string; newTab?: boolean; anchor?: AccountSection; feature?: "purchase" | "payments" };
 
 type AccountUser = {
   email: string;
@@ -18,7 +18,7 @@ type AccountUser = {
 const accountLinks: AccountLink[] = [
   { label: "Личный кабинет", href: "/account#profile", anchor: "profile" },
   { label: "Мои проекты", href: "/#кабинет" },
-  { label: "Шаблоны", href: "/templates" },
+  { label: "Избранные товары", href: "/favorites", newTab: true },
   { label: "История рендеров", href: "/account#renders", anchor: "renders" },
   { label: "Платежи", href: "/account#payments", anchor: "payments", feature: "payments" },
   { label: "Настройки", href: "/account#settings", anchor: "settings" },
@@ -137,7 +137,8 @@ export default function AccountDropdown({
         key={item.href}
         ref={index === 0 ? firstLinkRef : undefined}
         href={item.href}
-        target={linkTarget}
+        target={item.newTab ? "_blank" : linkTarget}
+        rel={item.newTab ? "noopener" : undefined}
         aria-current={item.anchor && active === item.anchor ? "page" : undefined}
         onClick={() => { if (item.anchor) setActive(item.anchor); setOpen(false); }}
       ><b>{t(item.label)}</b></a>)}</nav>

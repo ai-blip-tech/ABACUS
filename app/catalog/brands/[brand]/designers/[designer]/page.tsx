@@ -1,3 +1,4 @@
+import ProductFavorite from "@/app/catalog/product-favorite";
 import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -61,6 +62,7 @@ export default async function DesignerPage({ params }: DesignerPageProps) {
         <div className="public-product-grid">
           {works.map(({ href, name, image }) => (
             <article key={href}>
+              <ProductFavorite product={{href, name, image}} />
               <Link href={href} className="public-product-image" prefetch={false} aria-label={name}>
                 <img src={image} alt="" loading="lazy" />
               </Link>

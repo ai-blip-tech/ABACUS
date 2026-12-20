@@ -1,5 +1,6 @@
 import { previousLightingCard, isLightingBrand, lightingDimensions, lightingModel, loadLightingBrand } from "./lighting-source";
 import "server-only";
+import {catalogFactoryPriceEur,fugaRetailQuote} from "./fuga-catalog-price";
 import { headers } from "next/headers";
 import { isNorrConfiguratorHost } from "./configurator-account";
 import { saloniModelName } from "./saloni-mega-model-names";
@@ -9,9 +10,9 @@ import { loadNaturedesignCatalog, loadNaturedesignSelection } from "./naturedesi
 import { loadSaloniCatalog, loadSaloniSelection } from "./saloni-source";
 import { loadFurnitureCatalog } from "./furniture-catalog";
 import { findPublicCeramicProduct } from "./public-ceramic-catalog";
-import { loadLumenCenterCatalog, lumenProduct } from "./lumen-center-source";
-import { loadLaudarteCatalog, laudarteProduct } from "./laudarte-source";
-import { loadUnitedAlabasterCatalog, unitedAlabasterProduct } from "./united-alabaster-source";
+import { loadLumenCenterCatalog, lumenRetailQuote, lumenProduct } from "./lumen-center-source";
+import { loadLaudarteCatalog, laudarteRetailQuote, laudarteProduct } from "./laudarte-source";
+import { loadUnitedAlabasterCatalog, unitedAlabasterRetailQuote, unitedAlabasterProduct } from "./united-alabaster-source";
 import { laudarteFinishes } from "./laudarte-catalog";
 import { catalogFactoryBaseSelection, catalogFactoryVariant, catalogMatrixVariants, lumenProductVariants, publicProductVariants } from "./public-product-variants";
 import { fugaCatalogGroup, fugaCatalogMember } from "./fuga-catalog-groups";
@@ -91,4 +92,14 @@ type CatalogDetail = Exclude<NonNullable<Awaited<ReturnType<typeof loadPublicPro
 export function catalogDetailFinishes(product: CatalogDetail, query = "") {
   const configurable = product.laudarte ?? product.unitedAlabaster;
   return configurable ? laudarteFinishes(configurable, query) : undefined;
+}
+
+export async function catalogDetailPrice(product: CatalogDetail, onRequest: boolean) {
+ const {source,variant,selection,unitedAlabaster,laudarte,local}=product;
+ const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
+ const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
+ const retailQuote = isLightingBrand(source) ? null : selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+ const priceRub = local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
+ const configuredPrice = onRequest ? 0 : priceRub;
+ return {retailQuote,configuredPrice};
 }

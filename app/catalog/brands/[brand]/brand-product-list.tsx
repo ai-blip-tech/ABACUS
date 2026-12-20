@@ -1,5 +1,6 @@
 "use client";
 
+import ProductFavorite from "@/app/catalog/product-favorite";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { BrandCard, BrandChunk } from "@/lib/public-brand-catalog";
@@ -20,6 +21,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
   if (editorial) {
     return (
       <article className="brand-product-card brand-editorial-card" id={`product-${encodeURIComponent(product.id)}`}>
+        <ProductFavorite product={product} />
         <Link className="brand-editorial-image" data-portrait={editorial.image.endsWith("/editorial-portrait.webp") || undefined} href={href} prefetch={false}>
           <img
             src={editorial.image}
@@ -45,6 +47,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
   }
   return (
     <article className="brand-product-card" id={`product-${encodeURIComponent(product.id)}`}>
+      <ProductFavorite product={product} />
       <Link className="brand-product-image" href={href} prefetch={false}>
         {product.image ? <img src={product.image} alt={product.name} loading="lazy" /> : <span>{product.name}</span>}
       </Link>

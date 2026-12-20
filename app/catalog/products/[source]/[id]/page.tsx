@@ -1,7 +1,8 @@
+import ProductFavorite from "@/app/catalog/product-favorite";
 import { lightingCredits } from "@/lib/lighting-designers";
 import { lightingBlock } from "@/lib/lighting-brands";
 import { isLightingBrand } from "@/lib/lighting-source";
-import {catalogDetailFinishes,loadPublicProductDetail} from "@/lib/public-product-detail";
+import {catalogDetailPrice,catalogDetailFinishes,loadPublicProductDetail} from "@/lib/public-product-detail";
 import {catalogFactoryBaseSelection} from "@/lib/public-product-variants";
 import CeramicProduct from "../../../ceramic-product";
 import SiteNavigation from "@/app/site-navigation";
@@ -10,15 +11,12 @@ import Link from "next/link";
 import {notFound,permanentRedirect} from "next/navigation";
 import {catalogHasModel3D} from "@/lib/catalog-model3d";
 import {fugaProductGallery} from "@/lib/fuga-product-galleries";
-import {catalogFactoryPriceEur,fugaRetailQuote} from "@/lib/fuga-catalog-price";
 import {fugaCatalogGroup} from "@/lib/fuga-catalog-groups";
 import {editorialProductCollectionReturn} from "@/lib/editorial-catalog-collections";
 import {caliaItaliaPreviewEnabled} from "@/lib/calia-italia";
 import {saloniPreview,saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import type {FurnitureCatalogProduct} from "@/lib/furniture-catalog";
-import {lumenProduct,lumenRetailQuote} from "@/lib/lumen-center-source";
-import {laudarteRetailQuote} from "@/lib/laudarte-source";
-import {unitedAlabasterRetailQuote} from "@/lib/united-alabaster-source";
+import {lumenProduct} from "@/lib/lumen-center-source";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
 import {publicCatalogDesigner,publicDesignerProfile} from "@/lib/public-designers";
 import {publicBrandHref,publicBrandSlug,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
@@ -78,12 +76,8 @@ export default async function ProductPage({params,searchParams}:PageProps){
   || /^(?:Кресло|Стул|Пуф|Банкетка)\s/i.test(product.name);
  const hasModel = catalogHasModel3D(product);
  const modelStatus = hasModel ? "Есть у поставщика" : "Не указано поставщиком";
- const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));
- const lightingQuote = unitedAlabaster ? unitedAlabasterRetailQuote : laudarte ? laudarteRetailQuote : lumenRetailQuote;
- const retailQuote = isLightingBrand(source) ? null : selection ? await lightingQuote(selection.sku) : priceEur === undefined ? null : await fugaRetailQuote(priceEur);
+ const {retailQuote,configuredPrice} = await catalogDetailPrice(product,Boolean(finishes?.query));
  const quote = matrixProduct ?? saloni ?? retailQuote;
- const priceRub = local || variant || priceEur !== undefined ? retailQuote?.rubles ?? 0 : product.price;
- const configuredPrice = finishes?.query ? 0 : priceRub;
  const articleLabel = source==="vibia" ? "Базовый код" : customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
  const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : isLightingBrand(source) ? "По запросу" : "Цена по запросу";
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
@@ -149,6 +143,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
   </nav>
   <section className="public-product-detail">
    <div className="public-product-media">
+    <ProductFavorite detail product={{...current, image: photos[0] || current.image, article: product.article}} />
     {photos.length
      ? <ProductPhotoSlider key={photos[0]} name={product.name} photos={photos}/>
      : <div className="public-product-slider"><div className="public-product-primary public-product-no-photo">Фото появится позже</div></div>}

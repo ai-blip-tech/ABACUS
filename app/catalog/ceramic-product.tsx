@@ -1,3 +1,4 @@
+import ProductFavorite from "@/app/catalog/product-favorite";
 import SiteNavigation from "@/app/site-navigation";
 import { ceramicProductDesigner } from "@/lib/ceramic-brands";
 import type { FurnitureCatalogProduct } from "@/lib/furniture-catalog";
@@ -40,7 +41,7 @@ export default async function CeramicProduct({ product, from }: { product: Furni
         <Link href={safeCatalogReturn(from, product.brand)}>← Товары {product.brand}</Link>
       </nav>
       <section className="public-product-detail">
-        <div><ProductPhotoSlider photos={photos} name={product.name} /></div>
+        <div className="public-product-media"><ProductFavorite detail product={current} /><ProductPhotoSlider photos={photos} name={product.name} /></div>
         <article>
           <small><Link className="public-product-brand-link" href={brandHref}>{product.brand}</Link></small>
           <h1>{product.name}</h1>

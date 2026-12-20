@@ -2,7 +2,7 @@ import PptxGenJS from 'pptxgenjs';
 import {PROPOSAL_BRAND,type ProposalFactoryProfile} from '../lib/proposal-brand';
 import {CABINET_ORDER_RECIPIENT} from '../lib/cabinet-order';
 import {cabinetEuroCents,cabinetRateLabel,cabinetRubles,formatCabinetEuro,type CabinetEuroRate} from './cabinet-currency';
-import {isCaliaSpecification,type CabinetSpecification} from './cabinet-specification';
+import {isCaliaSpecification,type CabinetSpecification} from '../lib/specification-item';
 import type {FurnitureLanguage} from './furniture-language';
 import {furnitureLanguages} from '../public/in-my-room/furniture-locale.mjs';
 import {translateFurnitureText} from '../public/in-my-room/furniture-text.mjs';
@@ -168,7 +168,7 @@ function brandImage(path:string):Promise<string>{
    const context=canvas.getContext('2d');
    if(!context){reject(Error('Не удалось подготовить фирменную графику.'));return;}
    context.drawImage(image,0,0);
-   resolve(canvas.toDataURL('image/png'));
+   try { resolve(canvas.toDataURL('image/png')); } catch(error) { reject(error); }
   };
   image.onerror=()=>reject(Error('Не удалось загрузить фирменную графику NORR MØBLER.'));
   image.src=path;
@@ -280,7 +280,7 @@ function roomDesignFigures(item:CabinetSpecification,rate:CabinetEuroRate|null,l
  return {label:item.price||'Цена по запросу'};
 }
 
-async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:CabinetSpecification[],rate:CabinetEuroRate|null,language:FurnitureLanguage,profile:ProposalFactoryProfile|null){
+async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:CabinetSpecification[],rate:CabinetEuroRate|null,language:FurnitureLanguage,profile:ProposalFactoryProfile|null,profiles?:ProposalFactoryProfile[]){
  const data=items.map(item=>{
   const upholstered=isCaliaSpecification(item)||item.factory==='saloni';
   const finishes=item.table?.finishes??item.modules.flatMap(module=>module.finishes??[]);
@@ -297,7 +297,7 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
  });
  const factories=[...new Set(data.map(({factory})=>factory))];
  const selectionBrand=factories.length===1?factories[0]:roomDesignProposalBrand.name;
- const selectionProfile=profile&&items.every(item=>isCaliaSpecification(item)||item.factory==='saloni')?profile:null;
+ const primaryProfile=profile&&items.every(item=>isCaliaSpecification(item)||item.factory==='saloni')?profile:null;
  const photo=(blob:Blob)=>photoData(blob).then(fittedImage);
  const titleStyle={fontFace:'Georgia',fontSize:42};
  const sectionStyle={fontSize:6.8,color:ESCAPADE.olive,bold:true};
@@ -309,27 +309,29 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
  cover.addImage(albumArt,0,0,W,H,'ROOM DESIGN');
  cover.addText(uppercase('Инструмент создания дизайн-проекта'),.44,1.64,6,.2,{fontSize:7,charSpacing:1.25});
  cover.addText(uppercase('Коммерческое\nпредложение'),8.4,3.03,3.1,.99,{fontFace:'Georgia',fontSize:21});
- cover.addText(factories.length===1?selectionBrand:'Спецификация мебели',8.4,4.31,2.9,.3,{fontSize:13,bold:true});
+ cover.addText(factories.length===1?selectionBrand:profiles?'Спецификация':'Спецификация мебели',8.4,4.31,2.9,.3,{fontSize:13,bold:true});
  cover.addText(date,8.4,4.74,2.95,.24,{fontSize:9,color:ESCAPADE.muted});
  cover.addText('Увидеть пространство иначе.',8.4,6.56,3.01,.24,{fontSize:7,charSpacing:.85});
 
  const slides=[cover.preview];
- if(selectionProfile){
+ for(const selectionProfile of profiles ?? (primaryProfile?[primaryProfile]:[])){
   const [logo,hero]=await Promise.all([
-   brandImage(selectionProfile.logo).then(fittedImage),
-   selectionProfile.hero?brandImage(selectionProfile.hero.src).then(fittedImage):undefined,
+   selectionProfile.logo ? brandImage(selectionProfile.logo).then(fittedImage).catch(()=>null) : null,
+   selectionProfile.selection ? photo(selectionProfile.selection.image) : selectionProfile.hero?brandImage(selectionProfile.hero.src).then(fittedImage).catch(()=>null):undefined,
   ]);
-  const factory=new CabinetSlide(pptx,t,ESCAPADE.paper,'О фабрике',ESCAPADE.ink);
-  roomDesignChrome(factory,'О фабрике',selectionProfile.name,t);
-  factory.addText(uppercase('О фабрике'),.33,1.12,4.8,.17,sectionStyle);
-  placeProduct(factory,logo,.33,1.52,3.04,1.24,selectionProfile.name);
-  factory.addText('Мебельная фабрика',.33,2.98,4.9,.59,{...titleStyle,fontSize:30});
+  const factoryLabel=selectionProfile.selection?'Бренд':'О фабрике';
+  const factory=new CabinetSlide(pptx,t,ESCAPADE.paper,factoryLabel,ESCAPADE.ink);
+  roomDesignChrome(factory,factoryLabel,selectionProfile.name,t);
+  factory.addText(uppercase(factoryLabel),.33,1.12,4.8,.17,sectionStyle);
+  if(logo)placeProduct(factory,logo,.33,1.52,3.04,1.24,selectionProfile.name);
+  factory.addText(profiles?selectionProfile.name:'Мебельная фабрика',.33,2.98,4.9,.59,{...titleStyle,fontSize:30});
   factory.addText(uppercase(selectionProfile.origin.join(' · ')),.33,3.75,5.05,.22,sectionStyle);
   factory.addText(selectionProfile.intro,.33,4.17,4.73,1.89,{fontSize:11,color:ESCAPADE.muted,valign:'top'});
-  if(hero&&selectionProfile.hero){
+  const illustration=selectionProfile.selection ?? selectionProfile.hero;
+  if(hero&&illustration){
    factory.addBackground(5.52,1.52,5.83,5.08,ESCAPADE.panel,.21);
-   placeProduct(factory,hero,5.74,1.73,5.39,4.66,selectionProfile.hero.alt);
-   factory.addText(selectionProfile.hero.caption,5.74,6.75,5.39,.22,{fontSize:7,color:ESCAPADE.muted});
+   placeProduct(factory,hero,5.74,1.73,5.39,4.66,'alt' in illustration?illustration.alt:illustration.caption);
+   factory.addText(illustration.caption,5.74,6.75,5.39,.22,{fontSize:7,color:ESCAPADE.muted});
   }
   slides.push(factory.preview);
  }
@@ -340,7 +342,7 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
   details.addText('01 / '+uppercase('Комплектация'),.33,1.12,9.8,.17,sectionStyle);
   details.addText(name,.33,1.41,11.02,.65,titleStyle);
   details.addBackground(.33,2.3,6.99,4.64,ESCAPADE.panel,.21);
-  if(isCaliaSpecification(item)||item.factory==='saloni'){
+  if(item.catalogDetail||isCaliaSpecification(item)||item.factory==='saloni'){
    placeProduct(details,await photo(item.photos.view),.6,2.57,6.45,4.1,name);
   }else{
    const [view,front]=await Promise.all([photo(item.photos.view),photo(item.photos.front)]);
@@ -353,8 +355,8 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
    item.table?.finishes.find(finish=>finish.surface==='Опора')?.material||
    item.modules[0]?.finishes?.find(finish=>finish.surface==='Опора')?.material;
   const facts=[
-   ['Версия',version],['Артикул',article],['Ширина × высота × глубина',sizeText(item.size)],
-   [materialLabel,material.join(' / ')],[frame?'Каркас':'Опора',support],
+   ['Версия',version],['Артикул',article],[item.catalogDetail?'Размеры':'Ширина × высота × глубина',item.catalogDetail?.dimensions??sizeText(item.size)],
+   [item.catalogDetail?'Отделка':materialLabel,item.catalogDetail?.finish??material.join(' / ')],[frame?'Каркас':'Опора',support],
   ].filter((pair):pair is [string,string]=>Boolean(pair[1]));
   facts.forEach(([label,value],index)=>{
    const y=2.3+index*.75;
@@ -405,12 +407,12 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
   const summary=new CabinetSlide(pptx,t,ESCAPADE.paper,'Коммерческая сводка',ESCAPADE.ink);
   roomDesignChrome(summary,'Коммерческая сводка',selectionBrand,t);
   summary.addText('03 / '+uppercase('Коммерческая сводка'),.33,1.12,11.02,.17,sectionStyle);
-  summary.addText('Ваша подборка мебели.',.33,1.39,11.02,.66,titleStyle);
+  summary.addText(profiles?'Ваша подборка.':'Ваша подборка мебели.',.33,1.39,11.02,.66,titleStyle);
   const header=['Позиция','Комплектация','Кол-во','Цена за единицу','Сумма']
    .map(label=>({text:uppercase(label),options:{bold:true,color:ESCAPADE.olive,fontSize:6.8}}));
   const alignPrice={align:'right' as const};
   const rows=data.slice(offset,offset+5).map(({item,name,factory,material,price})=>[
-   {text:factories.length>1?name+'\n'+factory:name},{text:[sizeText(item.size),...material].join(' / ')},{text:'1'},
+   {text:factories.length>1?name+'\n'+factory:name},{text:[item.catalogDetail?.dimensions??sizeText(item.size),item.catalogDetail?.finish,...material].filter(Boolean).join(' / ')},{text:item.catalogDetail?.unit??'1'},
    {text:price.label,options:alignPrice},{text:price.label,options:alignPrice},
   ]);
   const lastPage=offset+5>=data.length;
@@ -442,7 +444,7 @@ async function roomDesignProposalSlides(pptx:PptxGenJS,t:Translate,items:Cabinet
  return slides;
 }
 
-export async function createCabinetSpecification(items:CabinetSpecification[],rate:CabinetEuroRate|null,language:FurnitureLanguage,roomDesign:boolean,factory:ProposalFactoryProfile|null){
+export async function createCabinetSpecification(items:CabinetSpecification[],rate:CabinetEuroRate|null,language:FurnitureLanguage,roomDesign:boolean,factory:ProposalFactoryProfile|null,profiles?:ProposalFactoryProfile[]){
  const t=(text:string)=>translateFurnitureText(text,language);
  const pptx=new PptxGenJS();
  pptx.defineLayout({name:'CABINET_A4',width:W,height:H});
@@ -453,7 +455,7 @@ export async function createCabinetSpecification(items:CabinetSpecification[],ra
  pptx.theme={headFontFace:'Georgia',bodyFontFace:'Arial'};
 
  if(roomDesign){
-  const slides=await roomDesignProposalSlides(pptx,t,items,rate,language,factory);
+  const slides=await roomDesignProposalSlides(pptx,t,items,rate,language,factory,profiles);
   return {slides,write:()=>writeSpecification(pptx)};
  }
 
