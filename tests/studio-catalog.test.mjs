@@ -4,7 +4,9 @@ import { catalogProductHasPhoto, loadStudioCatalog } from "../lib/studio-catalog
 import { furnitureCatalogNavigation } from "../lib/furniture-catalog-navigation.ts";
 import { matchesCatalogType } from "../lib/catalog-filter.ts";
 
-test("all three suppliers exclude products without photographs and GoMoon joins its own section",async()=>{
+import collections from "../lib/lighting-collections.json" with { type: "json" };
+
+test("feed suppliers and local lighting brands exclude products without photographs and GoMoon joins its own section",async()=>{
   const original=globalThis.fetch;
   const furniture=`<shop><categories><category id="1">Диваны</category></categories><offers><offer id="norr-photo" available="true"><name>Диван FUGA</name><categoryId>1</categoryId><param name="Бренд">FUGA</param><picture>https://norrmobler.ru/photo.jpg</picture></offer><offer id="norr-empty" available="true"><name>Диван без фото</name><param name="Бренд">FUGA</param><categoryId>1</categoryId></offer></offers></shop>`;
   const leve=`<shop><categories><category id="1">Стулья</category></categories><offers><offer id="leve-photo" available="true"><name>Стул LEVE</name><categoryId>1</categoryId><stock>1</stock><picture>https://levehome.ru/photo.jpg</picture></offer><offer id="leve-empty" available="true"><name>Стул без фото</name><categoryId>1</categoryId><stock>2</stock><picture>   </picture></offer></offers></shop>`;
@@ -12,10 +14,12 @@ test("all three suppliers exclude products without photographs and GoMoon joins 
   globalThis.fetch=async input=>new Response(String(input).includes("gomoon.ru")?gomoon:String(input).includes("rom-divan.ru")?leve:furniture);
   try{
     const {products,unavailableSources}=await loadStudioCatalog();
-    assert.equal(products.length,3);
+    const expectedLighting = Object.entries(collections).flatMap(([brand, items]) => items.map(item => brand + ":" + item.id));
+    assert.equal(products.length,3 + expectedLighting.length);
+    assert.deepEqual(products.filter(product => Object.hasOwn(collections, product.source)).map(product => product.id).sort(), expectedLighting.sort());
     assert.deepEqual(unavailableSources,[]);
     assert.ok(products.every(catalogProductHasPhoto));
-    assert.deepEqual(new Set(products.map(product=>product.source)),new Set(["norrmobler","leve-home","gomoon"]));
+    assert.deepEqual(new Set(products.map(product=>product.source)),new Set(["norrmobler","leve-home","gomoon",...Object.keys(collections)]));
     const technical=products.filter(product=>matchesCatalogType(product,"technical_light",product._trail||""));
     assert.equal(technical.length,1);
     assert.equal(technical[0].id,"gomoon:track-photo");

@@ -7,6 +7,10 @@ import test from "node:test";
 import { loadFurnitureCatalog, parseFurnitureCatalog } from "../lib/furniture-catalog.ts";
 import { loadPublicFurnitureBrandProducts, loadPublicFurnitureSnapshot, readPublicFurnitureFirstPage, startPublicFurnitureSnapshotRefresh } from "../lib/public-furniture-catalog-snapshot.ts";
 
+import { isLightingBrand } from "../lib/lighting-brands.ts";
+
+const feedProducts = product => !isLightingBrand(product.source);
+
 function offer(id, price) {
   return `<yml_catalog><shop><offers><offer id="${id}" available="true">
     <name>Кресло</name><price>${price}</price><stock>1</stock>
@@ -26,7 +30,7 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   await mkdir(join(dataDir, "storage"));
   const file = join(dataDir, "storage", "public-furniture-catalog-v1.json");
   const partial = JSON.stringify({
-    updatedAt: Date.now(), visibility: "false,false,false,false",
+    updatedAt: Date.now(), visibility: "lighting-vibia-families-v2,false,false,false,false",
     products: parseFurnitureCatalog(offer("leve", 200), "leve-home"),
     unavailableSources: ["norrmobler"], retainedSources: [],
   });
@@ -52,9 +56,11 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
 
   now += 5 * 60_000 + 1;
   norr = () => new Response(offer("norr", 100));
-  assert.deepEqual((await loadPublicFurnitureSnapshot()).products.map(product => product.price), [100, 200]);
+  assert.deepEqual((await loadPublicFurnitureSnapshot()).products.filter(feedProducts).map(product => product.price), [100, 200]);
   const full = JSON.parse(await readFile(file, "utf8"));
   assert.deepEqual(full.unavailableSources, []);
+  const lightingIds = products => products.filter(product => isLightingBrand(product.source)).map(product => product.id).sort();
+  assert.equal(lightingIds(full.products).length, 419);
 
   const delayed = new Promise(resolve => { releaseNorr = resolve; });
   norr = () => delayed;
@@ -64,13 +70,13 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
     Promise.all([loadPublicFurnitureSnapshot(), loadPublicFurnitureSnapshot()]),
     new Promise((_, reject) => setTimeout(() => reject(new Error("Catalog is waiting for the supplier")), 1000).unref()),
   ]);
-  assert.deepEqual(waiting.map(snapshot => snapshot.products.map(product => product.price)), [[100, 200], [100, 200]]);
+  assert.deepEqual(waiting.map(snapshot => snapshot.products.filter(feedProducts).map(product => product.price)), [[100, 200], [100, 200]]);
   const brandProducts = await Promise.race([
     loadPublicFurnitureBrandProducts("leve-home"),
     new Promise((_, reject) => setTimeout(() => reject(new Error("The factory page is waiting for the supplier")), 1000).unref()),
   ]);
   assert.deepEqual(brandProducts.map(product => [product.source, product.price]), [["leve-home", 200]]);
-  assert.deepEqual((await readPublicFurnitureFirstPage()).products.map(product => product.price), [100, 200]);
+  assert.deepEqual((await readPublicFurnitureFirstPage()).products.filter(feedProducts).map(product => product.price), [100, 200]);
   assert.equal(attempts, 6);
 
   const truncated = offer("unexpected-norr", 5).replace("</yml_catalog>", "");
@@ -82,10 +88,11 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
     if (result.retainedSources.includes("norrmobler")) break;
     await new Promise(resolve => setTimeout(resolve, 10));
   }
-  assert.deepEqual(result.products.map(product => product.price), [100, 250]);
+  assert.deepEqual(result.products.filter(feedProducts).map(product => product.price), [100, 250]);
+  assert.deepEqual(lightingIds(result.products), lightingIds(full.products));
   assert.deepEqual(result.retainedSources, ["norrmobler"]);
   assert.deepEqual(result.unavailableSources, []);
-  assert.deepEqual(result.firstPage.products.map(product => product.price), [100, 250]);
+  assert.deepEqual(result.firstPage.products.filter(feedProducts).map(product => product.price), [100, 250]);
   assert.match((await loadPublicFurnitureSnapshot()).catalogNotice, /сохранённые данные/);
   assert.deepEqual((await loadPublicFurnitureBrandProducts("leve-home")).map(product => product.price), [250]);
   assert.deepEqual(await loadPublicFurnitureBrandProducts("unknown-brand"), []);
@@ -94,7 +101,7 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   norr = () => { throw new Error("NORR timed out"); };
   levePrice = 275;
   const directory = await loadFurnitureCatalog();
-  assert.deepEqual(directory.products.map(product => product.price), [100, 275]);
+  assert.deepEqual(directory.products.filter(feedProducts).map(product => product.price), [100, 275]);
   assert.deepEqual(directory.unavailableSources, []);
-  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).products.map(product => product.price), [100, 250]);
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).products.filter(feedProducts).map(product => product.price), [100, 250]);
 });
