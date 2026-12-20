@@ -12,7 +12,7 @@ test("approved proposal visual fixture keeps the exact reference content", async
   expect(approvedProposalFixture.document.offerNumber).toBe("№ 112");
   expect(approvedProposalFixture.prices.total).toBe(302_715);
   expect(approvedProposalFixture.brands).toEqual({
-    sofa: "NORR MÖBLER SELECTION", lamp: "SEYVAA PARIS", rug: "NORR CARPETS",
+    sofa: "NORR MÖBLER SELECTION", lamp: "SEYVAA PARIS", rug: "BM Home",
   });
 });
 

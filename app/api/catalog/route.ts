@@ -51,7 +51,7 @@ export async function GET(request: Request) {
   const sort = search.get("sort") ?? (covering?"price_asc":"");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
-  const directId = ids.size === 1 ? /^(flos|artemide|vibia|laudarte|united-alabaster|naturedesign|calia-italia|saloni):([a-z0-9-]+)$/.exec([...ids][0]) : null;
+  const directId = ids.size === 1 ? /^(flos|artemide|vibia|andtradition|101-copenhagen|acf|a-emotional-light|aiardini|album|a-n-d|and-costa|anna-lari|arizzi|laudarte|united-alabaster|naturedesign|calia-italia|saloni):([a-z0-9-]+)$/.exec([...ids][0]) : null;
   const usePublicSnapshot = scope === "furniture" && !ids.size && !covering;
   const loadDirectProduct = directId && isLightingBrand(directId[1])
     ? (id: string) => lightingCard(directId[1], id, search.get("variant"))

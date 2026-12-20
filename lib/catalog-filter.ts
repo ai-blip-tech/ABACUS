@@ -24,7 +24,7 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
       || (type === "cabinet" && productType === "sideboard")
       || (type === "decor" && productType === "painting");
   }
-  if ((product.source === "naturedesign" || product.source === "calia-italia") && product.catalogType) {
+  if ((product.source === "naturedesign" || product.source === "calia-italia" || product.source === "101-copenhagen") && product.catalogType) {
     return type === product.catalogType || (type === "table"
       && ["dining_table", "coffee_table", "desk_table"].includes(product.catalogType));
   }
@@ -52,7 +52,7 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
   if (type === "shoe_rack") return /обувниц|галошниц/.test(text);
   if (type === "tv_stand") return /(?:тв|tv|телевиз)[\s-]*(?:тумб|стойк)|тумб[^/]{0,45}(?:тв|tv|телевиз)/.test(text);
   if (type === "rug") return /ковер|ковры|шкура/.test(categoryText);
-  if (type === "light") return /свет|люстр|торшер|ламп/.test(text);
+  if (type === "light") return product.category === "Освещение" || /свет|люстр|торшер|ламп/.test(text);
   if (type === "decor") return /декор|зеркал|аксессуар(?:ы)? для дома|статуэт|ваз|подуш/.test(categoryText);
   return false;
 };

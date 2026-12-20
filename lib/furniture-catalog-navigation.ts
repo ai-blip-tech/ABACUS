@@ -1,3 +1,4 @@
+import { bmHome } from "./bm-home.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { furnitureCatalogCategories } from "./furniture-catalog-options.ts";
 import { lightingSubtypeLabels, type StudioCatalogProduct } from "./studio-catalog.ts";
@@ -20,6 +21,7 @@ export function matchesCatalogColor(product:ColorProduct,color:string) {
 }
 
 export function matchesFurnitureBrand(product:Pick<StudioCatalogProduct,"source"|"brand">, selected:Set<string>) {
+  if (product.brand === bmHome && (selected.has("brand:norr carpets") || selected.has("norr carpets"))) return true;
   return !selected.size || selected.has(normalize(product.source)) || selected.has(normalize(product.brand)) || selected.has(furnitureBrandId(product.brand));
 }
 

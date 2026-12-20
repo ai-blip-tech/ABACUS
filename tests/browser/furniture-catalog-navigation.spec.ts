@@ -40,7 +40,7 @@ test("discount cards and details allow adding made-to-order products to the proj
 
 test("catalog exposes all brands and collapsible category variants with stock off by default",async({page},testInfo)=>{
   const requests:URL[]=[];
-  const names=["NORR Møbler","NORR Carpets","FUGA","SEYVAA PARIS","MOBLIBERICA","LEVE HOME","GoMoon"];
+  const names=["NORR Møbler","BM Home","FUGA","SEYVAA PARIS","MOBLIBERICA","LEVE HOME","GoMoon"];
   await page.route("**/api/auth/me",route=>route.fulfill({json:{user:{id:"catalog-user",firstName:"Иван",lastName:"Петров",email:"catalog@example.test",role:"user"}}}));
   await page.route("**/api/catalog?**",route=>{
     requests.push(new URL(route.request().url()));

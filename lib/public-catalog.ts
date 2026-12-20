@@ -3,10 +3,14 @@ import {furnitureCatalogCategories} from "./furniture-catalog-options.ts";
 import type {FurnitureCatalogProduct,FurnitureCatalogSource} from "./furniture-catalog";
 
 const latinBrandSlugs:Record<string,string>={
+  "tradition":"andtradition",
+  "acf oggetti d arte firenze":"acf",
   "fuga":"fuga",
   "leve home":"leve-home",
   "norr møbler":"norr-mobler",
-  "norr carpets":"norr-carpets",
+  "norr carpets":"bm-home",
+  "nor carpets":"bm-home",
+  "bm home":"bm-home",
   "seyvaa paris":"seyvaa-paris",
   "mobliberica":"mobliberica",
   "giovannetti collezioni":"giovannetti",

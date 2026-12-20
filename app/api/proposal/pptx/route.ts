@@ -1,3 +1,4 @@
+import { carpetBrand } from "@/lib/bm-home";
 import PptxGenJS from "pptxgenjs";
 import sharp from "sharp";
 import { requireTenantUser } from "@/lib/auth";
@@ -161,7 +162,7 @@ export async function POST(request: Request) {
       const category = asText(product.category || product.referenceCategory, "Предмет интерьера").toUpperCase();
       addText(slide, category, 4.55, .33, 2.6, .22, { fontSize: 7, bold: true, color: MUTED, charSpacing: 1.8, align: "center" });
       addText(slide, asText(product.name || product.referenceName, "Товар"), .5, .8, 10.65, .58, { fontFace: "Georgia", fontSize: 26 });
-      const brand = asText(product.brand, "");
+      const brand = carpetBrand(asText(product.brand, ""));
       if (brand && !isLegacyNorrBrand(brand)) addText(slide, brand, .5, 1.34, 5.3, .22, { fontSize: 7, bold: true, color: BURGUNDY, charSpacing: 2 });
       const image = productImages[index];
       if (image) slide.addImage({ ...contain(image, { x: .62, y: 1.75, w: 5.23, h: 3.76 }) });

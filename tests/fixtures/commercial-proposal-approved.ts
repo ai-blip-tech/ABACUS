@@ -18,5 +18,5 @@ export const approvedProposalFixture = {
     managerEmail: "manager@norrmobler.ru",
   },
   prices: { sofa: undefined, lamp: 176_715, rug: 126_000, total: 302_715 },
-  brands: { sofa: "NORR MÖBLER SELECTION", lamp: "SEYVAA PARIS", rug: "NORR CARPETS" },
+  brands: { sofa: "NORR MÖBLER SELECTION", lamp: "SEYVAA PARIS", rug: "BM Home" },
 } as const;

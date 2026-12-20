@@ -1,0 +1,3998 @@
+{
+ "designers": [
+  {
+   "name": "Teruhiro Yanagihara",
+   "slug": "teruhiro-yanagihara",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/numbra-ty1"
+   },
+   "bio": "Светильники для &Tradition — Numbra TY1, Numbra TY3."
+  },
+  {
+   "name": "Verner Panton",
+   "slug": "verner-panton",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/flowerpot-vp1-anniversary-edition"
+   },
+   "bio": "Светильники для &Tradition — Flowerpot VP1 Anniversary Edition, Flowerpot VP9, Flowerpot VP3, Flowerpot VP7."
+  },
+  {
+   "name": "Luca Nichetto",
+   "slug": "luca-nichetto",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/gio-ln28"
+   },
+   "bio": "Светильники для &Tradition — Gio LN28, Gio LN15, Tabata LN10, Gio LN14."
+  },
+  {
+   "name": "Space Copenhagen",
+   "slug": "space-copenhagen",
+   "role": "Дизайн-студия",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/bella-sc114"
+   },
+   "bio": "Светильники для &Tradition — Bella SC114, Bella SC115, Solid SC105, Manhattan SC52."
+  },
+  {
+   "name": "Signe Hytte",
+   "slug": "signe-hytte",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/journey-shy4"
+   },
+   "bio": "Светильники для &Tradition — Journey SHY4, Journey SHY1, Journey SHY2, Herman SHY3."
+  },
+  {
+   "name": "Jørn Utzon",
+   "slug": "jorn-utzon",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/utzon-ju1"
+   },
+   "bio": "Светильники для &Tradition — Utzon JU1."
+  },
+  {
+   "name": "Matteo Fogale",
+   "slug": "matteo-fogale",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/caret-mf1"
+   },
+   "bio": "Светильники для &Tradition — Caret MF1."
+  },
+  {
+   "name": "All the Way to Paris",
+   "slug": "all-the-way-to-paris",
+   "role": "Дизайн-студия",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/mist-ap17"
+   },
+   "bio": "Светильники для &Tradition — Mist AP17, Mist AP20, Mist AP21, Mist AP22."
+  },
+  {
+   "name": "Jaime Hayon",
+   "slug": "jaime-hayon",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/formakami-jh18"
+   },
+   "bio": "Светильники для &Tradition — Formakami JH18, Formakami JH5 Limited Edition, Formakami JH5, Formakami JH3."
+  },
+  {
+   "name": "Hvidt & Mølgaard",
+   "slug": "hvidt-molgaard",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/tripod-hm8"
+   },
+   "bio": "Светильники для &Tradition — Tripod HM8, Tripod HM12, Tripod HM9."
+  },
+  {
+   "name": "Kastholm & Fabricius",
+   "slug": "kastholm-fabricius",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/p376-kf1"
+   },
+   "bio": "Светильники для &Tradition — P376 KF1, P376 KF2."
+  },
+  {
+   "name": "Sebastian Herkner",
+   "slug": "sebastian-herkner",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/raku-sh8"
+   },
+   "bio": "Светильники для &Tradition — Raku SH8."
+  },
+  {
+   "name": "Arne Jacobsen",
+   "slug": "arne-jacobsen",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/bellevue-aj9"
+   },
+   "bio": "Светильники для &Tradition — Bellevue AJ9, Bellevue AJ11, Bellevue AJ7."
+  },
+  {
+   "name": "Samuel Wilkinson",
+   "slug": "samuel-wilkinson",
+   "role": "Дизайнер",
+   "sources": {
+    "andtradition": "https://www.andtradition.com/products/blown-sw3"
+   },
+   "bio": "Светильники для &Tradition — Blown SW3, Blown SW4."
+  },
+  {
+   "name": "Kristian Sofus Hansen",
+   "slug": "kristian-sofus-hansen",
+   "role": "Дизайнер",
+   "sources": {
+    "101-copenhagen": "https://101cph.com/products/drop-wall-lamp-bulp-grey"
+   },
+   "bio": "Светильники для 101 Copenhagen — Drop Wall Lamp Bulp, Drop Chandelier Bulp, Mini, Drop Chandelier Bulp, Drop Chandelier Bulp, Grande."
+  },
+  {
+   "name": "Tommy Hyldahl",
+   "slug": "tommy-hyldahl",
+   "role": "Дизайнер",
+   "sources": {
+    "101-copenhagen": "https://101cph.com/products/drop-wall-lamp-bulp-grey"
+   },
+   "bio": "Светильники для 101 Copenhagen — Drop Wall Lamp Bulp, Drop Chandelier Bulp, Mini, Drop Chandelier Bulp, Drop Chandelier Bulp, Grande."
+  },
+  {
+   "name": "Arturo Álvarez",
+   "slug": "arturo-alvarez",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/arturo-alvarez/"
+   },
+   "bio": "Светильники для a-emotional light — Africa, Aimei dimmable, Arc, Bety eco."
+  },
+  {
+   "name": "Héctor Serrano",
+   "slug": "hector-serrano",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/hector-serrano/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/hectorserrano-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Agasallo 1, Agasallo 2, Agasallo 2 large, Agasallo 3."
+  },
+  {
+   "name": "A-Emotional Light Design Team",
+   "slug": "a-emotional-light-design-team",
+   "role": "Дизайн-студия",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/a-emotional-light-design-team/"
+   },
+   "bio": "Светильники для a-emotional light — Anel large, Bretema large, Bretema medium, Bretema small."
+  },
+  {
+   "name": "Teresa Sapey + Partners",
+   "slug": "teresa-sapey-partners",
+   "role": "Дизайн-студия",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/teresa-sapey-partners/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/sapey-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Atlante portable, Blossom."
+  },
+  {
+   "name": "Tomás Alonso",
+   "slug": "tomas-alonso",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/tomas-alonso/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/tomasalonso-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Baleira."
+  },
+  {
+   "name": "Isaac Piñeiro",
+   "slug": "isaac-pineiro",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/isaac-pineiro/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/isaacpineiro-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Cabana, Cabana large, Era, Umbra line large."
+  },
+  {
+   "name": "Cenlitros",
+   "slug": "cenlitros",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/cenlitrosmetrocadrado/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/cenlitros-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Cambo 1, Cambo 1 large, Cambo 3, Cambo de mesa."
+  },
+  {
+   "name": "Rafa Alonso",
+   "slug": "rafa-alonso",
+   "role": "Дизайнер",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/rafa-alonso/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/rafaalonso-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Lea, Lea large, Lea mini."
+  },
+  {
+   "name": "PF1 interiorismo",
+   "slug": "pf1-interiorismo",
+   "role": "Дизайн-студия",
+   "sources": {
+    "a-emotional-light": "https://www.a-emotionallight.com/_designers/pf1-interiorismo/"
+   },
+   "portrait": "/catalog-brand-photos/a-emotional-light/designers/pf1interiorismo-halftone.jpg",
+   "bio": "Светильники для a-emotional light — Venus."
+  },
+  {
+   "name": "Pepe Tanzi",
+   "slug": "pepe-tanzi",
+   "role": "Дизайнер",
+   "sources": {
+    "album": "https://www.album.it/en/products/nottiluca-pendolino-1?variant=54136600330568"
+   },
+   "bio": "Светильники для Album — NOTTILUCA pendolino, SOFFIONE table."
+  },
+  {
+   "name": "Lukas Peet",
+   "slug": "lukas-peet",
+   "role": "Дизайнер",
+   "sources": {
+    "a-n-d": "https://a-n-d.com/BUTTON-CEILING-WALL"
+   },
+   "bio": "Светильники для A-N-D — Button Ceiling/Wall, Button Pendant, Column Ceiling, Column Floor."
+  },
+  {
+   "name": "Caine Heintzman",
+   "slug": "caine-heintzman",
+   "role": "Дизайнер",
+   "sources": {
+    "a-n-d": "https://a-n-d.com/IRIS-CEILING-WALL"
+   },
+   "bio": "Светильники для A-N-D — Iris Ceiling/Wall, Iris Floor, Iris Pendant, Pace Ceiling/Wall."
+  },
+  {
+   "name": "Carlo Zerbaro",
+   "slug": "carlo-zerbaro",
+   "role": "Дизайнер",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/circus/circus-round-vertical-s650/"
+   },
+   "bio": "Светильники для And Costa — circus round vertical S650, circus round S650, luna W1250, luna W900."
+  },
+  {
+   "name": "Andcosta Team",
+   "slug": "andcosta-team",
+   "role": "Дизайн-студия",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/klokke/klokke-s500/"
+   },
+   "bio": "Светильники для And Costa — klokke S500, klokke S350, nova S940, tessa S840."
+  },
+  {
+   "name": "Cédric Ragot",
+   "slug": "cedric-ragot",
+   "role": "Дизайнер",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/pin/pint370/"
+   },
+   "bio": "Светильники для And Costa — pin T370, pin T160, pin C160, pin W160."
+  },
+  {
+   "name": "Nicolas Stadler",
+   "slug": "nicolas-stadler",
+   "role": "Дизайнер",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/grue/grue-f2000/"
+   },
+   "bio": "Светильники для And Costa — grue F2000, grue F2500."
+  },
+  {
+   "name": "Silvio Longhin",
+   "slug": "silvio-longhin",
+   "role": "Дизайнер",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/you/you-w480/"
+   },
+   "bio": "Светильники для And Costa — you W480, you W320."
+  },
+  {
+   "name": "Alessio Bassan",
+   "slug": "alessio-bassan",
+   "role": "Дизайнер",
+   "sources": {
+    "and-costa": "https://www.andcosta.com/products/ritmo/ritmo-w2300/"
+   },
+   "bio": "Светильники для And Costa — ritmo W2300, ritmo W1800, ritmo C2500, ritmo C1800."
+  },
+  {
+   "name": "Giorgio Gandellini",
+   "slug": "giorgio-gandellini",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/wall/airone-m/"
+   },
+   "bio": "Светильники для Anna Lari — Airone/M, Ambra, Ava, Giada."
+  },
+  {
+   "name": "Anna Lari",
+   "slug": "anna-lari",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/wall/airone-m/"
+   },
+   "bio": "Светильники для Anna Lari — Airone/M, Ambra, Ambra Cordless, Ambra/PE."
+  },
+  {
+   "name": "Ambra Gandellini",
+   "slug": "ambra-gandellini",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/cordless-en/bassotta/"
+   },
+   "bio": "Светильники для Anna Lari — Bassotta, Bonnie & Clyde, Cono, Darling."
+  },
+  {
+   "name": "Enrico Lonati",
+   "slug": "enrico-lonati",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/cordless-en/bolla/"
+   },
+   "bio": "Светильники для Anna Lari — Bolla, Little Nina."
+  },
+  {
+   "name": "Giada Gandellini",
+   "slug": "giada-gandellini",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/cordless-en/bonnie-clyde/"
+   },
+   "bio": "Светильники для Anna Lari — Bonnie & Clyde, Chic, Darling, Ginger & Fred."
+  },
+  {
+   "name": "Anna Lari team",
+   "slug": "anna-lari-team",
+   "role": "Дизайн-студия",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/cordless-en/disco/"
+   },
+   "bio": "Светильники для Anna Lari — Disco, Funky, Fuso, Tinaplex."
+  },
+  {
+   "name": "Beppe Lari",
+   "slug": "beppe-lari",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/wall/guru/"
+   },
+   "bio": "Светильники для Anna Lari — Guru, Jazz/PL, Evolution."
+  },
+  {
+   "name": "P.L.G. Paris",
+   "slug": "p-l-g-paris",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/wall/kreo/"
+   },
+   "bio": "Светильники для Anna Lari — Kreo."
+  },
+  {
+   "name": "Paolo Tognazzi",
+   "slug": "paolo-tognazzi",
+   "role": "Дизайнер",
+   "sources": {
+    "anna-lari": "https://annalari.com/en/prodotto/cordless-en/king-queen-copia/"
+   },
+   "bio": "Светильники для Anna Lari — The King, The Queen."
+  }
+ ],
+ "credits": {
+  "andtradition:numbra-ty1": [
+   [
+    "teruhiro-yanagihara",
+    ""
+   ]
+  ],
+  "andtradition:numbra-ty3": [
+   [
+    "teruhiro-yanagihara",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp1-anniversary-edition": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:gio-ln28": [
+   [
+    "luca-nichetto",
+    ""
+   ]
+  ],
+  "andtradition:bella-sc114": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:bella-sc115": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp9": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp3": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp7": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp2": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp8": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp4": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp1": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp12": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-vp10": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:journey-shy4": [
+   [
+    "signe-hytte",
+    ""
+   ]
+  ],
+  "andtradition:utzon-ju1": [
+   [
+    "jorn-utzon",
+    ""
+   ]
+  ],
+  "andtradition:caret-mf1": [
+   [
+    "matteo-fogale",
+    ""
+   ]
+  ],
+  "andtradition:topan-vp13": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:topan-vp14": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap17": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap20": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap21": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap22": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:solid-sc105": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:journey-shy1": [
+   [
+    "signe-hytte",
+    ""
+   ]
+  ],
+  "andtradition:journey-shy2": [
+   [
+    "signe-hytte",
+    ""
+   ]
+  ],
+  "andtradition:gio-ln15": [
+   [
+    "luca-nichetto",
+    ""
+   ]
+  ],
+  "andtradition:manhattan-sc52": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:formakami-jh18": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:tabata-ln10": [
+   [
+    "luca-nichetto",
+    ""
+   ]
+  ],
+  "andtradition:gio-ln14": [
+   [
+    "luca-nichetto",
+    ""
+   ]
+  ],
+  "andtradition:bonnet-sc91": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap16": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:tripod-hm8": [
+   [
+    "hvidt-molgaard",
+    ""
+   ]
+  ],
+  "andtradition:bonnet-sc92": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:tripod-hm12": [
+   [
+    "hvidt-molgaard",
+    ""
+   ]
+  ],
+  "andtradition:formakami-jh5-limited-edition": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:formakami-jh5": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:formakami-jh3": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:p376-kf1": [
+   [
+    "kastholm-fabricius",
+    ""
+   ]
+  ],
+  "andtradition:mist-ap15": [
+   [
+    "all-the-way-to-paris",
+    ""
+   ]
+  ],
+  "andtradition:formakami-jh4": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:p376-kf2": [
+   [
+    "kastholm-fabricius",
+    ""
+   ]
+  ],
+  "andtradition:bonnet-sc103": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:tripod-hm9": [
+   [
+    "hvidt-molgaard",
+    ""
+   ]
+  ],
+  "andtradition:bonnet-sc93": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:montera-jh42": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-chandelier-vp1": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:flowerpot-chandelier-vp10": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:como-sc53": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:solid-sc104": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:herman-shy3": [
+   [
+    "signe-hytte",
+    ""
+   ]
+  ],
+  "andtradition:raku-sh8": [
+   [
+    "sebastian-herkner",
+    ""
+   ]
+  ],
+  "andtradition:topan-vp6": [
+   [
+    "verner-panton",
+    ""
+   ]
+  ],
+  "andtradition:setago-jh27": [
+   [
+    "jaime-hayon",
+    ""
+   ]
+  ],
+  "andtradition:lucca-sc51": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:bellevue-aj9": [
+   [
+    "arne-jacobsen",
+    ""
+   ]
+  ],
+  "andtradition:bellevue-aj11": [
+   [
+    "arne-jacobsen",
+    ""
+   ]
+  ],
+  "andtradition:bellevue-aj7": [
+   [
+    "arne-jacobsen",
+    ""
+   ]
+  ],
+  "andtradition:copenhagen-sc13": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:blown-sw3": [
+   [
+    "samuel-wilkinson",
+    ""
+   ]
+  ],
+  "andtradition:blown-sw4": [
+   [
+    "samuel-wilkinson",
+    ""
+   ]
+  ],
+  "andtradition:copenhagen-sc6": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "andtradition:copenhagen-sc7": [
+   [
+    "space-copenhagen",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-wall-lamp-bulp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-bulp-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-bulp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-bulp-grande": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-globe-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:drop-chandelier-globe": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stingray-chandelier": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stingray-chandelier-grande": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stingray-table-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stingray-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:the-moon-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:beetle-portable-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:bow-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:bow-wall-lamp-big": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:bow-wall-lamp-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:chameleon-wall-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:clam-table-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:clam-wall-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:dusk-wall-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:totem-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:frame-pendant-lamp-fat": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:snake-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:snake-wall-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stick-chandelier-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stick-chandelier": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stick-chandelier-mini-253034": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:stick-wall-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:curve-pendant-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:ghost-ceiling-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:ghost-chandelier-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:ghost-chandelier-big": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:hikari-wall-lamp-o24": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:hikari-wall-lamp-o35": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:hikari-wall-lamp-o45": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:kumo-chandelier-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:kumo-chandelier-big": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:maru-pendant-o20": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:maru-pendant-o40": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:maru-pendant-o60": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:no-2-pendant-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:pearl-floor-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:pearl-pendant": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:pivot-table-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:reflect-table-lamp": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:sahn-chandelier": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:sitting-man-mini": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "a-emotional-light:africa-af03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-1-ag01": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-1-ag106": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-1-ag104": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-2-ag02": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-2-ag204": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-2-large-ag02g": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-3-ag03": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-3-ag304": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:agasallo-4-ag404": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:aimei-dimmable-ai04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:anel-large-an05g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:anel-large-an04g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:arc-ac02": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:arc-ac03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:atlante-portable-at01": [
+   [
+    "teresa-sapey-partners",
+    ""
+   ]
+  ],
+  "a-emotional-light:baleira-bi04": [
+   [
+    "tomas-alonso",
+    ""
+   ]
+  ],
+  "a-emotional-light:ballet-ba06": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:ballet-elance-bala04": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:ballet-plie-bapi04": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:ballet-releve-bare04": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:bety-eco-beco01": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:bety-eco-beco03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:bety-eco-beco04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:blossom-bs02": [
+   [
+    "teresa-sapey-partners",
+    ""
+   ]
+  ],
+  "a-emotional-light:blum-bl04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:blum-bl06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:bretema-large-br04l": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:bretema-medium-br04m": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:bretema-small-br04s": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:cabana-cb04": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:cabana-large-cb04g": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:cambo-1-cm104": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:cambo-1-large-cm104g": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:cambo-3-cm304": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:cambo-de-mesa-cm01": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:caos-ca04a": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:caos-ca04ag": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:caos-ca04b": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:clara-cl02": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:clara-cl03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:composicion-mytilus-3-unidades-my04-3": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-10-units-co04-10": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-3-units-co04-3": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-3-units-individual-co04-3-p": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-5-units-co04-5": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-5-units-individual-co04-5-p": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-cay-cocy04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-cay-xl-cocy04xl": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-galaxea-coga04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-galaxea-xl-coga04xl": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-reef-core04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-reef-xl-core04xl": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-sea-cose04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-seaurchin-coau04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-seaurchin-large-coau04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:coral-seaurching-xl-coau04xl": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:cors-cr06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-chandelier-3-lights-cv04c-3": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-chandelier-7-units-cv04-7": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv01": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv03g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv04-1": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:curvas-cv06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:era-er01": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:fluo-fl04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:fluo-fl04-16": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:fluo-fl04-4": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:gea-ge03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:gea-ge04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:gea-ge06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:kala-kl06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:kite-large-kt06g-ld": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:kite-small-kt06-ld": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:lea-la04": [
+   [
+    "rafa-alonso",
+    ""
+   ]
+  ],
+  "a-emotional-light:lea-large-la04g": [
+   [
+    "rafa-alonso",
+    ""
+   ]
+  ],
+  "a-emotional-light:lea-mini-la04-mini": [
+   [
+    "rafa-alonso",
+    ""
+   ]
+  ],
+  "a-emotional-light:li-dimmable-li06g-d": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:li-li06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:li-li06g-dimmable-li06g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:lisa-ll06": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:lisa-large-ll06g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:luisa-ls04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:luisa-ls04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:mytilus-dimmable-my06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:mytilus-large-dimmable-my04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:mytilus-my04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nebra-120-nb04-120-nb04-120": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:nebra-160-nb04-160-nb04-160": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:nebra-nb04": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-11-ne04-11": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-6-ne04-6": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-large-ne02": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-medium-ne04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-ne04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-ne06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-ne06p": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-small-ne01": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nevo-small-ne04-1": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-3-units-nu04-3": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-3-units-nu05-3": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-large-nu02g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-large-nu04g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-large-nu05g": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-medium-nu02": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-medium-nu04": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-medium-nu05": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-small-nu01": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-small-nu04-1": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:nua-small-nu05-1": [
+   [
+    "a-emotional-light-design-team",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-mini-on04-mini": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-on02": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-on04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-on04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-on06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-on06g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-small-on04-1": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:onn-xl-on04xl": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-1-pa104": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-2-dimmable-pa204": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-3-dimmable-pa304": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-ceramic-1-pac104": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-ceramic-2-pac204": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-ceramic-3-pac304": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-multiple-linear-pa04-3-l": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:parga-multiple-round-pa04-3-r": [
+   [
+    "cenlitros",
+    ""
+   ]
+  ],
+  "a-emotional-light:pili-mini-pl04-mini": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:pili-pl04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:planum-dimmable-pm06pr-ld": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:planum-dimmable-pm06r-ld": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-chandelier-ta04-10": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-small-ta06p": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta02": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta04-1": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta04-3": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta04-5": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta06": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tati-ta06g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tempo-andante-tean04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tempo-vivace-large-tevi04g": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tempo-vivace-mini-tevi04-mini": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:tempo-vivace-tevi04": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-line-large-uli06l": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-line-medium-uli06m": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-line-small-uli06s": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-round-large-uro06l": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-round-medium-uro06m": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:umbra-round-small-uro06s": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-1-ur104": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-2-ur204": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-3-ur304": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-ur01": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-ur03": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:ura-ur04-3": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:v-vv03": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:v-vv04": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:v-vv04g": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "a-emotional-light:veiga-va04": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:veiga-chandelier-va04-3": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:veiga-va05": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:veiga-va06": [
+   [
+    "isaac-pineiro",
+    ""
+   ]
+  ],
+  "a-emotional-light:vento-dimmable-vn04-ld-vn04-ld": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:venus-ve06": [
+   [
+    "pf1-interiorismo",
+    ""
+   ]
+  ],
+  "a-emotional-light:virginia-large-vg03a": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:virginia-large-vg04a": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:virginia-small-vg03b": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:virginia-small-vg04b": [
+   [
+    "arturo-alvarez",
+    ""
+   ]
+  ],
+  "a-emotional-light:woods-wd04": [
+   [
+    "hector-serrano",
+    ""
+   ]
+  ],
+  "album:nottiluca-pendolino-1": [
+   [
+    "pepe-tanzi",
+    ""
+   ]
+  ],
+  "album:soffione": [
+   [
+    "pepe-tanzi",
+    ""
+   ]
+  ],
+  "a-n-d:button-ceiling-wall": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:button-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:column-ceiling": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:column-floor": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:column-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:column-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:contour-ceiling-wall": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:contour-floor": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:contour-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:contour-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:iris-ceiling-wall": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:iris-floor": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:iris-pendant": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:lobe-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:orbit-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:orbit-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pace-ceiling-wall": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pace-floor": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pace-pendant": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pace-table": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pebble-ceiling-wall": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pebble-chandelier": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pebble-linear-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pebble-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pebble-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-ceiling-wall": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-ceiling-wall-system": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-chandelier": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-pendant": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-pendant-cm1": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-pendant-cm4-8": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-pendant-cm9": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-pendant-linear": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pipeline-table-floor": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:pivot-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:slab-p20-20-3-20-5": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:slab-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:slab-w20": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:spotlight-volumes-ceiling-wall": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:spotlight-volumes-floor": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:spotlight-volumes-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:spotlight-volumes-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:tier-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:vale-ceiling-wall": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vale-chandelier": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vale-floor": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vale-pendant": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vector-ceiling-wall": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:vector-floor": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:vector-pendant": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:vector-table": [
+   [
+    "lukas-peet",
+    ""
+   ]
+  ],
+  "a-n-d:vine-ceiling": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vine-ceiling-wall": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "a-n-d:vine-pendant": [
+   [
+    "caine-heintzman",
+    ""
+   ]
+  ],
+  "and-costa:vitreo-axis": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:vitreo-message": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:circus-rectangular-s1000x1500": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:vitreo-w500": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:pin-w160": [
+   [
+    "cedric-ragot",
+    ""
+   ]
+  ],
+  "and-costa:pin-f1270": [
+   [
+    "cedric-ragot",
+    ""
+   ]
+  ],
+  "and-costa:vitreo-f1500": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:vento-f2004": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:vento-s480": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:pop-s400": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:circus-multiround": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:turn-w100": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:armando-s700": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:riga-w340": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:monocolo-s90": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:monocolo-c90": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:bianca-hanging": [
+   [
+    "carlo-zerbaro",
+    ""
+   ],
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:bianca-ceiling": [
+   [
+    "carlo-zerbaro",
+    ""
+   ],
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:bianca-wall": [
+   [
+    "carlo-zerbaro",
+    ""
+   ],
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:narciso": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:clepsydre": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "anna-lari:airone-m": [
+   [
+    "giorgio-gandellini",
+    ""
+   ],
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambra": [
+   [
+    "giorgio-gandellini",
+    ""
+   ],
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambra-cordless": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambra-pe": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambrina": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambrina-plexi": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ambrina-pop": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ava": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:bassotta": [
+   [
+    "ambra-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:bolla": [
+   [
+    "enrico-lonati",
+    ""
+   ]
+  ],
+  "anna-lari:bonnie-clyde": [
+   [
+    "ambra-gandellini",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:chic": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:cobra": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:cono": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "ambra-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:darling": [
+   [
+    "ambra-gandellini",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:disco": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:egle": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:emi": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:funky": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:fuso": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:giada": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:giadina": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ginger-fred": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "ambra-gandellini",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:gio": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:glam": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:greta": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:guapa": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:guenda": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:guru": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "beppe-lari",
+    ""
+   ]
+  ],
+  "anna-lari:hopla": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ipso": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:jazz-pl": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "beppe-lari",
+    ""
+   ]
+  ],
+  "anna-lari:julia-m": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:kreo": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "p-l-g-paris",
+    ""
+   ]
+  ],
+  "anna-lari:little-nina": [
+   [
+    "enrico-lonati",
+    ""
+   ]
+  ],
+  "anna-lari:lucilla-m": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:luna": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:miro-m1": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:moonlight": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:must-pl": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "ambra-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:new-ava": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:new-gilda": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:new-hamada": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:nina": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:nina-t": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:norma": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:otta": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:ottaplex-max": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:rally": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:rally-cordless": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:sara-2pe": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:sue-ambra": [
+   [
+    "ambra-gandellini",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:sue-tina-pe": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tagada": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:teca": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:techno": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:the-great-queen": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:the-king": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "paolo-tognazzi",
+    ""
+   ]
+  ],
+  "anna-lari:the-queen": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "paolo-tognazzi",
+    ""
+   ]
+  ],
+  "anna-lari:tilde": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tilde-rm": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tina": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tina-pe": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tinaplex": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:tinin": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:torpedo": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:tosca-m": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:vertice": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:voila": [
+   [
+    "ambra-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:yuppie": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:airone-v": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:ambrina-wow": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:clelia": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:cleo": [
+   [
+    "giorgio-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:cloe": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:cobra-2": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:eco": [
+   [
+    "giorgio-gandellini",
+    ""
+   ],
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:eros": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:evolution": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "beppe-lari",
+    ""
+   ],
+   [
+    "ambra-gandellini",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:fly": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:giorgia": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:mamba": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "giada-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:mika": [
+   [
+    "anna-lari",
+    ""
+   ],
+   [
+    "ambra-gandellini",
+    ""
+   ]
+  ],
+  "anna-lari:otta-usb": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:qua": [
+   [
+    "anna-lari-team",
+    ""
+   ]
+  ],
+  "anna-lari:tilde-pe": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:viva": [
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "anna-lari:zenit": [
+   [
+    "giorgio-gandellini",
+    ""
+   ],
+   [
+    "anna-lari",
+    ""
+   ]
+  ],
+  "101-copenhagen:podium": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:toe-ottoman": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:big-foot-stool": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:toe-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:ishi-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:crown-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:foku-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:toe-sofa": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:trumpet-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:artist-side-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:daiku-dining-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:hiro-dining-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:nama-dining-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:nama-lounge-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:toe-armchair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:bow-console": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:daiku-lounge-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:artist-dining-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:sculpt-stool": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:phantom-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:pillar-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:big-foot-bench": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:big-foot-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:bow-bench": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:arc-bench": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:temple-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:big-foot-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:brutus-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:brutus-dining-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:brutus-lounge-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:brutus-stool": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:column-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:brutus-slim-dining-chair": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:hiro-bench": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:arc-dining-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:arc-console": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:plinth-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "101-copenhagen:clay-coffee-table": [
+   [
+    "kristian-sofus-hansen",
+    ""
+   ],
+   [
+    "tommy-hyldahl",
+    ""
+   ]
+  ],
+  "and-costa:circus-round-vertical-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:circus-round-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:klokke-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:luna-wall": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:luna-ceiling": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:pin-table": [
+   [
+    "cedric-ragot",
+    ""
+   ]
+  ],
+  "and-costa:nova-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:tessa-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-round-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-round-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-linear-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-oval-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:b-pro-system-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:grue-floor": [
+   [
+    "nicolas-stadler",
+    ""
+   ]
+  ],
+  "and-costa:circus-square-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:b-pro-basic-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:luna-floor": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:pin-ceiling": [
+   [
+    "cedric-ragot",
+    ""
+   ]
+  ],
+  "and-costa:circus-oval-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:duplo-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:luna-pendant": [
+   [
+    "carlo-zerbaro",
+    ""
+   ]
+  ],
+  "and-costa:pin-pendant": [
+   [
+    "cedric-ragot",
+    ""
+   ]
+  ],
+  "and-costa:vitreo-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:you-wall": [
+   [
+    "silvio-longhin",
+    ""
+   ]
+  ],
+  "and-costa:daytona-oval-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-linear-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-rectangular-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-square-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:cone-pendant": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-rectangular-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:daytona-square-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ],
+  "and-costa:ritmo-wall": [
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:ritmo-ceiling": [
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:ritmo-pendant": [
+   [
+    "alessio-bassan",
+    ""
+   ]
+  ],
+  "and-costa:nova-ceiling": [
+   [
+    "andcosta-team",
+    ""
+   ]
+  ]
+ }
+}

@@ -151,7 +151,7 @@ export async function POST(request: Request) {
   if (!saloni && catalogFinishes && (!finishes?.query || [...new URLSearchParams(catalogFinishes)].length !== finishes.selected.length)) {
     return Response.json({ error: "Обновите карточку и выберите отделки снова." }, { status: 400 });
   }
-  const selection = local?.variants.find(option => option.sku === (catalogVariant || local.variants[0].sku));
+  const selection = local?.variants.find(option => option.sku === (catalogVariant || (catalogSource === "and-costa" && catalogProduct?.article) || local.variants[0].sku));
   const variant = !local && catalogVariant && catalogProduct
     ? catalogFactoryVariant(catalogProduct, catalogVariant) : undefined;
   if (catalogVariant && !variant && !selection && !matrixProduct && !saloni?.variant) {

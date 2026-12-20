@@ -1,3 +1,4 @@
+import { normalizeCarpetProduct } from "./bm-home.ts";
 import "server-only";
 
 import { randomUUID } from "node:crypto";
@@ -45,7 +46,7 @@ const snapshotPath = () => resolve(
   process.env.ROOM_DESIGN_DATA_DIR || process.env.DATA_DIR || "data",
   "storage", "public-furniture-catalog-v1.json",
 );
-const visibility = () => ["lighting-vibia-families-v2", lumenCatalogEnabled(), laudarteCatalogEnabled(), unitedAlabasterCatalogEnabled(), naturedesignCatalogEnabled()].join(",");
+const visibility = () => ["lighting-block-01-v4", lumenCatalogEnabled(), laudarteCatalogEnabled(), unitedAlabasterCatalogEnabled(), naturedesignCatalogEnabled()].join(",");
 
 export function preparePublicFurnitureProducts<T extends StudioCatalogProduct>(products: T[]) {
   return applyFugaCatalogPrices(products.filter(product =>
@@ -62,6 +63,16 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
     "calia-italia": "calia_italia_price_list",
     saloni: "saloni_manufacturer_catalog",
     "united-alabaster": "united_alabaster_price_list",
+    "andtradition": "andtradition_catalog",
+    "101-copenhagen": "101_copenhagen_catalog",
+    "acf": "acf_catalog",
+    "a-emotional-light": "a_emotional_light_catalog",
+    "aiardini": "aiardini_catalog",
+    "album": "album_catalog",
+    "a-n-d": "a_n_d_catalog",
+    "and-costa": "and_costa_catalog",
+    "anna-lari": "anna_lari_catalog",
+    "arizzi": "arizzi_catalog",
     flos: "flos_catalog", artemide: "artemide_catalog", vibia: "vibia_catalog",
     laudarte: "laudarte_price_list",
     "lumen-center": "lumen_center_price_list",
@@ -101,7 +112,7 @@ async function readSnapshot() {
       && Array.isArray(saved.products)
       && saved.products.every(product => product && typeof product.id === "string" && typeof product.image === "string")
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
-      const products = [...saved.products.filter(product => product.source !== "calia-italia" && product.source !== "saloni"),
+      const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni"),
         ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog()];
       state.snapshot = { ...saved, products, firstPage: buildFirstPage(products, []) };
     }

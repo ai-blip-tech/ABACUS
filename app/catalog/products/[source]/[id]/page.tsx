@@ -1,4 +1,5 @@
 import { lightingCredits } from "@/lib/lighting-designers";
+import { lightingBlock } from "@/lib/lighting-brands";
 import { isLightingBrand } from "@/lib/lighting-source";
 import {catalogDetailFinishes,loadPublicProductDetail} from "@/lib/public-product-detail";
 import {catalogFactoryBaseSelection} from "@/lib/public-product-variants";
@@ -108,8 +109,11 @@ export default async function ProductPage({params,searchParams}:PageProps){
   ...((caliaItalia?.item.technical ?? []).map((href,index) => ({
    name:index===0?"Паспорт":"Дополнительный паспорт",label:index===0?"Технический паспорт производителя (PDF)":"Дополнительные схемы производителя (PDF)",href,prominent:false,
   }))),
+  ...((local?.drawings ?? []).map((href, index, drawings) => ({
+   prominent: false, name: "Размеры", label: drawings.length === 1 ? "Габаритный чертёж" : 'Габаритный чертёж №' + (index + 1), href,
+  }))),
   { name: "Чертежи", label: "Технические чертежи из каталога Naturedesign (PDF)", href: naturedesign?.item.technical },
-  { name: "Чертёж", label: "Схема производителя", href: unitedAlabaster?.technicalDrawing },
+  { name: "Чертёж", label: "Схема производителя", href: source === "and-costa" || source === "a-n-d" ? selection?.technicalDrawing : unitedAlabaster?.technicalDrawing },
   { name: "3D и фотометрия", label: "Архив 3D и фотометрии производителя", href: documents?.model },
   { name: "IES / LDT", label: "Фотометрические файлы IES/LDT", href: documents?.photometry },
  ];
@@ -121,7 +125,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const collectionHref = collection && collection.products.length > collectionShelfSize
   ? `${publicBrandHref(product.brand)}?${new URLSearchParams({collection:collection.key})}#brand-catalog` : undefined;
  const current = shelfProduct(card);
- const descriptionTitle = local
+ const descriptionTitle = local && !("catalogType" in local)
   ? local.component || local.type === "accessory" ? "О комплектующей" : "О светильнике"
   : "Описание";
  const editorialDescription = naturedesign?.item.editorialDescription ?? unitedAlabaster?.editorialDescription;
@@ -151,7 +155,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {manufacturerPhotos.length > 0 && <section id="factory-photos" className="public-product-photos">
      <h2>{`Фотографии от ${product.brand}`}</h2>
      <p>{matrixProduct ? "На фотографиях фабрики отделка и состав композиции могут отличаться от выбранной комплектации." : "На фотографиях фабрики отделка может отличаться от выбранного артикула."} {manufacturer&&<a href={manufacturer.source} target="_blank" rel="noreferrer">Модель на сайте FUGA ↗</a>}</p>
-     <ProductFactoryPhotos key={source==="vibia" ? selection?.sku : product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
+     <ProductFactoryPhotos key={isLightingBrand(source) ? selection?.sku : product.id} name={product.name} photos={manufacturerPhotos} manufacturer={product.brand}/>
     </section>}
    </div>
    <article>
@@ -162,9 +166,9 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {matrixProduct && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {!isLightingBrand(source) && !unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {saloni && quote?.stale && quote.effectiveDate && <span className="order">{`Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    <CatalogProductOptions lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
+    <CatalogProductOptions splitArticles={!!selection?.legacyId} lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
      finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : undefined} hideFinish={!!saloni && !saloniFabric}
-     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
+     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={Object.hasOwn(lightingBlock,source) || source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
     {saloni?.variant && <p className="public-product-variant-note">Отделка и состав на фото могут отличаться от выбранной комплектации.</p>}
     {naturedesign && <p className="public-product-variant-note">Фото показывают модель в одной из отделок.{naturedesign.item.note && ` ${naturedesign.item.note}`}</p>}
     {caliaItalia && <p className="public-product-variant-note">Фото показывают модель в одной из комплектаций. Размеры и цена указаны для выбранной версии и категории обивки.</p>}
@@ -187,7 +191,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
      {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
      {caliaDesigners.map(person=><div key={person.href}><dt>{person.creditRole}</dt><dd><Link className="public-product-spec-link" href={person.href}>{person.name}</Link></dd></div>)}
      {!designer && naturedesign?.item.credit && <div><dt>Дизайнер</dt><dd>{naturedesign.item.credit}</dd></div>}
-     {documentRows.map(({name,label,href,prominent})=>href && <div key={name}>
+     {documentRows.map(({name,label,href,prominent})=>href && <div key={name+href}>
       <dt>{name}</dt>
       <dd><a className={prominent?"public-product-spec-link public-product-spec-link--instruction":"public-product-spec-link"} href={href} target="_blank" rel="noreferrer">{label}</a></dd>
      </div>)}

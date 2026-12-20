@@ -1,4 +1,4 @@
-import { isLightingBrand, lightingDimensions, lightingModel, loadLightingBrand } from "./lighting-source";
+import { previousLightingCard, isLightingBrand, lightingDimensions, lightingModel, loadLightingBrand } from "./lighting-source";
 import "server-only";
 import { headers } from "next/headers";
 import { isNorrConfiguratorHost } from "./configurator-account";
@@ -52,6 +52,11 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   id = legacy[1];
   variantId ??= legacy[2];
  }
+ const previous = previousLightingCard(source, id);
+ if (previous) {
+  id = previous.id;
+  variantId ??= previous.sku;
+ }
  const products=isLightingBrand(source)?await loadLightingBrand(source):source==="lumen-center"?await loadLumenCenterCatalog():source==="laudarte"?await loadLaudarteCatalog():source==="united-alabaster"?await loadUnitedAlabasterCatalog():(await loadFurnitureCatalog()).products;
  const product=publicProductByRoute(products,decodeURIComponent(source),decodeURIComponent(id));
  if(!product){
@@ -67,7 +72,7 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   const cover = isLightingBrand(source) ? {...lightingDimensions(selection),image:selection.image || local.image,images:local.mainPhotos ?? []} : unitedAlabaster && selection.image
    ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
    : {};
-  return {...product,...cover,url:selection.official ?? product.url,parameters:selection.specs,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
+  return {...product,...cover,description:selection.description ?? product.description,url:selection.official ?? product.url,parameters:selection.specs,article:selection.article??selection.sku,naturedesign:undefined,caliaItalia:undefined,laudarte,unitedAlabaster,local,selection,variant:undefined,catalog:products,card:product,alias:false,customFinish:false,
    variants:lumenProductVariants(product,local,selection.sku)};
  }
  const card=fugaCatalogMember(products,product) ?? product;

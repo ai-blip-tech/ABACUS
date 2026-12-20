@@ -1,3 +1,4 @@
+import { isLightingBrand, type LightingBrand } from "./lighting-brands.ts";
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 
 export type LumenProductType = "fixture" | "portable" | "pendant" | "wall" | "ceiling" | "wall-ceiling" | "table" | "floor" | "outdoor" | "accessory" | "spot" | "picture";
@@ -18,6 +19,8 @@ export const lumenProductTypes: Record<LumenProductType, { label: string; name: 
 };
 
 export type LumenSelection = {
+  legacyId?: string;
+  description?: string;
   official?: string;
   photos?: string[];
   sku: string;
@@ -42,12 +45,12 @@ export type LumenDocuments = {
 export type LumenProduct = {
   id: string;
   model: string;
-  type: LumenProductType;
   collection?: string;
   image: string;
   mainPhotos?: string[];
   photos: string[];
   diagram?: boolean;
+  drawings?: string[];
   description: string;
   descriptionNote?: string;
   component?: boolean;
@@ -58,7 +61,15 @@ export type LumenProduct = {
   documents?: LumenDocuments;
   compatibleProducts?: string[];
   variants: LumenSelection[];
-};
+} & (
+  | { type: LumenProductType }
+  | { type: "furniture" | "decor"; catalogType: string; subtype: string; prefix: string }
+);
+
+export function collectionProductName(item: LumenProduct) {
+  const prefix = "catalogType" in item ? item.prefix : lumenProductTypes[item.type].name;
+  return prefix + " " + item.model;
+}
 
 export function lumenCatalogEnabled() {
   if (process.env.NODE_ENV === "production") return process.env.ROOM_DESIGN_LUMEN_CENTER_ENABLED === "1";
@@ -73,7 +84,7 @@ export function lumenFurnitureProduct(item: LumenProduct, price: number): Furnit
   return lightingFurnitureProduct(item, price, "lumen-center", "Lumen Center");
 }
 
-export function lightingFurnitureProduct(item: LumenProduct, price: number, source: "flos" | "artemide" | "vibia" | "lumen-center" | "laudarte" | "united-alabaster", brand: string): FurnitureCatalogProduct {
+export function lightingFurnitureProduct(item: LumenProduct, price: number, source: LightingBrand | "lumen-center" | "laudarte" | "united-alabaster", brand: string): FurnitureCatalogProduct {
   const base = item.variants[0];
   const dims = base.dimensionsMm;
   return {
@@ -83,7 +94,7 @@ export function lightingFurnitureProduct(item: LumenProduct, price: number, sour
     hasModel3D: item.supplierHasModel ?? Boolean(item.modelArchive),
     brand,
     collection: item.collection,
-    name: `${lumenProductTypes[item.type].name} ${item.model}`,
+    name: collectionProductName(item),
     article: base.article ?? base.sku,
     image: item.image,
     images: item.mainPhotos ?? [item.image],
@@ -91,8 +102,9 @@ export function lightingFurnitureProduct(item: LumenProduct, price: number, sour
     price,
     oldPrice: 0,
     available: false,
-    category: "Освещение",
-    subtype: lumenProductTypes[item.type].label,
+    ...("catalogType" in item
+      ? { category: item.type === "decor" ? "Декор" : "Мебель", subtype: item.subtype, catalogType: item.catalogType }
+      : { category: "Освещение", subtype: lumenProductTypes[item.type].label }),
     color: base.finish,
     material: source !== "lumen-center" ? base.specs.find(spec => spec.name === "Материал")?.value ?? "" : "",
     widthMm: dims?.width ?? null,
@@ -104,5 +116,6 @@ export function lightingFurnitureProduct(item: LumenProduct, price: number, sour
 }
 
 export function isCollectionImage(src: string) {
-  return /^\/catalog-brand-photos\/(artemide|flos|vibia)\/[0-9a-f]{20}\.webp$/.test(src);
+  const match = /^\/catalog-brand-photos\/([a-z0-9-]+)\/[0-9a-f]{20}\.webp$/.exec(src);
+  return !!match && isLightingBrand(match[1]);
 }

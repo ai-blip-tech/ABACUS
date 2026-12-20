@@ -1,3 +1,5 @@
+import type { LightingBrand } from "./lighting-brands.ts";
+import { bmHome, carpetBrand, normalizeCarpetProduct } from "./bm-home.ts";
 import { loadLightingBrand } from "./lighting-source.ts";
 import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
 import { loadNaturedesignCatalog } from "./naturedesign-source.ts";
@@ -6,7 +8,7 @@ import { loadUnitedAlabasterCatalog } from "./united-alabaster-source.ts";
 import { loadLaudarteCatalog } from "./laudarte-source.ts";
 import { loadSaloniCatalog } from "./saloni-source.ts";
 
-export type FurnitureCatalogSource = "flos" | "artemide" | "vibia" | "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni";
+export type FurnitureCatalogSource = LightingBrand | "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni";
 
 type Category = { id: string; parentId: string; name: string };
 
@@ -24,13 +26,15 @@ export const FURNITURE_CATALOG_SOURCES = [
 ];
 type FurnitureFeedSource = (typeof FURNITURE_CATALOG_SOURCES)[number]["id"];
 
-export const NORR_ALLOWED_PRODUCT_BRANDS = ["NORR Mobler", "ROM", "NORR Carpets", "FUGA", "SEYVAA PARIS", "MOBLIBERICA"] as const;
+export const NORR_ALLOWED_PRODUCT_BRANDS = ["NORR Mobler", "ROM", bmHome, "FUGA", "SEYVAA PARIS", "MOBLIBERICA"] as const;
 const normalizeBrand = (value: string) => value.toLocaleUpperCase("ru-RU").replace(/Ё/g, "Е").replace(/[^A-ZА-Я0-9]+/g, " ").trim();
 const norrAllowedBrandByKey = new Map(NORR_ALLOWED_PRODUCT_BRANDS.map((brand) => [normalizeBrand(brand), brand]));
+norrAllowedBrandByKey.set("NORR CARPETS", bmHome);
+norrAllowedBrandByKey.set("NOR CARPETS", bmHome);
 norrAllowedBrandByKey.set("NORMOBLER", "NORR Mobler");
 export const furnitureBrandForDisplay = (value: string) => {
   const key = normalizeBrand(value);
-  return key === "ROM" || key === "NORR MOBLER" || key === "NORMOBLER" ? "NORR Møbler" : value.trim();
+  return key === "ROM" || key === "NORR MOBLER" || key === "NORMOBLER" ? "NORR Møbler" : carpetBrand(value.trim());
 };
 
 type SourceCache = { expiresAt: number; products: FurnitureCatalogProduct[] };
@@ -73,7 +77,7 @@ export function parseFurnitureCatalog(xml: string, source: FurnitureFeedSource,o
     const brand = furnitureBrandForDisplay(sourceBrand);
     const categoryId = tag(body, "categoryId"); const images = allTags(body, "picture"); const name = tag(body, "name"); const image = primaryProductImage(images); if (!name || !image) continue;
     const dimensions = tag(body, "dimensions"); const rawType = tag(body, "Тип") || params["Тип"];
-    products.push({
+    products.push(normalizeCarpetProduct({
       id: source === "norrmobler" ? sourceId : `${source}:${sourceId}`, sourceId, source, name,
       article: params["Артикул"] || tag(body, "vendorCode") || tag(body, "barcode") || sourceId,
       hasModel3D: /^(да|yes|true|1)$/i.test(params["Есть 3д модель"] || params["Есть 3D модель"] || ""), model3dUrl: tag(body, "model3dUrl") || tag(body, "Model3D") || undefined,
@@ -87,7 +91,7 @@ export function parseFurnitureCatalog(xml: string, source: FurnitureFeedSource,o
       depthMm: centimetersToMillimeters(params["Габаритная глубина"]) || dimensionFromSlashValue(dimensions, 1),
       heightMm: centimetersToMillimeters(params["Габаритная высота"]) || dimensionFromSlashValue(dimensions, 2),
       description: tag(body, "description"), parameters: Object.entries(params).map(([paramName, value]) => ({ name: paramName, value })), _trail: categoryTrail(categoryId), _updatedAt: updatedAt,
-    });
+    }));
   }
   return products;
 }

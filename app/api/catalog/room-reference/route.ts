@@ -6,6 +6,7 @@ import { catalogDetailFinishes, loadPublicProductDetail } from "@/lib/public-pro
 export const runtime = "nodejs";
 
 const sources = new Set<string>([
+  "andtradition", "101-copenhagen", "acf", "a-emotional-light", "aiardini", "album", "a-n-d", "and-costa", "anna-lari", "arizzi",
   "flos", "artemide", "vibia", "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni",
 ] satisfies FurnitureCatalogSource[]);
 

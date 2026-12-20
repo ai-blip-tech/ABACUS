@@ -1,3 +1,5 @@
+import { lightingBlock } from "./lighting-brands";
+import { bmHomeLogo } from "./bm-home";
 import { lightingProfiles } from "./lighting-profiles";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
 import laudarteAstraOval from "@/assets/brands/laudarte/astra-oval.webp";
@@ -74,6 +76,7 @@ export type PublicBrandProfile = {
 };
 
 const publicBrandLogos: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(lightingBlock).map(([key, value]) => [key, value.logo])),
   flos: "/catalog-brand-photos/flos/logo.svg",
   artemide: "/catalog-brand-photos/artemide/logo.svg",
   vibia: "/catalog-brand-photos/vibia/logo.svg",
@@ -86,7 +89,7 @@ const publicBrandLogos: Record<string, string> = {
   fuga: "/catalog-brands/fuga.png",
   "leve-home": "/catalog-brands/leve-home.png",
   "norr-mobler": "/catalog-brands/norr-mobler.png",
-  "norr-carpets": "/catalog-brands/norr-carpets.png",
+  "bm-home": bmHomeLogo,
   "seyvaa-paris": "/catalog-brands/seyvaa.svg",
   mobliberica: "/catalog-brands/mobliberica.webp",
   "lumen-center": "/catalog-brands/lumen-center.png",
@@ -107,6 +110,38 @@ const unitedAlabasterSite = "https://www.unitedalabaster.com";
 const unitedAlabasterProduction = `${unitedAlabasterSite}/en/how-we-work/`;
 const profiles: Record<string, PublicBrandProfile> = {
   ...lightingProfiles,
+  "bm-home": {
+    displayName: "BM Home",
+    logoInset: true,
+    metadata: {
+      title: "Ковры BM Home из Стамбула | Room Design",
+      description: "Каталог ковров BM Home с фотографиями, размерами и ценами. История семейной фабрики из Стамбула и особенности производства.",
+    },
+    manufacturer: "Ковровая фабрика",
+    origin: ["Турция", "Стамбул · с 1976 года"],
+    officialUrl: "https://www.bmhome.com.tr/en",
+    factsSource: "https://www.bmhome.com.tr/hakkimizda",
+    intro: "BM Home — семейная фабрика из Стамбула. Ковры здесь ткут на специальных станках и отделывают вручную. Для индивидуального заказа можно выбрать рисунок, цвет, форму и размер.",
+    hero: {
+      src: "/catalog-brand-photos/bm-home/editorial/2000000060200.webp",
+      alt: "Ковёр BM Home Broadway Taupe с графитовым рисунком в гостиной у камина",
+      caption: "Broadway Taupe",
+    },
+    featuredSourceIds: ["10004", "10057"],
+    aboutHeadline: "Семейная мастерская в Стамбуле",
+    aboutText: [
+      "История BM Home началась в 1976 году, когда семья из Стамбула занялась ткачеством. Опыт работы с нитью и рисунком передавали из поколения в поколение. Со временем мастера стали разрабатывать собственные коллекции ковров.",
+      "Сегодня на фабрике сочетают ткачество на специальных станках с ручной отделкой. Один и тот же рисунок можно выполнить в разных оттенках, а размеры и форму ковра подобрать под конкретную комнату.",
+      "В коллекции Istanbul фабрика обращается к родному городу. Для интерьеров со сдержанной палитрой у BM Home есть серии Plain и Monochrome, а в коллекции Amorph на первый план выходит свободный контур ковра.",
+    ],
+    aboutImage: {
+      src: "/catalog-brand-photos/bm-home/editorial/2000000043616.webp",
+      alt: "Светлый ковёр BM Home Bohemian Silver в спальне",
+    },
+    facts: [{ value: "1976", label: "начало семейного дела" }, { value: "Стамбул", label: "Турция" }],
+    gallery: [],
+    resources: [],
+  },
   ...ceramicBrandProfiles,
   [caliaItaliaSlug]: caliaItaliaProfile,
   [saloniSlug]: saloniProfile,

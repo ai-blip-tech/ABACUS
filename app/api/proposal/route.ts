@@ -1,3 +1,4 @@
+import { bmHome, carpetBrand } from "@/lib/bm-home";
 import fontkit from "@pdf-lib/fontkit";
 import { clip, endPath, PDFDocument, PDFImage, PDFFont, popGraphicsState, pushGraphicsState, rectangle, rgb } from "pdf-lib";
 import { normalizeProposalImage, type ProposalImageRole } from "@/lib/proposal-pdf-image";
@@ -283,9 +284,9 @@ export async function POST(request: Request) {
       page.drawText(category, { x: (PAGE_WIDTH - font.widthOfTextAtSize(category, 7)) / 2, y: 563, font, size: 7, color: MUTED });
       const name = asText(product.referenceName || product.name || "Товар");
       const isLamp = /свет|ламп|торшер/i.test(`${category} ${name}`);
-      const isRug = /ковр|фактур|шкур/i.test(`${category} ${name}`);
-      const candidateBrand = asText(product.brand);
-      const brand = isLegacyNorrBrand(candidateBrand) ? "" : candidateBrand || (isLamp ? "SEYVAA PARIS" : isRug ? "NORR CARPETS" : "");
+      const isRug = /ков[её]?р|фактур|шкур/i.test(`${category} ${name}`);
+      const candidateBrand = carpetBrand(asText(product.brand));
+      const brand = isLegacyNorrBrand(candidateBrand) ? "" : candidateBrand || (isLamp ? "SEYVAA PARIS" : isRug ? bmHome : "");
       drawLines(page, wrapText(name, serif, 25, 700, 2), { x: 36, y: 520, font: serif, size: 25, lineHeight: 27 });
       if (brand) page.drawText(brand, { x: 36, y: 488, font: fontBold, size: 7, color: BURGUNDY });
 

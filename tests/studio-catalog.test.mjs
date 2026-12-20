@@ -4,7 +4,10 @@ import { catalogProductHasPhoto, loadStudioCatalog } from "../lib/studio-catalog
 import { furnitureCatalogNavigation } from "../lib/furniture-catalog-navigation.ts";
 import { matchesCatalogType } from "../lib/catalog-filter.ts";
 
-import collections from "../lib/lighting-collections.json" with { type: "json" };
+import block from "../lib/lighting-block-models.json" with { type: "json" };
+import original from "../lib/lighting-collections.json" with { type: "json" };
+
+const collections = { ...original, ...block };
 
 test("feed suppliers and local lighting brands exclude products without photographs and GoMoon joins its own section",async()=>{
   const original=globalThis.fetch;

@@ -1,3 +1,4 @@
+import block from "../lib/lighting-block-models.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -30,7 +31,7 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   await mkdir(join(dataDir, "storage"));
   const file = join(dataDir, "storage", "public-furniture-catalog-v1.json");
   const partial = JSON.stringify({
-    updatedAt: Date.now(), visibility: "lighting-vibia-families-v2,false,false,false,false",
+    updatedAt: Date.now(), visibility: "lighting-block-01-v4,false,false,false,false",
     products: parseFurnitureCatalog(offer("leve", 200), "leve-home"),
     unavailableSources: ["norrmobler"], retainedSources: [],
   });
@@ -60,7 +61,7 @@ test("rejects an incomplete initial catalog, then retains NORR during a failed r
   const full = JSON.parse(await readFile(file, "utf8"));
   assert.deepEqual(full.unavailableSources, []);
   const lightingIds = products => products.filter(product => isLightingBrand(product.source)).map(product => product.id).sort();
-  assert.equal(lightingIds(full.products).length, 419);
+  assert.equal(lightingIds(full.products).length, 419 + Object.values(block).flat().length);
 
   const delayed = new Promise(resolve => { releaseNorr = resolve; });
   norr = () => delayed;

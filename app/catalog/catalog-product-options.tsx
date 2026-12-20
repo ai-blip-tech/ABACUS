@@ -17,6 +17,7 @@ type Props = {
   hideFinish?: boolean;
   fabric?: { selected?: string; options: string[] };
   configurationOnly?: boolean;
+  splitArticles?: boolean;
   finishGroups?: LaudarteFinishGroup[];
   finishes?: string;
 };
@@ -67,7 +68,7 @@ function FinishSwatch({ image, label }: { image: string; label: string }) {
   );
 }
 
-export default function CatalogProductOptions({ variants, from, upholstered, lighting, lightingSize, namedConfigurations, dimensionLabel, finishLabel, hideFinish, fabric, configurationOnly, finishGroups, finishes = "" }: Props) {
+export default function CatalogProductOptions({ variants, from, upholstered, lighting, lightingSize, namedConfigurations, dimensionLabel, finishLabel, hideFinish, fabric, configurationOnly, splitArticles, finishGroups, finishes = "" }: Props) {
   const router = useRouter();
   const { current, allFinishes, sizes, lights, configurations } = variants;
   const navigate = (target: string, selected: string, selectedFabric?: string) => {
@@ -85,6 +86,21 @@ export default function CatalogProductOptions({ variants, from, upholstered, lig
 
   const selectedSize = lightingSize && <OptionRow label="Размеры" value={current.href} onSelect={onSelect}
     choices={[{ href: current.href, label: lightingSize }]} wrapValue/>;
+
+  if (splitArticles && configurations?.length) {
+    const sizes = new Map<string, string>();
+    for (const option of configurations) {
+      if (!sizes.has(option.finish) || option.href === current.href) sizes.set(option.finish, option.href);
+    }
+    const articles = configurations.filter(option => option.finish === current.finish);
+    return <section className="public-product-options" aria-label="Комплектация">
+      <OptionRow label="Комплектация" value={current.href} onSelect={onSelect}
+        choices={Array.from(sizes, ([label, href]) => ({ label, href }))}/>
+      {articles.length > 1 && <OptionRow label="Артикул" value={current.href} onSelect={onSelect}
+        choices={articles.map(option => ({ href: option.href, label: option.article }))}/>}
+      {selectedSize}
+    </section>;
+  }
 
   if (configurationOnly && configurations?.length) {
     return <section className="public-product-options" aria-label="Комплектация">

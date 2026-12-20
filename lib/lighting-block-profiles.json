@@ -1,0 +1,662 @@
+{
+ "andtradition": {
+  "displayName": "&Tradition",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.andtradition.com/",
+  "origin": [
+   "Дания"
+  ],
+  "intro": "У &Tradition классический светильник не приходится воспринимать как музейный предмет. Flowerpot Вернера Пантона даёт комнате ясный цветовой акцент, подвес Utzon напоминает архитектурный разрез, а бумажные Formakami делают свет почти невесомым. В одном каталоге легко увидеть, насколько по-разному может работать привычный домашний свет.",
+  "hero": {
+   "src": "/catalog-brand-photos/andtradition/cd502c872df30a6ec80f.webp",
+   "alt": "&Tradition",
+   "caption": "&Tradition"
+  },
+  "featuredSourceIds": [
+   "andtradition:numbra-ty1",
+   "andtradition:flowerpot-vp9",
+   "andtradition:flowerpot-vp1",
+   "andtradition:utzon-ju1",
+   "andtradition:journey-shy1"
+  ],
+  "aboutHeadline": "&Tradition: датская классика в живом интерьере",
+  "aboutText": "Бренд появился в Копенгагене в 2010 году. Его коллекция соединяет переиздания предметов XX века с работами современных дизайнеров. Поэтому рядом с проектами Пантона и Йорна Утзона появляются светильники Space Copenhagen, Хайме Айона и Тэрухиро Янагихары. Бренд сохраняет узнаваемость исторических форм, не превращая остальную коллекцию в копию прошлого.",
+  "catalogIntro": "Свет для этой марки — и способ задать атмосферу, и самостоятельная форма. У Flowerpot объём рисуют две полусферы, у Formakami выразительность зависит от тонкой бумаги и тёмных вставок, а у Numbra — от того, как прямая линия ведёт взгляд вдоль стола. Переносные модели дают ещё один сценарий: менять свет в комнате, не привязывая лампу к одному месту.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/andtradition/e1009ebc8bafc8934b01.webp",
+   "alt": "&Tradition",
+   "caption": "&Tradition"
+  },
+  "facts": [
+   {
+    "value": "Дания",
+    "label": "Страна"
+   },
+   {
+    "value": "67",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/andtradition/8b74253d5db846de7f45.webp",
+    "title": "Numbra TY1",
+    "alt": "&Tradition — Numbra TY1"
+   },
+   {
+    "src": "/catalog-brand-photos/andtradition/9a9719d04ca479004f51.webp",
+    "title": "Flowerpot VP9",
+    "alt": "&Tradition — Flowerpot VP9"
+   },
+   {
+    "src": "/catalog-brand-photos/andtradition/cdac449a8d836c02a62a.webp",
+    "title": "Flowerpot VP1",
+    "alt": "&Tradition — Flowerpot VP1"
+   }
+  ],
+  "resources": [
+   {
+    "title": "&Tradition",
+    "href": "https://www.andtradition.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "101-copenhagen": {
+  "displayName": "101 Copenhagen",
+  "manufacturer": "Мебель, освещение и декор",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://101cph.com/",
+  "origin": [
+   "Дания"
+  ],
+  "intro": "Кресло Toe с мягкими складками обивки, подвесная система Drop и керамические вазы Bloom показывают три направления датской марки 101 Copenhagen. В коллекциях повторяются округлые силуэты, рельефные поверхности и природные оттенки.",
+  "hero": {
+   "src": "/catalog-brand-photos/101-copenhagen/61025c02a6c120bdbf83.webp",
+   "alt": "Диван и кресло Toe в интерьере",
+   "caption": "Toe"
+  },
+  "featuredSourceIds": [
+   "101-copenhagen:toe-sofa",
+   "101-copenhagen:bloom-vase",
+   "101-copenhagen:drop-chandelier-bulp-mini",
+   "101-copenhagen:ishi-coffee-table",
+   "101-copenhagen:daiku-dining-chair",
+   "101-copenhagen:baburu-bowl",
+   "101-copenhagen:bow-console",
+   "101-copenhagen:toe-chair",
+   "101-copenhagen:ghost-ceiling-lamp",
+   "101-copenhagen:sunao-vase"
+  ],
+  "aboutHeadline": "101 Copenhagen. От мебели до предметов сервировки",
+  "aboutText": "Датский бренд основан в 2017 году. В его коллекциях встречаются скандинавская сдержанность и японское внимание к простым формам и материалу. Два основных дизайнера бренда, Томми Хюльдаль и Кристиан Софус Хансен, работают не с одним узнаваемым приёмом, а с целым набором контрастов: холодный металл и тёплое свечение, точная геометрия и свободный рисунок.",
+  "catalogIntro": "Выберите мебель, освещение или декор в фильтре по типу товара. В карточках собраны варианты размеров и отделки с артикулами фабрики.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/101-copenhagen/4a045130171269daedaa.webp",
+   "alt": "101 Copenhagen",
+   "caption": "101 Copenhagen"
+  },
+  "facts": [
+   {
+    "value": "Дания",
+    "label": "Страна"
+   },
+   {
+    "value": "191",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/101-copenhagen/926611e3d9768ed33295.webp",
+    "alt": "Столики Ishi",
+    "title": "Ishi"
+   },
+   {
+    "src": "/catalog-brand-photos/101-copenhagen/8d98c17e57d6084e81f4.webp",
+    "title": "Drop Chandelier Bulp, Mini",
+    "alt": "101 Copenhagen — Drop Chandelier Bulp, Mini"
+   },
+   {
+    "src": "/catalog-brand-photos/101-copenhagen/862af0127b8ca45966ca.webp",
+    "alt": "Стулья Daiku",
+    "title": "Daiku"
+   },
+   {
+    "src": "/catalog-brand-photos/101-copenhagen/7e9e15476441ead7bc19.webp",
+    "alt": "Ваза Bloom",
+    "title": "Bloom"
+   }
+  ],
+  "resources": [
+   {
+    "title": "101 Copenhagen",
+    "href": "https://101cph.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "acf": {
+  "displayName": "ACF — Oggetti d’Arte Firenze",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.oggettidartefirenze.it/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "В светильниках Oggetti d’Arte Firenze свет — часть композиции, а не единственный повод взглянуть на предмет. У настольной лампы 730, например, позолоченная латунь задаёт рисунок стеблей, прозрачный хрусталь ловит свет, а белые фарфоровые розы сохраняют чёткий силуэт и при выключенной лампе.",
+  "hero": {
+   "src": "/catalog-brand-photos/acf/4c28ff5c95e18c60383e.webp",
+   "alt": "ACF — Oggetti d’Arte Firenze",
+   "caption": "ACF — Oggetti d’Arte Firenze"
+  },
+  "featuredSourceIds": [
+   "acf:1248",
+   "acf:1494",
+   "acf:1579",
+   "acf:730",
+   "acf:1021"
+  ],
+  "aboutHeadline": "Oggetti d’Arte Firenze (ACF). Флорентийский свет с характером антикварного предмета",
+  "aboutText": "Флорентийская мастерская продолжает традицию исторической фабрики ACF. Её отправной точкой стали предметы XVIII и XIX веков: сначала их воспроизводили, затем стали переосмыслять пропорции и детали. Основные металлы в мастерской — латунь и бронза; керамические детали отливают в формах и обжигают по нескольку раз, когда этого требует сложный декор.",
+  "catalogIntro": "Для проекта выбирайте не только силуэт, но и отделку. Состаренное золото даёт мягкую патину, никелированная латунь выглядит сдержаннее, а расписной фарфор вносит акцент даже в небольшой спот. Здесь собраны только светильники фабрики: бра, люстры, настольные лампы, торшеры, потолочные модели и споты.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/acf/741d735c9bcfe85fd46e.webp",
+   "alt": "ACF — Oggetti d’Arte Firenze",
+   "caption": "ACF — Oggetti d’Arte Firenze"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "376",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/acf/a6824a80e25d60294ba6.webp",
+    "title": "1248",
+    "alt": "ACF — Oggetti d’Arte Firenze — 1248"
+   },
+   {
+    "src": "/catalog-brand-photos/acf/ed99639c6e719ede4c5e.webp",
+    "title": "1494",
+    "alt": "ACF — Oggetti d’Arte Firenze — 1494"
+   },
+   {
+    "src": "/catalog-brand-photos/acf/18ad8f8e7a8bce429488.webp",
+    "title": "1579",
+    "alt": "ACF — Oggetti d’Arte Firenze — 1579"
+   }
+  ],
+  "resources": [
+   {
+    "title": "ACF — Oggetti d’Arte Firenze",
+    "href": "https://www.oggettidartefirenze.it/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "a-emotional-light": {
+  "displayName": "a-emotional light",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.a-emotionallight.com/",
+  "origin": [
+   "Испания"
+  ],
+  "intro": "Когда Africa выключен, взгляд считывает его как вытянутую скульптуру. Стоит включить свет, и тот же силуэт раскрывается иначе: свет выходит через сетчатую оболочку и поднимается по форме торшера. Этот переход от предмета к световому рисунку хорошо передаёт подход a·emotional light.",
+  "hero": {
+   "src": "/catalog-brand-photos/a-emotional-light/5b3a0eaf4186f07c09c6.webp",
+   "alt": "a-emotional light",
+   "caption": "a-emotional light"
+  },
+  "featuredSourceIds": [
+   "a-emotional-light:africa-af03",
+   "a-emotional-light:coral-seaurchin-large-coau04g",
+   "a-emotional-light:onn-on04",
+   "a-emotional-light:agasallo-1-ag01",
+   "a-emotional-light:agasallo-1-ag106"
+  ],
+  "aboutHeadline": "a·emotional light. Как металлическая сетка превращается в мягкий свет",
+  "aboutText": "Бренд вырос из мастерской Артуро Альвареса в Галисии, на северо-западе Испании. Сегодня в коллекциях встречаются его работы и проекты других авторов. В мастерской соединяют ручные техники с собственными инструментами и материалами: например, из окрашенной сетки нержавеющей стали формируют лёгкие объёмные оболочки.",
+  "catalogIntro": "В подвесах Onn и Coral эта идея напоминает морские формы. Там, где важна конкретная атмосфера, стоит смотреть не только на форму прибора, но и на размер, отделку и версию источника света. В похожем силуэте могут быть разные артикулы для разных рынков и способов управления.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/a-emotional-light/0fb75e3588842e95002b.webp",
+   "alt": "a-emotional light",
+   "caption": "a-emotional light"
+  },
+  "facts": [
+   {
+    "value": "Испания",
+    "label": "Страна"
+   },
+   {
+    "value": "180",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/a-emotional-light/bf731c5d33d64dd660a9.webp",
+    "title": "Africa",
+    "alt": "a-emotional light — Africa"
+   },
+   {
+    "src": "/catalog-brand-photos/a-emotional-light/cd6f0a33eb2286493577.webp",
+    "title": "Coral Seaurchin Large",
+    "alt": "a-emotional light — Coral Seaurchin Large"
+   },
+   {
+    "src": "/catalog-brand-photos/a-emotional-light/7e196e2f058ff0798ec6.webp",
+    "title": "Onn",
+    "alt": "a-emotional light — Onn"
+   }
+  ],
+  "resources": [
+   {
+    "title": "a-emotional light",
+    "href": "https://www.a-emotionallight.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "aiardini": {
+  "displayName": "Aiardini",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.aiardini.it/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "Итальянская фабрика Aiardini работает с декоративным светом для частных интерьеров, отелей, ресторанов и яхт. Производство и шоурум находятся в Самарате, провинция Варезе. Фабрика ведёт разработку и производство внутри компании, поэтому у ряда коллекций можно обсудить размеры, цвет, отделку и схему композиции под проект.",
+  "hero": {
+   "src": "/catalog-brand-photos/aiardini/88425d7be4c76728f446.webp",
+   "alt": "Aiardini",
+   "caption": "Aiardini"
+  },
+  "featuredSourceIds": [
+   "aiardini:applique-a-parete-con-paralume-amanda",
+   "aiardini:lampadario-moderno-a-sospensione",
+   "aiardini:lola-singola",
+   "aiardini:selly-lampadario-a-luce-diretta",
+   "aiardini:sinfonia-circular-chandelier"
+  ],
+  "aboutHeadline": "Aiardini: выразительный свет в масштабе интерьера",
+  "aboutText": "У каждой серии свой материал для работы со светом. В Scarlett это конусные тканевые абажуры и металлические детали, в Sinfonia — венецианское выдувное стекло, в Metropolitan — графичные латунные конструкции. Один и тот же характер можно провести через помещение: в ряде серий есть люстры, бра и настольные светильники.",
+  "catalogIntro": "Для длинного стола стоит начать с линейной люстры, для высокого холла — с подвесной композиции, а для спокойного бокового света — с бра. Состав и отделку выбранной модификации уточняют отдельно.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/aiardini/44d7fc29ba9c8b07994a.webp",
+   "alt": "Aiardini",
+   "caption": "Aiardini"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "80",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/aiardini/0baa70dfbbd41e4c952c.webp",
+    "title": "Applique a parete Amanda",
+    "alt": "Aiardini — Applique a parete Amanda"
+   },
+   {
+    "src": "/catalog-brand-photos/aiardini/f07dc612f94e28ff1412.webp",
+    "title": "Lampadario moderno Metropolitan Lineare",
+    "alt": "Aiardini — Lampadario moderno Metropolitan Lineare"
+   },
+   {
+    "src": "/catalog-brand-photos/aiardini/5522c5b56992b8b39de8.webp",
+    "title": "Lola single",
+    "alt": "Aiardini — Lola single"
+   }
+  ],
+  "resources": [
+   {
+    "title": "Aiardini",
+    "href": "https://www.aiardini.it/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "album": {
+  "displayName": "Album",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.album.it/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "В основе итальянской фабрики Album — идея дизайнера Пепе Танци: свет удобнее проектировать от того места, где он нужен, а не от уже выведенного на потолке провода. Наряду с отдельными светильниками фабрика разрабатывает модульные низковольтные системы: можно определить положение световых точек и собрать композицию под планировку.",
+  "hero": {
+   "src": "/catalog-brand-photos/album/d1bdb288edeecbace722.webp",
+   "alt": "Album",
+   "caption": "Album"
+  },
+  "featuredSourceIds": [
+   "album:lilium-tavolo",
+   "album:nottiluca-pendolino-1",
+   "album:nebulosa-grande",
+   "album:sistema-solare",
+   "album:fredginger"
+  ],
+  "aboutHeadline": "Album: свет там, где он нужен",
+  "aboutText": "В Album хорошо видно, как фактура меняет свет. Выдувное боросиликатное стекло может быть прозрачным, матовым или рельефным; у Pianella отражатель скрыт в детали из терракоты. Способ монтажа и состав комплекта стоит проверять по карточке: одиночный подвес, многокомпонентная система и сменный плафон — разные позиции.",
+  "catalogIntro": "Начать знакомство можно с двух очень разных вещей: торшера Nottiluca, который Пепе Танци впервые спроектировал в 1972 году, и Sciameled Solar System, где несколько подвесов образуют композицию, напоминающую движение планет.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/album/f35867758fb6e122108d.webp",
+   "alt": "Album",
+   "caption": "Album"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "67",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/album/73d8db3aad62a1fc5bb3.webp",
+    "title": "LILIUM table",
+    "alt": "Album — LILIUM table"
+   },
+   {
+    "src": "/catalog-brand-photos/album/0593c55a0d2d4967fdb3.webp",
+    "title": "NOTTILUCA pendolino",
+    "alt": "Album — NOTTILUCA pendolino"
+   },
+   {
+    "src": "/catalog-brand-photos/album/2536ce21d209f4f9684e.webp",
+    "title": "NEBULOSA LARGE",
+    "alt": "Album — NEBULOSA LARGE"
+   }
+  ],
+  "resources": [
+   {
+    "title": "Album",
+    "href": "https://www.album.it/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "a-n-d": {
+  "displayName": "A-N-D",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://a-n-d.com/",
+  "origin": [
+   "Канада"
+  ],
+  "intro": "Ванкуверская студия A-N-D проектирует, производит и собирает свои светильники внутри компании. Название расшифровывается как A New Detail: в каждой коллекции такой деталью может стать ребро рассеивателя, соединение двух стеклянных форм или поверхность, которая отражает свет вместо того, чтобы открывать источник.",
+  "hero": {
+   "src": "/catalog-brand-photos/a-n-d/9b92860e5326a8aa51e3.webp",
+   "alt": "A-N-D",
+   "caption": "A-N-D"
+  },
+  "featuredSourceIds": [
+   "a-n-d:iris-pendant",
+   "a-n-d:pace-pendant",
+   "a-n-d:pebble-pendant",
+   "a-n-d:vale-ceiling-wall",
+   "a-n-d:vector-pendant"
+  ],
+  "aboutHeadline": "A-N-D. Свет, у которого есть форма даже днём",
+  "aboutText": "У A-N-D легко сравнивать не только силуэты, но и сам рисунок света. В Pebble выдувное стекло напоминает две гальки разного размера. В Vale рельефная призматическая поверхность растягивает свет в градиент. Vector, напротив, строится на строгих металлических плоскостях: свет скользит по их внутренним граням, и вы видите не диод, а переход от светлого к тёмному.",
+  "catalogIntro": "В одной коллекции A-N-D встречаются подвесы, торшеры и настенные модели. Для локального света над столом можно выбрать одиночный подвес, а для длинной стойки — композицию из нескольких элементов.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/a-n-d/6545c5ea69f0518f19ba.webp",
+   "alt": "A-N-D",
+   "caption": "A-N-D"
+  },
+  "facts": [
+   {
+    "value": "Канада",
+    "label": "Страна"
+   },
+   {
+    "value": "58",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/a-n-d/2183365f724e436cd4cc.webp",
+    "title": "Iris Pendant",
+    "alt": "A-N-D — Iris Pendant"
+   },
+   {
+    "src": "/catalog-brand-photos/a-n-d/28ea8d5f8c867350976a.webp",
+    "title": "Pace Pendant",
+    "alt": "A-N-D — Pace Pendant"
+   },
+   {
+    "src": "/catalog-brand-photos/a-n-d/8086237edcf69e1b0611.webp",
+    "title": "Pebble Pendant",
+    "alt": "A-N-D — Pebble Pendant"
+   }
+  ],
+  "resources": [
+   {
+    "title": "A-N-D",
+    "href": "https://a-n-d.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "and-costa": {
+  "displayName": "And Costa",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.andcosta.com/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "В Andcosta светильник начинается с вопроса о пространстве: нужно ли выделить стол, придать длинному коридору ритм или провести световую линию через несколько зон? Итальянский бренд работает рядом с Венецией. В 2000 году его основал дизайнер Карло Дзербаро, пришедший к свету из предметного дизайна, фотографии и визуальных искусств.",
+  "hero": {
+   "src": "/catalog-brand-photos/and-costa/734d87866f979f748ebf.webp",
+   "alt": "And Costa",
+   "caption": "And Costa"
+  },
+  "featuredSourceIds": [
+   "and-costa:circus-round-pendant",
+   "and-costa:luna-wall",
+   "and-costa:pin-table",
+   "and-costa:vitreo-axis",
+   "and-costa:grue-floor"
+  ],
+  "aboutHeadline": "Andcosta. Светильники, которые строят пространство",
+  "aboutText": "У Andcosta простая форма редко означает простой эффект. У Luna светящееся кольцо превращает стену в часть композиции. В Vitreo гладкий снаружи стеклянный цилиндр имеет внутреннее рифление: свет подчёркивает этот рисунок. А у напольного Grue шарнирная конструкция выносит источник в глубину комнаты без подвеса к потолку.",
+  "catalogIntro": "В каталоге представлены отдельные светильники и модульные системы. В длинных световых линиях несколько профилей соединяются между собой. Состав системы и варианты управления указаны в технических листах.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/and-costa/6a79211672f1171f1f9a.webp",
+   "alt": "And Costa",
+   "caption": "And Costa"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "58",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/and-costa/35303e3828e42ace1561.webp",
+    "title": "circus round S650",
+    "alt": "And Costa — circus round S650"
+   },
+   {
+    "src": "/catalog-brand-photos/and-costa/6464ee80a57238c16a40.webp",
+    "title": "luna W430",
+    "alt": "And Costa — luna W430"
+   },
+   {
+    "src": "/catalog-brand-photos/and-costa/95cd2efdea49ddb09c03.webp",
+    "title": "pin T160",
+    "alt": "And Costa — pin T160"
+   }
+  ],
+  "resources": [
+   {
+    "title": "And Costa",
+    "href": "https://www.andcosta.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "anna-lari": {
+  "displayName": "Anna Lari",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://annalari.com/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "В 1966 году Анна Лари и Джорджо Ганделлини открыли мастерскую на чердаке в Брешии. Их первым светильником стала металлическая лампа собственной разработки. Сегодня мастерская находится в Нуволенто, в провинции Брешиа, и по-прежнему рассматривает работу с металлом как часть дизайна, а не последний штрих.",
+  "hero": {
+   "src": "/catalog-brand-photos/anna-lari/6763734b12c562f005f9.webp",
+   "alt": "Anna Lari",
+   "caption": "Anna Lari"
+  },
+  "featuredSourceIds": [
+   "anna-lari:ambrina",
+   "anna-lari:lucilla-m",
+   "anna-lari:teca",
+   "anna-lari:tinin",
+   "anna-lari:zenit"
+  ],
+  "aboutHeadline": "Anna Lari. Свет и отделки из мастерской в Брешии",
+  "aboutText": "У Anna Lari характер лампы меняет не только силуэт, но и поверхность: полированная латунь ловит отражения, состаренная медь даёт более тёплый оттенок, а чёрный никель подчёркивает простую геометрию. В коллекции есть и настольные аккумуляторные модели. Они помогают поставить свет там, где розетка только мешала бы композиции: посередине обеденного стола, на консоли или на небольшом столике у кресла.",
+  "catalogIntro": "История Zenit хорошо объясняет подход фабрики: модель 1987 года выпускалась в дереве, а в 2025-м её вернули в алюминии. Прежний силуэт сохранился, но новый материал дал ему другое звучание. Конкретный цвет, тип питания и цоколь всегда стоит сверять по исполнению: настольная и напольная версии одного семейства могут различаться.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/anna-lari/54bb2c61443d19074464.webp",
+   "alt": "Anna Lari",
+   "caption": "Anna Lari"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "90",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/anna-lari/43a8a2fbbfa501c375b0.webp",
+    "title": "Ambrina",
+    "alt": "Anna Lari — Ambrina"
+   },
+   {
+    "src": "/catalog-brand-photos/anna-lari/c375f041ccbafb0790f1.webp",
+    "title": "Lucilla/M",
+    "alt": "Anna Lari — Lucilla/M"
+   },
+   {
+    "src": "/catalog-brand-photos/anna-lari/0920a5b19d6bd4f91ad8.webp",
+    "title": "Teca",
+    "alt": "Anna Lari — Teca"
+   }
+  ],
+  "resources": [
+   {
+    "title": "Anna Lari",
+    "href": "https://annalari.com/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ },
+ "arizzi": {
+  "displayName": "Arizzi",
+  "manufacturer": "Фабрика освещения",
+  "listWithoutProducts": true,
+  "logoInset": true,
+  "officialUrl": "https://www.arizzi.it/",
+  "origin": [
+   "Италия"
+  ],
+  "intro": "В 1980 году Марио Ариззи открыл свою мастерскую после нескольких лет работы с латунью. Производство находится в Скандиччи, недалеко от Флоренции. В ранних работах мастерской путь от рисунка к светильнику включал деревянную модель, литьё и ручную чеканку. Эти навыки позволяют работать не только с силуэтом, но и с мелким рельефом, заметным при боковом свете.",
+  "hero": {
+   "src": "/catalog-brand-photos/arizzi/9eb5c6c32e9c5a8c518a.webp",
+   "alt": "Arizzi",
+   "caption": "Arizzi"
+  },
+  "featuredSourceIds": [
+   "arizzi:3010-18",
+   "arizzi:3002-4",
+   "arizzi:3005-6",
+   "arizzi:3008-2-l",
+   "arizzi:3011-1-ap"
+  ],
+  "aboutHeadline": "Arizzi. Флорентийский свет, который начинается с работы по металлу",
+  "aboutText": "У Arizzi есть исторические формы, от барокко и ампира до флорентийской трактовки ар-нуво, и более лаконичные современные предметы. Например, у подвеса 3005/6 тонкие лучи удерживают прозрачные плафоны, а в бра 3011/1/AP световой акцент сосредоточен внутри одного подвешенного кольца.",
+  "catalogIntro": "Модели из коллекции Arizzi 2021 года. Актуальные отделки и возможность заказа уточняйте у менеджера.",
+  "aboutImage": {
+   "src": "/catalog-brand-photos/arizzi/782fc503061f55901a19.webp",
+   "alt": "Arizzi",
+   "caption": "Arizzi"
+  },
+  "facts": [
+   {
+    "value": "Италия",
+    "label": "Страна"
+   },
+   {
+    "value": "11",
+    "label": "Моделей в каталоге"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/catalog-brand-photos/arizzi/3a270b9996c9a034e3ac.webp",
+    "title": "3010/18",
+    "alt": "Arizzi — 3010/18"
+   },
+   {
+    "src": "/catalog-brand-photos/arizzi/10f6967817a16abd45ea.webp",
+    "title": "3002/4",
+    "alt": "Arizzi — 3002/4"
+   },
+   {
+    "src": "/catalog-brand-photos/arizzi/94632e7fdec2994087dc.webp",
+    "title": "3005/6",
+    "alt": "Arizzi — 3005/6"
+   }
+  ],
+  "resources": [
+   {
+    "title": "Arizzi",
+    "href": "https://www.arizzi.it/",
+    "description": "Официальный сайт фабрики"
+   }
+  ]
+ }
+}

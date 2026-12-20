@@ -15,7 +15,7 @@ import { caliaItaliaDesignerCards, caliaItaliaDesignerProfile } from "./calia-it
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
 import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-catalog.ts";
-import { lumenCatalogEnabled, lumenProductTypes } from "./lumen-center-catalog.ts";
+import { lumenCatalogEnabled, collectionProductName } from "./lumen-center-catalog.ts";
 import { lumenDesignerCards, lumenDesignerForProduct, lumenDesignerProfile, type DesignerCardData } from "./lumen-center-designers.ts";
 import { lumenProductsByDesigner } from "./lumen-center-source.ts";
 import { unitedAlabasterHasDesignWorks } from "./united-alabaster-source.ts";
@@ -243,7 +243,7 @@ export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: 
   const works = profile.factories.some(factory => factory.name === "Lumen Center")
     ? lumenProductsByDesigner(slug).map(product => ({
       href: publicProductHref({ source: "lumen-center", sourceId: product.id }),
-      name: `${lumenProductTypes[product.type].name} ${product.model}`,
+      name: collectionProductName(product),
       image: product.image,
     }))
     : [];

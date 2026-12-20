@@ -1,7 +1,13 @@
+import block from "./lighting-block-profiles.json" with { type: "json" };
 import { lightingBrandDesigners } from "./lighting-designers";
 import type { PublicBrandProfile } from "./public-brand-profiles";
 
 export const lightingProfiles: Record<string, PublicBrandProfile> = {
+  ...Object.fromEntries(Object.entries(block).map(([key, profile]) => [key, {
+    ...profile,
+    origin: [profile.origin[0]],
+    designers: lightingBrandDesigners(key as keyof typeof block),
+  } satisfies PublicBrandProfile])),
   "flos": {
     designers: lightingBrandDesigners("flos"),
     "displayName": "Flos",

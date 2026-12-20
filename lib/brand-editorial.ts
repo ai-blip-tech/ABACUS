@@ -7,7 +7,7 @@ import approvedPhotos from "./brand-editorial-photos.json" with { type: "json" }
 const photos: Readonly<Record<string, string>> = approvedPhotos;
 const verifiedCeramicPhotos: Readonly<Record<string, string>> = ceramicPhotos;
 export const brandFeedPageSize = 9;
-const approvedPhotosOnly = new Set(["LEVE HOME", "NORR CARPETS", "SEYVAA PARIS"]);
+const approvedPhotosOnly = new Set(["LEVE HOME", "BM HOME", "SEYVAA PARIS"]);
 
 export function brandEditorialImage(product: FurnitureCatalogProduct) {
   const productKey = product.brand === "FUGA" ? `fuga:${product.article}` : `${product.source}:${product.sourceId}`;

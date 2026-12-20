@@ -333,3 +333,7 @@ body{background:var(--paper);color:#1e1e1e;font-family:-apple-system,BlinkMacSys
 .password-recovery-card .auth-switch,
 .auth-recovery-link { width: fit-content; }
 .password-recovery-card input { min-width: 0; }
+
+/* White supplier marks on the light catalog background. */
+img[src="/catalog-brand-photos/a-n-d/00-logo-white.png"],
+img[src="/catalog-brand-photos/and-costa/01-logo.webp"] { filter: brightness(0); }

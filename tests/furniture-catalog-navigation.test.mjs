@@ -9,7 +9,7 @@ const feed=`<shop><categories><category id="1">Диваны</category><category 
 test("catalog lists product brands rather than just the two feed sources",()=>{
   const products=parseFurnitureCatalog(feed,"norrmobler");
   const {productBrands,categorySubtypes}=furnitureCatalogNavigation(products);
-  assert.deepEqual(new Set(productBrands.map(brand=>brand.name)),new Set(["NORR Møbler",...brands.slice(1)]));
+  assert.deepEqual(new Set(productBrands.map(brand=>brand.name)),new Set(["NORR Møbler","BM Home",...brands.slice(2)]));
   assert.equal(productBrands.reduce((count,brand)=>count+brand.count,0),products.length);
   assert.deepEqual(categorySubtypes.sofa,["Прямой","Угловой"]);
   assert.deepEqual(categorySubtypes.chair,[]);
