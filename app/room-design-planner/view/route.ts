@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {caliaConfiguratorEnabled, isNorrConfiguratorHost} from '@/lib/calia-configurator';
+import {readVankovCatalog, vankovConfiguratorEnabled} from '@/lib/vankov-configurator';
 import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
 import type {ProposalFactoryProfile} from '@/lib/proposal-brand';
@@ -25,11 +26,15 @@ export async function GET(request: Request) {
   const calia = query.get('calia') === '1';
   const saloni = query.get('saloni') === '1' && !cabinet;
   const host = request.headers.get('host');
+  const vankov = query.get('vankov') === '1' && !cabinet && !saloni;
+  const vankovAvailable = vankovConfiguratorEnabled(host);
+  const vankovCatalog = vankovAvailable ? await readVankovCatalog() : undefined;
+  if (vankov && !vankovCatalog) return new Response(null, {status: 404});
   const saloniAvailable = saloniConfiguratorEnabled();
   if (saloni && !saloniAvailable) return new Response(null, {status:404});
   const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
   const filename = proposal ? 'cabinet-proposal.html'
-    : saloni ? 'saloni-configurator.html' : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
+    : saloni || vankov ? 'saloni-configurator.html' : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
   const norr = isNorrConfiguratorHost(host);
   const roomDesignProposal = proposal && !norr;
   const saloniProposal = proposal && query.get('factory') === 'saloni';
@@ -76,6 +81,15 @@ export async function GET(request: Request) {
     if (saloniAvailable && !proposal) {
       content = (typeof content === 'string' ? content : file.toString('utf8'))
         .replace('<html ', `<html data-saloni-configurator="1" data-saloni-brand="${norr ? 'mega' : 'saloni'}" `);
+    }
+    if (vankovCatalog && !proposal) {
+      content = (typeof content === 'string' ? content : file.toString('utf8'))
+        .replace('<html ', '<html data-vankov-configurator="1" ');
+      if (vankov) {
+        const json = vankovCatalog.replaceAll('<', '\\u003c');
+        content = content.replace('<title>Конфигуратор мебели Saloni', '<title>Конфигуратор мебели VANKOV')
+          .replace('</body>', () => `<script type="application/json" id="vankov-catalog">${json}</script></body>`);
+      }
     }
     return new Response(content, {headers: {
       'Content-Type':'text/html; charset=utf-8',

@@ -15,7 +15,7 @@ export function configuratorAccountReturnPath(value: string | null, norr: boolea
 
   const kind = /^\/catalog\/configurator\/([^/]+)\/?$/.exec(url.pathname)?.[1] ?? null;
   if (
-    (norr && url.pathname === '/') ||
+    (norr && (url.pathname === '/' || kind === 'vankov')) ||
     (!norr && (url.pathname === '/catalog/configurator' || kind === 'calia-italia')) ||
     kind === 'saloni' || isCabinetConfiguratorKind(kind) ||
     isTableConfiguratorKind(kind)

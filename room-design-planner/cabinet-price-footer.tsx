@@ -3,7 +3,7 @@ import {useId} from 'react';
 import type {ReactNode} from 'react';
 import {cabinetRateLabel,cabinetRubles,formatCabinetEuro,type CabinetEuroRate} from './cabinet-currency';
 
-export type FurnitureQuote={priceInCents:number;estimated?:boolean}|{priceRubles:number;priceInCents?:number}|{reason:string;unavailable?:true}|{pending:true}|{retry:()=>void};
+export type FurnitureQuote={priceInCents:number;estimated?:boolean}|{priceRubles:number;priceInCents?:number;estimated?:boolean}|{reason:string;unavailable?:true}|{pending:true}|{retry:()=>void};
 
 type Props={
  price?:FurnitureQuote|false|null;

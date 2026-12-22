@@ -6,7 +6,7 @@ import type {SaloniGeometry, SaloniSample} from './saloni-configurator-scene';
 import catalog from './saloni-nightstands.json';
 
 type Surface = 'body' | 'front' | 'top' | 'feet' | 'plinth';
-export type NightstandFinish = SaloniSample & {roughness: number; metalness?: number; textured?: boolean};
+export type NightstandFinish = Omit<SaloniSample, 'image'> & {image?: string; roughness: number; metalness?: number; textured?: boolean};
 export type NightstandFinishes = Partial<Record<Surface, NightstandFinish>>;
 type Option = {value: string; label: string; finish?: NightstandFinish};
 type Field = {id: string; label: string; surface?: Surface; options: Option[]};

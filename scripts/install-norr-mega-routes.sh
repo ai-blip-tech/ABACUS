@@ -44,12 +44,10 @@ import sys
 
 original = Path(sys.argv[1]).read_text()
 anchor = "location = /room-design-planner/view {"
-marker = "# MEGA furniture configurator"
+mega_marker = "# MEGA furniture configurator"
+vankov_marker = "# VANKOV furniture configurator"
 if "server_name configurator.norrmobler.ru;" not in original or original.count(anchor) != 1:
     raise SystemExit("Unexpected active NORR server configuration")
-if marker in original:
-    Path(sys.argv[2]).write_text(original)
-    raise SystemExit(0)
 
 proxy = """        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Host $host;
@@ -58,7 +56,7 @@ proxy = """        proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_pass http://127.0.0.1:3000;"""
 origin = '        if ($http_origin !~ "^(|https://configurator[.]norrmobler[.]ru)$") { return 403; }'
-routes = [
+mega_routes = [
     ("= /catalog/configurator/saloni", proxy),
     ("= /room-design-planner/saloni", proxy),
     ("= /api/saloni-configurator/quote", origin + "\n" + proxy),
@@ -66,8 +64,18 @@ routes = [
     ("^~ /saloni-configurator/", proxy),
     ("^~ /brands/saloni/", proxy),
 ]
-section = "\n\n    ".join(f"location {rule} {{\n{body}\n    }}" for rule, body in routes)
-Path(sys.argv[2]).write_text(original.replace(anchor, f"{marker}\n    {section}\n\n    {anchor}", 1))
+vankov_routes = [
+    ("= /catalog/configurator/vankov", proxy),
+    ("= /room-design-planner/vankov", proxy),
+    ("= /api/vankov-configurator/quote", origin + "\n" + proxy),
+    ("^~ /vankov-configurator/", proxy),
+]
+for marker, routes in ((mega_marker, mega_routes), (vankov_marker, vankov_routes)):
+    if marker in original:
+        continue
+    section = "\n\n    ".join(f"location {rule} {{\n{body}\n    }}" for rule, body in routes)
+    original = original.replace(anchor, f"{marker}\n    {section}\n\n    {anchor}", 1)
+Path(sys.argv[2]).write_text(original)
 PY
 sudo -n install -m "$permissions" -o "$owner" -g "$group" "$candidate" "$staged"
 rm -f "$candidate"

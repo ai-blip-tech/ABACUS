@@ -203,6 +203,8 @@ updates = {
     "ROOM_DESIGN_SALONI_PRICES": saloni_price_data,
     "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
     "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
+    "ROOM_DESIGN_VANKOV_CONFIGURATOR_ENABLED": "1",
+    "ROOM_DESIGN_VANKOV_DATA_DIR": "/home/codex/roomdesign-assets/vankov-20261222",
     "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
     "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
     "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",

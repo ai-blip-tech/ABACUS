@@ -45,7 +45,7 @@ export async function cabinetCatalog():Promise<CabinetCatalog>{
   const asset=modelsById.get(id);
   return {...entry,id,thumbnail:thumbnails.get(id)||(id==='130061'?undefined:id+'-catalog.png'),fixedFront:('fixedFront' in entry?entry.fixedFront:undefined) as CabinetModel['fixedFront'],available3D:asset?.kind==='module',asset:asset&&assetUrl(asset.asset)};
  });
- const samples=catalog.samples.flatMap(sample=>{
+ const samples=catalog.samples.flatMap<CabinetSample>(sample=>{
   if(sample.kind==='glass'){
    const texture=texturesByName.get(sample.id+'.jpg');
    return [{...sample,image:texture?assetUrl(texture.asset):cabinetURL('glass/'+sample.id+'.webp'),priceGroup:1}];

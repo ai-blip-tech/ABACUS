@@ -61,11 +61,13 @@ jobs:
           ROOM_DESIGN_UNITED_ALABASTER_PRICES: ${{ secrets.ROOM_DESIGN_UNITED_ALABASTER_PRICES }}
           ROOM_DESIGN_NATUREDESIGN_PRICES: ${{ secrets.ROOM_DESIGN_NATUREDESIGN_PRICES }}
           ROOM_DESIGN_101_COPENHAGEN_PRICES: ${{ secrets.ROOM_DESIGN_101_COPENHAGEN_PRICES }}
+          ROOM_DESIGN_VANKOV_BUNDLE_KEY: ${{ secrets.ROOM_DESIGN_VANKOV_BUNDLE_KEY }}
+          ROOM_DESIGN_VANKOV_BUNDLE_URL: ${{ secrets.ROOM_DESIGN_VANKOV_BUNDLE_URL }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES
+          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES,ROOM_DESIGN_VANKOV_BUNDLE_KEY,ROOM_DESIGN_VANKOV_BUNDLE_URL
           command_timeout: 18m
           script: |
             set -eu
@@ -307,6 +309,9 @@ jobs:
             fi
             echo "27c48be5a5e155f0507a49270767ec28b221929621e1fe5ead5dcc485458e836  $converter_dir/dwg2dxf.bin" | sha256sum -c -
             git show "$release_sha:scripts/cad/dwg2dxf-linux-wrapper.sh" | cmp - "$converter_dir/dwg2dxf"
+            install_vankov="$(git show "$release_sha:scripts/install-vankov-assets.sh")"
+            bash -c "$install_vankov"
+            unset ROOM_DESIGN_VANKOV_BUNDLE_KEY ROOM_DESIGN_VANKOV_BUNDLE_URL
             prepare_env_script="$(git show "$release_sha:scripts/prepare-production-env.py")"
             printf '%s\n' "$prepare_env_script" | python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" "$release_sha"
             chmod 600 "$env_file"
@@ -391,6 +396,7 @@ jobs:
             node scripts/calia-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/saloni-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            node scripts/vankov-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
             mkdir -p "$(dirname "$live_catalog_snapshot")"
@@ -453,6 +459,7 @@ jobs:
             norr_mega_routes_backup="$(mktemp "$HOME/room-design-server-backups/norr-mega-${release_sha}.XXXXXX")"
             sh scripts/install-norr-mega-routes.sh "$norr_mega_routes_backup"
             node scripts/saloni-configurator-release-smoke.mjs https://roomdesign.com.ru https://configurator.norrmobler.ru
+            node scripts/vankov-configurator-release-smoke.mjs
 
             production_html="$(curl --fail --silent --show-error http://127.0.0.1:3000/)"
             production_css="$(printf '%s' "$production_html" | grep -oE '/_next/static/[^\" ]+\.css' | sort -u | while IFS= read -r asset; do curl --fail --silent --show-error "http://127.0.0.1:3000${asset}"; done)"
