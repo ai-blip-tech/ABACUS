@@ -181,6 +181,12 @@ try:
 except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
     raise SystemExit("Missing or invalid private Saloni prices") from None
 print("SALONI_PRIVATE_PRICES=verified")
+vankov_dir = Path.home() / "roomdesign-assets" / "vankov-20261222"
+for filename in ("catalog.json", "prices.json"):
+    if not json.loads((vankov_dir / filename).read_text(encoding="utf-8")):
+        raise SystemExit("Missing VANKOV server data")
+print("VANKOV_ASSET_PATH=verified")
+
 updates = {
     "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
     "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -204,7 +210,7 @@ updates = {
     "ROOM_DESIGN_UNITED_ALABASTER_ENABLED": "1",
     "ROOM_DESIGN_UNITED_ALABASTER_PRICES": united_alabaster_price_data,
     "ROOM_DESIGN_VANKOV_CONFIGURATOR_ENABLED": "1",
-    "ROOM_DESIGN_VANKOV_DATA_DIR": "/home/codex/roomdesign-assets/vankov-20261222",
+    "ROOM_DESIGN_VANKOV_DATA_DIR": str(vankov_dir),
     "ROOM_DESIGN_PARQUET_DIR": "/home/codex/roomdesign-assets/floor-coverings-20261120",
     "OPENAI_TEXT_MODEL": "gpt-6.1-sol",
     "ROOM_DESIGN_MEASURE_AI_ENABLED": "1",

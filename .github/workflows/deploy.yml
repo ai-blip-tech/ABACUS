@@ -315,6 +315,8 @@ jobs:
             prepare_env_script="$(git show "$release_sha:scripts/prepare-production-env.py")"
             printf '%s\n' "$prepare_env_script" | python3 - "$env_file" "$data_dir" "$converter_dir/dwg2dxf" "$release_sha"
             chmod 600 "$env_file"
+            grep -qxF "ROOM_DESIGN_VANKOV_DATA_DIR=$HOME/roomdesign-assets/vankov-20261222" "$env_file"
+            grep -qxF "ROOM_DESIGN_VANKOV_CONFIGURATOR_ENABLED=1" "$env_file"
             load_saloni_prices
             grep -qx "ROOM_DESIGN_DATA_DIR=$data_dir" "$env_file"
             grep -qx 'OPENAI_TEXT_MODEL=gpt-6.1-sol' "$env_file"
