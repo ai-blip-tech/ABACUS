@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import type {Metadata} from 'next';
 import {headers} from 'next/headers';
 import {notFound} from 'next/navigation';
@@ -6,7 +7,13 @@ import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 
 export async function generateMetadata(): Promise<Metadata> {
   const name = isNorrConfiguratorHost((await headers()).get('host')) ? 'MEGA' : 'Saloni';
-  return {title: `Конфигуратор мебели ${name} | Room Design`, robots: {index: false}};
+  return publicPageMetadata({
+    path: "/catalog/configurator/saloni",
+    title: "Конфигуратор мебели " + name + " | Room Design",
+    description: "Соберите диван " + name + " из модулей, подберите ткань и посмотрите конфигурацию в 3D.",
+    image: "/images/room-design/magazine/modules.webp",
+    robots: noIndex,
+  });
 }
 
 export default async function SaloniConfiguratorPage({searchParams}: {

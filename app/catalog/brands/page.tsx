@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/public-seo";
 import SiteNavigation from "@/app/site-navigation";
 import { isCeramicBrand } from "@/lib/ceramic-brands";
 import { matchesCatalogType } from "@/lib/catalog-filter";
@@ -13,11 +14,12 @@ import BrandsDirectorySearch from "./brands-directory-search";
 import "@/room-design-planner/furniture-in-my-room.css";
 import "./brands-directory.css";
 
-export const metadata: Metadata = {
-  title: "Бренды | Room Design",
-  description: "Бренды мебели, освещения и керамогранита в каталоге Room Design.",
-  alternates: { canonical: "https://roomdesign.com.ru/catalog/brands" },
-};
+export const metadata: Metadata = publicPageMetadata({
+  path: "/catalog/brands",
+  title: "Бренды мебели, света и керамогранита | Room Design",
+  description: "Найдите фабрику в каталоге Room Design. Откройте страницу бренда, чтобы посмотреть ассортимент мебели, светильников или керамогранита.",
+  image: "/images/room-design/magazine/arco.webp",
+});
 
 const categories = [
   { id: "furniture", label: "Мебель и свет" },

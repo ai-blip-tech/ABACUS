@@ -21,6 +21,18 @@ const nextConfig: NextConfig = {
     }));
     return config;
   },
+  // Keep metadata in the initial HTML head, including for clients that do not execute JavaScript.
+  htmlLimitedBots: /.*/,
+  async headers() {
+    const routes = [
+      "/api/:path*", "/room-design-planner/:path*", "/in-my-room", "/in-my-room/index.html",
+      "/catalog/brands/:brand/items", "/catalog/collections/:slug/items", "/favorites/specification/item",
+    ];
+    return routes.map(source => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   poweredByHeader: false,
   devIndicators: false,
 };

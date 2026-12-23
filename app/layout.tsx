@@ -1,3 +1,4 @@
+import { noIndex, publicOrigin } from "@/lib/public-seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
@@ -46,40 +47,13 @@ const manrope = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Room Design - создавайте интерьер. Выбирайте мебель и материалы.",
-  description: "Визуализируйте мебель в интерьерных проектах с помощью ИИ.",
-  openGraph: {
-    title: "Room Design - создавайте интерьер. Выбирайте мебель и материалы.",
-    description: "Визуализируйте мебель в интерьерных проектах с помощью ИИ.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Room Design - создавайте интерьер. Выбирайте мебель и материалы.",
-    description: "Визуализируйте мебель в интерьерных проектах с помощью ИИ.",
-  },
-  manifest: "/site.webmanifest?v=rd-final-20261120",
+  metadataBase: new URL(publicOrigin),
+  title: "Room Design",
+  robots: noIndex,
+  manifest: "/site.webmanifest",
   icons: {
-    icon: [
-      {
-        url: "/favicon.svg?v=rd-final-20261120",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/favicon-dark.svg?v=rd-final-20261120",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: dark)",
-      },
-      { url: "/favicon.ico?v=rd-final-20261120", sizes: "any" },
-      { url: "/favicon-32x32.png?v=rd-final-20261120", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16x16.png?v=rd-final-20261120", type: "image/png", sizes: "16x16" },
-    ],
-    shortcut: "/favicon.ico?v=rd-final-20261120",
-    apple: {
-      url: "/apple-touch-icon.png?v=rd-final-20261120",
-      type: "image/png",
-      sizes: "180x180",
-    },
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
 };
 

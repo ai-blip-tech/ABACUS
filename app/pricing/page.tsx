@@ -1,12 +1,14 @@
+import { publicPageMetadata } from "@/lib/public-seo";
 import type { Metadata } from "next";
 import SiteNavigation from "@/app/site-navigation";
 import PricingDocuments from "./pricing-documents";
 import "./pricing.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/pricing",
   title: "Услуги и тарификация | Room Design",
-  description: "Возможности Room Design для частных лиц и компаний, политика конфиденциальности и публичная оферта.",
-};
+  description: "Сравните возможности Room Design для частных лиц и компаний, условия пробного периода и тарифы. Здесь же размещены оферта и политика конфиденциальности.",
+});
 
 const comparisonRows = [
   ["Стоимость в месяц после запуска платных тарифов", "0 ₽", "5 000 ₽"],

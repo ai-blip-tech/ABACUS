@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,12 +8,13 @@ import DesignerCard from "../designer-card";
 import "./designers.css";
 
 export function generateMetadata(): Metadata {
-  return {
-    title: "Дизайнеры Room Design",
-    description: "Познакомьтесь с авторами мебели и светильников из каталога Room Design и посмотрите их работы.",
-    alternates: { canonical: "https://roomdesign.com.ru/designers" },
-    ...(caliaItaliaPreviewEnabled() ? { robots: { index: false, follow: false } } : {}),
-  };
+  return publicPageMetadata({
+    path: "/designers",
+    title: "Дизайнеры мебели и освещения | Room Design",
+    description: "Познакомьтесь с авторами мебели и светильников из каталога Room Design. Узнайте, с какими фабриками они работают, и посмотрите их работы.",
+    image: "/images/room-design/magazine/arco.webp",
+    robots: caliaItaliaPreviewEnabled() ? noIndex : undefined,
+  });
 }
 
 function searchText(value: string) {

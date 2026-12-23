@@ -23,6 +23,7 @@ test("favicon rasters have the required dimensions", async () => {
     ["favicon-16x16.png", 16],
     ["favicon-32x32.png", 32],
     ["favicon-48x48.png", 48],
+    ["favicon-120x120.png", 120],
     ["apple-touch-icon.png", 180],
     ["android-chrome-192x192.png", 192],
     ["android-chrome-512x512.png", 512],
@@ -43,17 +44,8 @@ test("favicon.ico embeds 16, 32 and 48 px images", async () => {
   for(const size of [16,32,48]) assert.ok(sizes.includes(size));
 });
 
-test("metadata connects theme icons, Apple icon and manifest", async () => {
+test("metadata declares one permanent favicon independent of the browser theme", async () => {
   const layout = await fs.readFile(path.join(root, "app/layout.tsx"), "utf8");
-  for (const required of [
-    "/favicon.svg?v=rd-final-20261120",
-    "/favicon-dark.svg?v=rd-final-20261120",
-    "/favicon.ico?v=rd-final-20261120",
-    "/apple-touch-icon.png?v=rd-final-20261120",
-    "/site.webmanifest?v=rd-final-20261120",
-  ]) {
-    assert.ok(layout.includes(required), `metadata must include ${required}`);
-  }
-  assert.ok(layout.includes("prefers-color-scheme: light"));
-  assert.ok(layout.includes("prefers-color-scheme: dark"));
+  assert.match(layout, /icon: \{ url: "\/favicon\.svg", type: "image\/svg\+xml", sizes: "any" \}/);
+  assert.doesNotMatch(layout, /favicon(?:-dark)?\.\w+\?|prefers-color-scheme/);
 });

@@ -1,3 +1,4 @@
+import { catalogDescription, porcelainDescription, publicPageMetadata } from "@/lib/public-seo";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { catalogCollectionsHref, catalogCollectionSiteMode, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
@@ -10,24 +11,42 @@ type CatalogPageProps = {
   searchParams: Promise<{ type?: string | string[]; brand?: string | string[] }>;
 };
 
+const catalogSections = {
+  dresser: { title: "Комоды", description: "Комоды разных фабрик в Room Design. Сравните размеры, материалы и варианты отделки и подберите модель для своего интерьера." },
+  tv_stand: { title: "ТВ-тумбы", description: "ТВ-тумбы разных фабрик в Room Design. Сравните габариты, отделку и варианты хранения, чтобы подобрать модель для гостиной." },
+  porcelain: { title: "Плитка и керамогранит", description: porcelainDescription },
+  all: { title: "Каталог мебели и света", description: catalogDescription },
+};
+
+function catalogSection(type?: string | string[]) {
+  return type === "dresser" || type === "tv_stand" || type === "porcelain" ? type : "all";
+}
+
 export async function generateMetadata({ searchParams }: CatalogPageProps): Promise<Metadata> {
-  const { type } = await searchParams;
-  return { title: type === "porcelain" ? "Плитка и керамогранит | Room Design" : "Каталог мебели | Room Design" };
+  const section = catalogSection((await searchParams).type);
+  const { title, description } = catalogSections[section];
+  return publicPageMetadata({
+    path: section === "all" ? "/catalog" : "/catalog?type=" + section,
+    title: title + " | Room Design",
+    description,
+    image: section === "porcelain" ? "/catalog-brand-photos/ceramics/ascale.webp" : "/images/room-design/magazine/modules.webp",
+  });
 }
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   const [{ type, brand }, requestHeaders] = await Promise.all([searchParams, headers()]);
-  if (type === "porcelain") {
+  const initialCategory = catalogSection(type);
+  const introduction = catalogSections[initialCategory].description;
+  if (initialCategory === "porcelain") {
     const initialBrandId = typeof brand === "string" && brand.trim() ? furnitureBrandId(brand) : undefined;
-    return <FurnitureCatalogPage key={initialBrandId ?? type} initialCategory={type}
-      initialBrandId={initialBrandId} surfaceOnly surfaceDetails />;
+    return <FurnitureCatalogPage key={initialBrandId ?? initialCategory} initialCategory={initialCategory}
+      initialBrandId={initialBrandId} introduction={introduction} surfaceOnly surfaceDetails />;
   }
   const collectionsLink = visibleEditorialCollections(catalogCollectionSiteMode(requestHeaders.get("host"))).length > 0
     ? <a className="room-catalog-home room-catalog-collections-link" href={catalogCollectionsHref}>Подборки</a>
     : undefined;
-  const initialCategory = type === "dresser" || type === "tv_stand" ? type : "all";
   const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
   const editorialBrand = { href: giovannettiHref, logo: giovannettiLogo, name: giovannettiName };
   return <FurnitureCatalogPage key={initialCategory} initialCategory={initialCategory} initialPage={firstPage}
-    headerAction={collectionsLink} editorialBrand={editorialBrand} />;
+    headerAction={collectionsLink} editorialBrand={editorialBrand} introduction={introduction} />;
 }

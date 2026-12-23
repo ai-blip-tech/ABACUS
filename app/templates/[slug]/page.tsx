@@ -1,8 +1,9 @@
+import { noIndex, publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getTemplateBySlug, templateRegistry } from "@/lib/templates/registry";
+import { getTemplateBySlug, isTemplatePubliclyAvailable, templateRegistry } from "@/lib/templates/registry";
 import TemplateWorkspace from "./template-workspace";
 import SiteNavigation from "../../site-navigation";
 
@@ -13,13 +14,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const template = getTemplateBySlug((await params).slug);
   if (!template) return {};
-  const title = `${template.title} — ROOM DESIGN`;
-  return {
-    title,
-    description: template.hook,
-    openGraph: { title, description: template.hook, images: [] },
-    twitter: { card: "summary", title, description: template.hook, images: [] },
-  };
+  return publicPageMetadata({
+    path: "/templates/" + template.slug,
+    title: template.title + " — ИИ-шаблон | Room Design",
+    description: shortDescription(template.hook + ". " + template.description),
+    image: template.preview.type === "placeholder" ? undefined : template.preview.src,
+    imageAlt: template.preview.alt,
+    robots: isTemplatePubliclyAvailable(template) ? undefined : noIndex,
+  });
 }
 
 export default async function TemplateDetailPage({ params }: { params: Promise<{ slug: string }> }) {

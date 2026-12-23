@@ -1,12 +1,16 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import type {Metadata} from 'next';
 import {headers} from 'next/headers';
 import {notFound} from 'next/navigation';
 import {readVankovCatalog, vankovConfiguratorEnabled, vankovProductType} from '@/lib/vankov-configurator';
 
-export const metadata: Metadata = {
-  title: 'Конфигуратор мебели VANKOV | Room Design',
-  robots: {index: false},
-};
+export const metadata: Metadata = publicPageMetadata({
+  path: "/catalog/configurator/vankov",
+  title: "Конфигуратор мебели VANKOV | Room Design",
+  description: "Подберите комплектацию и обивку мебели VANKOV в конфигураторе Room Design и посмотрите результат в 3D.",
+  image: "/images/room-design/magazine/modules.webp",
+  robots: noIndex,
+});
 
 export default async function VankovConfiguratorPage({searchParams}: {
   searchParams: Promise<{type?: string; model?: string}>;

@@ -8,6 +8,7 @@ import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types
 import type { DesignerCardData } from "@/lib/lumen-center-designers";
 import DesignerCard from "./designer-card";
 import HomeMagazine from "./home-magazine";
+import { homeDescription } from "@/lib/public-seo";
 import HomeFooter from "./home-footer";
 import SiteNavigation from "./site-navigation";
 import TemplatePreviewMedia from "./template-preview-media";
@@ -100,6 +101,7 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
       </div>
 
       <HomeMagazine />
+      <p className="home-public-intro">{homeDescription}</p>
       <ProjectEnvironment onStartProject={onStartProject} />
 
       {featuredDesigners.length > 0 && (

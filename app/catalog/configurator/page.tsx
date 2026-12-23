@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,7 +8,13 @@ import { readVankovCatalog, vankovConfiguratorEnabled } from '@/lib/vankov-confi
 import { saloniConfiguratorEnabled } from "@/lib/saloni-configurator";
 import { furnitureConfiguratorFactories, saloniFurnitureFactory, vankovFurnitureFactory } from "@/lib/planning-plan/furniture-configurator-factories";
 
-export const metadata: Metadata = { title: "Конфигуратор мебели | Room Design", robots: { index: false } };
+export const metadata: Metadata = publicPageMetadata({
+  path: "/catalog/configurator",
+  title: "Конфигураторы мебели по фабрикам | Room Design",
+  description: "Откройте конфигуратор фабрики, чтобы собрать модель, подобрать размеры и отделку и посмотреть свой вариант в 3D.",
+  image: "/images/room-design/magazine/modules.webp",
+  robots: noIndex,
+});
 
 export default async function FurnitureConfigurators() {
   const host = (await headers()).get('host');

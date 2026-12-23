@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import ProductFavorite from "@/app/catalog/product-favorite";
 import { lightingCredits } from "@/lib/lighting-designers";
 import { lightingBlock } from "@/lib/lighting-brands";
@@ -37,14 +38,27 @@ function shelfProduct(product: FurnitureCatalogProduct): ShelfProduct {
  return {href:publicProductHref(product),name:product.name,image:product.image,brand:product.brand,article:product.article};
 }
 
-export async function generateMetadata({params,searchParams}:PageProps):Promise<Metadata>{const[{source,id},query]=await Promise.all([params,searchParams]),product=await loadPublicProductDetail(source,id,typeof query.variant==="string"?query.variant:undefined);if(!product)return{};
- if(product.ceramic){
-  const ceramic=product.ceramic;
-  return {title:`${ceramic.name} | Room Design`,description:ceramic.description || `${ceramic.brand} · ${ceramic.article}`,
-   alternates:{canonical:`https://roomdesign.com.ru${publicProductHref(ceramic)}`},
-   ...(process.env.NODE_ENV !== "production" ? {robots:{index:false,follow:false}} : {})};
- }
- const canonical=`https://roomdesign.com.ru${publicProductHref(product.card)}`;return{title:`${product.name} ${product.article?`— ${product.article} `:""}| Room Design`,description:product.description||`${product.name} от ${product.brand} в каталоге Room Design.`,alternates:{canonical},robots:(product.caliaItalia&&caliaItaliaPreviewEnabled()||product.source===saloniSlug&&saloniPreview()&&!saloniPublished())?{index:false,follow:false}:undefined,openGraph:{title:product.name,images:[product.image],url:canonical}};}
+export async function generateMetadata({params}: PageProps): Promise<Metadata> {
+ const {source,id} = await params;
+ const product = await loadPublicProductDetail(source,id);
+ if (!product) return {};
+ const card = product.ceramic ?? product.card;
+ const article = card.article?.trim();
+ const name = card.name.trim();
+ const identity = [card.brand, article && "арт. " + article].filter(Boolean).join(", ");
+ const details = shortDescription((product.ceramic ? card.description : product.description || card.description) ?? "");
+ const summary = details && details !== name ? details : "Фотографии и характеристики в каталоге Room Design.";
+ return publicPageMetadata({
+  path: publicProductHref(card),
+  title: name + (article ? " — " + article : " · " + card.brand) + " | Room Design",
+  description: shortDescription(name + " (" + identity + "). " + summary),
+  image: card.image,
+  imageAlt: name,
+  robots: (product.ceramic && process.env.NODE_ENV !== "production")
+   || (source === "calia-italia" && caliaItaliaPreviewEnabled())
+   || (source === saloniSlug && saloniPreview() && !saloniPublished()) ? noIndex : undefined,
+ });
+}
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);

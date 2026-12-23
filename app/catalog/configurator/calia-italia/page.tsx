@@ -1,11 +1,17 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import type { Metadata } from "next";
+import { caliaItaliaPublished } from "@/lib/calia-italia";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { caliaConfiguratorEnabled } from "@/lib/calia-configurator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/catalog/configurator/calia-italia",
   title: "Конфигуратор мебели Calia Italia | Room Design",
-};
+  description: "Соберите диван Calia Italia из модулей или выберите кресло. Подберите обивку и посмотрите выбранную комплектацию в 3D.",
+  image: "/images/room-design/magazine/modules.webp",
+  robots: caliaItaliaPublished() ? undefined : noIndex,
+});
 
 type SearchParams = { type?: string; model?: string };
 

@@ -181,3 +181,13 @@ html:has(.templates-home),body:has(.templates-home){background:var(--rd-page-bac
 .templates-home button.home-primary-cta:hover,.templates-home button.home-primary-cta:focus-visible{background:#681020;transform:none;box-shadow:0 10px 24px rgba(43,29,20,.18)}
 .templates-home button.home-primary-cta:focus-visible{outline:2px solid #a75e6b;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.templates-home button.home-primary-cta{transition:none}}
+
+.templates-home .home-public-intro {
+  width: min(calc(100% - 40px), 760px);
+  margin: 24px auto;
+  color: #514942;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}

@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -36,13 +37,15 @@ function itemList(name: string, cards: EditorialCollectionCard[], offset = 0) {
 }
 
 export async function generateMetadata(props: CollectionPageProps): Promise<Metadata> {
-  const { collection, excluded, mode, page } = await collectionPageData(props);
-  return {
-    title: page === 1 ? collection.title : collection.title.replace(" | Room Design", ` — страница ${page} | Room Design`),
-    description: collection.description,
-    alternates: { canonical: catalogCollectionOrigin + catalogCollectionHref(collection.slug, page) },
-    robots: mode !== "public" || excluded.length ? { index: false, follow: false } : undefined,
-  };
+  const { collection, chunk, excluded, mode, page } = await collectionPageData(props);
+  return publicPageMetadata({
+    path: catalogCollectionHref(collection.slug, page),
+    title: page === 1 ? collection.title : collection.title.replace(" | Room Design", " — страница " + page + " | Room Design"),
+    description: page === 1 ? collection.description : shortDescription("Страница " + page + ". " + collection.description),
+    image: chunk.cards[0]?.image,
+    imageAlt: chunk.cards[0]?.name,
+    robots: mode !== "public" || excluded.length ? noIndex : undefined,
+  });
 }
 
 export default async function CollectionPage(props: CollectionPageProps) {

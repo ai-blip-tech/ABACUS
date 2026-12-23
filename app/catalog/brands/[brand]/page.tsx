@@ -1,3 +1,4 @@
+import { publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import { isLightingBrand } from "@/lib/lighting-source";
 import SiteNavigation from "@/app/site-navigation";
 import DesignerCard from "@/app/designer-card";
@@ -31,18 +32,21 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const [{ brand }, search] = await Promise.all([params, searchParams]);
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) return {};
-  const { name, base, listUrl, about, query, type, sort, stock, collection, profile } = catalog;
-  const title = profile?.metadata?.title ?? `${name}: мебель и товары | Room Design`;
-  const description = profile?.metadata?.description ?? `Весь опубликованный ассортимент ${name} в каталоге Room Design.`;
-  const canonical = `https://roomdesign.com.ru${about || collection ? base : listUrl}`;
-  return {
-    title, description,
-    alternates: { canonical },
-    ...(profile?.metadata ? { openGraph: { title, description, url: canonical, images: [{ url: new URL(profile.hero.src, canonical).href, alt: profile.hero.alt }] } } : {}),
-    ...(profile?.previewOnly || query || type || sort || stock || collection
-      ? { robots: { index: false, follow: !profile?.previewOnly } }
-      : {}),
-  };
+  const { name, base, listUrl, about, query, type, sort, stock, collection, profile, hero } = catalog;
+  const filtered = Boolean(query || type || sort || stock || collection);
+  const path = about || filtered ? base : listUrl;
+  const page = new URLSearchParams(path.split("?")[1]).get("page");
+  const brandTitle = profile?.metadata?.title ?? name + " — каталог фабрики | Room Design";
+  const description = shortDescription(profile?.metadata?.description ?? profile?.intro ??
+    "Ассортимент " + name + " в Room Design. Смотрите модели, характеристики, отделки и цены товаров фабрики.");
+  return publicPageMetadata({
+    path,
+    title: page ? brandTitle.replace(/\s*\|\s*Room Design$/i, "") + " — страница " + page + " | Room Design" : brandTitle,
+    description: page ? "Ассортимент " + name + " в Room Design, страница " + page + ". Модели, характеристики и фотографии товаров фабрики." : description,
+    image: hero && ("src" in hero ? hero.src : hero.image),
+    imageAlt: hero && ("alt" in hero ? hero.alt : hero.name),
+    robots: profile?.previewOnly || filtered ? { index: false, follow: !profile?.previewOnly } : undefined,
+  });
 }
 
 function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; name: string; count: number }) {

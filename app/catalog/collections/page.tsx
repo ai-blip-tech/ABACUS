@@ -1,22 +1,24 @@
+import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { catalogCollectionGroups, catalogCollectionHref, catalogCollectionModelCount, catalogCollectionOrigin, catalogCollectionSiteMode, catalogCollectionsHref, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
+import { catalogCollectionGroups, catalogCollectionHref, catalogCollectionModelCount, catalogCollectionSiteMode, catalogCollectionsHref, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
 import { loadEditorialCollection } from "@/lib/editorial-catalog-source";
 
 const description = "Тематические подборки мебели и света из каталога Room Design. Сравните модели и примерьте их в интерьере.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const mode = catalogCollectionSiteMode((await headers()).get("host"));
-  return {
+  return publicPageMetadata({
+    path: catalogCollectionsHref,
     title: "Подборки мебели и света | Room Design",
     description,
-    alternates: { canonical: catalogCollectionOrigin + catalogCollectionsHref },
-    robots: mode === "public" ? undefined : { index: false, follow: false },
-  };
+    image: "/images/room-design/magazine/modules.webp",
+    robots: mode === "public" ? undefined : noIndex,
+  });
 }
 
 export default async function CollectionsPage() {

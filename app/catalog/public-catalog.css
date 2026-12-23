@@ -579,3 +579,11 @@ html:has(.public-photo-viewer[open]) { overflow: hidden; }
   background: #fffdf9;
   color: #6b6157;
 }
+
+.room-catalog-intro {
+  margin: 0;
+  padding: 12px clamp(16px, 3vw, 40px);
+  color: #514942;
+  font-size: 14px;
+  line-height: 1.6;
+}

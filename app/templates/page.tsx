@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/public-seo";
 import type { Metadata } from "next";
 
 import { categoryLabels, previewTemplates, templateRegistry } from "@/lib/templates/registry";
@@ -5,10 +6,11 @@ import type { TemplateAudience, TemplateCategory } from "@/lib/templates/types";
 import TemplateCatalogClient from "./template-catalog-client";
 import SiteNavigation from "../site-navigation";
 
-export const metadata: Metadata = {
-  title: "AI-шаблоны — ROOM DESIGN",
-  description: "Сценарии Room Design для персонализированной работы с интерьером.",
-};
+export const metadata: Metadata = publicPageMetadata({
+  path: "/templates",
+  title: "ИИ-инструменты для дизайна интерьера | Room Design",
+  description: "Выберите ИИ-шаблон для работы с интерьером. Создавайте визуализации по фото и планам, переносите материалы и сравнивайте сценарии освещения.",
+});
 
 export default async function TemplatesPage({ searchParams }: { searchParams: Promise<{ category?: string; audience?: string }> }) {
   const params = await searchParams;

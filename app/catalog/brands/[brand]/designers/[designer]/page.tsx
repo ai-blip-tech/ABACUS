@@ -1,3 +1,4 @@
+import { noIndex, publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import ProductFavorite from "@/app/catalog/product-favorite";
 import SiteNavigation from "@/app/site-navigation";
 import type { Metadata } from "next";
@@ -13,12 +14,14 @@ type DesignerPageProps = { params: Promise<{ brand: string; designer: string }> 
 export async function generateMetadata({ params }: DesignerPageProps): Promise<Metadata> {
   const { brand, designer } = await params;
   const profile = publicDesignerProfile(brand, designer);
-  return profile ? {
-    title: `${profile.name} · ${profile.brand} | Room Design`,
-    description: profile.bio,
-    alternates: { canonical: `https://roomdesign.com.ru${profile.href}` },
-    ...(profile.previewOnly ? { robots: { index: false, follow: false } } : {}),
-  } : {};
+  return profile ? publicPageMetadata({
+    path: profile.href,
+    title: profile.name + " · " + profile.brand + " | Room Design",
+    description: shortDescription(profile.bio),
+    image: profile.image?.src,
+    imageAlt: profile.image?.alt,
+    robots: profile.previewOnly ? noIndex : undefined,
+  }) : {};
 }
 
 export default async function DesignerPage({ params }: DesignerPageProps) {

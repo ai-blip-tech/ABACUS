@@ -7,7 +7,7 @@ import type {CatalogProduct,Filters} from './furniture-catalog-page';
 import './tile-catalog.css';
 
 type Facet='color'|'format'|'design'|'brand'|'price';
-type Props={designs:string[];products:CatalogProduct[];brands:{id:string;name:string;count:number}[];colors:string[];formats:string[];
+type Props={introduction?:string;designs:string[];products:CatalogProduct[];brands:{id:string;name:string;count:number}[];colors:string[];formats:string[];
  filters:Filters;search:string;onSearch:(v:string)=>void;update:(v:Partial<Filters>)=>void;reset:()=>void;
  total:number;loading:boolean;error:string;notice:string;retry:()=>void;more:()=>void;onClose?:()=>void;
  onSelect?:(product:CatalogProduct,category:string)=>void;selectedIds:string[];requiredFormat:string};
@@ -52,6 +52,7 @@ export default function TileCatalogView(p:Props){
    <div><h1>Плитка и керамогранит</h1></div>
    {p.onClose && <button type="button" className="rd-tile-close" aria-label="Закрыть каталог" onClick={p.onClose}>×</button>}
   </header>
+  {p.introduction && <p className="room-catalog-intro">{p.introduction}</p>}
   <div className="rd-tile-catalog-content">
    <div className="rd-tile-catalog-tools">
     <label className="rd-tile-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Название, бренд или артикул" aria-label="Название, бренд или артикул" value={p.search} onChange={e=>p.onSearch(e.target.value)}/></label>
