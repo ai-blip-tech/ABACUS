@@ -86,7 +86,7 @@ test("all templates without approved video or custom cover share the blueprint p
 test("homepage uses the magazine and retains functional project actions", () => {
   assert.doesNotMatch(templatesHomeSource, /room-design-hero\.mp4|room-design-hero-poster\.png|ScrollScrubHero/);
   assert.doesNotMatch(templatesHomeSource, /id="home-ono-slot"/);
-  assert.match(templatesHomeSource, /<HomeMagazine \/>\s*<ProjectEnvironment/);
+  assert.match(templatesHomeSource, /<HomeMagazine \/>\s*<p className="home-public-intro">\{homeDescription\}<\/p>\s*<ProjectEnvironment/);
   assert.doesNotMatch(templatesHomeSource, /photo-to-3d\.mp4/);
   assert.match(templatesHomeSource, /ПРОЕКТНАЯ СРЕДА/);
   assert.match(templatesHomeSource, /Не отдельный рендер/);
