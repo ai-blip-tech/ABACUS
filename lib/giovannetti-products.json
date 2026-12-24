@@ -8,13 +8,15 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/anfibio-en/",
     "description": "Раскладной диван Алессандро Бекки. Мягкие борта раскрываются, превращая диван в отдельное спальное место.",
     "image": "/catalog-brand-photos/giovannetti/products/anfibio/bb6c1f8d2eb34a926f35.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/anfibio/bb6c1f8d2eb34a926f35.webp",
-      "/catalog-brand-photos/giovannetti/anfibio-cover.webp",
-      "/catalog-brand-photos/giovannetti/products/anfibio/d9d3a6a3055f4ccc42b9.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/f962b23b624e3ea45b8f.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/0ef41916fefa677dd6e5.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/4ecd2f5f09f76432fb21.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/anfibio-cover.webp",
+      "/catalog-brand-photos/giovannetti/products/anfibio/d9d3a6a3055f4ccc42b9.webp"
     ],
     "variants": [
       {
@@ -257,10 +259,6 @@
           }
         ]
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/anfibio-cover.webp",
-      "/catalog-brand-photos/giovannetti/products/anfibio/d9d3a6a3055f4ccc42b9.webp"
     ]
   },
   {
@@ -272,11 +270,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/anemone-en/",
     "description": "Кресло с радиальными мягкими секциями. Цветные сегменты подчёркивают форму морского анемона.",
     "image": "/catalog-brand-photos/giovannetti/products/anemone/9ff638eaa0cd44397324.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/anemone/9ff638eaa0cd44397324.webp",
-      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp",
-      "/catalog-brand-photos/giovannetti/products/anemone/2aa9792f7645d3b15cc5.webp",
       "/catalog-brand-photos/giovannetti/products/anemone/b137ffb747d912c426d2.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp",
+      "/catalog-brand-photos/giovannetti/products/anemone/2aa9792f7645d3b15cc5.webp"
     ],
     "variants": [
       {
@@ -301,10 +301,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp",
-      "/catalog-brand-photos/giovannetti/products/anemone/2aa9792f7645d3b15cc5.webp"
     ]
   },
   {
@@ -316,12 +312,14 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/flower-en/",
     "description": "Кресло Сандро Сантантонио с раскрытой чашей на центральной опоре.",
     "image": "/catalog-brand-photos/giovannetti/products/flower/0895610946372c9c10e2.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/flower/0895610946372c9c10e2.webp",
-      "/catalog-brand-photos/giovannetti/products/flower/5bac84845e4d8e1882ec.webp",
-      "/catalog-brand-photos/giovannetti/products/flower/ef62da86d0ce9ec057b5.webp",
       "/catalog-brand-photos/giovannetti/products/flower/462bcaf301c4a271ce90.webp",
       "/catalog-brand-photos/giovannetti/products/flower/81e20415915c3a21b9b0.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/flower/5bac84845e4d8e1882ec.webp",
+      "/catalog-brand-photos/giovannetti/products/flower/ef62da86d0ce9ec057b5.webp"
     ],
     "variants": [
       {
@@ -379,9 +377,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/flower/5bac84845e4d8e1882ec.webp"
     ]
   },
   {
@@ -393,12 +388,14 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/boss-en/",
     "description": "Диван Паоло Пивы с низким основанием и высокими мягкими подушками спинки.",
     "image": "/catalog-brand-photos/giovannetti/products/boss/d9c9326f194a090f1467.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/boss/d9c9326f194a090f1467.webp",
+      "/catalog-brand-photos/giovannetti/products/boss/e9daefdd86483dc1bd8b.webp"
+    ],
+    "photos": [
       "/catalog-brand-photos/giovannetti/products/boss/eef905b2eddf6ad2d65f.webp",
       "/catalog-brand-photos/giovannetti/products/boss/f279b511cf257d3712bd.webp",
-      "/catalog-brand-photos/giovannetti/products/boss/0ad51b4ed033e44609ea.webp",
-      "/catalog-brand-photos/giovannetti/products/boss/e9daefdd86483dc1bd8b.webp"
+      "/catalog-brand-photos/giovannetti/products/boss/0ad51b4ed033e44609ea.webp"
     ],
     "variants": [
       {
@@ -566,11 +563,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/boss/eef905b2eddf6ad2d65f.webp",
-      "/catalog-brand-photos/giovannetti/products/boss/f279b511cf257d3712bd.webp",
-      "/catalog-brand-photos/giovannetti/products/boss/0ad51b4ed033e44609ea.webp"
     ]
   },
   {
@@ -582,11 +574,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/papillon-en/",
     "description": "Низкий диван Гвидо Розати с широким сиденьем и мягкой стёганой обивкой.",
     "image": "/catalog-brand-photos/giovannetti/products/papillon/6fa328eee080b69422f5.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/papillon/6fa328eee080b69422f5.webp",
-      "/catalog-brand-photos/giovannetti/products/papillon/e6d19c55121d590cfd0b.webp",
-      "/catalog-brand-photos/giovannetti/products/papillon/6655601194350041c496.webp",
       "/catalog-brand-photos/giovannetti/products/papillon/a624ad5a17533d7a89c5.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/papillon/e6d19c55121d590cfd0b.webp",
+      "/catalog-brand-photos/giovannetti/products/papillon/6655601194350041c496.webp"
     ],
     "variants": [
       {
@@ -699,10 +693,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/papillon/e6d19c55121d590cfd0b.webp",
-      "/catalog-brand-photos/giovannetti/products/papillon/6655601194350041c496.webp"
     ]
   },
   {
@@ -714,8 +704,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/bolle-en/",
     "description": "Кресло Серджо Джобби со скруглённым корпусом и открытым сиденьем.",
     "image": "/catalog-brand-photos/giovannetti/products/bolle/f2edf99a842279758b68.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/bolle/f2edf99a842279758b68.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/bolle/f2edf99a842279758b68.webp",
       "/catalog-brand-photos/giovannetti/products/bolle/36ac77df83d8dd44324d.webp",
       "/catalog-brand-photos/giovannetti/products/bolle/8e18b849f56668ebc388.webp"
     ],
@@ -775,9 +767,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/bolle/36ac77df83d8dd44324d.webp"
     ]
   },
   {
@@ -789,8 +778,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/alice-en/",
     "description": "Компактное кресло с мягким сиденьем и тонким металлическим основанием.",
     "image": "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp",
       "/catalog-brand-photos/giovannetti/products/alice/2eef4ce302da3dd33dd7.webp"
     ],
     "variants": [
@@ -849,9 +840,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/alice/2eef4ce302da3dd33dd7.webp"
     ]
   },
   {
@@ -863,12 +851,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/ancella-en/",
     "description": "Стул с высокой мягкой спинкой и декоративным навершием на деревянном каркасе.",
     "image": "/catalog-brand-photos/giovannetti/products/ancella/6504d2e03eeba0f1538b.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/ancella/6504d2e03eeba0f1538b.webp",
       "/catalog-brand-photos/giovannetti/products/ancella/4c885d4398c212f66da7.webp",
       "/catalog-brand-photos/giovannetti/products/ancella/a9d979d915bad867fd78.webp",
       "/catalog-brand-photos/giovannetti/products/ancella/3c6ebe83226eee1b0fe4.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -936,8 +925,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/aries-en/",
     "description": "Диван с овальным сиденьем и спинками в форме спиралей.",
     "image": "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp",
       "/catalog-brand-photos/giovannetti/products/aries/6aa701e5d41f4df0fa4f.webp"
     ],
     "variants": [
@@ -1051,9 +1042,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/aries/6aa701e5d41f4df0fa4f.webp"
     ]
   },
   {
@@ -1065,9 +1053,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/battigia-en/",
     "description": "Компактный диван с высокими боковинами. На фото показан справа от кресла Battigia.",
     "image": "/catalog-brand-photos/giovannetti/products/battigia/1e12af21a4500c68343f.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/battigia/1e12af21a4500c68343f.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -1135,10 +1124,11 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/battigia-en/",
     "description": "Кресло с прямыми подлокотниками и высокой спинкой.",
     "image": "/catalog-brand-photos/giovannetti/products/battigia-armchair/63e5b21a7855e056973d.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/battigia-armchair/63e5b21a7855e056973d.webp",
       "/catalog-brand-photos/giovannetti/products/battigia-armchair/1e12af21a4500c68343f.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -1206,12 +1196,14 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/carlton-en/",
     "description": "Диван с глубоким сиденьем и спинкой, которая переходит в боковины.",
     "image": "/catalog-brand-photos/giovannetti/products/carlton/7f8649c1a668c35e2908.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/carlton/7f8649c1a668c35e2908.webp",
-      "/catalog-brand-photos/giovannetti/products/carlton/6175870f70c8022ad128.webp",
-      "/catalog-brand-photos/giovannetti/products/carlton/a4e71781fe17e2fe8dae.webp",
       "/catalog-brand-photos/giovannetti/products/carlton/7e2965636f837fb2eae3.webp",
       "/catalog-brand-photos/giovannetti/products/carlton/d6d78205a445c82511ff.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/carlton/6175870f70c8022ad128.webp",
+      "/catalog-brand-photos/giovannetti/products/carlton/a4e71781fe17e2fe8dae.webp"
     ],
     "variants": [
       {
@@ -1258,10 +1250,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/carlton/6175870f70c8022ad128.webp",
-      "/catalog-brand-photos/giovannetti/products/carlton/a4e71781fe17e2fe8dae.webp"
     ]
   },
   {
@@ -1273,9 +1261,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/carlton-en/",
     "description": "Версия Carlton с противоположно направленными сиденьями.",
     "image": "/catalog-brand-photos/giovannetti/products/carlton-vis-a-vis/f8d832ce10debb9b6522.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/carlton-vis-a-vis/f8d832ce10debb9b6522.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "14-6-fabric-5",
@@ -1332,10 +1321,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/carlton-en/",
     "description": "Глубокое кресло с высоким корпусом и мягкими подушками.",
     "image": "/catalog-brand-photos/giovannetti/products/carlton-armchair/9151575045c7c8b88d95.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/carlton-armchair/9151575045c7c8b88d95.webp",
-      "/catalog-brand-photos/giovannetti/products/carlton-armchair/d72871dfb99106076e5b.webp",
       "/catalog-brand-photos/giovannetti/products/carlton-armchair/56917bb8908bc26f8c40.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/carlton-armchair/d72871dfb99106076e5b.webp"
     ],
     "variants": [
       {
@@ -1360,9 +1351,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/carlton-armchair/d72871dfb99106076e5b.webp"
     ]
   },
   {
@@ -1374,8 +1362,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/circe-en/",
     "description": "Кушетка с высокой спинкой и подножной частью, продолжающей сиденье.",
     "image": "/catalog-brand-photos/giovannetti/products/circe/a632719a5d9e36c477ee.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/circe/a632719a5d9e36c477ee.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/circe/a632719a5d9e36c477ee.webp",
       "/catalog-brand-photos/giovannetti/products/circe/edc108ccceebfe816448.webp"
     ],
     "variants": [
@@ -1434,10 +1424,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/circe/a632719a5d9e36c477ee.webp",
-      "/catalog-brand-photos/giovannetti/products/circe/edc108ccceebfe816448.webp"
     ]
   },
   {
@@ -1449,11 +1435,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/circus-en/",
     "description": "Кресло с прорезями в боковинах и широким сиденьем.",
     "image": "/catalog-brand-photos/giovannetti/products/circus/586e6e3c87b683c19104.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/circus/586e6e3c87b683c19104.webp",
       "/catalog-brand-photos/giovannetti/products/circus/bfc910bd4add4fb1a3dc.webp",
       "/catalog-brand-photos/giovannetti/products/circus/1a36d362ffde8c883a63.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -1521,11 +1508,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/daisy-en/",
     "description": "Кресло с округлой чашей на лёгком металлическом каркасе.",
     "image": "/catalog-brand-photos/giovannetti/products/daisy/98c34359f2f70cefefab.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/daisy/98c34359f2f70cefefab.webp",
-      "/catalog-brand-photos/giovannetti/products/daisy/3fde3a304eed864f02f3.webp",
       "/catalog-brand-photos/giovannetti/products/daisy/9fc503e3529d24ccc574.webp",
       "/catalog-brand-photos/giovannetti/products/daisy/ea0d708f08d13737bfe0.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/daisy/3fde3a304eed864f02f3.webp"
     ],
     "variants": [
       {
@@ -1572,9 +1561,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/daisy/3fde3a304eed864f02f3.webp"
     ]
   },
   {
@@ -1586,9 +1572,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/dune-en/",
     "description": "Модульная система из прямых, угловых и каплевидных элементов. Производитель предлагает готовые композиции.",
     "image": "/catalog-brand-photos/giovannetti/products/dune/8e655a3b98bd11516d47.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/dune/8e655a3b98bd11516d47.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "22-3-fabric-5",
@@ -2390,9 +2377,6 @@
           }
         ]
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/dune/8e655a3b98bd11516d47.webp"
     ]
   },
   {
@@ -2404,11 +2388,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/foyer-en/",
     "description": "Диван с низким силуэтом и цельной линией подлокотников и спинки.",
     "image": "/catalog-brand-photos/giovannetti/products/foyer/1d0f333cf07167f5d886.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/foyer/1d0f333cf07167f5d886.webp",
-      "/catalog-brand-photos/giovannetti/products/foyer/c251cd612992e58b70ee.webp",
       "/catalog-brand-photos/giovannetti/products/foyer/f336dd7602fc1f130b8d.webp",
       "/catalog-brand-photos/giovannetti/products/foyer/101211e73ed3b8a30db8.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/foyer/c251cd612992e58b70ee.webp"
     ],
     "variants": [
       {
@@ -2532,11 +2518,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/foyer-en/",
     "description": "Кресло с мягкой спинкой, которая охватывает сиденье с трёх сторон.",
     "image": "/catalog-brand-photos/giovannetti/products/foyer-armchair/a16a58906041a8dcb377.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/foyer-armchair/a16a58906041a8dcb377.webp",
       "/catalog-brand-photos/giovannetti/products/foyer-armchair/1e019a98c4fb710a6662.webp",
       "/catalog-brand-photos/giovannetti/products/foyer-armchair/9e9a52f49236dea969bd.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -2604,8 +2591,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/friendlight-en/",
     "description": "Диван с широкими мягкими сиденьями и низкими прямыми линиями.",
     "image": "/catalog-brand-photos/giovannetti/products/friendlight/00f1e83e2bcb718cc9b2.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/friendlight/00f1e83e2bcb718cc9b2.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/friendlight/00f1e83e2bcb718cc9b2.webp",
       "/catalog-brand-photos/giovannetti/products/friendlight/4cb676a6d9e1f0966d78.webp"
     ],
     "variants": [
@@ -2719,9 +2708,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/friendlight/4cb676a6d9e1f0966d78.webp"
     ]
   },
   {
@@ -2733,11 +2719,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/gabbiano-en/",
     "description": "Кушетка-качалка на дугообразных опорах. Доступна в трёх размерах.",
     "image": "/catalog-brand-photos/giovannetti/products/gabbiano/525f79078559d7456008.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/gabbiano/525f79078559d7456008.webp",
-      "/catalog-brand-photos/giovannetti/products/gabbiano/386d2cf6835a20e6514e.webp",
-      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp",
       "/catalog-brand-photos/giovannetti/products/gabbiano/815fe5f7bdb61bbb6a68.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/gabbiano/386d2cf6835a20e6514e.webp",
+      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp"
     ],
     "variants": [
       {
@@ -2905,10 +2893,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/gabbiano/386d2cf6835a20e6514e.webp",
-      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp"
     ]
   },
   {
@@ -2920,11 +2904,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/galassia-en/",
     "description": "Диван с плавной линией спинки и округлыми боковинами. В прайсе есть два готовых исполнения.",
     "image": "/catalog-brand-photos/giovannetti/products/galassia/8d0badd5645059cd588c.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/galassia/8d0badd5645059cd588c.webp",
-      "/catalog-brand-photos/giovannetti/products/galassia/3fde3a304eed864f02f3.webp",
       "/catalog-brand-photos/giovannetti/products/galassia/82a2854f28b8c76597fc.webp",
       "/catalog-brand-photos/giovannetti/products/galassia/c8527a0b0f2417eb8250.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/galassia/3fde3a304eed864f02f3.webp"
     ],
     "variants": [
       {
@@ -3037,9 +3023,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/galassia/3fde3a304eed864f02f3.webp"
     ]
   },
   {
@@ -3051,11 +3034,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/giramondo-en/",
     "description": "Круглое кресло с центральной спинкой и свободным доступом к сиденью.",
     "image": "/catalog-brand-photos/giovannetti/products/giramondo/24714f5ec5c973a03261.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/giramondo/24714f5ec5c973a03261.webp",
       "/catalog-brand-photos/giovannetti/products/giramondo/5ff1a2d59b4975785150.webp",
       "/catalog-brand-photos/giovannetti/products/giramondo/de8a3787649bd67bbe0d.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -3123,11 +3107,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/gongolo-en/",
     "description": "Кресло с мягкой волнообразной спинкой и цельной обивкой корпуса.",
     "image": "/catalog-brand-photos/giovannetti/products/gongolo/24cec395977228dfb499.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/gongolo/24cec395977228dfb499.webp",
       "/catalog-brand-photos/giovannetti/products/gongolo/5fc0481d3fa729d0da30.webp",
       "/catalog-brand-photos/giovannetti/products/gongolo/0caab7e9f42ad924bed6.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -3195,11 +3180,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/jetson-en/",
     "description": "Кресло на центральной опоре с раскрытыми мягкими секциями.",
     "image": "/catalog-brand-photos/giovannetti/products/jetson/2305cbc8f5d2a45b7589.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/jetson/2305cbc8f5d2a45b7589.webp",
-      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp",
-      "/catalog-brand-photos/giovannetti/products/jetson/08064625101d7b1dcf52.webp",
       "/catalog-brand-photos/giovannetti/products/jetson/ee3c292c12bd9cd9f1aa.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp",
+      "/catalog-brand-photos/giovannetti/products/jetson/08064625101d7b1dcf52.webp"
     ],
     "variants": [
       {
@@ -3257,10 +3244,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp",
-      "/catalog-brand-photos/giovannetti/products/jetson/08064625101d7b1dcf52.webp"
     ]
   },
   {
@@ -3272,9 +3255,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/jolly-en/",
     "description": "Столик на каркасе из сатинированной нержавеющей стали с окрашенной столешницей из МДФ.",
     "image": "/catalog-brand-photos/giovannetti/products/jolly-square/315f16fe03d5ff85b7aa.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/jolly-square/315f16fe03d5ff85b7aa.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "standard",
@@ -3298,9 +3282,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/jolly-en/",
     "description": "Столик на каркасе из сатинированной нержавеющей стали с окрашенной столешницей из МДФ.",
     "image": "/catalog-brand-photos/giovannetti/products/jolly-round/d5ea303d34b9f17bf6d9.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/jolly-round/d5ea303d34b9f17bf6d9.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "standard",
@@ -3324,8 +3309,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/agostina-en/",
     "description": "Диван с деревянным каркасом, округлой спинкой и съёмной обивкой.",
     "image": "/catalog-brand-photos/giovannetti/products/agostina/16fd9db0d9bcaf718de8.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/agostina/16fd9db0d9bcaf718de8.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/agostina/16fd9db0d9bcaf718de8.webp",
       "/catalog-brand-photos/giovannetti/products/agostina/40762af9028e6ad15d2f.webp",
       "/catalog-brand-photos/giovannetti/products/agostina/d533cc2aeab3bd9a94b7.webp"
     ],
@@ -3440,10 +3427,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/agostina/40762af9028e6ad15d2f.webp",
-      "/catalog-brand-photos/giovannetti/products/agostina/d533cc2aeab3bd9a94b7.webp"
     ]
   },
   {
@@ -3455,10 +3438,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/agostina-en/",
     "description": "Кресло с округлыми мягкими боковинами, буковыми ножками и съёмной обивкой.",
     "image": "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp",
-      "/catalog-brand-photos/giovannetti/products/agostina-armchair/40762af9028e6ad15d2f.webp",
       "/catalog-brand-photos/giovannetti/products/agostina-armchair/16fd9db0d9bcaf718de8.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/agostina-armchair/40762af9028e6ad15d2f.webp"
     ],
     "variants": [
       {
@@ -3516,10 +3501,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/agostina-armchair/40762af9028e6ad15d2f.webp",
-      "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp"
     ]
   },
   {
@@ -3531,12 +3512,14 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/nuvole-en/",
     "description": "Диван Серджо Джобби. Сиденье и спинка собраны из выпуклых секций.",
     "image": "/catalog-brand-photos/giovannetti/products/nuvole/36fd51d0f519bfcabfce.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/nuvole/36fd51d0f519bfcabfce.webp",
+      "/catalog-brand-photos/giovannetti/products/nuvole/b7bd22a0ed21a6069454.webp"
+    ],
+    "photos": [
       "/catalog-brand-photos/giovannetti/products/nuvole/1d5e9ede3fb34f927b4f.webp",
       "/catalog-brand-photos/giovannetti/products/nuvole/88a107d0e478f5862293.webp",
-      "/catalog-brand-photos/giovannetti/products/nuvole/d8b1433b0d5bb61123e3.webp",
-      "/catalog-brand-photos/giovannetti/products/nuvole/b7bd22a0ed21a6069454.webp"
+      "/catalog-brand-photos/giovannetti/products/nuvole/d8b1433b0d5bb61123e3.webp"
     ],
     "variants": [
       {
@@ -3594,11 +3577,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/nuvole/1d5e9ede3fb34f927b4f.webp",
-      "/catalog-brand-photos/giovannetti/products/nuvole/88a107d0e478f5862293.webp",
-      "/catalog-brand-photos/giovannetti/products/nuvole/d8b1433b0d5bb61123e3.webp"
     ]
   },
   {
@@ -3610,11 +3588,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/love-en/",
     "description": "Кресло с округлой мягкой чашей на центральной опоре.",
     "image": "/catalog-brand-photos/giovannetti/products/love/ade6dda1e5bbd51eadd6.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/love/ade6dda1e5bbd51eadd6.webp",
-      "/catalog-brand-photos/giovannetti/products/love/25249638b488b0594fd1.webp",
       "/catalog-brand-photos/giovannetti/products/love/5e84fa1e81a6f878af78.webp",
       "/catalog-brand-photos/giovannetti/products/love/7c84100d27c1bab2d824.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/love/25249638b488b0594fd1.webp"
     ],
     "variants": [
       {
@@ -3683,10 +3663,11 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/luigia-en/",
     "description": "Обеденный стул с мягкой высокой спинкой и деревянными ножками.",
     "image": "/catalog-brand-photos/giovannetti/products/luigia/3952e53433277af7edbb.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/luigia/3952e53433277af7edbb.webp",
       "/catalog-brand-photos/giovannetti/products/luigia/e6234ac8258658d8150f.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -3754,9 +3735,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/mariposa-en/",
     "description": "Диван с прямыми подлокотниками и широкими отдельными подушками спинки.",
     "image": "/catalog-brand-photos/giovannetti/products/mariposa/14144814eb63dc8b7a5b.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/mariposa/14144814eb63dc8b7a5b.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "51-3-fabric-5",
@@ -3934,9 +3916,10 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/mirandolina-en/",
     "description": "Стул с расклешённой мягкой спинкой и декоративной деталью наверху.",
     "image": "/catalog-brand-photos/giovannetti/products/mirandolina/1820bb1ba1d6015002f7.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/mirandolina/1820bb1ba1d6015002f7.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -4004,10 +3987,11 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/momma-en/",
     "description": "Кресло с округлой спинкой и низким основанием. В серии три размера.",
     "image": "/catalog-brand-photos/giovannetti/products/momma/526d0e149529acfc49ae.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/momma/526d0e149529acfc49ae.webp",
       "/catalog-brand-photos/giovannetti/products/momma/b448fb1607ad5a4890c5.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "54-3-fabric-5",
@@ -4185,10 +4169,11 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/multilove-en/",
     "description": "Модульный диван с прямыми и изогнутыми элементами. Доступны готовые композиции.",
     "image": "/catalog-brand-photos/giovannetti/products/multilove/19e85b17f815626ba86e.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/multilove/19e85b17f815626ba86e.webp",
       "/catalog-brand-photos/giovannetti/products/multilove/9a7be84370d8331082b2.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "57-4-fabric-5",
@@ -5161,11 +5146,12 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/nausica-en/",
     "description": "Кресло с мягким сиденьем, охватывающей спинкой и открытой верхней частью корпуса.",
     "image": "/catalog-brand-photos/giovannetti/products/nausica/c0d52b12f57de9ec665f.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/nausica/c0d52b12f57de9ec665f.webp",
       "/catalog-brand-photos/giovannetti/products/nausica/b5b32ab61080fd0702c9.webp",
       "/catalog-brand-photos/giovannetti/products/nausica/59d406fdcce939631c72.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -5233,11 +5219,13 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/vulcano-en/",
     "description": "Диван с овальным сиденьем вокруг центральной спинки в форме кратера.",
     "image": "/catalog-brand-photos/giovannetti/products/vulcano/2dca2ab42a5d01c0b35d.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/vulcano/2dca2ab42a5d01c0b35d.webp",
-      "/catalog-brand-photos/giovannetti/products/vulcano/407b47c341862bebc0a7.webp",
-      "/catalog-brand-photos/giovannetti/products/vulcano/b1ff8949ce2a13a7db23.webp",
       "/catalog-brand-photos/giovannetti/products/vulcano/bb462087656077a70407.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/vulcano/407b47c341862bebc0a7.webp",
+      "/catalog-brand-photos/giovannetti/products/vulcano/b1ff8949ce2a13a7db23.webp"
     ],
     "variants": [
       {
@@ -5273,10 +5261,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/vulcano/407b47c341862bebc0a7.webp",
-      "/catalog-brand-photos/giovannetti/products/vulcano/b1ff8949ce2a13a7db23.webp"
     ]
   },
   {
@@ -5288,10 +5272,11 @@
     "url": "https://www.giovannetticollezioni.it/en/furniture/papessa-en/",
     "description": "Низкая кушетка с наклонной спинкой и мягкой площадкой для ног.",
     "image": "/catalog-brand-photos/giovannetti/products/papessa/e39cf8d86652c2ca778c.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/papessa/e39cf8d86652c2ca778c.webp",
       "/catalog-brand-photos/giovannetti/products/papessa/71ae5fac0454d45bb2ac.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "fabric-5",
@@ -5359,12 +5344,14 @@
     "url": "https://www.giovannetticollezioni.it/arredo/re_sole/",
     "description": "Диван со стёганой обивкой и цельной спинкой в форме раскрытой раковины.",
     "image": "/catalog-brand-photos/giovannetti/products/re-sole/41718d016a9161bce8f5.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/re-sole/41718d016a9161bce8f5.webp",
-      "/catalog-brand-photos/giovannetti/products/re-sole/267c5c9d35fc7b487de0.webp",
-      "/catalog-brand-photos/giovannetti/products/re-sole/5ad3724a660694b5dbcb.webp",
       "/catalog-brand-photos/giovannetti/products/re-sole/d4d3113d518867a37a60.webp",
       "/catalog-brand-photos/giovannetti/products/re-sole/f503f2c2be457261ad3e.webp"
+    ],
+    "photos": [
+      "/catalog-brand-photos/giovannetti/products/re-sole/267c5c9d35fc7b487de0.webp",
+      "/catalog-brand-photos/giovannetti/products/re-sole/5ad3724a660694b5dbcb.webp"
     ],
     "variants": [
       {
@@ -5433,10 +5420,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/re-sole/267c5c9d35fc7b487de0.webp",
-      "/catalog-brand-photos/giovannetti/products/re-sole/5ad3724a660694b5dbcb.webp"
     ]
   },
   {
@@ -5448,8 +5431,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/ring/",
     "description": "Табурет Ring с круглым основанием и компактным сиденьем.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp",
       "/catalog-brand-photos/giovannetti/products/ring-stool/e61c067fff79131bbafc.webp"
     ],
     "variants": [
@@ -5464,9 +5449,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/ring-stool/e61c067fff79131bbafc.webp"
     ]
   },
   {
@@ -5478,8 +5460,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/ring/",
     "description": "Кресло Ring с круглой спинкой и центральной опорой.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp",
       "/catalog-brand-photos/giovannetti/products/ring-armchair/e61c067fff79131bbafc.webp",
       "/catalog-brand-photos/giovannetti/products/ring-armchair/26f9ab81d7705cecbb4b.webp"
     ],
@@ -5495,10 +5479,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/ring-armchair/e61c067fff79131bbafc.webp",
-      "/catalog-brand-photos/giovannetti/products/ring-armchair/26f9ab81d7705cecbb4b.webp"
     ]
   },
   {
@@ -5510,8 +5490,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/ring/",
     "description": "Столик Ring с круглой столешницей на центральной опоре.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp",
       "/catalog-brand-photos/giovannetti/products/ring-table/e61c067fff79131bbafc.webp"
     ],
     "variants": [
@@ -5526,9 +5508,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/ring-table/e61c067fff79131bbafc.webp"
     ]
   },
   {
@@ -5540,8 +5519,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/saarinen/",
     "description": "Круглый столик с тонкой ножкой и круглым основанием.",
     "image": "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp",
       "/catalog-brand-photos/giovannetti/products/saarinen/6655601194350041c496.webp"
     ],
     "variants": [
@@ -5556,9 +5537,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/saarinen/6655601194350041c496.webp"
     ]
   },
   {
@@ -5570,8 +5548,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/star/",
     "description": "Диван с широким стёганым сиденьем и контурной спинкой.",
     "image": "/catalog-brand-photos/giovannetti/products/star/710017c3b6078b19fac5.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/star/710017c3b6078b19fac5.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/star/710017c3b6078b19fac5.webp",
       "/catalog-brand-photos/giovannetti/products/star/ba99c77813431b3404e6.webp"
     ],
     "variants": [
@@ -5685,9 +5665,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/star/ba99c77813431b3404e6.webp"
     ]
   },
   {
@@ -5699,8 +5676,10 @@
     "url": "https://www.giovannetticollezioni.it/arredo/star/",
     "description": "Диван с удлинённой секцией для отдыха и стёганой обивкой.",
     "image": "/catalog-brand-photos/giovannetti/products/superstar/522a7a8600b8abf7c75e.webp",
+    "mainPhotos": [
+      "/catalog-brand-photos/giovannetti/products/superstar/522a7a8600b8abf7c75e.webp"
+    ],
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/superstar/522a7a8600b8abf7c75e.webp",
       "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp"
     ],
     "variants": [
@@ -5759,9 +5738,6 @@
         ],
         "specs": []
       }
-    ],
-    "interiorPhotos": [
-      "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp"
     ]
   },
   {
@@ -5773,10 +5749,11 @@
     "url": "https://www.giovannetticollezioni.it/arredo/teso/",
     "description": "Стол с прозрачной стеклянной столешницей и металлической рамой.",
     "image": "/catalog-brand-photos/giovannetti/products/teso/1ecc9388b73b6a668d84.webp",
-    "photos": [
+    "mainPhotos": [
       "/catalog-brand-photos/giovannetti/products/teso/1ecc9388b73b6a668d84.webp",
       "/catalog-brand-photos/giovannetti/products/teso/1a58403088f1a50953bc.webp"
     ],
+    "photos": [],
     "variants": [
       {
         "id": "72-3-standard",

@@ -81,7 +81,7 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
  if(local){
   const selection=variantId?local.variants.find(option=>option.sku===variantId):local.variants[0];
   if(!selection)return null;
-  const cover = isLightingBrand(source) ? {...lightingDimensions(selection),image:selection.image || local.image,images:local.mainPhotos ?? []} : unitedAlabaster && selection.image
+  const cover = isLightingBrand(source) ? {...lightingDimensions(selection),image:selection.image || local.image,images:(source === "101-copenhagen" ? selection.mainPhotos : local.mainPhotos) ?? []} : unitedAlabaster && selection.image
    ? {image:selection.image,images:product.images.filter(image=>image!==product.image)}
    : {};
   const price = source === "101-copenhagen" ? (await copenhagenPriceLookup())(selection.sku) : product.price;

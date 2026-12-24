@@ -22,6 +22,7 @@ export type LumenSelection = {
   legacyId?: string;
   description?: string;
   official?: string;
+  mainPhotos?: string[];
   photos?: string[];
   sku: string;
   article?: string;

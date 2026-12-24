@@ -23,8 +23,8 @@ type GiovannettiProduct = {
   url: string;
   description: string;
   image: string;
+  mainPhotos: string[];
   photos: string[];
-  interiorPhotos?: string[];
   variants: GiovannettiVariant[];
 };
 
@@ -60,7 +60,7 @@ function furnitureProduct(item: GiovannettiProduct, variant: GiovannettiVariant,
     name: item.name,
     article: "",
     image: item.image,
-    images: item.photos,
+    images: item.mainPhotos,
     url: item.url,
     price,
     oldPrice: 0,
