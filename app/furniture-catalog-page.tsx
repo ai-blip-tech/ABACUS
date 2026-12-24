@@ -10,6 +10,7 @@ import type { CatalogProduct } from "@/lib/furniture-catalog-product";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { giovannettiLogo } from "@/lib/giovannetti-catalog";
 import caliaItaliaLogo from "@/assets/brands/calia-italia/logo.webp";
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
@@ -32,7 +33,7 @@ type Brand = { id:string; name:string; count:number };
 const colorFilterEnabled=false;
 export type Filters = { designs:string[]; colors:string[]; formats:string[]; type:string; format:string; brands:string[]; query:string; subtype:string; color:string; recliner:string; sleeper:string; ottoman:string; available:boolean; model3d:boolean; sort:string; priceMin:string; priceMax:string; widthMin:string; widthMax:string; page:number };
 const initialFilters: Filters = {designs:[],colors:[],formats:[],type:"sofa",format:"",brands:[],query:"",subtype:"",color:"",recliner:"",sleeper:"",ottoman:"",available:false,model3d:false,sort:"",priceMin:"",priceMax:"",widthMin:"",widthMax:"",page:1};
-const brandLogos:Record<string,string> = {...Object.fromEntries(Object.values(lightingBlock).map(({label,logo})=>["brand:"+label.toLowerCase(),logo])),"brand:flos":"/catalog-brand-photos/flos/logo.svg","brand:artemide":"/catalog-brand-photos/artemide/logo.svg","brand:vibia":"/catalog-brand-photos/vibia/logo.svg","brand:calia italia":caliaItaliaLogo.src,"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:bm home":bmHomeLogo,"brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
+const brandLogos:Record<string,string> = {...Object.fromEntries(Object.values(lightingBlock).map(({label,logo})=>["brand:"+label.toLowerCase(),logo])),"brand:flos":"/catalog-brand-photos/flos/logo.svg","brand:artemide":"/catalog-brand-photos/artemide/logo.svg","brand:vibia":"/catalog-brand-photos/vibia/logo.svg","brand:calia italia":caliaItaliaLogo.src,"brand:giovannetti collezioni":giovannettiLogo,"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:bm home":bmHomeLogo,"brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
 
 export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",initialBrandId,requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage,editorialBrand,introduction}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;initialBrandId?:string;requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage;editorialBrand?:{href:string;name:string;logo:string};introduction?:string}) {
   const browseOnly = !onClose;
@@ -134,9 +135,11 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <img src={editorialBrand.logo} alt="" />
       </Link>}
       {brands.map(brand=>{
+        const href = publicBrandHref(brand.name);
+        if (browseOnly && editorialBrand?.href === href) return null;
         const logo=brandLogos[brand.id]?<img className="room-catalog-brand-logo" src={brandLogos[brand.id]} alt=""/>:<i aria-hidden="true">{brand.name.split(/\s+/).map(word=>word[0]).join("").slice(0,2)}</i>;
         return browseOnly
-          ? <Link key={brand.id} href={publicBrandHref(brand.name)} className="room-catalog-brand-public">{logo}<b>{brand.name}</b></Link>
+          ? <Link key={brand.id} href={href} className="room-catalog-brand-public">{logo}<b>{brand.name}</b></Link>
           : <button key={brand.id} type="button" className={filters.brands.includes(brand.id)?"active":""} disabled={brand.count===0&&!filters.brands.includes(brand.id)} aria-pressed={filters.brands.includes(brand.id)} onClick={()=>toggleBrand(brand.id)}>{logo}<span><b>{brand.name}</b><small>{brand.count.toLocaleString("ru-RU")} товаров</small></span></button>;
       })}
     </section>

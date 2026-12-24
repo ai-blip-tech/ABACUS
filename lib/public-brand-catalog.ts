@@ -3,6 +3,7 @@ import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-so
 import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
+import { loadGiovannettiCatalog } from "./giovannetti-source";
 import { loadNaturedesignCatalog } from "./naturedesign-source";
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 import { isCeramicBrand } from "./ceramic-brands";
@@ -66,6 +67,7 @@ export type BrandChunk = {
 const localFactoryCatalogs = new Map([
   [caliaItaliaSlug, loadCaliaItaliaCatalog],
   ["naturedesign", loadNaturedesignCatalog],
+  ["giovannetti", loadGiovannettiCatalog],
   ["lumen-center", loadLumenCenterCatalog],
   ["laudarte", loadLaudarteCatalog],
   ["united-alabaster", loadUnitedAlabasterCatalog],
@@ -183,7 +185,7 @@ function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: st
     name: product.name,
     image: choice?.image ?? product.image,
     available: product.available,
-    hideStock: isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
+    hideStock: product.source === "giovannetti" || isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
     type: surface ? product.subtype : isLightingBrand(product.source) || product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: surface?.dimensions ?? (dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : ""),
     article: product.source === "vibia" ? "" : choice?.article ?? product.article,

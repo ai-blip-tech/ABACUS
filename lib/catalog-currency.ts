@@ -1,3 +1,5 @@
+export const naturedesignListPriceMultiplier = 0.55 * 1.4 * 1.76;
+
 export function rublesWithCurrencyMarkup(cents: number, rublesPerUnit: number, multiplier = 1) {
   const rate = BigInt(Math.round(rublesPerUnit * 10_000));
   const scaledMultiplier = BigInt(Math.round(multiplier * 10_000));

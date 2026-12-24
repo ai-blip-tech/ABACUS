@@ -55,6 +55,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   image: card.image,
   imageAlt: name,
   robots: (product.ceramic && process.env.NODE_ENV !== "production")
+   || (source === "giovannetti" && process.env.NODE_ENV === "development")
    || (source === "calia-italia" && caliaItaliaPreviewEnabled())
    || (source === saloniSlug && saloniPreview() && !saloniPublished()) ? noIndex : undefined,
  });
@@ -62,7 +63,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 
 export default async function ProductPage({params,searchParams}:PageProps){
  const[{source,id},query]=await Promise.all([params,searchParams]);
- if((source==="naturedesign" || source==="calia-italia" || source===saloniSlug) && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
+ if((source==="giovannetti" || source==="naturedesign" || source==="calia-italia" || source===saloniSlug) && (query.finishes!==undefined || Array.isArray(query.variant)))notFound();
  if(source===saloniSlug && Array.isArray(query.fabric))notFound();
  if((isLightingBrand(source) || source==="lumen-center" || source==="laudarte" || source==="united-alabaster") && Array.isArray(query.variant))notFound();
  const product=await loadPublicProductDetail(source,id,typeof query.variant==="string"?query.variant:undefined,
@@ -70,7 +71,8 @@ export default async function ProductPage({params,searchParams}:PageProps){
  if(!product)notFound();
  if(product.ceramic) return <CeramicProduct product={product.ceramic} from={typeof query.from==="string"?query.from:undefined} />;
  const {variant,naturedesign,caliaItalia,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
- const matrixProduct=naturedesign??caliaItalia;
+ const giovannetti = "giovannetti" in product ? product.giovannetti : undefined;
+ const matrixProduct=naturedesign??caliaItalia??giovannetti;
  const saloni = "saloni" in product ? product.saloni : undefined;
  const saloniFabric = !!saloni?.variant?.finish;
  const saloniFinishQuery = saloni?.selectedFabric ? new URLSearchParams({fabric:saloni.selectedFabric}).toString() : undefined;
@@ -106,6 +108,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  }) ?? [];
  const documents = local?.documents;
  const documentRows = [
+  { name: "Производитель", label: "Модель на сайте Giovannetti", href: giovannetti?.item.url },
   { name: "Производитель", label: "Страница на сайте фабрики", href: isLightingBrand(source) ? selection?.official ?? local?.official : undefined },
   { name: "Размеры и комплектации", label: "Технический каталог Saloni (PDF)", href: saloni?.item.technical },
   { name: "Спецификация", label: "Спецификация Saloni (PDF)", href: saloni?.item.specification },
@@ -176,9 +179,10 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {!isLightingBrand(source) && !unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {saloni && quote?.stale && quote.effectiveDate && <span className="order">{`Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     <CatalogProductOptions splitArticles={!!selection?.legacyId} lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
-     finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : undefined} hideFinish={!!saloni && !saloniFabric}
-     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={Object.hasOwn(lightingBlock,source) || source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
+     finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : giovannetti && upholstered ? "Категория обивки" : undefined} hideFinish={!!saloni && !saloniFabric}
+     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant || giovannetti ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={Object.hasOwn(lightingBlock,source) || source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
     {saloni?.variant && <p className="public-product-variant-note">Отделка и состав на фото могут отличаться от выбранной комплектации.</p>}
+    {giovannetti && <p className="public-product-variant-note">Фото фабрики показывают модель в одном из исполнений. Цена указана для выбранной комплектации.</p>}
     {naturedesign && <p className="public-product-variant-note">Фото показывают модель в одной из отделок.{naturedesign.item.note && ` ${naturedesign.item.note}`}</p>}
     {caliaItalia && <p className="public-product-variant-note">Фото показывают модель в одной из комплектаций. Размеры и цена указаны для выбранной версии и категории обивки.</p>}
     {customConfiguration && <p className="public-product-variant-note">Фото и примерка показывают базовую комплектацию.</p>}

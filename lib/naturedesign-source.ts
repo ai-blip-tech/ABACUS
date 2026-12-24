@@ -1,7 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
-import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
+import { naturedesignListPriceMultiplier, rublesWithCurrencyMarkup } from "./catalog-currency.ts";
 import type { FurnitureCatalogProduct } from "./furniture-catalog.ts";
 import { naturedesignCatalogEnabled } from "./naturedesign.ts";
 import publicProducts from "./naturedesign-products.json" with { type: "json" };
@@ -35,7 +35,6 @@ type NaturedesignProduct = {
   dimensionLabel?: string;
 };
 
-const listPriceMultiplier = 0.55 * 1.4 * 1.76;
 const products = publicProducts as NaturedesignProduct[];
 const byId = new Map(products.map(product => [product.id, product]));
 let priceFile: Promise<Record<string, unknown>> | undefined;
@@ -62,7 +61,7 @@ function readPrices(): Promise<Record<string, unknown>> {
 
 function priceInRubles(cents: unknown, rate: number | undefined) {
   return typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
-    ? rublesWithCurrencyMarkup(cents, rate, listPriceMultiplier) : 0;
+    ? rublesWithCurrencyMarkup(cents, rate, naturedesignListPriceMultiplier) : 0;
 }
 
 function furnitureProduct(item: NaturedesignProduct, variant: NaturedesignVariant, price: number): FurnitureCatalogProduct {

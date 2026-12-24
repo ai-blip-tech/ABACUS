@@ -7,6 +7,7 @@ import { loadFurnitureCatalog, type FurnitureCatalogProduct } from "./furniture-
 import { loadLightingCatalog, type LightingProduct, type LightingProductType } from "./lighting-catalog.ts";
 import { isLumenCatalogImage } from "./lumen-center-catalog.ts";
 import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "./united-alabaster-catalog.ts";
+import { giovannettiCatalogEnabled, isGiovannettiCatalogImage } from "./giovannetti-catalog.ts";
 import { isNaturedesignCatalogImage, naturedesignCatalogEnabled } from "./naturedesign.ts";
 import { isLaudarteCatalogImage } from "./laudarte-catalog.ts";
 
@@ -17,6 +18,7 @@ export function catalogProductHasPhoto(product:{image:string}) {
   if (isCollectionImage(product.image) || isLumenCatalogImage(product.image) || isLaudarteCatalogImage(product.image)
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(product.image))
     || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(product.image))
+    || (giovannettiCatalogEnabled() && isGiovannettiCatalogImage(product.image))
     || isCaliaItaliaCatalogImage(product.image) || isSaloniCatalogImage(product.image)) return true;
   try {const url=new URL(product.image.trim());return url.protocol==="https:"||url.protocol==="http:";}
   catch {return false;}

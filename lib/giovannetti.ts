@@ -1,12 +1,14 @@
 import type { BrandGalleryPhoto, PublicBrandProfile } from "./public-brand-profiles";
 import type { PublicDesignerProfile } from "./public-designers";
 
+import { giovannettiCatalogEnabled } from "./giovannetti-catalog";
+export { giovannettiLogo } from "./giovannetti-catalog";
+
 export const giovannettiSlug = "giovannetti";
 export const giovannettiName = "Giovannetti Collezioni";
 export const giovannettiHref = "/catalog/brands/giovannetti";
 const site = "https://www.giovannetticollezioni.it";
 const assets = "/catalog-brand-photos/giovannetti";
-export const giovannettiLogo = assets + "/logo.png";
 
 function photo(file: string, title: string, alt: string, caption?: string): BrandGalleryPhoto {
   return { src: assets + "/" + file, title, alt, caption };
@@ -123,7 +125,8 @@ export function giovannettiDesignerCards() {
 export const giovannettiProfile: PublicBrandProfile = {
   displayName: giovannettiName,
   listWithoutProducts: true,
-  catalogPending: true,
+  logoInset: true,
+  catalogPending: !giovannettiCatalogEnabled(),
   officialUrl: site + "/en/",
   origin: ["Италия", "Тоскана"],
   tagline: "Мебель, которая не стоит на месте.",

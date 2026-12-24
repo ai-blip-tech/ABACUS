@@ -7,6 +7,7 @@ import { isNorrConfiguratorHost } from "./configurator-account";
 import { saloniModelName } from "./saloni-mega-model-names";
 import { saloniSlug } from "./saloni-brand";
 import { loadCaliaItaliaCatalog, loadCaliaItaliaSelection } from "./calia-italia-source";
+import { loadGiovannettiCatalog, loadGiovannettiSelection } from "./giovannetti-source";
 import { loadNaturedesignCatalog, loadNaturedesignSelection } from "./naturedesign-source";
 import { loadSaloniCatalog, loadSaloniSelection } from "./saloni-source";
 import { loadFurnitureCatalog } from "./furniture-catalog";
@@ -27,6 +28,15 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   const {item,variant,product}=caliaItalia;
   return {...product,caliaItalia,naturedesign:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
    catalog:await loadCaliaItaliaCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+ }
+ if (source === "giovannetti") {
+  const giovannetti = await loadGiovannettiSelection(decodeURIComponent(id), variantId);
+  if (!giovannetti) return null;
+  const { item, variant, product } = giovannetti;
+  return { ...product, giovannetti, naturedesign: undefined, caliaItalia: undefined, variant: undefined,
+   laudarte: undefined, unitedAlabaster: undefined, local: undefined, selection: undefined,
+   catalog: await loadGiovannettiCatalog(), card: product, alias: false, customFinish: false,
+   variants: catalogMatrixVariants(product, item.variants, variant.id) };
  }
  if(source==="naturedesign"){
   const naturedesign=await loadNaturedesignSelection(decodeURIComponent(id),variantId);

@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 const sources = new Set<string>([
   "andtradition", "101-copenhagen", "acf", "a-emotional-light", "aiardini", "album", "a-n-d", "and-costa", "anna-lari", "arizzi",
-  "flos", "artemide", "vibia", "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni",
+  "flos", "artemide", "vibia", "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni", "giovannetti",
 ] satisfies FurnitureCatalogSource[]);
 
 export async function GET(request: Request) {
