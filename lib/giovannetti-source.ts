@@ -24,6 +24,7 @@ type GiovannettiProduct = {
   description: string;
   image: string;
   photos: string[];
+  interiorPhotos?: string[];
   variants: GiovannettiVariant[];
 };
 

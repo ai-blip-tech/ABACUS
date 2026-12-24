@@ -10,6 +10,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/anfibio/bb6c1f8d2eb34a926f35.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/anfibio/bb6c1f8d2eb34a926f35.webp",
+      "/catalog-brand-photos/giovannetti/anfibio-cover.webp",
+      "/catalog-brand-photos/giovannetti/products/anfibio/d9d3a6a3055f4ccc42b9.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/f962b23b624e3ea45b8f.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/0ef41916fefa677dd6e5.webp",
       "/catalog-brand-photos/giovannetti/products/anfibio/4ecd2f5f09f76432fb21.webp"
@@ -255,6 +257,10 @@
           }
         ]
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/anfibio-cover.webp",
+      "/catalog-brand-photos/giovannetti/products/anfibio/d9d3a6a3055f4ccc42b9.webp"
     ]
   },
   {
@@ -268,8 +274,9 @@
     "image": "/catalog-brand-photos/giovannetti/products/anemone/9ff638eaa0cd44397324.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/anemone/9ff638eaa0cd44397324.webp",
-      "/catalog-brand-photos/giovannetti/products/anemone/b137ffb747d912c426d2.webp",
-      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp"
+      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp",
+      "/catalog-brand-photos/giovannetti/products/anemone/2aa9792f7645d3b15cc5.webp",
+      "/catalog-brand-photos/giovannetti/products/anemone/b137ffb747d912c426d2.webp"
     ],
     "variants": [
       {
@@ -294,6 +301,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/anemone/178f7f5021732be9d98f.webp",
+      "/catalog-brand-photos/giovannetti/products/anemone/2aa9792f7645d3b15cc5.webp"
     ]
   },
   {
@@ -307,6 +318,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/flower/0895610946372c9c10e2.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/flower/0895610946372c9c10e2.webp",
+      "/catalog-brand-photos/giovannetti/products/flower/5bac84845e4d8e1882ec.webp",
+      "/catalog-brand-photos/giovannetti/products/flower/ef62da86d0ce9ec057b5.webp",
       "/catalog-brand-photos/giovannetti/products/flower/462bcaf301c4a271ce90.webp",
       "/catalog-brand-photos/giovannetti/products/flower/81e20415915c3a21b9b0.webp"
     ],
@@ -366,6 +379,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/flower/5bac84845e4d8e1882ec.webp"
     ]
   },
   {
@@ -379,6 +395,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/boss/d9c9326f194a090f1467.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/boss/d9c9326f194a090f1467.webp",
+      "/catalog-brand-photos/giovannetti/products/boss/eef905b2eddf6ad2d65f.webp",
+      "/catalog-brand-photos/giovannetti/products/boss/f279b511cf257d3712bd.webp",
       "/catalog-brand-photos/giovannetti/products/boss/0ad51b4ed033e44609ea.webp",
       "/catalog-brand-photos/giovannetti/products/boss/e9daefdd86483dc1bd8b.webp"
     ],
@@ -548,6 +566,11 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/boss/eef905b2eddf6ad2d65f.webp",
+      "/catalog-brand-photos/giovannetti/products/boss/f279b511cf257d3712bd.webp",
+      "/catalog-brand-photos/giovannetti/products/boss/0ad51b4ed033e44609ea.webp"
     ]
   },
   {
@@ -561,6 +584,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/papillon/6fa328eee080b69422f5.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/papillon/6fa328eee080b69422f5.webp",
+      "/catalog-brand-photos/giovannetti/products/papillon/e6d19c55121d590cfd0b.webp",
+      "/catalog-brand-photos/giovannetti/products/papillon/6655601194350041c496.webp",
       "/catalog-brand-photos/giovannetti/products/papillon/a624ad5a17533d7a89c5.webp"
     ],
     "variants": [
@@ -674,6 +699,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/papillon/e6d19c55121d590cfd0b.webp",
+      "/catalog-brand-photos/giovannetti/products/papillon/6655601194350041c496.webp"
     ]
   },
   {
@@ -687,7 +716,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/bolle/f2edf99a842279758b68.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/bolle/f2edf99a842279758b68.webp",
-      "/catalog-brand-photos/giovannetti/products/bolle/36ac77df83d8dd44324d.webp"
+      "/catalog-brand-photos/giovannetti/products/bolle/36ac77df83d8dd44324d.webp",
+      "/catalog-brand-photos/giovannetti/products/bolle/8e18b849f56668ebc388.webp"
     ],
     "variants": [
       {
@@ -745,6 +775,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/bolle/36ac77df83d8dd44324d.webp"
     ]
   },
   {
@@ -757,7 +790,8 @@
     "description": "Компактное кресло с мягким сиденьем и тонким металлическим основанием.",
     "image": "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp"
+      "/catalog-brand-photos/giovannetti/products/alice/d1b5cffefad70dc8e5c9.webp",
+      "/catalog-brand-photos/giovannetti/products/alice/2eef4ce302da3dd33dd7.webp"
     ],
     "variants": [
       {
@@ -815,6 +849,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/alice/2eef4ce302da3dd33dd7.webp"
     ]
   },
   {
@@ -900,7 +937,8 @@
     "description": "Диван с овальным сиденьем и спинками в форме спиралей.",
     "image": "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp"
+      "/catalog-brand-photos/giovannetti/products/aries/8b8d38c216864c4487cf.webp",
+      "/catalog-brand-photos/giovannetti/products/aries/6aa701e5d41f4df0fa4f.webp"
     ],
     "variants": [
       {
@@ -1013,6 +1051,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/aries/6aa701e5d41f4df0fa4f.webp"
     ]
   },
   {
@@ -1167,6 +1208,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/carlton/7f8649c1a668c35e2908.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/carlton/7f8649c1a668c35e2908.webp",
+      "/catalog-brand-photos/giovannetti/products/carlton/6175870f70c8022ad128.webp",
+      "/catalog-brand-photos/giovannetti/products/carlton/a4e71781fe17e2fe8dae.webp",
       "/catalog-brand-photos/giovannetti/products/carlton/7e2965636f837fb2eae3.webp",
       "/catalog-brand-photos/giovannetti/products/carlton/d6d78205a445c82511ff.webp"
     ],
@@ -1215,6 +1258,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/carlton/6175870f70c8022ad128.webp",
+      "/catalog-brand-photos/giovannetti/products/carlton/a4e71781fe17e2fe8dae.webp"
     ]
   },
   {
@@ -1287,6 +1334,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/carlton-armchair/9151575045c7c8b88d95.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/carlton-armchair/9151575045c7c8b88d95.webp",
+      "/catalog-brand-photos/giovannetti/products/carlton-armchair/d72871dfb99106076e5b.webp",
       "/catalog-brand-photos/giovannetti/products/carlton-armchair/56917bb8908bc26f8c40.webp"
     ],
     "variants": [
@@ -1312,6 +1360,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/carlton-armchair/d72871dfb99106076e5b.webp"
     ]
   },
   {
@@ -1383,6 +1434,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/circe/a632719a5d9e36c477ee.webp",
+      "/catalog-brand-photos/giovannetti/products/circe/edc108ccceebfe816448.webp"
     ]
   },
   {
@@ -1468,6 +1523,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/daisy/98c34359f2f70cefefab.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/daisy/98c34359f2f70cefefab.webp",
+      "/catalog-brand-photos/giovannetti/products/daisy/3fde3a304eed864f02f3.webp",
       "/catalog-brand-photos/giovannetti/products/daisy/9fc503e3529d24ccc574.webp",
       "/catalog-brand-photos/giovannetti/products/daisy/ea0d708f08d13737bfe0.webp"
     ],
@@ -1516,6 +1572,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/daisy/3fde3a304eed864f02f3.webp"
     ]
   },
   {
@@ -2331,6 +2390,9 @@
           }
         ]
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/dune/8e655a3b98bd11516d47.webp"
     ]
   },
   {
@@ -2344,6 +2406,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/foyer/1d0f333cf07167f5d886.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/foyer/1d0f333cf07167f5d886.webp",
+      "/catalog-brand-photos/giovannetti/products/foyer/c251cd612992e58b70ee.webp",
       "/catalog-brand-photos/giovannetti/products/foyer/f336dd7602fc1f130b8d.webp",
       "/catalog-brand-photos/giovannetti/products/foyer/101211e73ed3b8a30db8.webp"
     ],
@@ -2656,6 +2719,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/friendlight/4cb676a6d9e1f0966d78.webp"
     ]
   },
   {
@@ -2669,8 +2735,9 @@
     "image": "/catalog-brand-photos/giovannetti/products/gabbiano/525f79078559d7456008.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/gabbiano/525f79078559d7456008.webp",
-      "/catalog-brand-photos/giovannetti/products/gabbiano/815fe5f7bdb61bbb6a68.webp",
-      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp"
+      "/catalog-brand-photos/giovannetti/products/gabbiano/386d2cf6835a20e6514e.webp",
+      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp",
+      "/catalog-brand-photos/giovannetti/products/gabbiano/815fe5f7bdb61bbb6a68.webp"
     ],
     "variants": [
       {
@@ -2838,6 +2905,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/gabbiano/386d2cf6835a20e6514e.webp",
+      "/catalog-brand-photos/giovannetti/products/gabbiano/7548aee2e2ba260a3df9.webp"
     ]
   },
   {
@@ -2851,6 +2922,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/galassia/8d0badd5645059cd588c.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/galassia/8d0badd5645059cd588c.webp",
+      "/catalog-brand-photos/giovannetti/products/galassia/3fde3a304eed864f02f3.webp",
       "/catalog-brand-photos/giovannetti/products/galassia/82a2854f28b8c76597fc.webp",
       "/catalog-brand-photos/giovannetti/products/galassia/c8527a0b0f2417eb8250.webp"
     ],
@@ -2965,6 +3037,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/galassia/3fde3a304eed864f02f3.webp"
     ]
   },
   {
@@ -3122,8 +3197,9 @@
     "image": "/catalog-brand-photos/giovannetti/products/jetson/2305cbc8f5d2a45b7589.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/jetson/2305cbc8f5d2a45b7589.webp",
-      "/catalog-brand-photos/giovannetti/products/jetson/ee3c292c12bd9cd9f1aa.webp",
-      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp"
+      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp",
+      "/catalog-brand-photos/giovannetti/products/jetson/08064625101d7b1dcf52.webp",
+      "/catalog-brand-photos/giovannetti/products/jetson/ee3c292c12bd9cd9f1aa.webp"
     ],
     "variants": [
       {
@@ -3181,6 +3257,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/jetson/b1ee6d24b0bfd041b7a2.webp",
+      "/catalog-brand-photos/giovannetti/products/jetson/08064625101d7b1dcf52.webp"
     ]
   },
   {
@@ -3246,6 +3326,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/agostina/16fd9db0d9bcaf718de8.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/agostina/16fd9db0d9bcaf718de8.webp",
+      "/catalog-brand-photos/giovannetti/products/agostina/40762af9028e6ad15d2f.webp",
       "/catalog-brand-photos/giovannetti/products/agostina/d533cc2aeab3bd9a94b7.webp"
     ],
     "variants": [
@@ -3359,6 +3440,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/agostina/40762af9028e6ad15d2f.webp",
+      "/catalog-brand-photos/giovannetti/products/agostina/d533cc2aeab3bd9a94b7.webp"
     ]
   },
   {
@@ -3372,6 +3457,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp",
+      "/catalog-brand-photos/giovannetti/products/agostina-armchair/40762af9028e6ad15d2f.webp",
       "/catalog-brand-photos/giovannetti/products/agostina-armchair/16fd9db0d9bcaf718de8.webp"
     ],
     "variants": [
@@ -3430,6 +3516,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/agostina-armchair/40762af9028e6ad15d2f.webp",
+      "/catalog-brand-photos/giovannetti/products/agostina-armchair/d533cc2aeab3bd9a94b7.webp"
     ]
   },
   {
@@ -3444,6 +3534,8 @@
     "photos": [
       "/catalog-brand-photos/giovannetti/products/nuvole/36fd51d0f519bfcabfce.webp",
       "/catalog-brand-photos/giovannetti/products/nuvole/1d5e9ede3fb34f927b4f.webp",
+      "/catalog-brand-photos/giovannetti/products/nuvole/88a107d0e478f5862293.webp",
+      "/catalog-brand-photos/giovannetti/products/nuvole/d8b1433b0d5bb61123e3.webp",
       "/catalog-brand-photos/giovannetti/products/nuvole/b7bd22a0ed21a6069454.webp"
     ],
     "variants": [
@@ -3502,6 +3594,11 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/nuvole/1d5e9ede3fb34f927b4f.webp",
+      "/catalog-brand-photos/giovannetti/products/nuvole/88a107d0e478f5862293.webp",
+      "/catalog-brand-photos/giovannetti/products/nuvole/d8b1433b0d5bb61123e3.webp"
     ]
   },
   {
@@ -3515,6 +3612,7 @@
     "image": "/catalog-brand-photos/giovannetti/products/love/ade6dda1e5bbd51eadd6.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/love/ade6dda1e5bbd51eadd6.webp",
+      "/catalog-brand-photos/giovannetti/products/love/25249638b488b0594fd1.webp",
       "/catalog-brand-photos/giovannetti/products/love/5e84fa1e81a6f878af78.webp",
       "/catalog-brand-photos/giovannetti/products/love/7c84100d27c1bab2d824.webp"
     ],
@@ -5137,6 +5235,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/vulcano/2dca2ab42a5d01c0b35d.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/vulcano/2dca2ab42a5d01c0b35d.webp",
+      "/catalog-brand-photos/giovannetti/products/vulcano/407b47c341862bebc0a7.webp",
+      "/catalog-brand-photos/giovannetti/products/vulcano/b1ff8949ce2a13a7db23.webp",
       "/catalog-brand-photos/giovannetti/products/vulcano/bb462087656077a70407.webp"
     ],
     "variants": [
@@ -5173,6 +5273,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/vulcano/407b47c341862bebc0a7.webp",
+      "/catalog-brand-photos/giovannetti/products/vulcano/b1ff8949ce2a13a7db23.webp"
     ]
   },
   {
@@ -5257,6 +5361,8 @@
     "image": "/catalog-brand-photos/giovannetti/products/re-sole/41718d016a9161bce8f5.webp",
     "photos": [
       "/catalog-brand-photos/giovannetti/products/re-sole/41718d016a9161bce8f5.webp",
+      "/catalog-brand-photos/giovannetti/products/re-sole/267c5c9d35fc7b487de0.webp",
+      "/catalog-brand-photos/giovannetti/products/re-sole/5ad3724a660694b5dbcb.webp",
       "/catalog-brand-photos/giovannetti/products/re-sole/d4d3113d518867a37a60.webp",
       "/catalog-brand-photos/giovannetti/products/re-sole/f503f2c2be457261ad3e.webp"
     ],
@@ -5327,6 +5433,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/re-sole/267c5c9d35fc7b487de0.webp",
+      "/catalog-brand-photos/giovannetti/products/re-sole/5ad3724a660694b5dbcb.webp"
     ]
   },
   {
@@ -5339,7 +5449,8 @@
     "description": "Табурет Ring с круглым основанием и компактным сиденьем.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp"
+      "/catalog-brand-photos/giovannetti/products/ring-stool/4f683e0e68e229a48497.webp",
+      "/catalog-brand-photos/giovannetti/products/ring-stool/e61c067fff79131bbafc.webp"
     ],
     "variants": [
       {
@@ -5353,6 +5464,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-stool/e61c067fff79131bbafc.webp"
     ]
   },
   {
@@ -5365,7 +5479,9 @@
     "description": "Кресло Ring с круглой спинкой и центральной опорой.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp"
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/e0b47f9322f1070c20ca.webp",
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/e61c067fff79131bbafc.webp",
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/26f9ab81d7705cecbb4b.webp"
     ],
     "variants": [
       {
@@ -5379,6 +5495,10 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/e61c067fff79131bbafc.webp",
+      "/catalog-brand-photos/giovannetti/products/ring-armchair/26f9ab81d7705cecbb4b.webp"
     ]
   },
   {
@@ -5391,7 +5511,8 @@
     "description": "Столик Ring с круглой столешницей на центральной опоре.",
     "image": "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp"
+      "/catalog-brand-photos/giovannetti/products/ring-table/963b75db0d92ee7183d8.webp",
+      "/catalog-brand-photos/giovannetti/products/ring-table/e61c067fff79131bbafc.webp"
     ],
     "variants": [
       {
@@ -5405,6 +5526,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/ring-table/e61c067fff79131bbafc.webp"
     ]
   },
   {
@@ -5417,7 +5541,8 @@
     "description": "Круглый столик с тонкой ножкой и круглым основанием.",
     "image": "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp",
     "photos": [
-      "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp"
+      "/catalog-brand-photos/giovannetti/products/saarinen/5f9a75fe4ac7904c6ca1.webp",
+      "/catalog-brand-photos/giovannetti/products/saarinen/6655601194350041c496.webp"
     ],
     "variants": [
       {
@@ -5431,6 +5556,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/saarinen/6655601194350041c496.webp"
     ]
   },
   {
@@ -5441,8 +5569,9 @@
     "type": "Диван",
     "url": "https://www.giovannetticollezioni.it/arredo/star/",
     "description": "Диван с широким стёганым сиденьем и контурной спинкой.",
-    "image": "/catalog-brand-photos/giovannetti/products/star/ba99c77813431b3404e6.webp",
+    "image": "/catalog-brand-photos/giovannetti/products/star/710017c3b6078b19fac5.webp",
     "photos": [
+      "/catalog-brand-photos/giovannetti/products/star/710017c3b6078b19fac5.webp",
       "/catalog-brand-photos/giovannetti/products/star/ba99c77813431b3404e6.webp"
     ],
     "variants": [
@@ -5556,6 +5685,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/star/ba99c77813431b3404e6.webp"
     ]
   },
   {
@@ -5566,8 +5698,9 @@
     "type": "Диван",
     "url": "https://www.giovannetticollezioni.it/arredo/star/",
     "description": "Диван с удлинённой секцией для отдыха и стёганой обивкой.",
-    "image": "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp",
+    "image": "/catalog-brand-photos/giovannetti/products/superstar/522a7a8600b8abf7c75e.webp",
     "photos": [
+      "/catalog-brand-photos/giovannetti/products/superstar/522a7a8600b8abf7c75e.webp",
       "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp"
     ],
     "variants": [
@@ -5626,6 +5759,9 @@
         ],
         "specs": []
       }
+    ],
+    "interiorPhotos": [
+      "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp"
     ]
   },
   {

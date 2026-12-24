@@ -162,7 +162,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
    <div className="public-product-media">
     <ProductFavorite detail product={{...current, image: photos[0] || current.image, article: product.article}} />
     {photos.length
-     ? <ProductPhotoSlider key={photos[0]} name={product.name} photos={photos}/>
+     ? <ProductPhotoSlider key={photos[0]} name={product.name} photos={photos} interiorPhotos={giovannetti?.item.interiorPhotos}/>
      : <div className="public-product-slider"><div className="public-product-primary public-product-no-photo">Фото появится позже</div></div>}
     {manufacturerPhotos.length > 0 && <section id="factory-photos" className="public-product-photos">
      <h2>{`Фотографии от ${product.brand}`}</h2>
