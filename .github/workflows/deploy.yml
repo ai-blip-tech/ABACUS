@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - id: planner
         uses: ./.github/actions/build-room-design-planner
-      - name: Stage configurator private prices
+      - name: Stage private catalogue and configurator prices
         id: stage_configurator_prices
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -31,20 +31,22 @@ jobs:
           ROOM_DESIGN_CALIA_ITALIA_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_ITALIA_PRICES }}
           ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES: ${{ secrets.ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES }}
           ROOM_DESIGN_SALONI_PRICES: ${{ secrets.ROOM_DESIGN_SALONI_PRICES }}
+          ROOM_DESIGN_GIOVANNETTI_PRICES: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_PRICES }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES,ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES,ROOM_DESIGN_SALONI_PRICES
+          envs: EXPECTED_RELEASE_SHA,ROOM_DESIGN_CALIA_ITALIA_PRICES,ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES,ROOM_DESIGN_SALONI_PRICES,ROOM_DESIGN_GIOVANNETTI_PRICES
           script: |
             set -eu
             umask 077
             test -n "$ROOM_DESIGN_CALIA_ITALIA_PRICES"
             test -n "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES"
+            test -n "$ROOM_DESIGN_GIOVANNETTI_PRICES"
             price_file="$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA"
             temporary="$(mktemp "$price_file.XXXXXX")"
             trap 'rm -f "$temporary"' EXIT
-            printf '%s\n%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" "${ROOM_DESIGN_SALONI_PRICES:-}" > "$temporary"
+            printf '%s\n%s\n%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" "${ROOM_DESIGN_SALONI_PRICES:-}" "$ROOM_DESIGN_GIOVANNETTI_PRICES" > "$temporary"
             mv -fT "$temporary" "$price_file"
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
@@ -76,6 +78,7 @@ jobs:
             export ROOM_DESIGN_CALIA_ITALIA_PRICES="$(sed -n '1p' "$price_file")"
             export ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES="$(sed -n '2p' "$price_file")"
             export ROOM_DESIGN_SALONI_PRICES="$(sed -n '3p' "$price_file")"
+            export ROOM_DESIGN_GIOVANNETTI_PRICES="$(sed -n '4p' "$price_file")"
             rm -f "$price_file"
             cd ~/ABACUS
 

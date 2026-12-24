@@ -259,6 +259,36 @@ await page(natureProduct + "stem?variant=s1r", "S1R", "Цена по запро�
 await page("/sitemap.xml", `<loc>https://roomdesign.com.ru${naturedesign}</loc>`, `https://roomdesign.com.ru${natureProduct}stem`);
 console.log("NATUREDESIGN_RELEASE_SMOKE=PASSED");
 
+const giovannettiBrand = "/catalog/brands/giovannetti";
+const anfibioPath = "/catalog/products/giovannetti/anfibio";
+const anfibioVariant = "6-4-leather-mb";
+await page(giovannettiBrand, "Товары Giovannetti Collezioni", anfibioPath);
+const anfibio = await page(anfibioPath, "Диван Anfibio", "Фотографии от Giovannetti Collezioni");
+assertFactoryPhotosBelowSlider(anfibio, anfibioPath);
+const anfibioLeather = await page(`${anfibioPath}?variant=${anfibioVariant}`, "Категория обивки",
+  "Кожа, категория MB", `/in-my-room/index.html?source=giovannetti&amp;product=anfibio&amp;variant=${anfibioVariant}`);
+const anfibioPrice = retailPrice(anfibioLeather, "Giovannetti Anfibio leather");
+assert.ok(anfibioPrice > retailPrice(anfibio, "Giovannetti Anfibio fabric"));
+const giovannettiSelection = await request(`/api/catalog?scope=furniture&type=all&ids=giovannetti%3Aanfibio&variant=${anfibioVariant}`);
+assert.equal(giovannettiSelection.status, 200);
+const [anfibioSelected] = (await giovannettiSelection.json()).products;
+assert.equal(anfibioSelected.price, anfibioPrice);
+assert.equal(anfibioSelected.widthMm, 1900);
+console.log("GIOVANNETTI_RELEASE_SMOKE=PASSED");
+
+const copenhagenVase = "/catalog/products/101-copenhagen/guggenheim-vase";
+const copenhagenFallback = "/catalog/products/101-copenhagen/curve-pendant-lamp?variant=231056";
+for (const path of [copenhagenVase, copenhagenFallback]) {
+  const html = await page(path, "Фотографии от 101 Copenhagen");
+  assertFactoryPhotosBelowSlider(html, path);
+  const galleryPhoto = html.split('id="factory-photos"')[1].match(/<img[^>]* src="([^"]+)"/)?.[1];
+  assert.ok(galleryPhoto?.startsWith("/catalog-brand-photos/101-copenhagen/"), path);
+  const galleryAsset = await request(galleryPhoto, { method: "HEAD" });
+  assert.equal(galleryAsset.status, 200, path);
+  assert.match(galleryAsset.headers.get("content-type") || "", /^image\/webp/i);
+}
+console.log("COPENHAGEN_GALLERIES_RELEASE_SMOKE=PASSED");
+
 // Check the same public hostname on the isolated candidate and after switching live.
 const collectionsOrigin = "https://roomdesign.com.ru";
 const collectionsPath = "/catalog/collections";

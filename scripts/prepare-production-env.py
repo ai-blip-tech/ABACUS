@@ -75,6 +75,24 @@ naturedesign_configurations = {
 if not set(naturedesign_prices) <= naturedesign_configurations:
     raise SystemExit("Naturedesign private prices refer to unknown configurations")
 print("NATUREDESIGN_PRIVATE_PRICES=verified")
+giovannetti_price_data = os.environ.get("ROOM_DESIGN_GIOVANNETTI_PRICES", "").strip()
+try:
+    giovannetti_prices = json.loads(base64.b64decode(giovannetti_price_data, validate=True))
+    if not isinstance(giovannetti_prices, dict) or not giovannetti_prices or any(
+        type(price) is not int or price <= 0 for price in giovannetti_prices.values()
+    ):
+        raise ValueError
+except ValueError:
+    raise SystemExit("Missing or invalid private Giovannetti price data") from None
+giovannetti_catalog = json.loads(subprocess.check_output([
+    "git", "show", f"{sys.argv[4]}:lib/giovannetti-products.json"
+]))
+giovannetti_configurations = {
+    f'{item["id"]}/{variant["id"]}' for item in giovannetti_catalog for variant in item["variants"]
+}
+if set(giovannetti_prices) != giovannetti_configurations:
+    raise SystemExit("Giovannetti private prices do not match the catalog configurations")
+print("GIOVANNETTI_PRIVATE_PRICES=verified")
 copenhagen_data = os.environ.get("ROOM_DESIGN_101_COPENHAGEN_PRICES", "").strip()
 try:
     copenhagen_prices = json.loads(gzip.decompress(base64.b64decode(copenhagen_data, validate=True)))
@@ -199,6 +217,8 @@ updates = {
     "ROOM_DESIGN_NATUREDESIGN_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_CATALOG_ENABLED": "1",
     "ROOM_DESIGN_NATUREDESIGN_PRICES": naturedesign_price_data,
+    "ROOM_DESIGN_GIOVANNETTI_CATALOG_ENABLED": "1",
+    "ROOM_DESIGN_GIOVANNETTI_PRICES": giovannetti_price_data,
     "ROOM_DESIGN_101_COPENHAGEN_PRICES": copenhagen_data,
     "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
     "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,
