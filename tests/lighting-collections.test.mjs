@@ -112,7 +112,7 @@ test("lighting block 01 links every brand, selection and photograph", () => {
       for (const variant of item.variants) {
         assert.ok(variant.sku && variant.finish && variant.official.startsWith("https://"), item.id);
         assert.ok(!item.drawings?.includes(variant.image));
-        for (const photo of [variant.image, ...variant.photos ?? []]) images.add(photo);
+        for (const photo of [variant.image, ...variant.mainPhotos ?? [], ...variant.photos ?? []]) images.add(photo);
       }
     }
     for (const path of images) {
