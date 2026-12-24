@@ -2,6 +2,7 @@ import {useCallback, useEffect, useMemo, useLayoutEffect, useRef, useState, Susp
 import {Canvas, useFrame, useThree, type ThreeEvent} from '@react-three/fiber';
 import {ContactShadows, Edges, Html, OrbitControls, useGLTF} from '@react-three/drei';
 import {AnimationMixer, Box3, BoxGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Matrix3, MathUtils, Mesh, MeshStandardMaterial, MirroredRepeatWrapping, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type AnimationClip, type Material, type Matrix4} from 'three';
+import {attachPile, updateMovingPile} from './giovannetti-pile';
 import {prepareContinuousSwatch} from '../public/calia-configurator/calia-texture.mjs';
 import {CabinetPhoto, type CaptureCabinet} from './cabinet-photo';
 import {loadCaliaWoodTexture} from './calia-wood-finish';
@@ -16,8 +17,8 @@ import type {DiningFinish, DiningFinishes} from './saloni-dining-tables';
 import {fitSlabMap} from './table-slab-texture';
 import type {BedNightstandSide} from './saloni-bed-nightstands';
 
-export type SaloniSample = {id: string; label: string; image: string; color: string; textureImage?: string; textureRepeatScale?: number};
-type SaloniSupportAppearance = {image?: string; color?: string; fabric?: boolean};
+export type SaloniSample = {id: string; label: string; image: string; color: string; textureImage?: string; textureRepeatScale?: number; pileMm?: number; weaveBias?: number; reliefMm?: number; surfaceRoughness?: number};
+type SaloniSupportAppearance = {lacquer?: boolean; image?: string; color?: string; fabric?: boolean};
 type BackrestMotion = {travel: number; tilt: number; chromeMounts?: boolean; mountColor?: string; guideDirection?: readonly [number, number]};
 export type SaloniGeometry = {
  id: string;
@@ -51,7 +52,8 @@ export type SaloniGeometry = {
  swivelPivot?: string;
 };
 type SaloniArmrestAppearance = {ceramic: SaloniSample; leather?: SaloniSample};
-export type SaloniPart = {id: string; geometry: SaloniGeometry; offset: readonly [number, number]; rotationY: number; elevation?: number; scale?: [number, number, number]; fabric?: SaloniSample; tableFinish?: SaloniTableFinish; fixedWoodFinish?: SaloniWoodModuleFinish; armrest?: SaloniArmrestAppearance; leatherOnly?: boolean; tableMount?: ModularSofaTableMount; tableBrackets?: boolean; nightstandFinishes?: NightstandFinishes; diningFinishes?: DiningFinishes; bedNightstand?: BedNightstandSide};
+type Petals = {common?: string; samples: SaloniSample[]; select: (index:number) => void};
+export type SaloniPart = {petals?: Petals; id: string; geometry: SaloniGeometry; offset: readonly [number, number]; rotationY: number; elevation?: number; scale?: [number, number, number]; fabric?: SaloniSample; tableFinish?: SaloniTableFinish; fixedWoodFinish?: SaloniWoodModuleFinish; armrest?: SaloniArmrestAppearance; leatherOnly?: boolean; tableMount?: ModularSofaTableMount; tableBrackets?: boolean; nightstandFinishes?: NightstandFinishes; diningFinishes?: DiningFinishes; bedNightstand?: BedNightstandSide};
 const selectionColor = new Color('#b52b46');
 const photoMounted = () => {};
 const cavalliBackrestMotion: BackrestMotion = {travel: .4, tilt: 10};
@@ -65,12 +67,18 @@ class ModelError extends Component<{children: ReactNode; onError: () => void}, {
 
 function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width: number, length = width, horizontal = false) {
  const normalTransform = new Matrix3().getNormalMatrix(transform);
+ const weaveBias = {value: 0};
+ material.userData.weaveBias = weaveBias;
+ const relief = {value: 0};
+ material.userData.finishRelief = relief;
  const repeatScale = {value: 1};
  material.userData.finishRepeatScale = repeatScale;
  material.customProgramCacheKey = () => `saloni-finish-projection-${width}-${length}-${horizontal}`;
  material.onBeforeCompile = shader => {
   shader.uniforms.saloniSurfaceTransform = {value: transform};
   shader.uniforms.saloniNormalTransform = {value: normalTransform};
+  shader.uniforms.saloniWeaveBias = weaveBias;
+  shader.uniforms.saloniRelief = relief;
   shader.uniforms.saloniFinishRepeatScale = repeatScale;
   shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
    uniform mat4 saloniSurfaceTransform;
@@ -83,17 +91,46 @@ function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width
   `);
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
    uniform float saloniFinishRepeatScale;
+   uniform float saloniRelief;
+   uniform float saloniWeaveBias;
    varying vec3 saloniSurfacePosition;
    varying vec3 saloniSurfaceNormal;
   `).replace('#include <map_fragment>', `
    #ifdef USE_MAP
     vec2 tile = vec2(${width}, ${length}) * saloniFinishRepeatScale;
-    vec3 weights = pow(abs(normalize(saloniSurfaceNormal)), vec3(6.0));
+    if (saloniRelief > 0.0) tile.y *= 0.875; // Relief textures use an 8:7 repeat
+    vec3 weights = pow(abs(normalize(saloniSurfaceNormal)), vec3(saloniRelief > 0.0 ? 14.0 : 6.0));
     weights /= max(dot(weights, vec3(1.0)), 0.0001);
-    vec3 sampleColor = texture2D(map, saloniSurfacePosition.zy / tile).rgb * weights.x
-                     + texture2D(map, saloniSurfacePosition.xz / tile).rgb * weights.y
-                     + texture2D(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile).rgb * weights.z;
-    diffuseColor.rgb *= sampleColor;
+    // Avoid aliasing when repeated yarns become narrower than a screen pixel.
+    vec4 sampleTexel;
+    float bias = 0.0;
+    if (saloniWeaveBias > 0.0) {
+     float span = max(length(dFdx(saloniSurfacePosition)), length(dFdy(saloniSurfacePosition)));
+     float footprint = span * float(textureSize(map, 0).x) / tile.x;
+     bias = saloniWeaveBias * smoothstep(0.7, 2.5, footprint);
+     float lod = max(0.0, log2(max(footprint, 0.001)) + bias);
+     sampleTexel = textureLod(map, saloniSurfacePosition.zy / tile, lod) * weights.x
+                     + textureLod(map, saloniSurfacePosition.xz / tile, lod) * weights.y
+                     + textureLod(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile, lod) * weights.z;
+     float fade = smoothstep(1.5, 4.5, footprint) * min(0.88, saloniWeaveBias * 0.76);
+     sampleTexel = mix(sampleTexel, textureLod(map, vec2(0.5), 10.0), fade);
+    } else {
+     sampleTexel = texture2D(map, saloniSurfacePosition.zy / tile) * weights.x
+                     + texture2D(map, saloniSurfacePosition.xz / tile) * weights.y
+                     + texture2D(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile) * weights.z;
+    }
+    diffuseColor.rgb *= sampleTexel.rgb;
+   #endif
+  `).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+   #ifdef USE_MAP
+    // Fabric relief stores height in alpha. Perturb the surface without changing opacity.
+    if (saloniRelief > 0.0) {
+     vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition);
+     vec3 r1 = cross(py, normal), r2 = cross(normal, px);
+     float det = dot(px, r1);
+     vec3 grad = dFdx(sampleTexel.a) * r1 + dFdy(sampleTexel.a) * r2;
+     normal = normalize(normal - sign(det) * saloniRelief * exp2(-2.0 * bias) * grad / max(abs(det), 1e-10));
+    }
    #endif
   `);
  };
@@ -106,8 +143,10 @@ function useSurfaceFinish(materials: MeshStandardMaterial[], sample?: SaloniSamp
   for (const material of materials) {
    material.color.set(sample?.color ?? fallback);
    const repeatScale = material.userData.finishRepeatScale;
+   if (material.userData.weaveBias) material.userData.weaveBias.value = sample?.weaveBias ?? 0;
+   if (material.userData.finishRelief) material.userData.finishRelief.value = (sample?.reliefMm ?? 0) * .001;
    if (repeatScale) repeatScale.value = sample?.textureRepeatScale ?? 1;
-   material.roughness = roughness;
+   material.roughness = sample?.surfaceRoughness ?? roughness;
    material.metalness = 0;
   }
   invalidate();
@@ -125,7 +164,7 @@ function useSurfaceFinish(materials: MeshStandardMaterial[], sample?: SaloniSamp
   });
   texture.colorSpace = SRGBColorSpace;
   texture.wrapS = texture.wrapT = sample.textureRepeatScale ? RepeatWrapping : MirroredRepeatWrapping;
-  texture.anisotropy = 4;
+  texture.anisotropy = sample.weaveBias ? 1 : 4;
   return () => {
    active = false;
    for (const material of materials) {
@@ -164,8 +203,8 @@ function useSupportFinish(surfaces: SupportMaterial[], support?: SaloniSupportAp
  useEffect(() => {
   for (const {material, color, roughness, metalness} of surfaces) {
    material.color.set(support?.color ?? color);
-   material.roughness = support ? metal ? .35 : support.fabric ? .95 : .58 : roughness;
-   material.metalness = support ? metal ? .58 : 0 : metalness;
+   material.roughness = support?.lacquer ? .28 : support ? metal ? .35 : support.fabric ? .95 : .58 : roughness;
+   material.metalness = support ? metal && !support.lacquer ? .58 : 0 : metalness;
    if (material.map) {
     material.map = null;
     material.needsUpdate = true;
@@ -209,7 +248,7 @@ function useSupportFinish(surfaces: SupportMaterial[], support?: SaloniSupportAp
  }, [support, metal, surfaces, invalidate]);
 }
 
-function useTableExtension(object: Group, clip: AnimationClip | undefined, open: boolean | undefined, onSettled?: (open: boolean) => void) {
+function useTableExtension(object: Group, clip: AnimationClip | undefined, open: boolean | undefined, onSettled?: (open: boolean) => void, staged = false) {
  const invalidate = useThree(state => state.invalidate);
  const motion = useMemo(() => {
   if (!clip) return;
@@ -224,11 +263,12 @@ function useTableExtension(object: Group, clip: AnimationClip | undefined, open:
    apply(progress: number) {
     action.time = progress * clip.duration;
     mixer.update(0);
+    if (staged) updateMovingPile(object);
     for (const wing of wings) wing.visible = progress > 0;
     this.progress = progress;
    },
   };
- }, [object, clip]);
+ }, [object, clip, staged]);
  useLayoutEffect(() => {
   if (!motion || open === undefined) return;
   const target = Number(open);
@@ -241,15 +281,77 @@ function useTableExtension(object: Group, clip: AnimationClip | undefined, open:
  useFrame((_, delta) => {
   if (!motion || open === undefined || motion.progress === Number(open)) return;
   motion.elapsed += Math.min(delta, .065);
-  const time = Math.min(1, motion.elapsed / 1.1);
-  motion.apply(MathUtils.lerp(motion.from, Number(open), MathUtils.smoothstep(time, 0, 1)));
+  const time = Math.min(1, motion.elapsed / (staged ? 3.6 * Math.abs(Number(open) - motion.from) : 1.1));
+  motion.apply(MathUtils.lerp(motion.from, Number(open), staged ? time : MathUtils.smoothstep(time, 0, 1)));
   if (time === 1) onSettled?.(open);
   else invalidate();
  });
 }
 
-function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leatherPiping, leatherOnly, insertFabric, insertLeather, insertFollowsFabric, support, metal, castSupport, surfaceFinishes, diningTop, extensionOpen, onExtensionSettled, swivelPivot, swivelAngle, onReady, backrestMotion = cavalliBackrestMotion, armrestTravel = 0, selectsModuleOnDoubleClick}: {
+function PetalModel({object, surfaces, petals}: {object: Group; surfaces: MeshStandardMaterial[][]; petals: Petals}) {
+ const {t} = useFurnitureLanguage();
+ const [menu, setMenu] = useState<{index:number; point:Vector3}>();
+ const invalidate = useThree(state => state.invalidate);
+ useEffect(() => {
+  if (!menu) return;
+  const material = surfaces[menu.index][0];
+  const original = material.emissive.clone();
+  material.emissive.copy(selectionColor).multiplyScalar(.32);
+  invalidate();
+  const dismiss = (event: PointerEvent) => {
+   if (!(event.target instanceof Element && event.target.closest('[data-calia-modular-controls]'))) setMenu(undefined);
+  };
+  const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenu(undefined); };
+  document.addEventListener('pointerdown', dismiss, true);
+  document.addEventListener('keydown', escape);
+  return () => {
+   material.emissive.copy(original);
+   invalidate();
+   document.removeEventListener('pointerdown', dismiss, true);
+   document.removeEventListener('keydown', escape);
+  };
+ }, [menu, surfaces, invalidate]);
+ function show(event: ThreeEvent<MouseEvent>) {
+  const index = event.object.userData.petalIndex;
+  if (!Number.isInteger(index) || event.delta > 5) return;
+  event.nativeEvent.preventDefault();
+  event.stopPropagation();
+  const point = object.worldToLocal(event.point.clone());
+  point.y += .10;
+  setMenu({index, point});
+ }
+ return <>
+  <primitive object={object} dispose={null} onContextMenu={show} onDoubleClick={show}
+   onClick={(event: ThreeEvent<MouseEvent>) => {
+    if ((event.nativeEvent as PointerEvent).pointerType === 'touch') show(event);
+   }}/>
+  {surfaces.map((materials, i) => <PetalFinish key={i} object={object} surfaces={materials} sample={petals.samples[i]}/>)}
+  {menu && <Html center wrapperClass="rd-calia-modular-upholstery-overlay" position={menu.point} zIndexRange={[15,10]}>
+   <div className="rd-calia-modular-controls" data-calia-modular-controls onPointerDown={event => event.stopPropagation()}>
+    <button type="button" className="rd-calia-modular-upholstery" onClick={() => {
+     petals.select(menu.index);
+     setMenu(undefined);
+    }}>{t(petals.samples[menu.index].id === petals.common ? 'Добавить обивку' : 'Изменить обивку')}</button>
+   </div>
+  </Html>}
+ </>;
+}
+
+function PetalFinish({object, surfaces, sample}: {object: Group; surfaces: MeshStandardMaterial[]; sample: SaloniSample}) {
+ useSurfaceFinish(surfaces, sample);
+ const invalidate = useThree(state => state.invalidate);
+ useEffect(() => {
+  if (!sample.pileMm) return;
+  const dispose = attachPile(object, surfaces, sample.color, sample.pileMm);
+  invalidate();
+  return dispose;
+ }, [object, surfaces, sample, invalidate]);
+ return null;
+}
+
+function Furniture({file, petals, id, tableFinish, armrest, fabric, pipingFabric, leatherPiping, leatherOnly, insertFabric, insertLeather, insertFollowsFabric, support, metal, castSupport, surfaceFinishes, diningTop, extensionOpen, onExtensionSettled, swivelPivot, swivelAngle, onReady, backrestMotion = cavalliBackrestMotion, armrestTravel = 0, selectsModuleOnDoubleClick}: {
  file: string;
+ petals?: Petals;
  id: string;
  tableFinish?: SaloniWoodModuleFinish;
  armrest?: SaloniArmrestAppearance;
@@ -280,8 +382,9 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
  const isTable = !!tableFinish;
  const hasDiningTop = !!diningTop;
  const mountColor = backrestMotion.mountColor ?? (backrestMotion.chromeMounts ? '#c4cbd0' : undefined);
- const {object, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces, diningTopMeshes, diningTopSize, movingParts, railGeometry} = useMemo(() => {
+ const {object, petalSurfaces, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces, diningTopMeshes, diningTopSize, movingParts, railGeometry} = useMemo(() => {
   const cloned = scene.clone(true);
+  const petalSurfaces: MeshStandardMaterial[][] = [];
   const upholstery: MeshStandardMaterial[] = [];
   const piping: MeshStandardMaterial[] = [];
   const insertUpholstery: MeshStandardMaterial[] = [];
@@ -310,6 +413,13 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
     const isSlidingArm = armrestTravel > 0 && material.name === 'saloni-panamera-sliding-arm';
     const isSlidingSeat = material.name.startsWith('saloni-dbs-seat-') && Boolean(node.morphTargetInfluences?.length);
     const isBendingArm = material.name.startsWith('saloni-arm-bend-') && Boolean(node.morphTargetInfluences?.length);
+    const petal = /^saloni-upholstery-([0-7])$/.exec(material.name);
+    if (petal && file.includes('gio-anemone-')) {
+     const index = Number(petal[1]);
+     projectFinish(material, node.matrixWorld.clone(), .075);
+     node.userData.petalIndex = index;
+     petalSurfaces[index] = [material];
+    }
     if (material.name === 'saloni-upholstery' || isBackrest || isSlidingArm || isSlidingSeat || material.name === 'saloni-dss-pillow') {
      projectFinish(material, node.matrixWorld.clone(), .075);
      upholstery.push(material);
@@ -459,11 +569,11 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
    open: false, progress: 0, clickTimer: undefined as number | undefined,
   }));
   const singleMeshMotions = [...backrests, ...arms, ...seats].map(part => ({...part, surfaces: [part]}));
-  return {object: cloned, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces, diningTopMeshes, diningTopSize,
+  return {object: cloned, petalSurfaces, upholstery, piping, insertUpholstery, bendingArmCover, armrestCover, armrestCeramic, base, casting, tabletop, nightstandSurfaces, diningTopMeshes, diningTopSize,
    movingParts: [...singleMeshMotions, ...bends], railGeometry};
  }, [scene, file, isTable, hasDiningTop, mountColor, backrestMotion, armrestTravel]);
 
- useTableExtension(object, animations.find(clip => clip.name === 'Extend'), extensionOpen, onExtensionSettled);
+ useTableExtension(object, animations.find(clip => clip.name === 'Extend'), extensionOpen, onExtensionSettled, file.includes('gio-anfibio-'));
 
  useEffect(() => {
   onReady(id);
@@ -540,6 +650,12 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
  }, [file, surfaceFinishes, nightstandSurfaces, diningTop, diningTopSize, invalidate]);
 
  useSurfaceFinish(upholstery, fabric, undefined, leatherOnly ? .7 : .95);
+ useEffect(() => {
+  if (!fabric?.pileMm || !upholstery.length) return;
+  const dispose = attachPile(object, upholstery, fabric.color, fabric.pileMm);
+  invalidate();
+  return dispose;
+ }, [object, upholstery, fabric?.pileMm, fabric?.color, invalidate]);
  useSurfaceFinish(bendingArmCover, insertFabric ?? fabric, undefined, (insertFabric ? insertLeather : leatherOnly) ? .7 : .95);
  useSurfaceFinish(piping, pipingFabric ?? (leatherPiping ? undefined : fabric),
   leatherPiping ? '#3d2c24' : undefined, leatherPiping || !pipingFabric && leatherOnly ? .7 : .95);
@@ -637,6 +753,7 @@ function Furniture({file, id, tableFinish, armrest, fabric, pipingFabric, leathe
  useSupportFinish(base, support, metal);
  useSupportFinish(casting, castSupport, castSupport?.metal);
 
+ if (petals) return <PetalModel object={object} surfaces={petalSurfaces} petals={petals}/>;
  if (!movingParts.length) return <primitive object={object} dispose={null}/>;
  const movingPartAt = (event: ThreeEvent<MouseEvent>) => movingParts.find(part =>
   part.surfaces.some(({mesh}) => mesh === event.intersections[0]?.object));
@@ -780,7 +897,7 @@ function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, sup
  }) : [], [root, ready, parts, modular]);
  return <>
   <group ref={setRoot}>
-   {parts.map(({id, geometry, offset, rotationY, fabric: moduleFabric, tableFinish, fixedWoodFinish, armrest, nightstandFinishes, diningFinishes, bedNightstand, leatherOnly, tableMount, tableBrackets, elevation, scale}) => <group key={id} name={id} position={[offset[0], tableMount?.elevation ?? elevation ?? 0, offset[1]]} scale={scale} rotation-y={MathUtils.degToRad(rotationY)}
+   {parts.map(({id, petals, geometry, offset, rotationY, fabric: moduleFabric, tableFinish, fixedWoodFinish, armrest, nightstandFinishes, diningFinishes, bedNightstand, leatherOnly, tableMount, tableBrackets, elevation, scale}) => <group key={id} name={id} position={[offset[0], tableMount?.elevation ?? elevation ?? 0, offset[1]]} scale={scale} rotation-y={MathUtils.degToRad(rotationY)}
     onClick={bedNightstandInteraction?.selected ? event => {
      if (event.button !== 0 || event.delta > 4) return;
      event.stopPropagation();
@@ -793,7 +910,7 @@ function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, sup
     } : undefined}>
     <ModelError onError={() => onError(id)}>
      <Suspense fallback={null}>
-      <Furniture file={geometry.file} id={id} tableFinish={tableFinish ?? fixedWoodFinish} armrest={armrest} surfaceFinishes={diningFinishes ?? nightstandFinishes} diningTop={diningFinishes?.top}
+      <Furniture file={geometry.file} petals={petals} id={id} tableFinish={tableFinish ?? fixedWoodFinish} armrest={armrest} surfaceFinishes={diningFinishes ?? nightstandFinishes} diningTop={diningFinishes?.top}
        extensionOpen={geometry.extensionOpen} onExtensionSettled={onExtensionSettled}
        swivelPivot={geometry.swivelPivot} swivelAngle={swivelAngle} fabric={moduleFabric ?? (leatherOnly ? undefined : fabric)} leatherOnly={leatherOnly} insertFabric={insertFabric} backrestMotion={geometry.backrestMotion} armrestTravel={geometry.armrestTravel} selectsModuleOnDoubleClick={modular}
        pipingFabric={pipingFabric} leatherPiping={geometry.piping === 'leather'} insertLeather={insertLeather} insertFollowsFabric={geometry.bolsterUpholstery || !!geometry.poufPatchworkArticle}
@@ -828,7 +945,8 @@ function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, sup
 
 export function SaloniScene(props: SceneProps) {
  const [width, height, depth] = props.dimensions.map(value => value / 1000);
- const radius = Math.max(width, height, depth);
+ const anfibio = props.parts.some(part => part.geometry.file.includes('gio-anfibio-'));
+ const radius = Math.max(width, height, depth) * (anfibio ? .86 : 1);
  const target = height * .47;
  const controls: CaliaOrbitRef = useRef(null);
  const setControls = useCallback((orbit: CaliaOrbitRef['current']) => { controls.current = orbit; }, [controls]);
@@ -841,9 +959,9 @@ export function SaloniScene(props: SceneProps) {
    <directionalLight position={[3, 5, 4]} intensity={2}/>
    <directionalLight position={[-3, 2, -2]} intensity={.65}/>
    <Contents {...props} controls={controls}/>
-   {props.extensionAction && <Html center position={[0, height + .21, 0]}>{props.extensionAction}</Html>}
+   {props.extensionAction && <Html center position={[0, height + (anfibio ? .54 : .21), 0]}>{props.extensionAction}</Html>}
    {props.ready && <ContactShadows key={props.parts.map(part => part.id).join('|')} position={[0, -.005, 0]}
-    opacity={.28} scale={radius + 2} far={.6} blur={2.7} frames={1}/>}
+    opacity={.28} scale={radius + 2} far={.6} blur={2.7} frames={anfibio ? Infinity : 1}/>}
    <OrbitControls ref={setControls} makeDefault minDistance={radius * .6}
     maxDistance={radius * 6} enablePan={false} maxPolarAngle={Math.PI * .5}/>
    <CabinetPhoto capture={props.capture} onReady={photoMounted}/>

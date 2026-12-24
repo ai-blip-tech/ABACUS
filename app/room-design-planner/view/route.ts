@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {caliaConfiguratorEnabled, isNorrConfiguratorHost} from '@/lib/calia-configurator';
+import {giovannettiConfiguratorEnabled, readGiovannettiCatalog} from '@/lib/giovannetti-configurator';
 import {readVankovCatalog, vankovConfiguratorEnabled} from '@/lib/vankov-configurator';
 import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
@@ -27,6 +28,9 @@ export async function GET(request: Request) {
   const saloni = query.get('saloni') === '1' && !cabinet;
   const host = request.headers.get('host');
   const vankov = query.get('vankov') === '1' && !cabinet && !saloni;
+  const giovannetti = query.get('giovannetti') === '1';
+  const giovannettiAvailable = giovannettiConfiguratorEnabled(host);
+  if (giovannetti && (!giovannettiAvailable || cabinet || calia || saloni || vankov)) return new Response(null,{status:404});
   const vankovAvailable = vankovConfiguratorEnabled(host);
   const vankovCatalog = vankovAvailable ? await readVankovCatalog() : undefined;
   if (vankov && !vankovCatalog) return new Response(null, {status: 404});
@@ -34,7 +38,7 @@ export async function GET(request: Request) {
   if (saloni && !saloniAvailable) return new Response(null, {status:404});
   const proposal = query.get('proposal') === '1' && cabinet === 'dresser';
   const filename = proposal ? 'cabinet-proposal.html'
-    : saloni || vankov ? 'saloni-configurator.html' : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
+    : saloni || vankov || giovannetti ? 'saloni-configurator.html' : calia && !cabinet ? 'calia-configurator.html' : 'planning-bridge.html';
   const norr = isNorrConfiguratorHost(host);
   const roomDesignProposal = proposal && !norr;
   const saloniProposal = proposal && query.get('factory') === 'saloni';
@@ -81,6 +85,14 @@ export async function GET(request: Request) {
     if (saloniAvailable && !proposal) {
       content = (typeof content === 'string' ? content : file.toString('utf8'))
         .replace('<html ', `<html data-saloni-configurator="1" data-saloni-brand="${norr ? 'mega' : 'saloni'}" `);
+    }
+    if (giovannettiAvailable && !proposal) {
+      content = (typeof content === 'string' ? content : file.toString('utf8')).replace('<html ', '<html data-giovannetti-configurator="1" ');
+      if (giovannetti) {
+        const json = (await readGiovannettiCatalog()).replaceAll('<', '\\u003c');
+        content = content.replace('<title>Конфигуратор мебели Saloni','<title>Конфигуратор мебели Giovannetti')
+          .replace('</body>', () => `<script type="application/json" id="giovannetti-catalog">${json}</script></body>`);
+      }
     }
     if (vankovCatalog && !proposal) {
       content = (typeof content === 'string' ? content : file.toString('utf8'))

@@ -14,6 +14,7 @@ import { loadSaloniProduct } from "@/lib/saloni-source";
 import { isCeramicBrand } from "@/lib/ceramic-brands";
 import { publicProductHref } from "@/lib/public-catalog";
 import { headers } from "next/headers";
+import {giovannettiConfiguratorEnabled} from "@/lib/giovannetti-configurator";
 import { saloniConfiguratorEnabled } from "@/lib/saloni-configurator";
 import { saloniFurnitureFactory } from "@/lib/planning-plan/furniture-configurator-factories";
 import { caliaConfiguratorHref, caliaConfiguratorEnabled, isNorrConfiguratorHost } from "@/lib/calia-configurator";
@@ -145,7 +146,7 @@ function BrandAbout({ profile, name, count }: { profile?: PublicBrandProfile; na
 
 export default async function BrandPage({ params, searchParams }: PageProps) {
   const [{ brand }, search] = await Promise.all([params, searchParams]);
-  const host = brand === "calia-italia" || brand === saloniSlug ? (await headers()).get("host") : null;
+  const host = brand === "calia-italia" || brand === "giovannetti" || brand === saloniSlug ? (await headers()).get("host") : null;
   if (brand === "calia-italia" && isNorrConfiguratorHost(host)) notFound();
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) notFound();
@@ -155,6 +156,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const brandsHref = ceramicBrand ? "/catalog/brands?category=porcelain" : "/catalog/brands";
   const configuratorHref = brand === "calia-italia" && caliaConfiguratorEnabled(host)
     ? caliaConfiguratorHref
+    : brand === "giovannetti" && giovannettiConfiguratorEnabled(host) ? "/catalog/configurator/giovannetti"
     : brand === saloniSlug && saloniConfiguratorEnabled() ? saloniFurnitureFactory.href
     : furnitureConfiguratorFactories.find(factory => factory.value === brand)?.href;
   const titleInLogo = Boolean(logo && profile?.titleInLogo);

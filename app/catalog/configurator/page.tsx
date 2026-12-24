@@ -6,7 +6,8 @@ import { headers } from "next/headers";
 import { caliaConfiguratorHref, caliaConfiguratorEnabled, isNorrConfiguratorHost } from "@/lib/calia-configurator";
 import { readVankovCatalog, vankovConfiguratorEnabled } from '@/lib/vankov-configurator';
 import { saloniConfiguratorEnabled } from "@/lib/saloni-configurator";
-import { furnitureConfiguratorFactories, saloniFurnitureFactory, vankovFurnitureFactory } from "@/lib/planning-plan/furniture-configurator-factories";
+import {giovannettiConfiguratorEnabled} from '@/lib/giovannetti-configurator';
+import { giovannettiFurnitureFactory, furnitureConfiguratorFactories, saloniFurnitureFactory, vankovFurnitureFactory } from "@/lib/planning-plan/furniture-configurator-factories";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/catalog/configurator",
@@ -26,6 +27,7 @@ export default async function FurnitureConfigurators() {
       <ul>
         {vankovConfiguratorEnabled(host) && await readVankovCatalog() && <li><Link href={vankovFurnitureFactory.href}>VANKOV</Link></li>}
         {caliaAvailable && <li><Link href={caliaConfiguratorHref}>Calia Italia</Link></li>}
+        {giovannettiConfiguratorEnabled(host) && <li><Link href={giovannettiFurnitureFactory.href}>Giovannetti</Link></li>}
         {saloniConfiguratorEnabled() && <li><Link href={saloniFurnitureFactory.href}>{isNorrConfiguratorHost(host) ? 'MEGA' : 'Saloni'}</Link></li>}
         {furnitureConfiguratorFactories.map(factory => <li key={factory.value}><Link href={factory.href}>{factory.label}</Link></li>)}
       </ul>

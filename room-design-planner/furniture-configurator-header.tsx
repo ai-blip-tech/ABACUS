@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
-import { caliaFurnitureFactory, furnitureConfiguratorFactories, saloniFurnitureFactory, vankovFurnitureFactory } from '../lib/planning-plan/furniture-configurator-factories';
+import { giovannettiFurnitureFactory, caliaFurnitureFactory, furnitureConfiguratorFactories, saloniFurnitureFactory, vankovFurnitureFactory } from '../lib/planning-plan/furniture-configurator-factories';
 import { mountFurnitureLanguagePicker } from '../public/in-my-room/language-picker.mjs';
 import { FurnitureAccount } from './furniture-account';
 import { CabinetSelect } from './cabinet-select';
@@ -35,7 +35,7 @@ export function FurnitureConfiguratorHeader({
   productType: string;
   onProductTypeChange: (value: string) => void;
   planner?: boolean;
-  factory?: 'norr-mobler' | 'calia-italia' | 'saloni' | 'vankov';
+  factory?: 'norr-mobler' | 'calia-italia' | 'saloni' | 'vankov' | 'giovannetti';
   inMyRoom?: FurnitureRoomAction;
   saveAction: ReactNode;
   children: ReactNode;
@@ -46,7 +46,7 @@ export function FurnitureConfiguratorHeader({
   const caliaAvailable = !planner && new URLSearchParams(location.search).get('calia') === '1';
   const saloniAvailable = !planner && document.documentElement.dataset.saloniConfigurator === '1';
   const vankovAvailable = !planner && document.documentElement.dataset.vankovConfigurator === '1';
-  const factories = [norr, ...(vankovAvailable ? [vankovFurnitureFactory] : []), ...(caliaAvailable ? [caliaFurnitureFactory] : []), ...(saloniAvailable ? [{...saloniFurnitureFactory, label: document.documentElement.dataset.saloniBrand === 'mega' ? 'MEGA' : saloniFurnitureFactory.label}] : [])];
+  const factories = [norr, ...(vankovAvailable ? [vankovFurnitureFactory] : []), ...(caliaAvailable ? [caliaFurnitureFactory] : []), ...(!planner && document.documentElement.dataset.giovannettiConfigurator === '1' ? [giovannettiFurnitureFactory] : []), ...(saloniAvailable ? [{...saloniFurnitureFactory, label: document.documentElement.dataset.saloniBrand === 'mega' ? 'MEGA' : saloniFurnitureFactory.label}] : [])];
   const productTypes = planner ? norr.plannerProductTypes : factories.find(option => option.value === factory)?.productTypes ?? norr.productTypes;
 
   function changeFactory(value: string) {

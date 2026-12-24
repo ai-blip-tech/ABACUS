@@ -20,6 +20,15 @@ export const caliaFurnitureFactory = {
   productTypes: [{value: 'sofa', label: 'Диваны'}, {value: 'armchair', label: 'Кресла'}],
 };
 
+export const giovannettiFurnitureFactory = {
+  value: 'giovannetti',
+  label: 'Giovannetti',
+  href: '/catalog/configurator/giovannetti',
+  productTypes: [{value:'sofa',label:'Диваны'},{value:'coffee_table',label:'Журнальные и приставные столики'},
+    {value:'armchair',label:'Кресла'},{value:diningTables,label:'Обеденные столы'},
+    {value:'pouf',label:'Пуфы'},{value:'chair',label:'Стулья'}],
+};
+
 export const vankovFurnitureFactory = {
   value: 'vankov',
   label: 'VANKOV',

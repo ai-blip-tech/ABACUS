@@ -4,8 +4,8 @@ import {createPortal} from 'react-dom';
 import './model-preview-button.css';
 
 // The planner is served from Next's static path. Bump the version when replacing thumbnails.
-export function modelPreview(factory:'calia'|'norr'|'saloni'|'vankov', id:string) {
- if (factory === 'vankov') return `/vankov-configurator/previews/${id}.webp`;
+export function modelPreview(factory:'calia'|'norr'|'saloni'|'vankov'|'giovannetti', id:string) {
+ if (factory === 'vankov' || factory === 'giovannetti') return `/${factory}-configurator/previews/${id}.webp`;
  return `${import.meta.env.BASE_URL}model-previews/v1/${factory}/${id}.webp`;
 }
 
