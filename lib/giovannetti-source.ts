@@ -22,6 +22,8 @@ type GiovannettiProduct = {
   collection: string;
   url: string;
   description: string;
+  editorialDescription: string[];
+  descriptionSources?: Array<{ label: string; href: string }>;
   image: string;
   mainPhotos: string[];
   photos: string[];

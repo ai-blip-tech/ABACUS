@@ -219,10 +219,18 @@ export default async function ProductPage({params,searchParams}:PageProps){
      </ul>
     </details>}
     {!product.description && local?.descriptionNote && <p>{local.descriptionNote}</p>}
-    {!customConfiguration&&product.description&&<div className="public-product-description">
+    {!customConfiguration&&product.description&&<div id="product-description" className="public-product-description">
      <h2>{descriptionTitle}</h2>
      <p>{product.description}</p>
      {editorialDescription && <p>{editorialDescription}</p>}
+     {giovannetti?.item.editorialDescription.map(paragraph =>
+      <p className="public-product-description-paragraph" key={paragraph}>{paragraph}</p>
+     )}
+     {!!giovannetti?.item.descriptionSources?.length && <ul className="public-product-description-sources">
+      {giovannetti.item.descriptionSources.map(({ label, href }) => <li key={href}>
+       <a className="public-product-spec-link" href={href} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a>
+      </li>)}
+     </ul>}
      {local?.descriptionNote && <p>{local.descriptionNote}</p>}
     </div>}
     {!!compatibleProducts?.length && <section className="public-product-documents" aria-labelledby="lumen-compatible-products">
