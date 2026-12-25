@@ -201,9 +201,9 @@ export default function FavoriteList() {
           <small>{summary.text}{summary.count < visible.length && ` · с ценой ${summary.count}`}</small>
           {summary.total}
         </div>
-        {visible.length > 0 ? <a className="favorite-specification" href={proposalHref} target="_blank" rel="noopener noreferrer">
+        {visible.length > 0 ? <a className="favorite-specification rd-gradient-button" href={proposalHref} target="_blank" rel="noopener noreferrer">
           <DocumentIcon /> Спецификация
-        </a> : <button className="favorite-specification" type="button" disabled>
+        </a> : <button className="favorite-specification rd-gradient-button" type="button" disabled>
           <DocumentIcon /> Спецификация
         </button>}
       </div>

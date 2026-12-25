@@ -39,10 +39,6 @@
   color: #92142d;
 }
 
-.brands-directory-categories .rd-in-my-room-trigger[aria-current="page"]:is(:hover, :focus-visible) {
-  animation-play-state: paused;
-}
-
 .brands-directory-categories .rd-in-my-room-trigger:focus-visible {
   outline: 2px solid #92142d;
   outline-offset: 2px;

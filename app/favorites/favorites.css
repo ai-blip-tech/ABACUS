@@ -70,14 +70,18 @@
 
 .favorite-filters, .favorite-toolbar-total { display: flex; align-items: center; }
 .favorite-filters { gap: 6px; }
-.favorite-filters button {
-  padding: 10px 17px;
+.favorite-toolbar :is(.favorite-filters button, .favorite-specification) {
+  box-sizing: border-box;
+  padding-block: 10px;
   border: 0;
-  border-radius: 100px;
+  border-radius: 999px;
+  font: 500 13px/18px var(--font-manrope), Arial, sans-serif;
+  white-space: nowrap;
+}
+.favorite-filters button {
+  padding-inline: 17px;
   background: transparent;
   color: inherit;
-  font: 500 13px/1.4 var(--font-manrope), Arial, sans-serif;
-  white-space: nowrap;
   cursor: pointer;
 }
 .favorite-filters button:hover { background: #f6f3f2; }
@@ -92,22 +96,11 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 0;
-  border-radius: 999px;
-  padding: 13px 24px;
-  background: linear-gradient(110deg, #902765, #7a32a3, #4949b5, #6833ac, #902765) 0 50% / 230% 100%;
-  box-shadow: 0 6px 18px #66248e30;
-  color: #fff;
-  font: 600 15px/1.4 var(--font-manrope), Arial, sans-serif;
+  padding-inline: 17px;
   text-decoration: none;
-  white-space: nowrap;
 }
-@keyframes favorite-gradient { to { background-position: 100% 50%; } }
-@media (prefers-reduced-motion: no-preference) {
-  .favorite-specification { animation: favorite-gradient 4s ease-in-out infinite alternate; }
-  .favorite-specification:is(:hover, :focus-visible) { animation-play-state: paused; }
-}
-.favorite-specification:disabled { opacity: .45; animation: none; box-shadow: none; }
+.favorite-specification svg { width: 17px; height: 17px; }
+.favorite-specification:disabled { opacity: .45; }
 
 .favorite-notice:empty { display: none; }
 .favorite-notice {
@@ -261,8 +254,9 @@
   .favorite-toolbar-total, .favorite-filters { justify-content: space-between; gap: 6px; }
   .favorite-total { text-align: left; font-size: 15px; }
   .favorite-total small { font-size: 11px; }
-  .favorite-specification { padding: 12px 16px; font-size: 13px; }
-  .favorite-filters button { padding: 9px 8px; font-size: 12px; }
+  .favorite-toolbar :is(.favorite-filters button, .favorite-specification) { padding-block: 9px; }
+  .favorite-specification { padding-inline: 14px; }
+  .favorite-toolbar .favorite-filters button { padding-inline: 8px; font-size: 12px; }
   .favorite-filters button span { margin-left: 2px; }
   .favorite-notice { top: 116px; }
   .favorite-group { margin-top: 20px; }
@@ -287,6 +281,6 @@
 }
 
 @media (max-width: 410px) {
-  .favorite-filters button { padding-inline: 6px; font-size: 11px; }
+  .favorite-toolbar .favorite-filters button { padding-inline: 6px; font-size: 11px; }
   .favorite-specification { padding-inline: 12px; }
 }

@@ -22,7 +22,8 @@
 }
 
 .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger,
-.brands-directory-categories .rd-in-my-room-trigger[aria-current="page"] {
+.brands-directory-categories .rd-in-my-room-trigger[aria-current="page"],
+.rd-gradient-button {
   color: #fff;
   background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);
   background-size: 320% 100%;
@@ -35,8 +36,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger:enabled,
-  .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"] {
+  .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"],
+  .rd-gradient-button:not(:disabled) {
     animation: rd-in-my-room-gradient 4s ease-in-out infinite alternate;
+  }
+
+  .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"]:is(:hover, :focus-visible),
+  .rd-gradient-button:not(:disabled):is(:hover, :focus-visible) {
+    animation-play-state: paused;
   }
 }
 
