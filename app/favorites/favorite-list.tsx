@@ -7,7 +7,7 @@ import ProductFavorite, {
   type CatalogFavoriteEntry,
 } from "../catalog/product-favorite";
 import { cabinetEuroCents, cabinetRubles, useCabinetEuroRate } from "@/room-design-planner/cabinet-currency";
-import { removeCabinetSpecification, saveCabinetSpecification } from "@/room-design-planner/cabinet-specification";
+import { removeCabinetSpecification, saveCabinetSpecification } from "@/lib/specification-store";
 import { isCaliaSpecification } from "@/lib/specification-item";
 import { photoBlob, readConfigurations, type Configuration } from "./configurations";
 
