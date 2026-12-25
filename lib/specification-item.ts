@@ -28,7 +28,7 @@ export type CabinetSpecification = {
   photos: {front: Blob; view: Blob};
 };
 
-export function isCaliaSpecification(item:CabinetSpecification):boolean {
+export function isCaliaSpecification(item:Pick<CabinetSpecification, "factory" | "fingerprint" | "name">):boolean {
   if (item.factory) return item.factory === 'calia-italia';
   // Favorites saved before the factory field was introduced already carry a model fingerprint.
   try {

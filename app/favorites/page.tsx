@@ -5,11 +5,10 @@ import "./favorites.css";
 export const metadata = { title: "Избранные товары | Room Design", robots: { index: false } };
 
 export default function FavoritesPage() {
-  return <>
+  return <div className="favorites-shell">
     <SiteNavigation />
     <main className="favorite-page">
-      <h1>Избранные товары</h1>
       <FavoriteList />
     </main>
-  </>;
+  </div>;
 }

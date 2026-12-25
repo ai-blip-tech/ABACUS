@@ -36,9 +36,11 @@ async function catalogItem(href:string, signal:AbortSignal): Promise<CabinetSpec
   };
 }
 
-async function build(signal:AbortSignal) {
-  const saved = readCatalogFavorites();
-  const configurations = await readConfigurations();
+type SpecificationSource = "all" | "catalog" | "configurator";
+
+async function build(signal:AbortSignal, source: SpecificationSource) {
+  const saved = source === "configurator" ? [] : readCatalogFavorites();
+  const configurations = source === "catalog" ? [] : await readConfigurations();
   const items:CabinetSpecification[] = [];
   for (let i=0;i<saved.length;i+=4) {
     items.push(...await Promise.all(saved.slice(i,i+4).map(async product=>{
@@ -70,7 +72,7 @@ async function build(signal:AbortSignal) {
   return createCabinetSpecification(items,rate,"ru",true,null,profiles);
 }
 
-export default function Preview() {
+export default function Preview({source}: {source: SpecificationSource}) {
   const slides = useRef<HTMLDivElement>(null);
   const [download,setDownload] = useState("");
   const [error,setError] = useState("");
@@ -78,7 +80,7 @@ export default function Preview() {
     const controller = new AbortController();
     let url = "";
     const container = slides.current!;
-    build(controller.signal).then(async proposal=>{
+    build(controller.signal, source).then(async proposal=>{
       if (controller.signal.aborted) return;
       container.replaceChildren(...proposal.slides);
       const file = await proposal.write();
@@ -89,12 +91,11 @@ export default function Preview() {
       if (!controller.signal.aborted) setError(err.message || "Не удалось собрать спецификацию.");
     });
     return ()=>{controller.abort(); if (url) URL.revokeObjectURL(url);};
-  },[]);
+  },[source]);
   return <main className="favorite-proposal" data-proposal-template="room-design">
     <header className="proposal-toolbar">
       <h1>Коммерческое предложение</h1>
       {download && <div className="proposal-actions">
-        <button type="button" className="proposal-print" onClick={()=>window.print()}>Печать / PDF</button>
         <a className="proposal-download" href={download} download="Room_Design_Спецификация.pptx">Скачать PowerPoint</a>
       </div>}
     </header>

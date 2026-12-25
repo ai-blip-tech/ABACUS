@@ -4,6 +4,7 @@ import "./print.css";
 
 export const metadata = {title:"Спецификация | Room Design", robots:{index:false}};
 
-export default function Specification() {
-  return <Preview />;
+export default async function Specification({ searchParams }: PageProps<"/favorites/specification">) {
+  const { source } = await searchParams;
+  return <Preview source={source === "catalog" || source === "configurator" ? source : "all"} />;
 }

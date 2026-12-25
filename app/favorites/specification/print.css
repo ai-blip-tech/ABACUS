@@ -4,7 +4,6 @@
   background: #f5f2ed;
   font: 14px/1.4 Arial, sans-serif;
 }
-.favorite-proposal .proposal-print { background: #fff; }
 body:has(.favorite-proposal) :is(.site-account-floating,.site-language-floating) { display:none; }
 @media print {
   body:has(.favorite-proposal) > :not(.favorite-proposal, :has(.favorite-proposal)) { display:none !important; }

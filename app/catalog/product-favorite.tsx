@@ -3,9 +3,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 type FavoriteProduct = { href: string; name: string; image: string; brand?: string; article?: string };
-type Entry = FavoriteProduct & { createdAt: number };
+export type CatalogFavoriteEntry = FavoriteProduct & { createdAt: number };
 const storageKey = "roomdesign:catalog-favorites:v1";
-const empty: Entry[] = [];
+const empty: CatalogFavoriteEntry[] = [];
 let raw: string | null = null;
 let entries = empty;
 const listeners = new Set<() => void>();
@@ -51,14 +51,39 @@ function subscribe(listener: () => void) {
 }
 
 function useEntries() {
-  return useSyncExternalStore<Entry[] | undefined>(subscribe, snapshot, () => undefined);
+  return useSyncExternalStore<CatalogFavoriteEntry[] | undefined>(subscribe, snapshot, () => undefined);
 }
 
 export function useCatalogFavorites() {
   return useEntries() ?? empty;
 }
 
-export default function ProductFavorite({ product, detail = false }: { product: FavoriteProduct; detail?: boolean }) {
+function writeCatalogFavorites(items: CatalogFavoriteEntry[]) {
+  localStorage.setItem(storageKey, JSON.stringify(items));
+  notify();
+}
+
+export function removeCatalogFavorite(href: string) {
+  const id = identity(href);
+  writeCatalogFavorites(readCatalogFavorites().filter(item => identity(item.href) !== id));
+}
+
+export function restoreCatalogFavorite(item: CatalogFavoriteEntry) {
+  const items = readCatalogFavorites();
+  if (items.some(entry => identity(entry.href) === identity(item.href))) return;
+  writeCatalogFavorites([...items, item].sort((a, b) => b.createdAt - a.createdAt));
+}
+
+export function FavoriteHeart({ filled }: { filled: boolean }) {
+  return <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor"
+    fill={filled ? "currentColor" : "none"} strokeWidth="1.5" strokeLinejoin="round">
+    <path d="M12 21 3.8 13a5.3 5.3 0 0 1 7.5-7.5l.7.7.7-.7a5.3 5.3 0 0 1 7.5 7.5Z"/>
+  </svg>;
+}
+
+export default function ProductFavorite({ product, detail = false, onRemove }: {
+  product: FavoriteProduct; detail?: boolean; onRemove?: () => void;
+}) {
   const id = identity(product.href);
   const items = useEntries();
   const selected = items?.some(item => identity(item.href) === id) ?? false;
@@ -71,8 +96,11 @@ export default function ProductFavorite({ product, detail = false }: { product: 
 
   function toggle() {
     try {
-      const remaining = readCatalogFavorites().filter(item => identity(item.href) !== id);
-      if (!selected) {
+      if (selected) {
+        removeCatalogFavorite(product.href);
+        onRemove?.();
+      } else {
+        const remaining = readCatalogFavorites().filter(item => identity(item.href) !== id);
         const { name, image, brand, article } = product;
         const url = new URL(product.href, location.origin);
         if (detail) {
@@ -84,10 +112,9 @@ export default function ProductFavorite({ product, detail = false }: { product: 
         }
         url.searchParams.delete("from");
         remaining.unshift({ href: url.pathname + url.search, name, image, brand, article, createdAt: Date.now() });
+        writeCatalogFavorites(remaining);
       }
-      localStorage.setItem(storageKey, JSON.stringify(remaining));
       setError(false);
-      notify();
     } catch { setError(true); }
   }
 
@@ -95,10 +122,7 @@ export default function ProductFavorite({ product, detail = false }: { product: 
   return <>
     <button className="product-favorite" type="button" title={label} aria-label={label + " — " + product.name}
       disabled={!items} aria-pressed={selected} onClick={toggle}>
-      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor"
-        fill={selected ? "currentColor" : "none"} strokeWidth="1.5" strokeLinejoin="round">
-        <path d="M12 21 3.8 13a5.3 5.3 0 0 1 7.5-7.5l.7.7.7-.7a5.3 5.3 0 0 1 7.5 7.5Z"/>
-      </svg>
+      <FavoriteHeart filled={selected} />
     </button>
     {error && <span className="favorite-warning" role="alert">Не удалось обновить избранное. Проверьте доступ к хранилищу браузера.</span>}
   </>;

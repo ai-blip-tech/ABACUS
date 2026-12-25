@@ -9,7 +9,9 @@ test("catalog hearts never change the configurator proposal", async ({page}) => 
   const heart = card.locator(".product-favorite");
   await heart.click();
   await expect(heart).toHaveAttribute("aria-pressed", "true");
-  await card.locator("a").first().click();
+  const productHref = await card.locator("h3 a").getAttribute("href");
+  expect(productHref).toMatch(/^\/catalog\/products\//);
+  await page.goto(productHref!);
   await expect(page.locator(".public-product-media .product-favorite")).toHaveAttribute("aria-pressed", "true", {timeout:20000});
 
   await page.evaluate(() => new Promise<void>((resolve, reject) => {
@@ -47,11 +49,12 @@ test("catalog hearts never change the configurator proposal", async ({page}) => 
   await expect(preview).toHaveURL(/\/favorites\/specification$/);
   await expect(favorites).toHaveURL(/\/favorites$/);
   await expect(preview.locator(".proposal-download")).toBeVisible({timeout:30000});
-  await expect(preview.locator(".proposal-print")).toBeVisible();
+  await expect(preview.locator(".proposal-actions").getByRole("link", { name: "Скачать PowerPoint" })).toBeVisible();
+  await expect(preview.locator(".proposal-actions button")).toHaveCount(0);
   await expect(preview.locator(".proposal-slides")).toContainText("saloni-furniture");
   await expect(preview.locator(".proposal-slides")).not.toContainText("project:test");
   await preview.close();
-  await favorites.locator(".favorite-page .product-favorite").click();
+  await favorites.getByRole("region", {name:/Из каталога/}).getByRole("button", {name:/Удалить из избранного/}).click();
   await favorites.reload();
   await expect(favorites.locator(".favorite-page li h3")).toHaveText(["catalog", "saloni-furniture"]);
   await favorites.close();
