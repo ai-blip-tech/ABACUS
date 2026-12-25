@@ -2,8 +2,8 @@
 set -euo pipefail
 umask 077
 root="$HOME/roomdesign-assets"
-target="$root/giovannetti-71ea6bf3979b"
-digest=71ea6bf3979b6c4c6158c62916144944d5da239e3b016e66a34841bc2a820fdf
+target="$root/giovannetti-e1d10432d77c"
+digest=e1d10432d77c92dc2562eff8d1d62ad92d56a5d116939294cde53e11c93132c8
 mkdir -p "$root"
 if [[ ! -d "$target" ]]; then
   : "${ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL:?Missing temporary ROOM_DESIGN archive URL}"

@@ -132,6 +132,7 @@ function sideSeam(a:ModularSofaModule,b:ModularSofaModule){
 }
 
 function canJoin(left:ModularSofaModule,right:ModularSofaModule){
+ if(left.sideArm && right.sideArm)return false;
  return !left.freestanding&&!right.freestanding&&left.terminal!=='right'&&right.terminal!=='left'&&
   (!left.docking||!!left.docking.right)&&(!right.docking||!!right.docking.left);
 }
@@ -289,7 +290,7 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
   if(item.position)placed.set(item.id,footprint(atPosition(item,item.position)));
  }
  const fixed=placed.size>0;
- const hasTerminalModules=sofa.modules.some(module=>module.terminal);
+ const hasTerminalModules=sofa.id==='gio-multilove-sofa'||sofa.modules.some(module=>module.terminal||module.sideArm);
  const row:Footprint[]=[];
  for(const placement of composition){
   const existing=placed.get(placement.id);
@@ -331,6 +332,23 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
  const tableMounts=modularSofaTableMounts(modules);
  const height=Math.max(...modules.map(item=>item.module.height+(tableMounts.get(item.id)?.elevation??0)*1000));
  const overlap=modules.some((box,index)=>modules.slice(0,index).some(other=>overlaps(box,other)));
+ // Resolve the soft arm's upholstery from the actual joint, including curved seats.
+ for(const arm of modules){
+  if(arm.module.sideArm!=='soft')continue;
+  arm.fabricId=undefined;
+  let best=12; // maximum joint clearance in mm
+  for(const seat of modules){
+   if(seat.module.sideArm||seat.parked||arm.parked)continue;
+   for(const side of ['left','right'] as const){
+    const a=seat.module.docking?.[side],b=arm.module.docking?.[side==='left'?'right':'left'];
+    if(!a||!b)continue;
+    const u=at(seat,a.x+seat.module.width/2,a.z+seat.module.depth/2);
+    const v=at(arm,b.x+arm.module.width/2,b.z+arm.module.depth/2);
+    const distance=Math.hypot(u.x-v.x,u.z-v.z);
+    if(distance<best){best=distance;arm.fabricId=seat.fabricId;}
+   }
+  }
+ }
  const parts=modules.map((item):CaliaFactoryPart=>{
   const position=modularSofaModuleCenter(item);
   return {

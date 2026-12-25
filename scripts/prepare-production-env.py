@@ -199,7 +199,7 @@ try:
 except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
     raise SystemExit("Missing or invalid private Saloni prices") from None
 print("SALONI_PRIVATE_PRICES=verified")
-gio_dir = Path.home() / "roomdesign-assets" / "giovannetti-71ea6bf3979b"
+gio_dir = Path.home() / "roomdesign-assets" / "giovannetti-e1d10432d77c"
 for filename in ("catalog.json", "rates.json"):
     if not json.loads((gio_dir / filename).read_text(encoding="utf-8")):
         raise SystemExit("Missing Giovannetti configurator data")

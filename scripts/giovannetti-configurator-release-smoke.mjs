@@ -53,3 +53,31 @@ const result = JSON.parse(await check(false, quote, 200, {
 }));
 assert.ok(result.priceRubles > 0);
 console.log('GIOVANNETTI_ROOM_DESIGN_ONLY=verified');
+
+// Check the installed private bundle and pricing before switching the live process.
+for (const [series, count] of Object.entries({bubba:7, dune:5, 'link-1':6, 'link-2':6, 'i-girovaghi':10, multilove:5})) {
+  const id = 'gio-' + series + '-sofa';
+  const modules = catalog.modules[id];
+  assert.ok(modules?.length >= count, 'Incomplete modules for ' + series);
+  const product = catalog.models.find(m => m.id === id);
+  const group = catalog.fabrics[product.fabricIds[0]];
+  const sample = group.samples[0].id;
+  const category = group.priceGroups[0];
+  const price = async items => JSON.parse(await check(false, quote, 200, {
+    model:id, support:product.defaultSupport || product.legs[0]?.id,
+    defaultFabric:sample, defaultCategory:category,
+    lines:items.map(item => ({article:item.code, fabric:sample, category})),
+  })).priceRubles;
+  const seat = modules[0];
+  const base = await price([seat]);
+  assert.ok(base > 0, 'Missing module price for ' + series);
+  if (series === 'bubba') {
+    const arms = modules.filter(item => item.geometry.id.startsWith('gio-bubba-sofa-13-4-arm-'));
+    assert.equal(arms.length, 2);
+    for (const additions of [[arms[0]], [arms[1]], arms]) {
+      assert.equal(await price([seat, ...additions]), base, 'Unexpected Bubba arm surcharge');
+    }
+  }
+}
+assert.ok(catalog.models.some(m => m.id === 'gio-multilove-armchair'));
+console.log('GIOVANNETTI_MODULAR_PRICES=verified');

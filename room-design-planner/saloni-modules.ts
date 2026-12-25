@@ -63,6 +63,8 @@ export function saloniModuleDefinition(id: string, name: string, modules: Saloni
   const [width, height, depth] = module.geometry.dimensions;
   return [{
    code: module.code, label: module.label, width, depth, height, assetYaw: module.assetYaw ?? 0,
+   sideArm: module.geometry.id === 'gio-bubba-sofa-13-4-arm-soft' ? 'soft' as const
+    : module.geometry.id === 'gio-bubba-sofa-13-4-arm-steel' ? 'steel' as const : undefined,
    kind: module.kind, terminal: module.terminal, alignFront: module.alignFront, alignBack: module.alignBack,
    freestanding: module.freestanding, docking: module.docking, cornerTableNotch: module.cornerTableNotch,
    seatHeight: module.seatHeight, tableTopHeight: module.tableTopHeight,

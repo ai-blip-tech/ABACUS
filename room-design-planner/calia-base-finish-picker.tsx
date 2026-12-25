@@ -9,7 +9,7 @@ export function CaliaBaseFinishPicker({current,options,onSelect}:{
  }))} onSelect={onSelect}/>;
 }
 
-type FinishOption={id:string;label:string;image?:string;colorSample?:string;onRequest?:boolean;disabled?:boolean;disabledReason?:string;note?:string};
+type FinishOption={id:string;label:string;image?:string;colorSample?:string;shellColor?:string;onRequest?:boolean;disabled?:boolean;disabledReason?:string;note?:string};
 
 export function FurnitureBaseFinishPicker({current,options,onSelect,label='Цвет опоры',initiallyOpen}:{
  label?:string;initiallyOpen?:boolean;current?:FinishOption;options:readonly FinishOption[];onSelect:(id:string)=>void;
@@ -26,7 +26,7 @@ export function FurnitureBaseFinishPicker({current,options,onSelect,label='Цв�
     <div className="rd-furniture-texture-samples rd-puella-swatches" role="group" aria-label={t(group.label)}>
      {group.finishes.map(finish=><button key={finish.id} type="button" aria-pressed={current?.id===finish.id} disabled={finish.disabled}
       aria-label={finish.onRequest?t(`${finish.label}, цена по запросу`):t(finish.label)} onClick={()=>onSelect(finish.id)}>
-      {finish.colorSample?<span aria-hidden="true" className="rd-calia-finish-color" style={{backgroundColor:finish.colorSample}}/>:
+      {finish.colorSample?<span aria-hidden="true" className="rd-calia-finish-color" style={{backgroundColor:finish.colorSample,backgroundImage:finish.shellColor ? `linear-gradient(135deg, ${finish.shellColor} 50%, ${finish.colorSample} 50%)` : undefined}}/>:
        finish.image?<img src={finish.image} alt="" loading="lazy" decoding="async"/>:null}
       <span>{t(finish.label)}</span>
       {finish.note&&<small>{t(finish.note)}</small>}{finish.disabled&&<small>{t(finish.disabledReason??"Образец уточняется")}</small>}{finish.onRequest&&<small>{t("Цена по запросу")}</small>}

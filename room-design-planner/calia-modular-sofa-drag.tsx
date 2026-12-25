@@ -167,7 +167,8 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
   }
 
   function select(event:MouseEvent){
-   if(event.button!==0||!pointAt(event))return;
+   if(event.button!==0 && !(event.type==='contextmenu' && ['gio-bubba-sofa','gio-multilove-sofa','gio-i-girovaghi-sofa'].includes(latest.current.sofa.id)))return;
+   if(!pointAt(event))return;
    const picked=hit();
    if(!picked||picked.index<0){clearSelection();return;}
    muted.current=undefined;
@@ -303,6 +304,7 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
   syncSelection.current=paintSelection;
   paintSelection(latest.current.selected);
   canvas.addEventListener('dblclick',select);
+  canvas.addEventListener('contextmenu',select);
   canvas.addEventListener('pointerdown',start,true);
   canvas.addEventListener('pointercancel',interrupted);
   canvas.addEventListener('lostpointercapture',interrupted);
@@ -318,6 +320,7 @@ export function CaliaModularSofaDrag({object,materials,interaction,controls,seat
    canvas.style.cursor='';
    syncSelection.current=undefined;
    canvas.removeEventListener('dblclick',select);
+   canvas.removeEventListener('contextmenu',select);
    canvas.removeEventListener('pointerdown',start,true);
    canvas.removeEventListener('pointercancel',interrupted);
    canvas.removeEventListener('lostpointercapture',interrupted);

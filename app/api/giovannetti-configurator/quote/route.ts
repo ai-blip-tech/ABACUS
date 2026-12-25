@@ -36,11 +36,14 @@ export async function POST(request:Request) {
   const value = prices[id]?.[column];
   return Number.isSafeInteger(value) && value > 0 ? value : 0;
  }
+ const included = (id:string) => model.id === 'gio-bubba-sofa' &&
+  (id === 'gio-bubba-sofa-13-4-arm-soft' || id === 'gio-bubba-sofa-13-4-arm-steel');
  let cents = 0;
  for (const line of body.lines as Line[]) {
   const id = modules ? modules.find(m => m.code === line?.article)?.geometry.id
    : variant?.article === line?.article ? variant?.id : undefined;
   if (!id) return reply(null);
+  if (included(id)) continue;
   const value = amount(id,line.fabric,line.category);
   if (!value) return reply(null);
   cents += value;
@@ -49,7 +52,10 @@ export async function POST(request:Request) {
  const eur = rate.quote?.rublesPerEuro;
  if (!eur) return reply(null,{rate});
  const convert = (value:number) => rublesWithCurrencyMarkup(value,eur,naturedesignListPriceMultiplier);
- const modulePricesRubles = modules && Object.fromEntries(modules.map(m =>
-  [m.code,convert(amount(m.geometry.id,body.defaultFabric,body.defaultCategory))]));
+ const modulePricesRubles = modules && Object.fromEntries(modules.flatMap(m => {
+  if (included(m.geometry.id)) return [];
+  const value = amount(m.geometry.id,body.defaultFabric,body.defaultCategory);
+  return value ? [[m.code,convert(value)]] : [];
+ }));
  return reply(convert(cents) || null,{rate,modulePricesRubles});
 }

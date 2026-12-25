@@ -9,6 +9,7 @@ export type ModularSofaDocking={
 };
 
 export type ModularSofaModule={
+  sideArm?:'soft'|'steel';
   code:string;label:string;width:number;depth:number;height:number;
   assetYaw:number|null;kind?:'corner'|'pouf';
   mirrorOf?:string;terminal?:'left'|'right';basePartHeight?:number;alignFront?:boolean;alignBack?:boolean;freestanding?:boolean;

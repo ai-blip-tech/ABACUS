@@ -21,6 +21,7 @@ export type SaloniSample = {id: string; label: string; image: string; color: str
 type SaloniSupportAppearance = {lacquer?: boolean; image?: string; color?: string; fabric?: boolean};
 type BackrestMotion = {travel: number; tilt: number; chromeMounts?: boolean; mountColor?: string; guideDirection?: readonly [number, number]};
 export type SaloniGeometry = {
+ zones?: string[];
  id: string;
  file: string;
  dimensions: [number, number, number];
@@ -52,7 +53,7 @@ export type SaloniGeometry = {
  swivelPivot?: string;
 };
 type SaloniArmrestAppearance = {ceramic: SaloniSample; leather?: SaloniSample};
-type Petals = {common?: string; samples: SaloniSample[]; select: (index:number) => void};
+type Petals = {samples: SaloniSample[]; select: (index:number) => void};
 export type SaloniPart = {petals?: Petals; id: string; geometry: SaloniGeometry; offset: readonly [number, number]; rotationY: number; elevation?: number; scale?: [number, number, number]; fabric?: SaloniSample; tableFinish?: SaloniTableFinish; fixedWoodFinish?: SaloniWoodModuleFinish; armrest?: SaloniArmrestAppearance; leatherOnly?: boolean; tableMount?: ModularSofaTableMount; tableBrackets?: boolean; nightstandFinishes?: NightstandFinishes; diningFinishes?: DiningFinishes; bedNightstand?: BedNightstandSide};
 const selectionColor = new Color('#b52b46');
 const photoMounted = () => {};
@@ -67,6 +68,8 @@ class ModelError extends Component<{children: ReactNode; onError: () => void}, {
 
 function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width: number, length = width, horizontal = false) {
  const normalTransform = new Matrix3().getNormalMatrix(transform);
+ const balanceWeave = {value: false};
+ material.userData.balanceWeave = balanceWeave;
  const weaveBias = {value: 0};
  material.userData.weaveBias = weaveBias;
  const relief = {value: 0};
@@ -77,6 +80,7 @@ function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width
  material.onBeforeCompile = shader => {
   shader.uniforms.saloniSurfaceTransform = {value: transform};
   shader.uniforms.saloniNormalTransform = {value: normalTransform};
+  shader.uniforms.saloniBalanceWeave = balanceWeave;
   shader.uniforms.saloniWeaveBias = weaveBias;
   shader.uniforms.saloniRelief = relief;
   shader.uniforms.saloniFinishRepeatScale = repeatScale;
@@ -92,6 +96,7 @@ function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width
   shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
    uniform float saloniFinishRepeatScale;
    uniform float saloniRelief;
+   uniform bool saloniBalanceWeave;
    uniform float saloniWeaveBias;
    varying vec3 saloniSurfacePosition;
    varying vec3 saloniSurfaceNormal;
@@ -113,7 +118,20 @@ function projectFinish(material: MeshStandardMaterial, transform: Matrix4, width
                      + textureLod(map, saloniSurfacePosition.xz / tile, lod) * weights.y
                      + textureLod(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile, lod) * weights.z;
      float fade = smoothstep(1.5, 4.5, footprint) * min(0.88, saloniWeaveBias * 0.76);
-     sampleTexel = mix(sampleTexel, textureLod(map, vec2(0.5), 10.0), fade);
+     vec4 average = textureLod(map, vec2(0.5), 10.0);
+     if (saloniBalanceWeave) {
+      // Paolina's scan repeats an illumination band. Remove only the broad
+      // variation from colour and relief, keeping the yarn detail up close.
+      float low = 4.5;
+      if (lod < low) {
+       vec4 localMean = textureLod(map, saloniSurfacePosition.zy / tile, low) * weights.x
+                      + textureLod(map, saloniSurfacePosition.xz / tile, low) * weights.y
+                      + textureLod(map, saloniSurfacePosition.${horizontal ? 'yx' : 'xy'} / tile, low) * weights.z;
+       sampleTexel = clamp(average + sampleTexel - localMean, 0.0, 1.0);
+      }
+      fade = max(fade, smoothstep(2.6, low, lod));
+     }
+     sampleTexel = mix(sampleTexel, average, fade);
     } else {
      sampleTexel = texture2D(map, saloniSurfacePosition.zy / tile) * weights.x
                      + texture2D(map, saloniSurfacePosition.xz / tile) * weights.y
@@ -143,6 +161,7 @@ function useSurfaceFinish(materials: MeshStandardMaterial[], sample?: SaloniSamp
   for (const material of materials) {
    material.color.set(sample?.color ?? fallback);
    const repeatScale = material.userData.finishRepeatScale;
+   if (material.userData.balanceWeave) material.userData.balanceWeave.value = sample?.id.startsWith('paonia-') ?? false;
    if (material.userData.weaveBias) material.userData.weaveBias.value = sample?.weaveBias ?? 0;
    if (material.userData.finishRelief) material.userData.finishRelief.value = (sample?.reliefMm ?? 0) * .001;
    if (repeatScale) repeatScale.value = sample?.textureRepeatScale ?? 1;
@@ -331,7 +350,7 @@ function PetalModel({object, surfaces, petals}: {object: Group; surfaces: MeshSt
     <button type="button" className="rd-calia-modular-upholstery" onClick={() => {
      petals.select(menu.index);
      setMenu(undefined);
-    }}>{t(petals.samples[menu.index].id === petals.common ? 'Добавить обивку' : 'Изменить обивку')}</button>
+    }}>{t('Изменить обивку')}</button>
    </div>
   </Html>}
  </>;
@@ -413,12 +432,12 @@ function Furniture({file, petals, id, tableFinish, armrest, fabric, pipingFabric
     const isSlidingArm = armrestTravel > 0 && material.name === 'saloni-panamera-sliding-arm';
     const isSlidingSeat = material.name.startsWith('saloni-dbs-seat-') && Boolean(node.morphTargetInfluences?.length);
     const isBendingArm = material.name.startsWith('saloni-arm-bend-') && Boolean(node.morphTargetInfluences?.length);
-    const petal = /^saloni-upholstery-([0-7])$/.exec(material.name);
-    if (petal && file.includes('gio-anemone-')) {
+    const petal = /^saloni-upholstery-([0-8])$/.exec(material.name);
+    if (petal && file.includes('gio-')) {
      const index = Number(petal[1]);
      projectFinish(material, node.matrixWorld.clone(), .075);
      node.userData.petalIndex = index;
-     petalSurfaces[index] = [material];
+     (petalSurfaces[index] ??= []).push(material);
     }
     if (material.name === 'saloni-upholstery' || isBackrest || isSlidingArm || isSlidingSeat || material.name === 'saloni-dss-pillow') {
      projectFinish(material, node.matrixWorld.clone(), .075);
@@ -927,8 +946,8 @@ function Contents({parts, fabric, pipingFabric, insertFabric, insertLeather, sup
     {!moving && interaction?.selected === id && <Html center wrapperClass="rd-calia-modular-upholstery-overlay"
      position={[0, geometry.dimensions[1] / 1000 + .12, 0]} zIndexRange={[15, 10]}>
      <div className="rd-calia-modular-controls" data-calia-modular-controls onPointerDown={event => event.stopPropagation()}>
-      {!fixedWoodFinish && <button type="button" className="rd-calia-modular-upholstery" onClick={() => onEditModule(id)}>
-       {t(tableFinish ? 'Изменить отделку' : moduleFabric ? 'Изменить обивку' : 'Добавить обивку')}
+      {!fixedWoodFinish && !geometry.id.startsWith('gio-bubba-sofa-13-4-arm-') && <button type="button" className="rd-calia-modular-upholstery" onClick={() => onEditModule(id)}>
+       {t(tableFinish ? 'Изменить отделку' : moduleFabric || geometry.id.startsWith('gio-multilove-') || geometry.id.startsWith('gio-i-girovaghi-') ? 'Изменить обивку' : 'Добавить обивку')}
       </button>}
       <button type="button" className="rd-calia-modular-remove" aria-label={t('Удалить модуль')} onClick={() => onRemove(id)}>×</button>
      </div>
@@ -950,7 +969,13 @@ export function SaloniScene(props: SceneProps) {
  const target = height * .47;
  const controls: CaliaOrbitRef = useRef(null);
  const setControls = useCallback((orbit: CaliaOrbitRef['current']) => { controls.current = orbit; }, [controls]);
- const [initialCamera] = useState(() => ({fov: 36, position: [radius * 1.04, target + radius * .68, radius * 1.84] as [number, number, number]}));
+ const [initialCamera] = useState(() => {
+  const frontal = props.parts.some(part => part.geometry.file.includes('gio-anemone-'));
+  const position: [number, number, number] = frontal
+   ? [0, target + radius * .21, radius * 1.87]
+   : [radius * 1.04, target + radius * .68, radius * 1.84];
+  return {fov: 36, position};
+ });
  return <Canvas camera={initialCamera} dpr={[1, 1.5]} frameloop="demand" fallback={<p>Для просмотра 3D требуется WebGL.</p>}
   onPointerMissed={props.bedNightstandInteraction?.selected ? event => {
    if (event.button === 0) props.bedNightstandInteraction?.onDeselect();
