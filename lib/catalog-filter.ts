@@ -24,7 +24,7 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
       || (type === "cabinet" && productType === "sideboard")
       || (type === "decor" && productType === "painting");
   }
-  if ((product.source === "naturedesign" || product.source === "calia-italia" || product.source === "101-copenhagen") && product.catalogType) {
+  if ((product.source === "wendelbo" || product.source === "naturedesign" || product.source === "calia-italia" || product.source === "101-copenhagen") && product.catalogType) {
     return type === product.catalogType || (type === "table"
       && ["dining_table", "coffee_table", "desk_table"].includes(product.catalogType));
   }

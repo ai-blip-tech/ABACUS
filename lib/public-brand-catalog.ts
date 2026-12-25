@@ -3,6 +3,8 @@ import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-so
 import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
+import { loadWendelboCatalog, loadWendelboSelection, wendelboArticleVariant } from "./wendelbo-source";
+import { wendelboEnabled } from "./wendelbo";
 import { loadGiovannettiCatalog } from "./giovannetti-source";
 import { loadNaturedesignCatalog } from "./naturedesign-source";
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
@@ -68,6 +70,7 @@ const localFactoryCatalogs = new Map([
   [caliaItaliaSlug, loadCaliaItaliaCatalog],
   ["naturedesign", loadNaturedesignCatalog],
   ["giovannetti", loadGiovannettiCatalog],
+  ["wendelbo", loadWendelboCatalog],
   ["lumen-center", loadLumenCenterCatalog],
   ["laudarte", loadLaudarteCatalog],
   ["united-alabaster", loadUnitedAlabasterCatalog],
@@ -148,7 +151,7 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
     }
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.flatMap(option => option.legacyId ? [option.sku, option.finish] : [option.sku]) ?? []),
       ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));
-    return terms.every(term => searchable.includes(term));
+    return (product.source === "wendelbo" && !!wendelboArticleVariant(product.sourceId, query)) || terms.every(term => searchable.includes(term));
   });
 }
 
@@ -168,7 +171,7 @@ function sortProducts(products: FurnitureCatalogProduct[], sort: string, feature
   return products.sort((first, second) => rank(first) - rank(second));
 }
 
-function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: string): BrandCard {
+function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: string, variant?: string): BrandCard {
   const code = product.source === "101-copenhagen" ? query.match(/\b\d{6}\b/)?.[0]
     : product.source === "vibia" && query.match(/\b\d{4}\b/)?.[0];
   const tokens = product.source === "and-costa" && query ? normalizeCatalogText(query).split(" ") : [];
@@ -181,22 +184,22 @@ function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: st
   return {
     id: product.id,
     brand: product.brand,
-    href: publicProductHref(product) + (choice ? "?variant=" + choice.sku : ""),
+    href: publicProductHref(product) + (variant || choice ? "?variant=" + encodeURIComponent(variant ?? choice?.sku ?? "") : ""),
     name: product.name,
     image: choice?.image ?? product.image,
     available: product.available,
-    hideStock: product.source === "giovannetti" || isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
+    hideStock: product.source === "wendelbo" || product.source === "giovannetti" || isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
     type: surface ? product.subtype : isLightingBrand(product.source) || product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: surface?.dimensions ?? (dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : ""),
     article: product.source === "vibia" ? "" : choice?.article ?? product.article,
     priceOnRequest: isLightingBrand(product.source) && !product.price,
-    price: surface?.priceLabel ?? (product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽` : isLightingBrand(product.source) ? "По запросу" : "Цена по запросу"),
+    price: surface?.priceLabel ?? (product.price > 0 ? `${product.priceFrom ? "от " : ""}${product.price.toLocaleString("ru-RU")} ₽${product.priceUnit === "модуль" ? " за модуль" : ""}` : isLightingBrand(product.source) ? "По запросу" : "Цена по запросу"),
   };
 }
 
 export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const profile = publicBrandProfile(brand);
-  if (brand === saloniSlug && !profile) return null;
+  if ((brand === saloniSlug && !profile) || (brand === "wendelbo" && !wendelboEnabled())) return null;
   const items = profile?.catalogPending ? [] : await brandData(brand);
   const name = brand === saloniSlug ? profile?.displayName : items[0]?.brand ?? profile?.displayName;
   if (!name) return null;
@@ -221,6 +224,17 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
     matches = matches.map(product => lightingModel(product.source, product.sourceId)?.variants.some(v => v.sku === sku)
       ? {...product, price:priceFor(sku)} : product);
   }
+  const matchedWendelboVariants = new Map<string, string>();
+  if (brand === "wendelbo" && query) {
+    matches = await Promise.all(matches.map(async product => {
+      const id = wendelboArticleVariant(product.sourceId, query);
+      if (!id) return product;
+      const selection = await loadWendelboSelection(product.sourceId, id);
+      if (!selection) return product;
+      matchedWendelboVariants.set(product.sourceId, id);
+      return selection.product;
+    }));
+  }
   const filtered = sortProducts(mergeFugaCatalogCards(matches), sort, profile?.featuredSourceIds, ceramic);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const requestedPage = typeof search.page === "string" && /^[1-9]\d*$/.test(search.page) ? Number(search.page) : 1;
@@ -243,7 +257,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const featureFeed = brandEditorialFeed(filtered, Boolean(sort));
   const chunk: BrandChunk = {
     products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage }) => {
-      const card = brandCard(product, ceramic, query);
+      const card = brandCard(product, ceramic, query, matchedWendelboVariants.get(product.sourceId));
       if (!editorialImage) return card;
       const moria = product.brand === "FUGA" && product.article === "FUG00051";
       const description = (ceramic ? [publicProductCollection(product)?.name, ceramicProductDetails(product).finish || undefined, card.dimensions].filter(Boolean).join(" · ") : moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."

@@ -15,6 +15,7 @@ import {fugaProductGallery} from "@/lib/fuga-product-galleries";
 import {fugaCatalogGroup} from "@/lib/fuga-catalog-groups";
 import {editorialProductCollectionReturn} from "@/lib/editorial-catalog-collections";
 import {caliaItaliaPreviewEnabled} from "@/lib/calia-italia";
+import {wendelboPreview} from "@/lib/wendelbo";
 import {saloniPreview,saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import type {FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {lumenProduct} from "@/lib/lumen-center-source";
@@ -55,6 +56,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   image: card.image,
   imageAlt: name,
   robots: (product.ceramic && process.env.NODE_ENV !== "production")
+   || (source === "wendelbo" && wendelboPreview())
    || (source === "giovannetti" && process.env.NODE_ENV === "development")
    || (source === "calia-italia" && caliaItaliaPreviewEnabled())
    || (source === saloniSlug && saloniPreview() && !saloniPublished()) ? noIndex : undefined,
@@ -72,7 +74,8 @@ export default async function ProductPage({params,searchParams}:PageProps){
  if(product.ceramic) return <CeramicProduct product={product.ceramic} from={typeof query.from==="string"?query.from:undefined} />;
  const {variant,naturedesign,caliaItalia,laudarte,unitedAlabaster,local,selection,card,alias,customFinish}=product;
  const giovannetti = "giovannetti" in product ? product.giovannetti : undefined;
- const matrixProduct=naturedesign??caliaItalia??giovannetti;
+ const wendelbo = "wendelbo" in product ? product.wendelbo : undefined;
+ const matrixProduct=naturedesign??caliaItalia??giovannetti??wendelbo;
  const saloni = "saloni" in product ? product.saloni : undefined;
  const saloniFabric = !!saloni?.variant?.finish;
  const saloniFinishQuery = saloni?.selectedFabric ? new URLSearchParams({fabric:saloni.selectedFabric}).toString() : undefined;
@@ -87,7 +90,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  }
  const grouped=fugaCatalogGroup(card);
  const customConfiguration=customFinish || Boolean(variant&&!grouped);
- const selectedCatalogVariant=matrixProduct?.variant.id??saloni?.variant?.id??selection?.sku??variant?.id??(grouped?catalogFactoryBaseSelection(product):undefined);
+ const selectedCatalogVariant=matrixProduct?.variant?.id??saloni?.variant?.id??selection?.sku??variant?.id??(grouped?catalogFactoryBaseSelection(product):undefined);
  const upholstered=["sofa","bed","ottoman","armchair","chair","bench","bar-stool"].some(kind=>kind===type?.type)
   || /^(?:Кресло|Стул|Пуф|Банкетка)\s/i.test(product.name);
  const hasModel = catalogHasModel3D(product);
@@ -95,7 +98,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const {retailQuote,configuredPrice} = await catalogDetailPrice(product,Boolean(finishes?.query));
  const quote = matrixProduct ?? saloni ?? retailQuote;
  const articleLabel = source==="vibia" ? "Базовый код" : customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
- const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽` : isLightingBrand(source) ? "По запросу" : "Цена по запросу";
+ const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽${wendelbo?.variant?.option.part === "module" ? " за модуль" : ""}` : isLightingBrand(source) ? "По запросу" : "Цена по запросу";
  const photos = [...new Set([finishes?.image, selection?.image, product.image, ...product.images].filter((image):image is string=>Boolean(image)))];
  const manufacturer = fugaProductGallery(product);
  const manufacturerPhotos = (matrixProduct?.item.photos ?? selection?.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
@@ -148,7 +151,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
   ["Серия",laudarte?.series],
   ["Код фабрики",variant?.code],
   ["Материалы",customConfiguration||configurable||matrixProduct?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
-  ...(matrixProduct?.variant.specs.filter(({name})=>!caliaItalia || name!=="Код комплектации").map(({name,value})=>[name,value])??[]),
+  ...(matrixProduct?.variant?.specs.filter(({name})=>!caliaItalia || name!=="Код комплектации").map(({name,value})=>[name,value])??[]),
   ...(selection?.specs.map(({name,value})=>[name,value])??[]),
   ...(saloni ? product.parameters.map(({name,value})=>[name,value]) : []),
  ].filter(([,value]) => Boolean(value));
@@ -178,9 +181,17 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {matrixProduct && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {!isLightingBrand(source) && !unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {saloni && quote?.stale && quote.effectiveDate && <span className="order">{`Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    <CatalogProductOptions splitArticles={!!selection?.legacyId} lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
-     finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : giovannetti && upholstered ? "Категория обивки" : undefined} hideFinish={!!saloni && !saloniFabric}
-     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant || giovannetti ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={Object.hasOwn(lightingBlock,source) || source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>
+    {wendelbo && wendelboPreview() && configuredPrice > 0 && <p className="public-product-variant-note">Расчёт в превью по прайсу, действующему с 1 февраля 2027 года.</p>}
+    {wendelbo && <p className="public-product-variant-note">Фото показывает одно из исполнений коллекции. Размеры и цена относятся к выбранному артикулу.</p>}
+    {wendelbo?.variant?.option.part === "module" && <p className="public-product-variant-note">Указана цена отдельного модуля. Стоимость всей композиции рассчитывается по составу.</p>}
+    {wendelbo?.variant?.option.part === "accessory" && <p className="public-product-variant-note">Выбрана отдельная принадлежность из коллекции.</p>}
+    {(wendelbo === undefined || wendelbo.variant) && <CatalogProductOptions splitArticles={!!selection?.legacyId} lightingSize={lightingSize} fabric={saloniFabric && saloni ? {selected:saloni.selectedFabric,options:saloni.fabricOptions} : undefined}
+     finishLabel={source==="vibia" ? "Комплектация" : isLightingBrand(source) ? "Исполнение" : saloniFabric ? "Категория ткани" : (giovannetti || wendelbo) && upholstered ? "Категория обивки" : undefined} hideFinish={!!saloni && !saloniFabric}
+     variants={product.variants} from={from} upholstered={upholstered} lighting={!!local} namedConfigurations={!!(configurable||matrixProduct)} dimensionLabel={saloni?.variant || giovannetti || wendelbo ? "Комплектация" : naturedesign?.item.dimensionLabel} configurationOnly={Object.hasOwn(lightingBlock,source) || source==="vibia" || naturedesign?.item.id==="stem"} finishGroups={configurable?.finishGroups} finishes={finishes?.query}/>}
+    {!!wendelbo?.fabrics.length && <details className="public-product-sku-options">
+      <summary>Обивки выбранной группы</summary>
+      <ul>{wendelbo.fabrics.map(fabric => <li key={fabric.name + fabric.maker}>{fabric.name} · {fabric.maker}{fabric.limited ? " · до исчерпания остатков" : ""}</li>)}</ul>
+    </details>}
     {saloni?.variant && <p className="public-product-variant-note">Отделка и состав на фото могут отличаться от выбранной комплектации.</p>}
     {giovannetti && <p className="public-product-variant-note">Фото фабрики показывают модель в одном из исполнений. Цена указана для выбранной комплектации.</p>}
     {naturedesign && <p className="public-product-variant-note">Фото показывают модель в одной из отделок.{naturedesign.item.note && ` ${naturedesign.item.note}`}</p>}
@@ -191,7 +202,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {unitedAlabaster && finishes?.query && <p className="public-product-variant-note">Цена выбранной отделки уточняется по заявке.</p>}
     {local && !local.diagram && <p className="public-product-variant-note">{unitedAlabaster?.photoNote ?? "Фото модели. Отделка и комплектация на снимке могут отличаться от выбранных."}</p>}
     <CatalogProductActions key={product.variants.current.href+(finishes?.query??saloniFinishQuery??"")} room={query.inMyRoom}
-     product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:saloni ? [product.widthMm,product.depthMm,product.heightMm].filter(Boolean).join(" × ") : lightingSize ?? product.variants.current.dimensions,
+     product={{name:product.name,brand:product.brand,article:product.article,articleLabel,dimensions:saloni || wendelbo ? [product.widthMm,product.depthMm,product.heightMm].filter(Boolean).join(" × ") : lightingSize ?? product.variants.current.dimensions,
       finish:[product.variants.current.finish,saloni?.selectedFabric,saloni?.variant?.entry.label,finishes?.label].filter(Boolean).join(" · "),construction:"",price}}
      catalog={{source:product.source,id:product.sourceId,variant:selectedCatalogVariant,finishes:finishes?.query??saloniFinishQuery,image:photos[0]??product.image}}/>
     <dl>
@@ -223,6 +234,9 @@ export default async function ProductPage({params,searchParams}:PageProps){
      <h2>{descriptionTitle}</h2>
      <p>{product.description}</p>
      {editorialDescription && <p>{editorialDescription}</p>}
+     {wendelbo?.item.editorialDescription && <p className="public-product-description-paragraph">{wendelbo.item.editorialDescription}</p>}
+     {wendelbo && <p className="public-product-description-paragraph"><a href={wendelbo.item.official} target="_blank" rel="noreferrer">Модель на сайте Wendelbo ↗</a></p>}
+     {wendelbo && <p><a className="public-product-spec-link" href={wendelbo.variant?.option.dimensionsSource ?? wendelbo.item.official} target="_blank" rel="noreferrer">Модель на сайте Wendelbo ↗</a></p>}
      {giovannetti?.item.editorialDescription.map(paragraph =>
       <p className="public-product-description-paragraph" key={paragraph}>{paragraph}</p>
      )}

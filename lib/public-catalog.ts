@@ -14,6 +14,7 @@ const latinBrandSlugs:Record<string,string>={
   "seyvaa paris":"seyvaa-paris",
   "mobliberica":"mobliberica",
   "giovannetti collezioni":"giovannetti",
+  "вендельбо":"wendelbo",
 };
 
 export const normalizeCatalogText=(value:string)=>value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/[^a-zа-я0-9ø]+/g," ").trim();

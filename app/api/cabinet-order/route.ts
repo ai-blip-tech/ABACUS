@@ -12,6 +12,7 @@ import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from
 import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
 import { loadCaliaItaliaSelection } from "@/lib/calia-italia-source";
 import { loadGiovannettiSelection } from "@/lib/giovannetti-source";
+import { loadWendelboSelection } from "@/lib/wendelbo-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniSelection } from "@/lib/saloni-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
@@ -95,12 +96,12 @@ export async function POST(request: Request) {
   if ((isModelRequest || email) && !emailPattern.test(email)) {
     return Response.json({ error: "Проверьте адрес электронной почты." }, { status: 400 });
   }
-  let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection | typeof loadGiovannettiSelection>> = null;
+  let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection | typeof loadGiovannettiSelection | typeof loadWendelboSelection>> = null;
   let saloni: Awaited<ReturnType<typeof loadSaloniSelection>> = null;
   let catalogProduct: FurnitureCatalogProduct | null = null;
   let ceramic: ReturnType<typeof ceramicProductDetails> | undefined;
   if (isModelRequest || catalogSource || catalogId) {
-    if ((!isLightingBrand(catalogSource) && catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "giovannetti" && catalogSource !== "saloni") || !catalogId) {
+    if ((!isLightingBrand(catalogSource) && catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "giovannetti" && catalogSource !== "wendelbo" && catalogSource !== "saloni") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
     }
     try {
@@ -119,11 +120,12 @@ export async function POST(request: Request) {
         catalogProduct = await loadLaudarteCatalogProduct(catalogId);
       } else if (catalogSource === "united-alabaster") {
         catalogProduct = await loadUnitedAlabasterCatalogProduct(catalogId);
-      } else if (catalogSource === "naturedesign" || catalogSource === "calia-italia" || catalogSource === "giovannetti") {
+      } else if (catalogSource === "naturedesign" || catalogSource === "calia-italia" || catalogSource === "giovannetti" || catalogSource === "wendelbo") {
         const loadSelection = {
           naturedesign: loadNaturedesignSelection,
           "calia-italia": loadCaliaItaliaSelection,
           giovannetti: loadGiovannettiSelection,
+          wendelbo: loadWendelboSelection,
         }[catalogSource];
         matrixProduct = await loadSelection(catalogId, catalogVariant || undefined);
         if (!matrixProduct && catalogVariant) return Response.json({ error: "Эта комплектация недоступна. Выберите вариант снова." }, { status: 400 });
@@ -187,7 +189,7 @@ export async function POST(request: Request) {
   const catalogPrice = isModelRequest || finishes?.query ? undefined
     : catalogSource === "101-copenhagen" ? catalogProduct?.price
     : variant || selection || priceEur !== undefined ? quote?.rubles : catalogProduct?.price;
-  const selectedId = matrixProduct?.variant.id ?? saloni?.variant?.id ?? selection?.sku ?? variant?.id;
+  const selectedId = matrixProduct?.variant?.id ?? saloni?.variant?.id ?? selection?.sku ?? variant?.id;
   const grouped = catalogProduct && fugaCatalogGroup(catalogProduct);
   const published = grouped?.find(member => member.article === catalogProduct?.article && member.variant === selectedId);
   const customFinish = Boolean(grouped && selectedId && !published);
@@ -202,13 +204,14 @@ export async function POST(request: Request) {
     ["Комплектация Saloni", saloni?.variant?.entry.label],
     ["Категория ткани", saloni?.variant?.finish],
     ["Ткань", saloni?.selectedFabric],
-    ...(matrixProduct ? [
+    ...(matrixProduct?.variant ? [
       ["Коллекция", matrixProduct.item.collection],
       ["Комплектация Room Design", matrixProduct.variant.id],
       ["Размеры / схема", matrixProduct.variant.size],
       ["Отделка", matrixProduct.variant.finish],
       ...matrixProduct.variant.specs.map(({ name, value }) => [name, value]),
       ["Статус", matrixProduct.product.price ? "Наличие уточняется" : "Запрос на уточнение"],
+      ["Единица цены", matrixProduct.product.priceUnit],
     ] : []),
     [ceramic ? "Формат" : "Ш × Г × В", ceramic?.dimensions ?? (matrixProduct ? "" : variant?.dimensions || (dimensions?.some(Boolean) ? dimensions.map(value => value || "—").join(" × ") + " мм" : ""))],
     ["Поверхность", ceramic?.finish],

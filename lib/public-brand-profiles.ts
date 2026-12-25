@@ -16,6 +16,7 @@ import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import naturedesignClover from "@/assets/brands/naturedesign/clover.webp";
 import naturedesignFontana from "@/assets/brands/naturedesign/fontana.webp";
 import { giovannettiLogo, giovannettiProfile, giovannettiSlug } from "./giovannetti";
+import { wendelboLogo, wendelboProfile, wendelboSlug } from "./wendelbo";
 import type { PublicDesignerCard } from "./public-designers";
 import { caliaItaliaLogoSrc, caliaItaliaProfile } from "./calia-italia-profile";
 import { caliaItaliaCatalogEnabled, caliaItaliaSlug } from "./calia-italia";
@@ -99,6 +100,7 @@ const publicBrandLogos: Record<string, string> = {
   [caliaItaliaSlug]: caliaItaliaLogoSrc,
   [saloniSlug]: saloniLogo,
   [giovannettiSlug]: giovannettiLogo,
+  [wendelboSlug]: wendelboLogo,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -504,6 +506,7 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === wendelboSlug) return wendelboProfile();
   if (slug === saloniSlug) {
     if (saloniPublished()) return saloniProfile;
     return saloniPreview() ? { ...saloniProfile, previewOnly: true } : undefined;
@@ -516,7 +519,7 @@ export function publicBrandProfile(slug: string): PublicBrandProfile | undefined
 
 export function publicBrandDirectory(products: readonly { brand: string; brandId?: string }[]) {
   const brands = new Map<string, string>();
-  for (const slug of Object.keys(profiles)) {
+  for (const slug of [...Object.keys(profiles), wendelboSlug]) {
     const profile = publicBrandProfile(slug);
     if (profile?.listWithoutProducts && profile.displayName) brands.set(slug, profile.displayName);
   }

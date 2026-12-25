@@ -12,6 +12,7 @@ import {saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import {catalogCollectionHref,catalogCollectionsHref,catalogCollectionSiteMode,visibleEditorialCollections} from "@/lib/editorial-catalog-collections";
 import {resolveEditorialCollection} from "@/lib/editorial-catalog-source";
 import {publicDesignerCards,publicDesignerProfile} from "@/lib/public-designers";
+import {wendelboPublished} from "@/lib/wendelbo";
 import {previewTemplates} from "@/lib/templates/registry";
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
@@ -32,8 +33,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  try{
   const catalog=await loadFurnitureCatalog();
   const products=catalog.products.filter(product=>(product.source!==caliaItaliaSlug||caliaItaliaPublished())
-   &&(product.source!==saloniSlug||saloniPublished()));
-  const brands=[...publicBrandDirectory(products).keys()].filter(slug=>slug!==saloniSlug||saloniPublished());
+   &&(product.source!==saloniSlug||saloniPublished()) && (product.source!=="wendelbo"||wendelboPublished()));
+  const brands=[...publicBrandDirectory(products).keys()].filter(slug=>(slug!==saloniSlug||saloniPublished()) && (slug!=="wendelbo"||wendelboPublished()));
   const collectionPages: MetadataRoute.Sitemap = catalogCollectionSiteMode((await headers()).get("host")) === "public"
    ? (await Promise.all(visibleEditorialCollections("public").map(async collection => {
      const { cards, excluded } = await resolveEditorialCollection(collection, products);

@@ -14,6 +14,7 @@ import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurni
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
 import { loadCaliaItaliaSelection } from "@/lib/calia-italia-source";
+import { loadWendelboSelection } from "@/lib/wendelbo-source";
 import { loadGiovannettiSelection } from "@/lib/giovannetti-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniProduct } from "@/lib/saloni-source";
@@ -52,10 +53,12 @@ export async function GET(request: Request) {
   const sort = search.get("sort") ?? (covering?"price_asc":"");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
-  const directId = ids.size === 1 ? /^(flos|artemide|vibia|andtradition|101-copenhagen|acf|a-emotional-light|aiardini|album|a-n-d|and-costa|anna-lari|arizzi|laudarte|united-alabaster|naturedesign|calia-italia|saloni|giovannetti):([a-z0-9-]+)$/.exec([...ids][0]) : null;
+  const directId = ids.size === 1 ? /^(flos|artemide|vibia|andtradition|101-copenhagen|acf|a-emotional-light|aiardini|album|a-n-d|and-costa|anna-lari|arizzi|laudarte|united-alabaster|naturedesign|calia-italia|saloni|giovannetti|wendelbo):([a-z0-9-]+)$/.exec([...ids][0]) : null;
   const usePublicSnapshot = scope === "furniture" && !ids.size && !covering;
   const loadDirectProduct = directId && isLightingBrand(directId[1])
     ? (id: string) => lightingCard(directId[1], id, search.get("variant"))
+    : directId?.[1] === "wendelbo"
+    ? async (id: string) => (await loadWendelboSelection(id, search.get("variant") ?? undefined))?.product ?? null
     : directId?.[1] === "giovannetti"
     ? async (id: string) => (await loadGiovannettiSelection(id, search.get("variant") ?? undefined))?.product ?? null
     : directId?.[1] === "naturedesign"
@@ -140,7 +143,7 @@ export async function GET(request: Request) {
         depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,
         heightMm: variant.dimensionsMm ? variant.dimensionsMm.height : base.heightMm, parameters: variant.specs }];
     }
-    if ((directId?.[1] === "naturedesign" || directId?.[1] === "calia-italia" || directId?.[1] === "giovannetti") && (!sourceProducts.length || search.has("finishes"))) {
+    if ((directId?.[1] === "naturedesign" || directId?.[1] === "calia-italia" || directId?.[1] === "giovannetti" || directId?.[1] === "wendelbo") && (!sourceProducts.length || search.has("finishes"))) {
       return Response.json({ error: "Эта комплектация недоступна." }, { status: 404 });
     }
     const pageProducts = selectedProducts.map(catalogResponseProduct);

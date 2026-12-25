@@ -13,6 +13,7 @@ import { isCollectionImage, isLumenCatalogImage, lumenCatalogEnabled } from "@/l
 import { isUnitedAlabasterCatalogImage, unitedAlabasterCatalogEnabled } from "@/lib/united-alabaster-catalog";
 import { isCaliaItaliaCatalogImage } from "@/lib/calia-italia";
 import { giovannettiCatalogEnabled, isGiovannettiCatalogImage } from "@/lib/giovannetti-catalog";
+import { isWendelboCatalogImage, wendelboEnabled } from "@/lib/wendelbo";
 import { isNaturedesignCatalogImage, naturedesignCatalogEnabled } from "@/lib/naturedesign";
 import { isLaudarteCatalogImage, laudarteCatalogEnabled } from "@/lib/laudarte-catalog";
 
@@ -462,6 +463,7 @@ async function generateResponse(request: Request) {
     || (unitedAlabasterCatalogEnabled() && isUnitedAlabasterCatalogImage(source))
     || (naturedesignCatalogEnabled() && isNaturedesignCatalogImage(source))
     || (giovannettiCatalogEnabled() && isGiovannettiCatalogImage(source))
+    || (wendelboEnabled() && isWendelboCatalogImage(source))
     || isCaliaItaliaCatalogImage(source);
   const furnitureImageSourceToBlob = async (source: string, signal?: AbortSignal) => {
     if (source.startsWith("data:")) return dataUrlToBlob(source);

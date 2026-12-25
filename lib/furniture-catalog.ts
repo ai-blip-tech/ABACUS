@@ -2,6 +2,7 @@ import type { LightingBrand } from "./lighting-brands.ts";
 import { bmHome, carpetBrand, normalizeCarpetProduct } from "./bm-home.ts";
 import { loadLightingBrand } from "./lighting-source.ts";
 import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
+import { loadWendelboCatalog } from "./wendelbo-source.ts";
 import { loadGiovannettiCatalog } from "./giovannetti-source.ts";
 import { loadNaturedesignCatalog } from "./naturedesign-source.ts";
 import { loadLumenCenterCatalog } from "./lumen-center-source.ts";
@@ -9,13 +10,13 @@ import { loadUnitedAlabasterCatalog } from "./united-alabaster-source.ts";
 import { loadLaudarteCatalog } from "./laudarte-source.ts";
 import { loadSaloniCatalog } from "./saloni-source.ts";
 
-export type FurnitureCatalogSource = LightingBrand | "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni" | "giovannetti";
+export type FurnitureCatalogSource = LightingBrand | "norrmobler" | "leve-home" | "lumen-center" | "laudarte" | "united-alabaster" | "naturedesign" | "calia-italia" | "saloni" | "giovannetti" | "wendelbo";
 
 type Category = { id: string; parentId: string; name: string };
 
 export type FurnitureCatalogProduct = {
   hasModel3D?: boolean; model3dUrl?: string; id: string; sourceId: string; source: FurnitureCatalogSource; name: string; article: string;
-  image: string; images: string[]; url: string; price: number; priceFrom?: boolean; oldPrice: number; available: boolean;
+  image: string; images: string[]; url: string; price: number; priceFrom?: boolean; priceUnit?: string; oldPrice: number; available: boolean;
   category: string; subtype: string; catalogType?: string; color: string; material: string; brand: string; brandId?: string; manufacturer?: string; collection?: string;
   widthMm: number | null; depthMm: number | null; heightMm: number | null; description: string;
   parameters: Array<{ name: string; value: string }>; _trail?: string; _updatedAt?: string;
@@ -123,7 +124,7 @@ async function loadFurnitureSource(source: (typeof FURNITURE_CATALOG_SOURCES)[nu
 export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
   const savedFeeds = refreshFeeds ? [] : await import("./public-furniture-catalog-snapshot.ts")
     .then(module => module.readSavedFurnitureFeeds());
-  const [results, lumen, laudarte, unitedAlabaster, naturedesign, caliaItalia, saloni, giovannetti, lighting] = await Promise.all([
+  const [results, lumen, laudarte, unitedAlabaster, naturedesign, caliaItalia, saloni, giovannetti, wendelbo, lighting] = await Promise.all([
     Promise.allSettled(FURNITURE_CATALOG_SOURCES.map(source => {
       const saved = savedFeeds.filter(product => product.source === source.id);
       return loadFurnitureSource(source, refreshFeeds, saved).catch(error => {
@@ -141,9 +142,10 @@ export async function loadFurnitureCatalog({ refreshFeeds = false } = {}) {
     loadCaliaItaliaCatalog(),
     loadSaloniCatalog(),
     loadGiovannettiCatalog(),
+    loadWendelboCatalog(),
     loadLightingBrand(),
   ]);
-  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte, ...unitedAlabaster, ...naturedesign, ...caliaItalia, ...saloni, ...giovannetti, ...lighting];
+  const products = [...results.flatMap((result) => result.status === "fulfilled" ? result.value : []), ...lumen, ...laudarte, ...unitedAlabaster, ...naturedesign, ...caliaItalia, ...saloni, ...giovannetti, ...wendelbo, ...lighting];
   if (!products.length) throw new Error("No furniture feeds are available");
   const unavailableSources: FurnitureCatalogSource[] = results.flatMap((result, index) => result.status === "rejected" ? [FURNITURE_CATALOG_SOURCES[index].id] : []);
   return { products, unavailableSources };

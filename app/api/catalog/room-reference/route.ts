@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 const sources = new Set<string>([
   "andtradition", "101-copenhagen", "acf", "a-emotional-light", "aiardini", "album", "a-n-d", "and-costa", "anna-lari", "arizzi",
-  "flos", "artemide", "vibia", "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni", "giovannetti",
+  "flos", "artemide", "vibia", "norrmobler", "leve-home", "lumen-center", "laudarte", "united-alabaster", "naturedesign", "calia-italia", "saloni", "giovannetti", "wendelbo",
 ] satisfies FurnitureCatalogSource[]);
 
 export async function GET(request: Request) {
@@ -50,10 +50,12 @@ export async function GET(request: Request) {
 
     const dimensions = product.selection?.dimensionsMm;
     const factory = product.variant?.dimensionsMm;
-    const size = product.selection
+    const wendelboModule = product.source === "wendelbo" && product.priceUnit === "модуль";
+    const size = wendelboModule ? { width: null, depth: null, height: null } : product.selection
       ? { width: dimensions?.width ?? null, depth: dimensions?.depth ?? null, height: dimensions?.height ?? null }
       : { width: factory?.[0] ?? product.widthMm, depth: factory?.[1] ?? product.depthMm, height: factory?.[2] ?? product.heightMm };
-    const description = [product.brand, product.variants.current.dimensions, product.variants.current.finish, fabric, finishes?.label]
+    const description = [product.brand, product.variants.current.dimensions, product.variants.current.finish, fabric, finishes?.label,
+      wendelboModule ? "Фото композиции из коллекции" : undefined]
       .filter(Boolean).join(" · ");
 
     return Response.json({ productPage, product: { name: product.name, image, size, description } },
