@@ -276,43 +276,66 @@
   "giovannetti:friendlight": "/catalog-brand-photos/giovannetti/products/friendlight/4cb676a6d9e1f0966d78.webp",
   "giovannetti:nuvole": "/catalog-brand-photos/giovannetti/products/nuvole/1d5e9ede3fb34f927b4f.webp",
   "giovannetti:superstar": "/catalog-brand-photos/giovannetti/products/superstar/00abac0dcdc23986e92f.webp",
-  "wendelbo:arc": "/catalog-brand-photos/wendelbo/products/arc/interior-1.webp",
-  "wendelbo:atli": "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
-  "wendelbo:boketto": "/catalog-brand-photos/wendelbo/products/boketto/interior-a.webp",
-  "wendelbo:bower": "/catalog-brand-photos/wendelbo/products/bower/interior-1.webp",
-  "wendelbo:calibre": "/catalog-brand-photos/wendelbo/products/calibre/interior-1.webp",
-  "wendelbo:chill": "/catalog-brand-photos/wendelbo/products/chill/interior-1.webp",
+  "wendelbo:aero": {
+    "image": "/catalog-brand-photos/wendelbo/products/aero/editorial.webp",
+    "positionY": 96
+  },
+  "wendelbo:arc": {
+    "image": "/catalog-brand-photos/wendelbo/products/arc/editorial.webp",
+    "positionY": 82
+  },
+  "wendelbo:boketto": {
+    "image": "/catalog-brand-photos/wendelbo/products/boketto/interior-a.webp",
+    "positionY": 82
+  },
+  "wendelbo:bower": {
+    "image": "/catalog-brand-photos/wendelbo/products/bower/editorial.webp",
+    "positionY": 100
+  },
+  "wendelbo:chill": {
+    "image": "/catalog-brand-photos/wendelbo/products/chill/interior-1.webp",
+    "positionY": 60
+  },
   "wendelbo:cinder-block": "/catalog-brand-photos/wendelbo/products/cinder-block/interior-1.webp",
-  "wendelbo:circle": "/catalog-brand-photos/wendelbo/products/circle/interior-1.webp",
-  "wendelbo:coin-dining-table": "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-1.webp",
-  "wendelbo:collar": "/catalog-brand-photos/wendelbo/products/collar/interior-1.webp",
-  "wendelbo:collect": "/catalog-brand-photos/wendelbo/products/collect/interior-1.webp",
-  "wendelbo:duvet": "/catalog-brand-photos/wendelbo/products/duvet/interior-1.webp",
-  "wendelbo:edge-v1": "/catalog-brand-photos/wendelbo/products/edge-v1/interior-1.webp",
-  "wendelbo:elba": "/catalog-brand-photos/wendelbo/products/elba/interior-1.webp",
-  "wendelbo:event": "/catalog-brand-photos/wendelbo/products/event/interior-2.webp",
-  "wendelbo:floema": "/catalog-brand-photos/wendelbo/products/floema/interior-1.webp",
-  "wendelbo:formal": "/catalog-brand-photos/wendelbo/products/formal/interior-2.webp",
-  "wendelbo:glyph": "/catalog-brand-photos/wendelbo/products/glyph/interior-f.webp",
-  "wendelbo:kin": "/catalog-brand-photos/wendelbo/products/kin/interior-1.webp",
-  "wendelbo:maho": "/catalog-brand-photos/wendelbo/products/maho/interior-1.webp",
-  "wendelbo:mango": "/catalog-brand-photos/wendelbo/products/mango/interior-1.webp",
-  "wendelbo:mate": "/catalog-brand-photos/wendelbo/products/mate/interior-1.webp",
-  "wendelbo:montholon": "/catalog-brand-photos/wendelbo/products/montholon/interior-1.webp",
-  "wendelbo:ovata": "/catalog-brand-photos/wendelbo/products/ovata/interior-1.webp",
-  "wendelbo:panorama-lounge": "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
-  "wendelbo:panorama-dine": "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-1.webp",
-  "wendelbo:panorama-dine-table": "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp",
-  "wendelbo:poller": "/catalog-brand-photos/wendelbo/products/poller/interior-1.webp",
-  "wendelbo:raya": "/catalog-brand-photos/wendelbo/products/raya/interior-1.webp",
-  "wendelbo:root": "/catalog-brand-photos/wendelbo/products/root/interior-1.webp",
-  "wendelbo:sepal": "/catalog-brand-photos/wendelbo/products/sepal/interior-1.webp",
-  "wendelbo:slice": "/catalog-brand-photos/wendelbo/products/slice/interior-1.webp",
-  "wendelbo:vector": "/catalog-brand-photos/wendelbo/products/vector/interior-1.webp",
-  "wendelbo:wedge": "/catalog-brand-photos/wendelbo/products/wedge/interior-1.webp",
-  "wendelbo:collect-console": "/catalog-brand-photos/wendelbo/products/collect-console/interior-1.webp",
-  "wendelbo:ovata-dining-chair": "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-1.webp",
-  "wendelbo:panorama-lounge-chair": "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
-  "wendelbo:panorama-lounge-pouf": "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
-  "wendelbo:panorama-dine-chair": "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp"
+  "wendelbo:coin-dining-table": {
+    "image": "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-1.webp",
+    "positionY": 94
+  },
+  "wendelbo:duvet": {
+    "image": "/catalog-brand-photos/wendelbo/products/duvet/interior-1.webp",
+    "positionY": 86
+  },
+  "wendelbo:edge-v1": {
+    "image": "/catalog-brand-photos/wendelbo/products/edge-v1/interior-1.webp",
+    "positionY": 78
+  },
+  "wendelbo:mango": {
+    "image": "/catalog-brand-photos/wendelbo/products/mango/interior-1.webp",
+    "positionY": 92
+  },
+  "wendelbo:panorama-dine": {
+    "image": "/catalog-brand-photos/wendelbo/products/panorama-dine/editorial.webp",
+    "positionY": 58
+  },
+  "wendelbo:panorama-dine-table": {
+    "image": "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp",
+    "positionY": 88
+  },
+  "wendelbo:panorama-lounge": {
+    "image": "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
+    "positionY": 81
+  },
+  "wendelbo:panorama-lounge-chair": {
+    "image": "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/editorial.webp",
+    "positionY": 98
+  },
+  "wendelbo:panorama-studio": {
+    "image": "/catalog-brand-photos/wendelbo/products/panorama-studio/editorial.webp",
+    "positionY": 92
+  },
+  "wendelbo:poller": "/catalog-brand-photos/wendelbo/products/poller/editorial.webp",
+  "wendelbo:wedge": {
+    "image": "/catalog-brand-photos/wendelbo/products/wedge/interior-1.webp",
+    "positionY": 92
+  }
 }

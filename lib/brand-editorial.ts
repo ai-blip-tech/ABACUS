@@ -4,26 +4,30 @@ import { isCeramicBrand } from "./ceramic-brands.ts";
 import { publicBrandSlug } from "./public-catalog.ts";
 import approvedPhotos from "./brand-editorial-photos.json" with { type: "json" };
 
-const photos: Readonly<Record<string, string>> = approvedPhotos;
+type EditorialPhoto = { image: string; positionY?: number };
+const photos: Readonly<Record<string, string | EditorialPhoto>> = approvedPhotos;
 const verifiedCeramicPhotos: Readonly<Record<string, string>> = ceramicPhotos;
 export const brandFeedPageSize = 9;
-const approvedPhotosOnly = new Set(["LEVE HOME", "BM HOME", "SEYVAA PARIS"]);
+const approvedPhotosOnly = new Set(["LEVE HOME", "BM HOME", "SEYVAA PARIS", "WENDELBO"]);
 
-export function brandEditorialImage(product: FurnitureCatalogProduct) {
+function brandEditorialPhoto(product: FurnitureCatalogProduct): EditorialPhoto | undefined {
   const productKey = product.brand === "FUGA" ? `fuga:${product.article}` : `${product.source}:${product.sourceId}`;
   if (isCeramicBrand(publicBrandSlug(product.brand))) {
     const photo = verifiedCeramicPhotos[productKey];
-    return photo && product.images.includes(photo) ? photo : undefined;
+    return photo && product.images.includes(photo) ? { image: photo } : undefined;
   }
-  if (photos[productKey]) return photos[productKey];
+  const approved = photos[productKey];
+  if (approved) return typeof approved === "string" ? { image: approved } : approved;
   if (approvedPhotosOnly.has(product.brand.toUpperCase())) return undefined;
-  return product.images.find(image =>
+  const image = product.images.find(image =>
     /^https:\/\/(?:norrmobler\.ru|levehome\.ru)\/upload\/pic\/[^/]+\/interior\/[^/]+\.(?:webp|jpe?g|png)$/i.test(image));
+  return image ? { image } : undefined;
 }
 
 type FeedEntry = {
   product: FurnitureCatalogProduct;
   image?: string;
+  positionY?: number;
   editorialImage?: string;
 };
 
@@ -56,7 +60,7 @@ function fillUnusedEditorialSlots(feed: FeedEntry[], firstSlot: number, shown: S
 }
 
 export function brandEditorialFeed(products: FurnitureCatalogProduct[], preserveSort: boolean) {
-  const feed: FeedEntry[] = products.map(product => ({ product, image: brandEditorialImage(product) }));
+  const feed: FeedEntry[] = products.map(product => ({ product, ...brandEditorialPhoto(product) }));
   const shown = new Set<string>();
   const moria = preserveSort ? -1 : feed.findIndex(({ product }) => product.brand === "FUGA" && product.article === "FUG00051");
   const last = feed.length - 1;

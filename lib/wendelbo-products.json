@@ -666,7 +666,9 @@
         "/catalog-brand-photos/wendelbo/products/aero/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/aero/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/aero/editorial.webp"
+      ],
       "options": [
         {
           "id": "104-1",
@@ -864,6 +866,7 @@
         "/catalog-brand-photos/wendelbo/products/arc/main-3.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/arc/editorial.webp",
         "/catalog-brand-photos/wendelbo/products/arc/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/arc/interior-2.webp"
       ],
@@ -2453,6 +2456,7 @@
         "/catalog-brand-photos/wendelbo/products/bower/main-3.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/bower/editorial.webp",
         "/catalog-brand-photos/wendelbo/products/bower/interior-1.webp"
       ],
       "options": [
@@ -11981,6 +11985,7 @@
         "/catalog-brand-photos/wendelbo/products/panorama-dine/split-main-3.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/editorial.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-1.webp"
       ],
       "options": [
@@ -12487,7 +12492,9 @@
         "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-2.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/editorial.webp"
+      ],
       "options": [
         {
           "id": "367-01",
@@ -12931,6 +12938,7 @@
         "/catalog-brand-photos/wendelbo/products/poller/main-2.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/poller/editorial.webp",
         "/catalog-brand-photos/wendelbo/products/poller/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/poller/interior-2.webp"
       ],
@@ -17210,7 +17218,7 @@
       "collection": "Panorama Lounge",
       "type": "armchair",
       "label": "Кресло",
-      "description": "Йонас Вагелль разработал мягкие секции для открытых зон отдыха. Коллекция включает диванные элементы, кресла и пуфы.",
+      "description": "Кресло Йонаса Вагелля с плавно изогнутой спинкой, которая переходит в подлокотники. Сплошная обивка до пола подчёркивает округлый силуэт, а тонкий кант выделяет край спинки и сиденья.",
       "designer": "jonas-wagell",
       "official": "https://wendelbo.com/products/panorama-lounge-chair-asator-col-0974",
       "main": [
@@ -17219,7 +17227,7 @@
         "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/main-3.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/editorial.webp"
       ],
       "options": [
         {

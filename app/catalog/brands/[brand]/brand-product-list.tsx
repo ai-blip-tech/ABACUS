@@ -25,6 +25,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
         <Link className="brand-editorial-image" data-portrait={editorial.image.endsWith("/editorial-portrait.webp") || undefined} href={href} prefetch={false}>
           <img
             src={editorial.image}
+            style={editorial.positionY === undefined ? undefined : { objectPosition: `50% ${editorial.positionY}%` }}
             alt={`${product.name} в интерьере`}
             loading="lazy"
             decoding="async"

@@ -59,7 +59,7 @@ export type BrandCard = {
   article: string;
   price: string;
   priceOnRequest?: boolean;
-  editorial?: { image: string; heading: string; byline: string; description: string };
+  editorial?: { image: string; positionY?: number; heading: string; byline: string; description: string };
 };
 export type BrandChunk = {
   products: BrandCard[];
@@ -256,9 +256,9 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const listUrl = listHref(page);
   const featureFeed = brandEditorialFeed(filtered, Boolean(sort));
   const chunk: BrandChunk = {
-    products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage }) => {
+    products: featureFeed.slice((page - 1) * pageSize, page * pageSize).map(({ product, editorialImage, positionY }) => {
       const card = brandCard(product, ceramic, query, matchedWendelboVariants.get(product.sourceId));
-      if (!editorialImage) return card;
+      if (!editorialImage || matchedWendelboVariants.has(product.sourceId)) return card;
       const moria = product.brand === "FUGA" && product.article === "FUG00051";
       const description = (ceramic ? [publicProductCollection(product)?.name, ceramicProductDetails(product).finish || undefined, card.dimensions].filter(Boolean).join(" · ") : moria ? "Выразительный рисунок мрамора и скульптурная композиция столов MORIA."
         : fugaEditorialDescription(product, items)).replace(/\s+/g, " ").trim();
@@ -267,6 +267,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
         ...card,
         editorial: {
           image: editorialImage,
+          positionY,
           heading: moria ? "Мрамор. Чистая форма." : card.name,
           byline: [name, moria ? "MORIA" : card.type].filter(Boolean).join(" · "),
           description: excerpt || [card.type, card.dimensions].filter(Boolean).join(" · "),
