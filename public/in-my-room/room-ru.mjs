@@ -45,6 +45,7 @@ export const russianRoomCopy = {
   "AI result · Your product": "Результат AI · Ваша мебель",
   "Set a point, then choose Add or Replace": "Поставьте точку и выберите «Добавить» или «Заменить»",
   "Room geometry preserved": "Геометрия комнаты сохранена",
+  "Choose a mode — add an item or replace it": "Выбери режим — добавить товар или заменить",
   "Create render": "Создать рендер",
   "Current session": "Текущая сессия",
   "Render history": "История рендеров",

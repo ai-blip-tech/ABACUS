@@ -104,7 +104,7 @@ async function generateResponse(request: Request) {
   type LightingFixture = { marker?: number; name?: string; article?: string; mounting?: "track" | "ceiling" };
   type LightingOutlinePoint = { number?: number; xMm?: number; yMm?: number };
   type LightingBrief = { referenceImages?: string[]; referenceManifest?: LightingReferenceInput[]; products?: LightingProduct[]; tracks?: LightingTrack[]; fixtures?: LightingFixture[]; ceilingOutline?: LightingOutlinePoint[]; trackCount?: number; fixtureCount?: number; cctK?: number; timeOfDay?: "day" | "night" };
-  const body = await request.json() as { technicalLighting?: boolean; projectId?: string; operation?: string; prompt?: string; preserved?: string[]; creativity?: string; product?: string; roomImage?: string; referenceImage?: string; furnitureReference?: { name?: string; description?: string; widthMm?: number; depthMm?: number; heightMm?: number }; outputSize?: string; pointEdit?: { x?: number; y?: number; markedImage?: string }; furnitureCasting?: { markedImage?: string; items?: Array<{ x?: number; y?: number; name?: string; referenceImage?: string }> }; templateEdit?: { templateId?: string; instructions?: string; referenceImages?: string[]; outputLabel?: string }; removal?: { name?: string }; replacement?: { name?: string; instruction?: string }; placement?: { x?: number; y?: number }; adjustment?: { instruction?: string; mask?: string }; globalEdit?: { instruction?: string }; material?: { instruction?: string }; upscale?: boolean; planRender?: { planImage?: string; room?: { width?: number; length?: number }; items?: PlanRenderItem[]; referenceImages?: string[]; instruction?: string }; lightingPlan?: LightingBrief & { planImage?: string; room?: { width?: number; length?: number } }; lightingEdit?: LightingBrief & { overlayImage?: string } };
+  const body = await request.json() as { technicalLighting?: boolean; projectId?: string; operation?: string; prompt?: string; preserved?: string[]; creativity?: string; product?: string; roomImage?: string; referenceImage?: string; furnitureReference?: { name?: string; description?: string; widthMm?: number; depthMm?: number; heightMm?: number }; outputSize?: string; pointEdit?: { x?: number; y?: number; markedImage?: string }; furnitureCasting?: { markedImage?: string; items?: Array<{ x?: number; y?: number; name?: string; referenceImage?: string }> }; templateEdit?: { templateId?: string; instructions?: string; referenceImages?: string[]; outputLabel?: string }; removal?: { name?: string }; replacement?: { name?: string; instruction?: string; scope?: "whole-subject" }; placement?: { x?: number; y?: number }; adjustment?: { instruction?: string; mask?: string }; globalEdit?: { instruction?: string }; material?: { instruction?: string; scope?: "whole-subject" }; upscale?: boolean; planRender?: { planImage?: string; room?: { width?: number; length?: number }; items?: PlanRenderItem[]; referenceImages?: string[]; instruction?: string }; lightingPlan?: LightingBrief & { planImage?: string; room?: { width?: number; length?: number } }; lightingEdit?: LightingBrief & { overlayImage?: string } };
   const mixedFurniturePayload = Boolean(body.planRender || body.furnitureCasting || body.templateEdit || body.material || body.adjustment || body.product && body.placement && !body.lightingEdit);
   if (body.technicalLighting && mixedFurniturePayload) {
     return Response.json({ error: "Нельзя объединять технический свет и мебельную операцию в одном запросе." }, { status: 400 });
@@ -268,16 +268,26 @@ async function generateResponse(request: Request) {
     "Preserve unrelated architecture and content. Return exactly one coherent full-frame result.",
     "No people unless supplied with consent, no added text, no logos, no watermark.",
   ].join("\n")) : "";
+  const wholeMaterialSubject = body.material?.scope === "whole-subject";
   const materialPrompt = body.material ? [
     "Use image 1 as the clean completed interior.",
-    "Image 2 is the same interior with a temporary crosshair marker. Identify the complete semantic object or surface containing the marker centre. The marker must not appear in the result.",
-    "Use image 3 exclusively as a source of colour, material, texture, pattern, finish, and surface character, even when it depicts a complete object.",
+    wholeMaterialSubject
+      ? "Image 2 marks one sample point of the intended subject. Use the crosshair centre only to identify the target; it does not define the size of the edit. Remove the marker in the result."
+      : "Image 2 is the same interior with a temporary crosshair marker. Identify the complete semantic object or surface containing the marker centre. The marker must not appear in the result.",
     pointDescription,
+    ...(wholeMaterialSubject ? [
+      "Edit the complete visible object or the whole continuous architectural surface selected by that point, including its visible regions separated by seams or occlusion.",
+      "A hit on a seat, backrest, armrest or built-in cushion selects the entire sofa or armchair. Apply the new finish consistently to every upholstered section of that piece, including the seat, back, arms, base upholstery and all connected modules. Keep distinct loose throw pillows, blankets and objects resting on it unchanged. If the marker itself hits a loose pillow or blanket, that accessory is the selected object.",
+      "A hit on a wall selects the whole visible face of that wall from corner to corner and floor to ceiling, including visible sections behind or between furniture. A hit on the floor selects the continuous visible floor finish across the room. Preserve neighboring walls, openings, trim, rugs and other separate objects.",
+    ] : []),
+    "Use image 3 exclusively as a source of colour, material, texture, pattern, finish, and surface character, even when it depicts a complete object.",
     body.material.instruction || "Transfer the referenced material to the selected surface.",
     additionalInstructionPrompt,
     "Preserve the selected object's exact identity, silhouette, geometry, shape, dimensions, construction, position, perspective, seams, and surrounding scene.",
     "Do not add, insert, copy, reconstruct, or reproduce the object depicted in the reference. Do not replace the selected object with the reference object or change its furniture category.",
-    "Change predominantly the selected object's surface. Preserve the surrounding scene as closely as possible.",
+    wholeMaterialSubject
+      ? "Check the final coverage before returning the image: every visible part of the selected finish must be updated, and separate objects and adjacent surfaces must retain their original appearance."
+      : "Change predominantly the selected object's surface. Preserve the surrounding scene as closely as possible.",
     "Match the existing lighting and shadows. No new objects, people, text, logos, or watermark.",
   ].join("\n") : "";
   const upscalePrompt = [
@@ -339,11 +349,16 @@ async function generateResponse(request: Request) {
     "Do not change anything outside the ceiling-lighting installation. Do not add unmarked tracks or luminaires. No people, text, labels, logos or watermark.",
   ].join("\n");
   const replacementInstruction = typeof body.replacement?.instruction === "string" ? body.replacement.instruction.trim().slice(0, 800) : "";
+  const replaceWholeSubject = body.replacement?.scope === "whole-subject";
   const replacementPrompt = body.replacement?.name ? [
     "Use image 1 as the clean finished interior to preserve.",
     "Image 2 is the same interior with a temporary crosshair. Use the exact open centre to identify the existing object in image 1. The marker must not appear in the result.",
     pointDescription,
     `Replace only the specified existing object: ${body.replacement.name}.`,
+    ...(replaceWholeSubject ? [
+      "The crosshair is a single selection point, not an edit boundary. Trace the entire visible silhouette of the selected existing object before editing. A hit on the seat, arm, back, upholstery or attached cushion of a sofa or chair selects the entire piece, including all connected sections. A hit directly on an independent accessory selects that accessory.",
+      "Remove the complete selected object before placing the replacement. Remove every visible part of the old item, including the parts beyond the new item's outline. Reconstruct the newly exposed floor, wall and background wherever needed. Leave no piece of the old object in the final image.",
+    ] : []),
     replacementInstruction ? `The user's brief is mandatory: ${replacementInstruction}. When the brief identifies an existing target, use that identification to resolve ambiguity at the marked location and preserve all other objects.` : "",
     "Ignore objects crossed by the outer circle or lines. Preserve nearby and overlapping objects even if they are closer or bigger; for example, a chair seen in front of a marked wall picture must stay if the picture is the target.",
     "Image 3 shows only the new item. Do not use its category to infer which existing item to remove. Use the target's location and mounting surface for the new item.",
@@ -351,6 +366,7 @@ async function generateResponse(request: Request) {
     "Reproduce the item from image 3 faithfully, including its silhouette, proportions, colour, materials, and distinctive details.",
     additionalInstructionPrompt,
     "Do not add a second item. The reference furniture must occupy the position of the selected existing object only, with believable scale, perspective, contact shadows, and lighting.",
+    replaceWholeSubject ? "Return one complete item from image 3 in place of the old item, with the full silhouette of the reference. Never blend its parts into the remaining parts of the old object." : "",
     "Preserve all other furniture, décor, architecture, lighting, materials and composition as closely as possible.",
     "Keep the original image dimensions and camera framing exactly unchanged. No people, no text, no logos, no watermark.",
   ].join("\n") : "";

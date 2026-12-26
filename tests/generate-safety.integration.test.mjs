@@ -149,7 +149,7 @@ test("success sends clean plus marked images, never a segmentation mask, and cha
   }
 });
 
-test("In My Room color and texture affect the marked surface in the material provider request", async () => {
+test("In My Room color and texture extend from the clicked part to the complete subject", async () => {
   const cases = [
     [{ kind: "color", hex: "#2156A1" }, /#2156A1.*original texture/],
     [{ kind: "texture" }, /Transfer the color, texture, relief and finish/],
@@ -164,19 +164,47 @@ test("In My Room color and texture affect the marked surface in the material pro
       assert.match(providerPrompt, instructions);
       assert.match(providerPrompt, /27% from the left and 61% from the top/);
       assert.match(providerPrompt, /Keep adjacent objects and surfaces, the rest of the image, and its lighting unchanged/);
-      assert.match(providerPrompt, /User's preference for the marked surface only: Only the marked upholstery/);
+      assert.match(providerPrompt, /A hit on a seat, backrest, armrest or built-in cushion selects the entire sofa or armchair/);
+      assert.match(providerPrompt, /Keep distinct loose throw pillows, blankets and objects resting on it unchanged/);
+      assert.match(providerPrompt, /A hit on a wall selects the whole visible face of that wall/);
+      assert.match(providerPrompt, /A hit on the floor selects the continuous visible floor finish/);
+      assert.doesNotMatch(providerPrompt, /Change predominantly/);
+      assert.match(providerPrompt, /User's preference for the selected subject only: Only the marked upholstery/);
       const images = options.body.getAll("image[]");
       assert.equal(images.length, 3);
       assert.match(images[2].name, /^material-reference\./);
       return Response.json({ data: [{ b64_json: png.split(",")[1] }] });
     };
     const response = await POST(request({
-      operation: "material", prompt: instruction, material: { instruction },
+      operation: "material", prompt: instruction, material: { scope: "whole-subject", instruction },
       roomImage: png, referenceImage: png, pointEdit: { x: 27, y: 61, markedImage: png },
     }));
     assert.equal(response.status, 200);
     assert.equal(calls, 1);
   }
+});
+
+test("In My Room replacement removes the complete existing object selected by its part", async () => {
+  let calls = 0;
+  globalThis.fetch = async (url, options) => {
+    calls += 1;
+    assert.equal(url, "https://api.openai.com/v1/images/edits");
+    const prompt = String(options.body.get("prompt"));
+    assert.match(prompt, /A hit on the seat, arm, back, upholstery or attached cushion of a sofa or chair selects the entire piece/);
+    assert.match(prompt, /Remove every visible part of the old item, including the parts beyond the new item's outline/);
+    assert.match(prompt, /Reconstruct the newly exposed floor, wall and background/);
+    assert.match(prompt, /Return one complete item from image 3 in place of the old item/);
+    assert.match(prompt, /Сохраните торшер рядом/);
+    assert.equal(options.body.getAll("image[]").length, 3);
+    return Response.json({ data: [{ b64_json: png.split(",")[1] }] });
+  };
+  const response = await POST(request({
+    operation: "replace", prompt: "Replace the marked sofa.",
+    replacement: { scope: "whole-subject", name: "existing sofa", instruction: "Сохраните торшер рядом." },
+    roomImage: png, referenceImage: png, pointEdit,
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(calls, 1);
 });
 
 test("planner ceiling fixtures are attached to their marked ceiling positions in the provider prompt", async () => {

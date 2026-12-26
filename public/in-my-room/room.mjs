@@ -197,8 +197,11 @@ function setStatus(message, title, instruction) {
 function updateAvailability() {
   if (!room) return;
   const lightingChanged = room.lighting.cctK !== room.appliedLighting.cctK || room.lighting.timeOfDay !== room.appliedLighting.timeOfDay;
+  const awaitingMode = Boolean(point && !action && !room.materialSelection);
+  generate.toggleAttribute("data-awaiting-mode", awaitingMode);
+  pointMenu.toggleAttribute("data-awaiting-mode", awaitingMode);
   const canRender = room.materialSelection ? Boolean(point && action === "material")
-    : point && action ? Boolean(reference?.image) : lightingChanged && !room.isDemo;
+    : point ? Boolean(action && reference?.image) : lightingChanged && !room.isDemo;
   materialEditor.setDisabled(busy || layoutBusy || uploading);
   generate.disabled = busy || layoutBusy || uploading || materialEditor.loading || !background.complete || !background.naturalWidth || !canRender;
   materialGenerate.disabled = generate.disabled;
@@ -232,7 +235,7 @@ function updateLighting(change) {
   room.lighting = { ...room.lighting, ...change };
   syncLighting();
   updateAvailability();
-  if (!room.materialSelection && (!point || !action)) {
+  if (!room.materialSelection && !point) {
     setStatus(room.isDemo ? "Add your product to the demo room before rendering its lighting." :
       generate.disabled ? "Click the image to add or replace a product, or change the lighting." :
         "Lighting updated. Click Create Render to apply it to this room.");
@@ -269,8 +272,8 @@ function syncMaterialTarget() {
   marker.style.top = `${point.y}%`;
   marker.style.setProperty("--material-point-color", selection.kind === "color" ? selection.hex : "var(--olive-dark)");
   $("#roomMaterialConfirmationText").textContent = selection.kind === "color"
-    ? roomCopy("The selected surface will change to {color}.").replace("{color}", selection.hex)
-    : roomCopy("The selected texture will be applied here.");
+    ? roomCopy("The selected object or surface will change to {color}.").replace("{color}", selection.hex)
+    : roomCopy("The texture will cover the selected object or surface.");
 }
 
 function selectMaterial(selection) {
@@ -652,13 +655,13 @@ async function renderRoom() {
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
     const prompt = material ? roomMaterialInstruction(material, brief) : lightingOnly ? lightInstruction : replace
-      ? `Replace the existing object at the marked point with ${reference.name}.`
+      ? `Replace the entire existing object selected by the marked point with ${reference.name}.`
       : `Place the configured ${reference.name} at the marked point in the room.`;
     const payload = { roomImage, prompt, outputSize: ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024" };
     if (material) {
       Object.assign(payload, {
         operation: "material",
-        material: { instruction: prompt },
+        material: { scope: "whole-subject", instruction: prompt },
         referenceImage: roomMaterialReference(material),
         pointEdit: { ...position, markedImage: markedRoomImage(background, position) },
       });
@@ -679,6 +682,7 @@ async function renderRoom() {
         operation: replace ? "replace" : "place",
         ...(replace ? { replacement: {
           name: targetName || "the existing object at the exact centre of the crosshair",
+          scope: "whole-subject",
           ...(brief && { instruction: brief }),
         } } : { placement: position }),
         referenceImage: await imageData(reference.image),

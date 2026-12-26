@@ -45,6 +45,7 @@ export const italianRoomCopy = {
   "AI result · Your product": "Risultato IA · Il tuo prodotto",
   "Set a point, then choose Add or Replace": "Indica un punto, poi scegli «Aggiungi» o «Sostituisci»",
   "Room geometry preserved": "Geometria della stanza preservata",
+  "Choose a mode — add an item or replace it": "Scegli un’azione — aggiungi o sostituisci il prodotto",
   "Create render": "Crea render",
   "Current session": "Sessione corrente",
   "Render history": "Cronologia dei render",

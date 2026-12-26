@@ -182,11 +182,11 @@ export function roomMaterialReference(selection) {
 
 export function roomMaterialInstruction(selection, brief) {
   const instruction = selection.kind === "color"
-    ? `Recolor only the complete object or bounded architectural surface containing the exact marker centre to ${selection.hex}. Match the flat color swatch in image 3 while preserving the target's original texture, pattern relief and finish, with the existing highlights and shadows.`
-    : "Transfer the color, texture, relief and finish from image 3 to the complete object or bounded architectural surface containing the exact marker centre. Follow its perspective and seams.";
+    ? `Use ${selection.hex} as the new base color across the entire selected finish. Match the flat color swatch in image 3 while preserving the target's original texture, pattern relief and finish, with the existing highlights and shadows.`
+    : "Transfer the color, texture, relief and finish from image 3 across the entire selected subject. Follow its perspective and seams.";
   return [
     instruction,
-    "Keep adjacent objects and surfaces, the rest of the image, and its lighting unchanged. Use visible boundaries to separate the marked object or surface from its surroundings. For furniture, keep distinct frames, legs, hardware and deep gaps intact where they are separate from the clicked material.",
-    brief ? `User's preference for the marked surface only: ${brief}` : "",
+    "Keep adjacent objects and surfaces, the rest of the image, and its lighting unchanged. Preserve the geometry and details of the selected subject.",
+    brief ? `User's preference for the selected subject only: ${brief}` : "",
   ].filter(Boolean).join(" ");
 }

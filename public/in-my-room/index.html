@@ -58,7 +58,7 @@
               <small><span>Warm</span><span>Cool</span></small>
             </label>
           </div>
-          <p class="tool-note" id="roomPointStatus">Click the image to place your sofa, or upload your own room.</p>
+          <p class="tool-note" id="roomPointStatus" role="status">Click the image to place your sofa, or upload your own room.</p>
           <label class="plan-catalog-field" id="roomOrderTargetRow" hidden>Order item to update · optional<select id="roomOrderTarget" aria-label="Item being replaced in your order"></select></label>
           <label class="room-prompt" for="roomPrompt">
             <span>Your brief <small>Optional</small></span>
@@ -133,7 +133,10 @@
           </div>
           <div class="workspace-caption"><span id="roomCanvasInstruction">Set a point, then choose Add or Replace</span><strong>Room geometry preserved</strong></div>
           <div class="room-render-bar" id="roomRenderBar">
-            <button class="primary-button" id="generateRoom" type="button" disabled>Create render <span>AI</span></button>
+            <button class="primary-button" id="generateRoom" type="button" disabled>
+              <span class="room-render-normal room-render-label">Create render</span><span class="room-render-normal">AI</span>
+              <span class="room-render-mode-hint room-render-label">Choose a mode — add an item or replace it</span>
+            </button>
           </div>
           <section class="render-history" id="renderHistory" aria-labelledby="renderHistoryTitle">
             <div class="render-history-head">
