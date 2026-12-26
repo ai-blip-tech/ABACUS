@@ -8,7 +8,7 @@ export function catalogProductReturnUrl(value) {
   return url;
 }
 
-export async function loadCatalogReference(search) {
+export async function loadCatalogReference(search, { signal } = {}) {
   const failure = "The product preview could not be loaded. Open In My Room again from the product page.";
   const query = new URLSearchParams();
   for (const name of referenceFields) {
@@ -16,7 +16,7 @@ export async function loadCatalogReference(search) {
     if (value) query.set(name, value);
   }
 
-  const response = await fetch(`/api/catalog/room-reference?${query}`, { cache: "no-store" });
+  const response = await fetch(`/api/catalog/room-reference?${query}`, { cache: "no-store", signal });
   if (!response.ok) throw new Error(failure);
   const { product, productPage } = await response.json();
   if (!product?.name || !product.image) throw new Error(failure);
@@ -24,7 +24,7 @@ export async function loadCatalogReference(search) {
   const returnUrl = catalogProductReturnUrl(productPage);
   const imageUrl = new URL(product.image, location.origin);
   if (imageUrl.origin !== location.origin) throw new Error(failure);
-  const imageResponse = await fetch(imageUrl);
+  const imageResponse = await fetch(imageUrl,{ signal });
   const mime = imageResponse.headers.get("Content-Type")?.split(";")[0];
   if (!imageResponse.ok || !["image/png", "image/jpeg", "image/webp"].includes(mime)) throw new Error(failure);
   const image = await imageResponse.blob();

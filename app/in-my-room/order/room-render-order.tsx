@@ -10,10 +10,10 @@ import {imageSourceToJpeg} from '../../../lib/client-image-download';
 type RenderItem={name:string;size:{width:number;depth:number;height:number};description?:string};
 type OrderRender={id:string;source:string;items:RenderItem[]};
 
-export function RoomRenderOrder({room,transfer,render,language}:{room?:string;transfer?:string;render?:string;language:FurnitureLanguage}) {
+export function RoomRenderOrder({room,transfer,render,language,layout}:{room?:string;transfer?:string;render?:string;layout?:boolean;language:FurnitureLanguage}) {
   const [entry,setEntry]=useState<{items:RenderItem[];photo:Blob}>();
   const [unavailable,setUnavailable]=useState(false);
-  const back=isRoomId(room)&&isRoomId(transfer)?`/in-my-room/index.html?lang=${language}#${room}/${transfer}`:'/catalog/configurator';
+  const back=isRoomId(room)&&isRoomId(transfer)?`/in-my-room/index.html?lang=${language}${layout ? "&mode=layout" : ""}#${room}/${transfer}`:'/catalog/configurator';
   const t=(text:string)=>translateFurnitureText(text,language);
 
   useEffect(()=>{
@@ -41,7 +41,7 @@ export function RoomRenderOrder({room,transfer,render,language}:{room?:string;tr
     onClose={()=>location.assign(back)}
     product={{
       name:entry.items.length===1?first.name:'Мебель из In My Room',
-      dimensions:entry.items.map(item=>[item.size.width,item.size.depth,item.size.height].join(' × ')+' мм').join(' / '),
+      dimensions:entry.items.map(item=>[item.size.width,item.size.depth,item.size.height].filter(dimension=>Number.isFinite(dimension)&&dimension>0).join(' × ')+' мм').join(' / '),
       finish:entry.items.map(item=>item.description).filter(Boolean).join(' / '),
       construction:entry.items.map(item=>item.name).join(' + '),
       price:'Уточняется при заказе',

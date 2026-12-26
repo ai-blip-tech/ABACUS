@@ -1,4 +1,6 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
+import { mountRoomLayout } from "./room-layout.mjs";
+import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
 import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
 import { configuratorReturnUrl, norrConfiguratorOrigin, roomDesignOrigin, roomReadyMessage, roomTransferMessage } from "./handoff.mjs";
@@ -28,9 +30,12 @@ let reference, returnUrl, room, point, action, catalogReference = false, busy = 
 
 let language = readFurnitureLanguage();
 let lightboxEntry;
+let layout, layoutBusy = false;
 const dynamicCopy = new Map();
 const roomTranslations = { ru: russianRoomCopy, en: {}, it: italianRoomCopy };
 function roomCopy(value) {
+  const label = roomLayoutCopy[value]?.[language];
+  if (label) return label;
   const copy = roomTranslations[language];
   return Object.hasOwn(copy, value) ? copy[value] : translateFurnitureText(value, language);
 }
@@ -39,14 +44,14 @@ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 for (let node = walker.nextNode(); node; node = walker.nextNode()) {
   const original = node.nodeValue;
   const key = original.trim();
-  if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key)) {
+  if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key) || Object.hasOwn(roomLayoutCopy, key)) {
     staticCopy.push(() => { node.nodeValue = original.replace(key, roomCopy(key)); });
   }
 }
-for (const attribute of ["aria-label", "alt", "data-label"]) {
+for (const attribute of ["aria-label", "alt", "data-label", "placeholder"]) {
   for (const node of $$(`[${attribute}]`)) {
     const key = node.getAttribute(attribute);
-    if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key)) {
+    if (Object.hasOwn(russianRoomCopy, key) || Object.hasOwn(italianRoomCopy, key) || Object.hasOwn(roomLayoutCopy, key)) {
       staticCopy.push(() => node.setAttribute(attribute, roomCopy(key)));
     }
   }
@@ -82,6 +87,8 @@ function applyLanguage() {
   }
   if (lightboxEntry) $("#renderLightboxTitle").textContent = renderLabel(lightboxEntry.label);
   renderHistory();
+  layout?.renderPlan();
+  layout?.updateSurfaces();
 }
 
 function toast(message) {
@@ -175,7 +182,7 @@ function setStatus(message, title, instruction) {
 function updateAvailability() {
   if (!room) return;
   const lightingChanged = room.lighting.cctK !== room.appliedLighting.cctK || room.lighting.timeOfDay !== room.appliedLighting.timeOfDay;
-  generate.disabled = busy || uploading || !background.complete || !background.naturalWidth ||
+  generate.disabled = busy || layoutBusy || uploading || !background.complete || !background.naturalWidth ||
     !(point && action || lightingChanged && !room.isDemo);
 }
 
@@ -278,14 +285,52 @@ function showOverlay(overlay, visible) {
   if (visible) overlay.querySelector(".render-lightbox-bar button, .plan-catalog-head button")?.focus();
 }
 
+function orderUrl(entry) {
+  return `/in-my-room/order?room=${roomId}&transfer=${transferId}&render=${entry.id}&lang=${language}${entry.mode === "layout" ? "&mode=layout" : ""}`;
+}
+
+function renderFileName(entry) {
+  const extension = /^data:image\/(png|jpeg|webp);/.exec(entry.source)?.[1] || "webp";
+  return `room-design-${entry.id}.${extension}`;
+}
+
+function openRender(entry) {
+  lightboxEntry = entry;
+  $("#renderLightboxTitle").textContent = renderLabel(entry.label);
+  $("#renderLightboxImage").src = entry.source;
+  const download = $("#renderLightboxDownload");
+  download.href = entry.source;
+  download.download = renderFileName(entry);
+  showOverlay($("#renderLightbox"), true);
+}
+
+function editRender(entry) {
+  if (busy || uploading || layoutBusy) return;
+  changeMode("photo");
+  room.lighting = { ...entry.lighting };
+  room.appliedLighting = { ...entry.lighting };
+  syncLighting();
+  setPhoto(entry.source, false, structuredClone(entry.items));
+  setStatus("Interior render loaded. Set a point and choose Add or Replace.");
+  canvas.scrollIntoView({ block: "center" });
+  void save();
+}
+
 function renderHistory() {
-  const count = room.history.length;
+  const layouts = room.history.filter(entry => entry.mode === "layout");
+  renderHistoryList(historyList, "#renderHistoryCount", "#renderHistoryEmpty", room.history.filter(entry => entry.mode !== "layout"));
+  renderHistoryList($("#planHistoryList"), "#planHistoryCount", "#planHistoryEmpty", layouts);
+  layout?.showResult(layouts[0]);
+}
+
+function renderHistoryList(container, countSelector, emptySelector, entries) {
+  const count = entries.length;
   const plural = new Intl.PluralRules(language).select(count);
   const unit = language === "ru" ? { one: "рендер", few: "рендера", many: "рендеров", other: "рендера" }[plural]
     : language === "en" && plural !== "one" ? "renders" : "render";
-  $("#renderHistoryCount").textContent = `${count} ${unit}`;
-  $("#renderHistoryEmpty").hidden = room.history.length > 0;
-  historyList.replaceChildren(...room.history.map(entry => {
+  $(countSelector).textContent = `${count} ${unit}`;
+  $(emptySelector).hidden = count > 0;
+  container.replaceChildren(...entries.map(entry => {
     const template = document.createElement("template");
     template.innerHTML = `<article class="render-history-card">
       <button class="render-history-thumb" type="button"><img></button>
@@ -299,7 +344,7 @@ function renderHistory() {
     const thumbnail = card.querySelector(".render-history-thumb");
     const time = card.querySelector("time");
     const download = card.querySelector(".download-render");
-    const filename = `room-design-${entry.id}.${entry.source.startsWith("data:image/png") ? "png" : "webp"}`;
+    const filename = renderFileName(entry);
     image.src = entry.source;
     const label = renderLabel(entry.label);
     image.alt = label;
@@ -307,27 +352,11 @@ function renderHistory() {
     time.textContent = new Date(entry.created).toLocaleString(furnitureLanguages[language].locale, { dateStyle: "medium", timeStyle: "short" });
     download.href = entry.source;
     download.download = filename;
-    card.querySelector(".order-render").href = `/in-my-room/order?room=${roomId}&transfer=${transferId}&render=${entry.id}&lang=${language}`;
+    card.querySelector(".order-render").href = orderUrl(entry);
     card.querySelector(".order-render").hidden = entry.items.length === 0;
     thumbnail.setAttribute("aria-label", roomCopy("Open {render} full screen").replace("{render}", label));
-    thumbnail.onclick = () => {
-      lightboxEntry = entry;
-      $("#renderLightboxTitle").textContent = label;
-      $("#renderLightboxImage").src = entry.source;
-      $("#renderLightboxDownload").href = entry.source;
-      $("#renderLightboxDownload").download = filename;
-      showOverlay($("#renderLightbox"), true);
-    };
-    card.querySelector(".edit-render").onclick = () => {
-      if (busy || uploading) return;
-      room.lighting = { ...entry.lighting };
-      room.appliedLighting = { ...entry.lighting };
-      syncLighting();
-      setPhoto(entry.source, false, structuredClone(entry.items));
-      setStatus("Interior render loaded. Set a point and choose Add or Replace.");
-      canvas.scrollIntoView({ block: "center" });
-      void save();
-    };
+    thumbnail.onclick = () => openRender(entry);
+    card.querySelector(".edit-render").onclick = () => editRender(entry);
     return card;
   }));
 }
@@ -340,6 +369,53 @@ async function openRegistration() {
   } catch {
     $("#roomAccount a")?.focus();
     throw new Error("Log in to Room Design to create a render.");
+  }
+}
+
+function changeMode(mode, updateUrl = true) {
+  const showPlan = mode === "layout";
+  $("#interiorPanel").hidden = !showPlan;
+  $("#roomPanel").hidden = showPlan;
+  for (const [id, active] of [["#roomModePhoto", !showPlan], ["#roomModePlan", showPlan]]) {
+    const tab = $(id);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  if (updateUrl) {
+    const url = new URL(location.href);
+    if (showPlan) url.searchParams.set("mode", "layout");
+    else url.searchParams.delete("mode");
+    history.replaceState(history.state, "", url);
+  }
+}
+
+async function requestLayoutRender(body, key) {
+  if (busy || layoutBusy) throw new Error("A render is already in progress.");
+  layoutBusy = true;
+  updateAvailability();
+  try {
+    const session = await fetch("/api/auth/me", { cache: "no-store" });
+    if (session.status === 401 || (session.ok && !(await session.json()).user)) {
+      await openRegistration();
+      return null;
+    }
+    if (!session.ok) throw new Error("Unable to verify your Room Design session.");
+    const result = await fetch("/api/generate", {
+      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": key }, body,
+    });
+    if (result.status === 401) { await openRegistration(); return null; }
+    if (!result.ok) {
+      const detail = await result.json().catch(() => ({}));
+      const error = new Error(detail.error || "Unable to create the interior.");
+      error.permanent = result.status < 500 && ![408, 409, 425, 429].includes(result.status);
+      throw error;
+    }
+    const image = await result.blob();
+    if (!image.size || !image.type.startsWith("image/")) throw new Error("The render service did not return an image.");
+    return image;
+  } finally {
+    layoutBusy = false;
+    updateAvailability();
   }
 }
 
@@ -532,9 +608,21 @@ async function initialize() {
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
   syncLighting();
   setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
+  layout = mountRoomLayout($("#interiorPanel"), {
+    reference, referenceKey: transfer.productPage || transferId, draft: room.layout,
+    onSave: draft => { room.layout = draft; return save(); },
+    onResult: async entry => {
+      room.history.unshift({ ...entry, lighting: { ...defaultLighting } });
+      await save();
+      renderHistory();
+    },
+    onEdit: editRender, onOpen: openRender, orderUrl, imageData, preparePhoto,
+    requestRender: requestLayoutRender, toast, t: roomCopy,
+  });
   renderHistory();
   $("#roomLoadingStatus").hidden = true;
-  $("#roomPanel").hidden = false;
+  $("#roomModes").hidden = false;
+  changeMode(url.searchParams.get("mode"), false);
 }
 
 canvas.addEventListener("pointerdown", event => {
@@ -605,6 +693,15 @@ const languagePicker = mountFurnitureLanguagePicker($("#roomLanguage"), language
   url.searchParams.set("lang", language);
   history.replaceState(history.state, "", url);
   applyLanguage();
+});
+$("#roomModePhoto").onclick = () => changeMode("photo");
+$("#roomModePlan").onclick = () => changeMode("layout");
+$("#roomModes").addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const plan = event.key === "End" || (event.key !== "Home" && event.target.id === "roomModePhoto");
+  changeMode(plan ? "layout" : "photo");
+  $(plan ? "#roomModePlan" : "#roomModePhoto").focus();
 });
 applyLanguage();
 initialize().catch(error => { setCopy("#roomLoadingStatus", error.message); });

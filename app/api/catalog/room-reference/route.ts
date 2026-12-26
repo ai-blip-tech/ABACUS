@@ -26,6 +26,22 @@ export async function GET(request: Request) {
     const product = await loadPublicProductDetail(source, id, variant, fabric);
     if (!product || product.ceramic) return Response.json({ error: "Товар не найден в каталоге мебели." }, { status: 404 });
 
+    if (query.get("options") === "1") {
+      const { variants } = product;
+      const configurations = ("configurations" in variants && variants.configurations) || [];
+      const options = new Map<string, { href: string; label: string }>();
+      for (const candidate of [variants.current, ...configurations, ...variants.sizes, ...variants.finishes]) {
+        if (("disabled" in candidate && candidate.disabled) || options.has(candidate.href)) continue;
+        const url = new URL(candidate.href, request.url);
+        if (!/^\/catalog\/products\/[a-z0-9-]+\/[a-zA-Z0-9._-]+$/.test(url.pathname)) continue;
+        options.set(candidate.href, {
+          href: url.pathname + url.search,
+          label: [...new Set([candidate.dimensions, candidate.finish, "article" in candidate ? candidate.article : ""].filter(Boolean))].join(" · "),
+        });
+      }
+      return Response.json({ options: [...options.values()] }, { headers: { "Cache-Control": "no-store" } });
+    }
+
     const finishes = catalogDetailFinishes(product, requestedFinishes);
     const photo = finishes?.image || product.selection?.image || product.image;
     if (!photo) return Response.json({ error: "У товара нет изображения для примерки." }, { status: 404 });
