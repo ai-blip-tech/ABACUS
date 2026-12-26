@@ -23,7 +23,6 @@ const specificTypes: Record<string, RegExp> = {
   daybed: /кушетк|day[ -]?bed/,
   kitchen_accessory: /(?:аксессуар[а-я]* для кухни|посуд[а-я]*|поднос[а-я]*|(?:столов[а-я]* )?прибор[ыа]|сервировочн[а-я]*\s+тележ|(?:миска|чаша|чаши|тарелка|тарелки|чайник|чашки)|tableware)/,
   living_system: /модульн[а-я]*\s+систем/,
-  mirror: /зеркал|\bmirror\b/,
   painting: /картин[а-я]*|панно|wall[ -]art|\bpainting\b/,
   pet_bed: /лежанк|pet[ -]bed/,
   screen: /ширм|room[ -]divider/,
@@ -37,6 +36,10 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
   if (type === "technical_light") return product.source === "gomoon";
   if (product.source === "gomoon") return false;
   if (product.catalogType === type) return true;
+  if (type === "mirror") {
+    const classification = normalizeCatalogText(`${product.subtype} ${product.category}`);
+    return /зеркал|\bmirror\b/.test(classification) || /^(?:зеркал|mirror\b)/.test(normalizeCatalogText(product.name));
+  }
   const specificType = specificTypes[type];
   if (specificType instanceof RegExp) {
     return specificType.test(normalizeCatalogText(`${product.subtype} ${product.category} ${product.name}`));

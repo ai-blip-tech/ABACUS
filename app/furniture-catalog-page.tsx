@@ -15,7 +15,7 @@ import caliaItaliaLogo from "@/assets/brands/calia-italia/logo.webp";
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
-import { furnitureCatalogCategories, furnitureCatalogPageSize, publicFurnitureCategories } from "@/lib/furniture-catalog-options";
+import { compareCatalogNames, furnitureCatalogCategories, furnitureCatalogPageSize, publicFurnitureCategories, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
 import { catalogDiscount } from "@/lib/catalog-search";
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import {catalogModelPreviewStatus} from "@/lib/catalog-model3d";
@@ -34,6 +34,7 @@ export type { CatalogProduct } from "@/lib/furniture-catalog-product";
 type Brand = { id:string; name:string; count:number };
 const colorFilterEnabled=false;
 export type Filters = { designs:string[]; colors:string[]; formats:string[]; type:string; format:string; brands:string[]; query:string; subtype:string; color:string; recliner:string; sleeper:string; ottoman:string; available:boolean; model3d:boolean; sort:string; priceMin:string; priceMax:string; widthMin:string; widthMax:string; page:number };
+const alphabeticalPublicCategories = [...publicFurnitureCategories].sort(compareCatalogNames);
 const initialFilters: Filters = {designs:[],colors:[],formats:[],type:"sofa",format:"",brands:[],query:"",subtype:"",color:"",recliner:"",sleeper:"",ottoman:"",available:false,model3d:false,sort:"",priceMin:"",priceMax:"",widthMin:"",widthMax:"",page:1};
 const brandLogos:Record<string,string> = {...Object.fromEntries(Object.values(lightingBlock).map(({label,logo})=>["brand:"+label.toLowerCase(),logo])),"brand:flos":"/catalog-brand-photos/flos/logo.svg","brand:artemide":"/catalog-brand-photos/artemide/logo.svg","brand:vibia":"/catalog-brand-photos/vibia/logo.svg","brand:calia italia":caliaItaliaLogo.src,"brand:wendelbo":"/catalog-brand-photos/wendelbo/logo.webp","brand:giovannetti collezioni":giovannettiLogo,"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:bm home":bmHomeLogo,"brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
 
@@ -47,10 +48,12 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
     if (layoutPickerId) setLayoutPicker(readLayoutPicker(layoutPickerId));
   }, [layoutPickerId]);
   const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
-  const categories = browseOnly ? publicFurnitureCategories : furnitureCatalogCategories;
+  const categories = browseOnly && !surfaceOnly ? alphabeticalPublicCategories : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
-    : furnitureCatalogCategories.some(category=>category.type===initialCategory) ? initialCategory : "sofa";
-  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,brands:initialBrandId?[initialBrandId]:[],format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
+    : categories.some(category => category.type === initialCategory) ? initialCategory : "sofa";
+  const defaultSort = surfaceOnly && surfaceDetails ? "price_asc"
+    : prefer3D ? "model3d_first" : browseOnly ? publicFurnitureDefaultSort : "";
+  const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,brands:initialBrandId?[initialBrandId]:[],format:requiredFormat,sort:defaultSort,type:defaultType}));
   const firstFilters = useRef(initialPage ? filters : null);
   const coveringHistory=useCoveringHistory();
   const [tileDesignOptions,setTileDesignOptions]=useState<string[]>([]);
@@ -131,10 +134,11 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
 
   const toggleBrand=(id:string)=>{const selected=filters.brands.includes(id);update({brands:selected?filters.brands.filter(item=>item!==id):[...filters.brands,id],...(!selected&&id==="brand:gomoon"?{type:"technical_light",subtype:""}:{})});};
   const showAllFurniture=()=>{update({type:"all",brands:[],subtype:""});setExpandedCategory(null);};
-  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type});setSearchInput("");};
+  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type,sort:defaultSort});setSearchInput("");};
   const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
   const sortOptions = [
+    ...(browseOnly ? [{ value: publicFurnitureDefaultSort, label: "По алфавиту" }] : []),
     { value: "", label: "Без сортировки" },
     ...(prefer3D ? [{ value: "model3d_first", label: "Сначала с 3D-моделью" }] : []),
     { value: "price_asc", label: "Сначала дешевле" },

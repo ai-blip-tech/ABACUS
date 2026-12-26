@@ -12,7 +12,7 @@ import { loadSaloniCatalog } from "./saloni-source.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
-import { furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
+import { compareCatalogProductsByName, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups.ts";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
 import { laudarteCatalogEnabled } from "./laudarte-catalog.ts";
@@ -89,7 +89,7 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
 }
 
 function buildFirstPage(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
-  const merged = mergeFugaCatalogCards(products);
+  const merged = mergeFugaCatalogCards(products).sort(compareCatalogProductsByName);
   return {
     products: merged.slice(0, furnitureCatalogPageSize).map(catalogResponseProduct),
     ...furnitureCatalogNavigation(merged, { publicFurniture: true }),

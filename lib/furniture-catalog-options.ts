@@ -1,4 +1,15 @@
 export const furnitureCatalogPageSize = 24;
+export const publicFurnitureDefaultSort = "name";
+
+const catalogNameCollator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
+
+export function compareCatalogNames(left: { name: string }, right: { name: string }) {
+  return catalogNameCollator.compare(left.name, right.name);
+}
+
+export function compareCatalogProductsByName(left: { name: string; id: string }, right: { name: string; id: string }) {
+  return compareCatalogNames(left, right) || left.id.localeCompare(right.id);
+}
 
 export const furnitureCatalogCategories = [
   {type:"sofa",name:"Диван",icon:"sofa"}, {type:"armchair",name:"Кресло",icon:"chair"},
@@ -17,7 +28,7 @@ export const publicFurnitureCategories=[
     {type:"bar_stool",name:"Барный стул",icon:"stool"},
     {type:"bench",name:"Скамья",icon:"stool"},
     {type:"daybed",name:"Кушетка",icon:"sofa"},
-    {type:"mirror",name:"Зеркало",icon:"decor"},
+    {type:"mirror",name:"Зеркала",icon:"decor"},
     {type:"screen",name:"Ширма",icon:"decor"},
     {type:"wall_storage",name:"Настенная секция",icon:"cabinet"},
     {type:"living_system",name:"Модульная система",icon:"cabinet"},

@@ -13,6 +13,7 @@ type CatalogPageProps = {
 };
 
 const catalogSections = {
+  mirror: { title: "Зеркала", description: "Настенные и напольные зеркала разных фабрик в каталоге Room Design. Сравните размеры, форму и отделку." },
   dresser: { title: "Комоды", description: "Комоды разных фабрик в Room Design. Сравните размеры, материалы и варианты отделки и подберите модель для своего интерьера." },
   tv_stand: { title: "ТВ-тумбы", description: "ТВ-тумбы разных фабрик в Room Design. Сравните габариты, отделку и варианты хранения, чтобы подобрать модель для гостиной." },
   porcelain: { title: "Плитка и керамогранит", description: porcelainDescription },
@@ -20,7 +21,7 @@ const catalogSections = {
 };
 
 function catalogSection(type?: string | string[]) {
-  return type === "dresser" || type === "tv_stand" || type === "porcelain" ? type : "all";
+  return type === "dresser" || type === "tv_stand" || type === "porcelain" || type === "mirror" ? type : "all";
 }
 
 export async function generateMetadata({ searchParams }: CatalogPageProps): Promise<Metadata> {

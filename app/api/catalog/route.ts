@@ -9,7 +9,7 @@ import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, matchesCatalogProductSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
-import { furnitureCatalogPageSize } from "@/lib/furniture-catalog-options";
+import { compareCatalogProductsByName, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
 import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurnitureProducts, readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
@@ -52,7 +52,7 @@ export async function GET(request: Request) {
   const depthMaxMm = Math.max(0, Number(search.get("depthMaxMm")) || 0);
   const heightMinMm = Math.max(0, Number(search.get("heightMinMm")) || 0);
   const heightMaxMm = Math.max(0, Number(search.get("heightMaxMm")) || 0);
-  const sort = search.get("sort") ?? (covering?"price_asc":"");
+  const sort = search.get("sort") ?? (covering ? "price_asc" : scope === "furniture" && !ids.size ? publicFurnitureDefaultSort : "");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
   const directId = ids.size === 1 ? /^(flos|artemide|vibia|andtradition|101-copenhagen|acf|a-emotional-light|aiardini|album|a-n-d|and-costa|anna-lari|arizzi|laudarte|united-alabaster|naturedesign|calia-italia|saloni|giovannetti|wendelbo):([a-z0-9-]+)$/.exec([...ids][0]) : null;
@@ -71,8 +71,8 @@ export async function GET(request: Request) {
     : directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
 
   try {
-    if (usePublicSnapshot && type === "all" && page === 1 && limit === furnitureCatalogPageSize
-      && [...search.keys()].every(key => ["scope", "type", "page", "limit"].includes(key))) {
+    if (usePublicSnapshot && type === "all" && page === 1 && limit === furnitureCatalogPageSize && sort === publicFurnitureDefaultSort
+      && [...search.keys()].every(key => ["scope", "type", "page", "limit", "sort"].includes(key))) {
       const firstPage = await readPublicFurnitureFirstPage();
       if (firstPage) return Response.json(firstPage);
     }
@@ -123,6 +123,7 @@ export async function GET(request: Request) {
       return true;
     });
     if(scope === "furniture" && !ids.size) matched = mergeFugaCatalogCards(matched);
+    if (sort === publicFurnitureDefaultSort) matched.sort(compareCatalogProductsByName);
     if(sort==="model3d_first")matched.sort((a,b)=>Number(Boolean(catalogModelUrl(b)))*2+Number(catalogHasModel3D(b))-Number(Boolean(catalogModelUrl(a)))*2-Number(catalogHasModel3D(a)));
     if (sort === "price_asc") matched.sort((left, right) => (left.price || Number.POSITIVE_INFINITY) - (right.price || Number.POSITIVE_INFINITY));
     if (sort === "price_desc") matched.sort((left, right) => (right.price || 0) - (left.price || 0));
