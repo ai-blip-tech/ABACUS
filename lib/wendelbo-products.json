@@ -664,10 +664,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/aero/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/aero/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/aero/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/aero/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/aero/studio-bc68e111937018.webp",
+        "/catalog-brand-photos/wendelbo/products/aero/studio-c6a0f7fbe63309.webp",
+        "/catalog-brand-photos/wendelbo/products/aero/studio-98d55b71c71df4.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/aero/editorial.webp"
+        "/catalog-brand-photos/wendelbo/products/aero/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/aero/interior-e6ea1366cd454f.webp",
+        "/catalog-brand-photos/wendelbo/products/aero/interior-fb9bf9a907de75.webp"
       ],
       "options": [
         {
@@ -731,9 +736,13 @@
       "designer": "",
       "official": "https://wendelbo.com/products/aero-stool-parma-col-macchiato",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/aero-stool/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/aero-stool/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/aero-stool/studio-c8708bd0613ff7.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/aero-stool/interior-e454c8d34fa366.webp",
+        "/catalog-brand-photos/wendelbo/products/aero-stool/interior-01eb2459e3c860.webp"
+      ],
       "options": [
         {
           "id": "104-6",
@@ -773,9 +782,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/aloe/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/aloe/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/aloe/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/aloe/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/studio-2e755f934cc1d6.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/studio-c6414bdfac359c.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/studio-bb55d164c72f89.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/aloe/interior-6e0e9110c37059.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/interior-aa210b6dc8d8cf.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/interior-251082c6dfc80d.webp",
+        "/catalog-brand-photos/wendelbo/products/aloe/interior-75ef8120622068.webp"
+      ],
       "options": [
         {
           "id": "179-1",
@@ -823,7 +840,9 @@
         "/catalog-brand-photos/wendelbo/products/aloe-stool/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/aloe-stool/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/aloe-stool/interior-6e0e9110c37059.webp"
+      ],
       "options": [
         {
           "id": "179-6",
@@ -863,10 +882,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/arc/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/arc/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/arc/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/arc/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/arc/studio-ce9783c3d6d19a.webp",
+        "/catalog-brand-photos/wendelbo/products/arc/studio-8215dbae8a08aa.webp"
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/arc/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/arc/interior-664f820378dc58.webp",
+        "/catalog-brand-photos/wendelbo/products/arc/interior-f88494041b36a7.webp",
         "/catalog-brand-photos/wendelbo/products/arc/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/arc/interior-2.webp"
       ],
@@ -1003,10 +1026,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/atli/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/atli/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/atli/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/atli/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/studio-2ba16433dd8c32.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/studio-37fc9400836835.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/studio-52b347fe124565.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp"
+        "/catalog-brand-photos/wendelbo/products/atli/interior-dbe81c1421b0e1.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/interior-d6fd220474d111.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/interior-78b8aace6cd04d.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/interior-8c9997e6ceba83.webp",
+        "/catalog-brand-photos/wendelbo/products/atli/interior-b2e90a053cd0cb.webp"
       ],
       "options": [
         {
@@ -1096,9 +1126,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/blade/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/blade/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/blade/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/blade/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/studio-9ac11209a025dc.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/studio-4d2366683018b0.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/studio-a56721607e7be1.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/studio-d6fe6c769a937b.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/studio-a34be9309579ea.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/blade/interior-7e679f3c16e200.webp",
+        "/catalog-brand-photos/wendelbo/products/blade/interior-fbd1cd24760041.webp"
+      ],
       "options": [
         {
           "id": "123-01",
@@ -1694,10 +1732,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/boketto/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/boketto/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/boketto/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/boketto/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/studio-25fcf82004e065.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/studio-3b735c67e29f2f.webp"
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/boketto/interior-a.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/interior-5cff949fa39c5d.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/interior-8f78e83747c102.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/interior-7936fa8ec156ad.webp",
+        "/catalog-brand-photos/wendelbo/products/boketto/interior-c690466156ebf7.webp",
         "/catalog-brand-photos/wendelbo/products/boketto/interior-b.webp",
         "/catalog-brand-photos/wendelbo/products/boketto/interior-c.webp"
       ],
@@ -2457,6 +2501,8 @@
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/bower/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/bower/interior-656563319e9465.webp",
+        "/catalog-brand-photos/wendelbo/products/bower/interior-81b583bf45bccc.webp",
         "/catalog-brand-photos/wendelbo/products/bower/interior-1.webp"
       ],
       "options": [
@@ -2526,9 +2572,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/calibre/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/calibre/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/calibre/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/calibre/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/calibre/studio-301157823b46df.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/calibre/interior-d18cb15b010a3f.webp",
+        "/catalog-brand-photos/wendelbo/products/calibre/interior-f0b02253240e6f.webp",
+        "/catalog-brand-photos/wendelbo/products/calibre/interior-8e574fa8e2f80a.webp",
         "/catalog-brand-photos/wendelbo/products/calibre/interior-1.webp"
       ],
       "options": [
@@ -2597,9 +2647,15 @@
       "designer": "365-north",
       "official": "https://wendelbo.com/products/canoe-daybed-daybed",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/canoe/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/canoe/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/canoe/studio-49acd8ed5b35ad.webp",
+        "/catalog-brand-photos/wendelbo/products/canoe/studio-c04bf974b1c0d4.webp",
+        "/catalog-brand-photos/wendelbo/products/canoe/studio-2c1da314f22b59.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/canoe/interior-2ac87e13155090.webp",
+        "/catalog-brand-photos/wendelbo/products/canoe/interior-6fde83ffb2c53d.webp"
+      ],
       "options": [
         {
           "id": "140-9",
@@ -2639,9 +2695,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/case-high-back/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/case-high-back/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/case-high-back/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/case-high-back/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/case-high-back/studio-bc3748d4b9186e.webp",
+        "/catalog-brand-photos/wendelbo/products/case-high-back/studio-47517a89be574f.webp",
+        "/catalog-brand-photos/wendelbo/products/case-high-back/studio-ffb5085865e7d2.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/case-high-back/interior-3b9c7b5fa0c872.webp",
+        "/catalog-brand-photos/wendelbo/products/case-high-back/interior-d2436f5f5527c7.webp"
+      ],
       "options": [
         {
           "id": "180-5",
@@ -2729,9 +2791,12 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/case-low-back/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/case-low-back/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/case-low-back/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/case-low-back/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/case-low-back/studio-489988ab4f3920.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/case-low-back/interior-7d427524f8ca79.webp"
+      ],
       "options": [
         {
           "id": "180-2-5",
@@ -2817,7 +2882,10 @@
       "designer": "",
       "official": "https://wendelbo.com/products/case-combi-2-seater-steelcut-trio-col-376",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/case-combi/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/case-combi/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/case-combi/studio-6274ede4e8178c.webp",
+        "/catalog-brand-photos/wendelbo/products/case-combi/studio-08ae6cb991bae9.webp",
+        "/catalog-brand-photos/wendelbo/products/case-combi/studio-8e05ae93b04976.webp"
       ],
       "photos": [],
       "options": [
@@ -2907,10 +2975,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/chill/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/chill/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/chill/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/chill/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/chill/studio-6733ef6ddad061.webp",
+        "/catalog-brand-photos/wendelbo/products/chill/studio-1488b811818c15.webp",
+        "/catalog-brand-photos/wendelbo/products/chill/studio-92fab4dc2aa135.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/chill/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/chill/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/chill/interior-d6138391ad426a.webp",
+        "/catalog-brand-photos/wendelbo/products/chill/interior-a3038411bef67d.webp"
       ],
       "options": [
         {
@@ -2981,7 +3054,9 @@
         "/catalog-brand-photos/wendelbo/products/chill-stool/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/chill-stool/main-2.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/chill-stool/interior-3745ab22d742cd.webp"
+      ],
       "options": [
         {
           "id": "082-6",
@@ -3021,10 +3096,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/cinder-block/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/cinder-block/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/cinder-block/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/cinder-block/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/cinder-block/studio-3c170e4cacb8af.webp",
+        "/catalog-brand-photos/wendelbo/products/cinder-block/studio-43ffcf7285b1e0.webp",
+        "/catalog-brand-photos/wendelbo/products/cinder-block/studio-7ed92a8fef699b.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/cinder-block/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/cinder-block/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/cinder-block/interior-8ec56206256fc2.webp",
+        "/catalog-brand-photos/wendelbo/products/cinder-block/interior-06df54273d80b2.webp"
       ],
       "options": [
         {
@@ -3867,9 +3947,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/circle/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/circle/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/circle/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/circle/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/circle/studio-3efe12d86f07d4.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/circle/interior-f262e69c6c0db1.webp",
+        "/catalog-brand-photos/wendelbo/products/circle/interior-e8049d74c91395.webp",
+        "/catalog-brand-photos/wendelbo/products/circle/interior-6a7a96e76fdf49.webp",
+        "/catalog-brand-photos/wendelbo/products/circle/interior-becfd923d1cfc8.webp",
+        "/catalog-brand-photos/wendelbo/products/circle/interior-e78af2635c82f3.webp",
         "/catalog-brand-photos/wendelbo/products/circle/interior-1.webp"
       ],
       "options": [
@@ -4004,10 +4090,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/coin-dining-table/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/coin-dining-table/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/coin-dining-table/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/studio-8019b1e57c9201.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/studio-5c1cedea982742.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-881a928bb0304b.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-dining-table/interior-94cb8968646faa.webp"
       ],
       "options": [
         {
@@ -4109,9 +4199,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/coin-side-table/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/coin-side-table/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/coin-side-table/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/coin-side-table/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-side-table/studio-f2bf69a04aac40.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/coin-side-table/interior-034157cca9f63f.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-side-table/interior-8831fb84de78dc.webp",
+        "/catalog-brand-photos/wendelbo/products/coin-side-table/interior-348d61b3e14592.webp"
+      ],
       "options": [
         {
           "id": "wct-coh-08",
@@ -4205,9 +4300,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/collar/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/collar/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/collar/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/collar/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/studio-63bd0f9053821b.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/studio-98af6afec733de.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/studio-ca65d65618dcba.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/collar/interior-b9cbbb25f04ed2.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/interior-7da91c423f5481.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/interior-24969f92b7708f.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/interior-a73bc51a7c8c8b.webp",
+        "/catalog-brand-photos/wendelbo/products/collar/interior-a1c83c8142ba8c.webp",
         "/catalog-brand-photos/wendelbo/products/collar/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/collar/interior-2.webp"
       ],
@@ -4274,11 +4377,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/collect/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/collect/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/collect/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/collect/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/collect/studio-7c30e41f82ecb6.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/collect/interior-1.webp",
-        "/catalog-brand-photos/wendelbo/products/collect/interior-2.webp"
+        "/catalog-brand-photos/wendelbo/products/collect/interior-46a322cc8999cc.webp",
+        "/catalog-brand-photos/wendelbo/products/collect/interior-efd3548108d559.webp",
+        "/catalog-brand-photos/wendelbo/products/collect/interior-7121bb3065d5a5.webp"
       ],
       "options": [
         {
@@ -4334,9 +4439,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/define/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/define/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/define/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/define/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/define/studio-de25712c658bae.webp",
+        "/catalog-brand-photos/wendelbo/products/define/studio-b4a11bf0c33b37.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/define/interior-fa9a20a0a5fd4a.webp",
+        "/catalog-brand-photos/wendelbo/products/define/interior-8a11503cdd9731.webp",
+        "/catalog-brand-photos/wendelbo/products/define/interior-702211744c5f0e.webp"
+      ],
       "options": [
         {
           "id": "122-01",
@@ -4552,10 +4663,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/duvet/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/duvet/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/duvet/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/duvet/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/studio-aba5a053ca005b.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/studio-1203a462ce1412.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/studio-1168f38bc7aad7.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/duvet/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/duvet/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/interior-69f25a0e7cfec3.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/interior-cd39f8652d73c7.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/interior-a3ae96fd634eae.webp",
+        "/catalog-brand-photos/wendelbo/products/duvet/interior-29a71921cff2ad.webp"
       ],
       "options": [
         {
@@ -4621,10 +4739,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/edge-v1/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/edge-v1/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/edge-v1/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/edge-v1/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v1/studio-003d345645eedd.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/edge-v1/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/edge-v1/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v1/interior-03b5b34c5510b3.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v1/interior-961eac42c962af.webp"
       ],
       "options": [
         {
@@ -5582,9 +5703,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/edge-v2/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/edge-v2/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/edge-v2/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/edge-v2/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v2/studio-1ce0f58f1976bb.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v2/studio-48a4690c11d588.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v2/studio-cc7ffbb8b8a08c.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/edge-v2/interior-9994102543e741.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v2/interior-ff063b7b39f907.webp",
+        "/catalog-brand-photos/wendelbo/products/edge-v2/interior-97543a26c447b2.webp"
+      ],
       "options": [
         {
           "id": "069-2-01",
@@ -6512,9 +6640,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/elba/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/elba/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/elba/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/elba/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/elba/studio-a6b71f36d8fd9a.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/elba/interior-f262e69c6c0db1.webp",
+        "/catalog-brand-photos/wendelbo/products/elba/interior-c23a344ffa38e7.webp",
+        "/catalog-brand-photos/wendelbo/products/elba/interior-7719d61b9cd6d8.webp",
         "/catalog-brand-photos/wendelbo/products/elba/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/elba/interior-2.webp"
       ],
@@ -6584,9 +6716,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/event/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/event/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/event/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/event/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/event/studio-f3148aba1afda1.webp",
+        "/catalog-brand-photos/wendelbo/products/event/studio-7838607cb1ae6c.webp",
+        "/catalog-brand-photos/wendelbo/products/event/studio-3e900f7bc7945c.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/event/interior-84a1fd3ad73193.webp",
+        "/catalog-brand-photos/wendelbo/products/event/interior-edf0d7e9d09077.webp",
+        "/catalog-brand-photos/wendelbo/products/event/interior-d130c5618e31aa.webp",
         "/catalog-brand-photos/wendelbo/products/event/interior-2.webp"
       ],
       "options": [
@@ -6700,9 +6838,18 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/expose/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/expose/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/expose/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/expose/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/studio-47da27e8e40c96.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/studio-e7cf984aa4a250.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/expose/interior-165da0916d0846.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/interior-8f50615b856f10.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/interior-40bc7b7bdb2df3.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/interior-9e7de29ae0e281.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/interior-e799ed792a9f40.webp",
+        "/catalog-brand-photos/wendelbo/products/expose/interior-1be36f50f25c0e.webp"
+      ],
       "options": []
     },
     {
@@ -6717,9 +6864,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/floema/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/floema/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/floema/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/floema/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/floema/studio-d5e618dcead0db.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/floema/interior-9bcc58d3b0e8cf.webp",
+        "/catalog-brand-photos/wendelbo/products/floema/interior-604aa5d9b05d15.webp",
+        "/catalog-brand-photos/wendelbo/products/floema/interior-ee92292d312084.webp",
+        "/catalog-brand-photos/wendelbo/products/floema/interior-f1af5674be4470.webp",
         "/catalog-brand-photos/wendelbo/products/floema/interior-1.webp"
       ],
       "options": [
@@ -6828,9 +6980,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/folium/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/folium/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/folium/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/folium/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/folium/studio-6804abaeb3dde2.webp",
+        "/catalog-brand-photos/wendelbo/products/folium/studio-46dd4f42b15e68.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/folium/interior-9333ac4f665abf.webp",
+        "/catalog-brand-photos/wendelbo/products/folium/interior-e8dd29729f6644.webp"
+      ],
       "options": [
         {
           "id": "199-1",
@@ -6894,9 +7051,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/formal/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/formal/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/formal/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/formal/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/formal/studio-4b50a33baedeed.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/formal/interior-368e03b36d6b02.webp",
+        "/catalog-brand-photos/wendelbo/products/formal/interior-701b34e491a12c.webp",
+        "/catalog-brand-photos/wendelbo/products/formal/interior-6e40c37d1f96de.webp",
+        "/catalog-brand-photos/wendelbo/products/formal/interior-b104bf299b6677.webp",
+        "/catalog-brand-photos/wendelbo/products/formal/interior-0c86d1eec2fa27.webp",
         "/catalog-brand-photos/wendelbo/products/formal/interior-2.webp"
       ],
       "options": [
@@ -7173,9 +7336,16 @@
       "official": "https://wendelbo.com/products/glyph-table-occasional-table",
       "main": [
         "/catalog-brand-photos/wendelbo/products/glyph/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/glyph/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/glyph/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/studio-7c2142bcd68626.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/studio-bb72d029ea2fe2.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/glyph/interior-2d972e442fbaa2.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/interior-05c37bdb13bc01.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/interior-bc798cf1f77b4b.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/interior-87361f6663796f.webp",
+        "/catalog-brand-photos/wendelbo/products/glyph/interior-7496c7a7b07d0e.webp",
         "/catalog-brand-photos/wendelbo/products/glyph/interior-f.webp"
       ],
       "options": [
@@ -7219,9 +7389,16 @@
       "official": "https://wendelbo.com/products/hug-lounge-chair-lounge-chair-steelcut-col-265",
       "main": [
         "/catalog-brand-photos/wendelbo/products/hug/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/hug/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/hug/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/hug/studio-f1c59775f1888e.webp",
+        "/catalog-brand-photos/wendelbo/products/hug/studio-a4dbeee328b84e.webp",
+        "/catalog-brand-photos/wendelbo/products/hug/studio-349c89e5147520.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/hug/interior-3a25c470cc4eba.webp",
+        "/catalog-brand-photos/wendelbo/products/hug/interior-fd848c67bc78fd.webp",
+        "/catalog-brand-photos/wendelbo/products/hug/interior-c23a344ffa38e7.webp"
+      ],
       "options": [
         {
           "id": "067-1",
@@ -7288,6 +7465,10 @@
         "/catalog-brand-photos/wendelbo/products/kin/split-main-3.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/kin/interior-e73df3a12e8348.webp",
+        "/catalog-brand-photos/wendelbo/products/kin/interior-944a00bd01720f.webp",
+        "/catalog-brand-photos/wendelbo/products/kin/interior-7da91c423f5481.webp",
+        "/catalog-brand-photos/wendelbo/products/kin/interior-ae84136f84fa2d.webp",
         "/catalog-brand-photos/wendelbo/products/kin/interior-1.webp"
       ],
       "options": [
@@ -7357,9 +7538,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/kite/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/kite/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/kite/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/kite/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/kite/studio-2870561ffd3e00.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/kite/interior-e5696ed0ffd03d.webp",
+        "/catalog-brand-photos/wendelbo/products/kite/interior-f6f21fbc78423a.webp",
+        "/catalog-brand-photos/wendelbo/products/kite/interior-862e7364298cd5.webp"
+      ],
       "options": [
         {
           "id": "165-01",
@@ -7639,9 +7825,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/levanto/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/levanto/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/levanto/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/levanto/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/levanto/studio-b41c48e6f44fca.webp",
+        "/catalog-brand-photos/wendelbo/products/levanto/studio-8820b2cbedf96d.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/levanto/interior-d33e64408bca7e.webp",
+        "/catalog-brand-photos/wendelbo/products/levanto/interior-d8db0b8fdceeeb.webp",
+        "/catalog-brand-photos/wendelbo/products/levanto/interior-9caf821ecd22d2.webp",
+        "/catalog-brand-photos/wendelbo/products/levanto/interior-3c409b3aa4b076.webp"
+      ],
       "options": [
         {
           "id": "417-01",
@@ -8210,9 +8403,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/lilin/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/lilin/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/lilin/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/lilin/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/lilin/studio-2e3a160dcc564e.webp",
+        "/catalog-brand-photos/wendelbo/products/lilin/studio-91ceef446f8cdf.webp",
+        "/catalog-brand-photos/wendelbo/products/lilin/studio-967e9cd7840045.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/lilin/interior-2c0d24ce83a80e.webp",
+        "/catalog-brand-photos/wendelbo/products/lilin/interior-23479d63488e0d.webp",
+        "/catalog-brand-photos/wendelbo/products/lilin/interior-a15e7d4a6efba3.webp"
+      ],
       "options": [
         {
           "id": "157-5",
@@ -8324,9 +8524,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/lobby/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/lobby/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/lobby/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/lobby/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby/studio-aa0c27dff15eb1.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby/studio-b62e412c696d6b.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby/studio-a31969eac66aed.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/lobby/interior-e8c6fe4e80daad.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby/interior-b6069235b14d17.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby/interior-0d4cadcc5c4c36.webp"
+      ],
       "options": [
         {
           "id": "135-1",
@@ -8366,9 +8573,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/maho/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/maho/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/maho/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/maho/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/maho/studio-93eab68bd9b504.webp",
+        "/catalog-brand-photos/wendelbo/products/maho/studio-5a968a0620d0d6.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/maho/interior-c0eaf61daf0f04.webp",
+        "/catalog-brand-photos/wendelbo/products/maho/interior-0aafd897012505.webp",
+        "/catalog-brand-photos/wendelbo/products/maho/interior-89dcd72ee45db2.webp",
         "/catalog-brand-photos/wendelbo/products/maho/interior-1.webp"
       ],
       "options": [
@@ -9536,10 +9748,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/mango/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/mango/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/mango/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/mango/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/studio-f8e5970466612f.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/studio-6743885d42b8d7.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/studio-b23cae0a88a607.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/mango/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/mango/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/interior-a7969cc1ffb490.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/interior-cdb78bc46c3fa4.webp",
+        "/catalog-brand-photos/wendelbo/products/mango/interior-027847ec7e4107.webp"
       ],
       "options": [
         {
@@ -9603,9 +9821,15 @@
       "official": "https://wendelbo.com/products/mate-side-table-side-table-black",
       "main": [
         "/catalog-brand-photos/wendelbo/products/mate/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/mate/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/mate/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/mate/studio-07188e93a69f36.webp",
+        "/catalog-brand-photos/wendelbo/products/mate/studio-e68c5e59868645.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/mate/interior-23507578e627c6.webp",
+        "/catalog-brand-photos/wendelbo/products/mate/interior-bb2ebdd8fed177.webp",
+        "/catalog-brand-photos/wendelbo/products/mate/interior-307dc32ea9874b.webp",
+        "/catalog-brand-photos/wendelbo/products/mate/interior-967f59da46ebbe.webp",
         "/catalog-brand-photos/wendelbo/products/mate/interior-1.webp"
       ],
       "options": [
@@ -9649,9 +9873,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/mono/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/mono/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/mono/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/mono/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/mono/studio-18db3e84415a50.webp",
+        "/catalog-brand-photos/wendelbo/products/mono/studio-e43ee21a7e3c05.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/mono/interior-979f6c629ac857.webp",
+        "/catalog-brand-photos/wendelbo/products/mono/interior-bc5eedc0800b3b.webp",
+        "/catalog-brand-photos/wendelbo/products/mono/interior-9937d75682a0cf.webp"
+      ],
       "options": [
         {
           "id": "fch-mo",
@@ -9763,9 +9993,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/montholon/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/montholon/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/montholon/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/montholon/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon/studio-f8de741f9930b5.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon/studio-d98638a2edceda.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon/studio-92b0d11f611589.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/montholon/interior-35256912cd2a76.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon/interior-56ad0269881e86.webp",
         "/catalog-brand-photos/wendelbo/products/montholon/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/montholon/interior-2.webp"
       ],
@@ -9913,9 +10148,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/notch/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/notch/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/notch/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/notch/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/notch/studio-f7f01a18177e7a.webp",
+        "/catalog-brand-photos/wendelbo/products/notch/studio-ead06ca48f1c69.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/notch/interior-19919949284ffd.webp",
+        "/catalog-brand-photos/wendelbo/products/notch/interior-83d22aaa7bbe89.webp",
+        "/catalog-brand-photos/wendelbo/products/notch/interior-f618bb5b41962f.webp",
+        "/catalog-brand-photos/wendelbo/products/notch/interior-c9290a689f6d6a.webp"
+      ],
       "options": [
         {
           "id": "wct-no-01",
@@ -10022,9 +10264,18 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/odette/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/odette/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/odette/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/odette/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/studio-97d4cf3012f8bc.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/studio-1555302668b476.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/odette/interior-1f49825fb530ec.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/interior-7f989d7b6809a3.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/interior-0b844e9c78aa48.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/interior-7ffaa60aebf8c3.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/interior-eccce7b3ffc9eb.webp",
+        "/catalog-brand-photos/wendelbo/products/odette/interior-251a52921bb2b3.webp"
+      ],
       "options": [
         {
           "id": "418-3-1",
@@ -10089,9 +10340,18 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ori/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ori/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ori/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ori/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/studio-ab9759653205d5.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/studio-bd2d741f95ee06.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/studio-1fc4e5a6a50cec.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/ori/interior-42221caa4c9412.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/interior-164039b2d06381.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/interior-355b8446943fd4.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/interior-bddd221390a579.webp",
+        "/catalog-brand-photos/wendelbo/products/ori/interior-25fedbcaac502c.webp"
+      ],
       "options": [
         {
           "id": "416-9",
@@ -10971,11 +11231,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ovata/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ovata/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ovata/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ovata/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/studio-44815be8ee2981.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/studio-f32738385de476.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/studio-60809da87e0049.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/ovata/interior-1.webp",
-        "/catalog-brand-photos/wendelbo/products/ovata/interior-2.webp"
+        "/catalog-brand-photos/wendelbo/products/ovata/interior-11685846b174ea.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/interior-8f50615b856f10.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/interior-1797e9c1279ef1.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata/interior-1.webp"
       ],
       "options": [
         {
@@ -11232,10 +11497,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-lounge/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-lounge/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-lounge/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/studio-53f652d31119dd.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/studio-ab07e86434a37f.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/studio-ded402b73bd23d.webp"
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-e.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-bc8e61ac856fe5.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-a76b579c31196b.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-lounge/interior-1.webp"
       ],
       "options": [
@@ -11982,10 +12252,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-dine/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-dine/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/studio-8991a5abda6bba.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/studio-937244bce97da2.webp"
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/panorama-dine/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-1ab8f43c81f5e7.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-e623253775d223.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-f5946963f9f1fb.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-68deb47d6022ec.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine/interior-1.webp"
       ],
       "options": [
@@ -12434,10 +12710,13 @@
       "official": "https://wendelbo.com/products/panorama-dine-cafe-table-linoleum",
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-dine-table/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/studio-c1772f49d51af0.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-778a20e663b830.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-06ee5e08c083b4.webp"
       ],
       "options": [
         {
@@ -12490,10 +12769,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/studio-9172385a29c324.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/studio-6018546b2febf1.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/studio-cd4857ff1e7813.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/panorama-studio/editorial.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/interior-8e574fa8e2f80a.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-studio/interior-b087920ce26ed9.webp"
       ],
       "options": [
         {
@@ -12894,9 +13178,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/parlour/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/parlour/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/parlour/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/parlour/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/studio-53335add12ead0.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/studio-94172169c6bd9a.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/studio-cfbe3ae860a3a9.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/parlour/interior-10f3dc6d4fd629.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/interior-5df4198c9e088e.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/interior-ef26a805d3cf97.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour/interior-b985b5e87082b5.webp"
+      ],
       "options": [
         {
           "id": "237-1",
@@ -12939,7 +13231,10 @@
       ],
       "photos": [
         "/catalog-brand-photos/wendelbo/products/poller/editorial.webp",
-        "/catalog-brand-photos/wendelbo/products/poller/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/poller/interior-ec9f605b307c8c.webp",
+        "/catalog-brand-photos/wendelbo/products/poller/interior-46cf69aa3d90e2.webp",
+        "/catalog-brand-photos/wendelbo/products/poller/interior-ea0e59134e6551.webp",
+        "/catalog-brand-photos/wendelbo/products/poller/interior-14a21246da0983.webp",
         "/catalog-brand-photos/wendelbo/products/poller/interior-2.webp"
       ],
       "options": [
@@ -12981,9 +13276,15 @@
       "designer": "",
       "official": "https://wendelbo.com/products/pontone-sofa-mod-5-8-cuddle-col-04",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/pontone/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/pontone/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/pontone/studio-2d07a7faffb449.webp",
+        "/catalog-brand-photos/wendelbo/products/pontone/studio-1857a0299020cf.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/pontone/interior-ea0e59134e6551.webp",
+        "/catalog-brand-photos/wendelbo/products/pontone/interior-58de84d8ecd270.webp",
+        "/catalog-brand-photos/wendelbo/products/pontone/interior-3e38980b579f2b.webp"
+      ],
       "options": [
         {
           "id": "081-01",
@@ -13559,9 +13860,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/raya/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/raya/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/raya/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/raya/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/raya/studio-4e5b4361a97640.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/raya/interior-74b2f58adacf96.webp",
+        "/catalog-brand-photos/wendelbo/products/raya/interior-7b11dbdf2eccc5.webp",
+        "/catalog-brand-photos/wendelbo/products/raya/interior-cd7d413aef8fd9.webp",
         "/catalog-brand-photos/wendelbo/products/raya/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/raya/interior-2.webp"
       ],
@@ -13614,9 +13919,19 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/rest/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/rest/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/rest/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/rest/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/studio-cf1419ceb6bbc5.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/studio-44830d68408c30.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/studio-f05f108555dcca.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/studio-ea9e4d83424f3c.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/rest/interior-b4e736238e315f.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/interior-f572773646df50.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/interior-3fc9da51fdd81b.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/interior-64e3ff9635d296.webp",
+        "/catalog-brand-photos/wendelbo/products/rest/interior-0d7370e1b2e137.webp"
+      ],
       "options": [
         {
           "id": "195-01",
@@ -13741,9 +14056,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ridge/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ridge/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ridge/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ridge/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge/studio-c98e3329d56c75.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge/studio-5d913e8b5d1c30.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/ridge/interior-0c25d9273ca9da.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge/interior-497dab0c0d459f.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge/interior-93d04e68ae454a.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge/interior-d07e82780b8dc3.webp"
+      ],
       "options": [
         {
           "id": "334-01",
@@ -13884,9 +14206,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/root/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/root/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/root/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/root/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/root/studio-f4e6d950dbbb33.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/root/interior-5f9471ba226cba.webp",
+        "/catalog-brand-photos/wendelbo/products/root/interior-4a8b36f5170bac.webp",
+        "/catalog-brand-photos/wendelbo/products/root/interior-b0602518179d01.webp",
+        "/catalog-brand-photos/wendelbo/products/root/interior-7719d61b9cd6d8.webp",
         "/catalog-brand-photos/wendelbo/products/root/interior-1.webp"
       ],
       "options": [
@@ -13943,9 +14270,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/sepal/split-main-1.webp",
         "/catalog-brand-photos/wendelbo/products/sepal/split-main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/sepal/split-main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/sepal/split-main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/studio-e99928b6e2457e.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/studio-5fdaa8fcbdef00.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/studio-d772c288539595.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/sepal/interior-22be4e14afddd9.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/interior-9e7de29ae0e281.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/interior-cf7c330115d668.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal/interior-24b5568ab6378c.webp",
         "/catalog-brand-photos/wendelbo/products/sepal/interior-1.webp"
       ],
       "options": [
@@ -14015,9 +14349,20 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/sinum/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/sinum/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/sinum/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/sinum/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/studio-836003b0cea2ae.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/studio-ed50694152b63c.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/studio-3392b0cfe98041.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-85a6c1b10e4c35.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-1ccf0c49418e8b.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-d5fcc76cd9a25d.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-49533b0c16529c.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-01ec98145a8485.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-49616dc40e86e5.webp",
+        "/catalog-brand-photos/wendelbo/products/sinum/interior-61a85063162c07.webp"
+      ],
       "options": [
         {
           "id": "205-9",
@@ -14273,9 +14618,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/slice/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/slice/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/slice/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/slice/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/studio-c23ae2b2cbee95.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/studio-82ec9cbb41d170.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/studio-93df9dca50b296.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/slice/interior-4a5cead4550416.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/interior-dd7bed868a2cbd.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/interior-aee58de84af2a0.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/interior-c519ed976c95bf.webp",
+        "/catalog-brand-photos/wendelbo/products/slice/interior-62d466fb4e73bf.webp",
         "/catalog-brand-photos/wendelbo/products/slice/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/slice/interior-2.webp"
       ],
@@ -14333,9 +14686,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/surface/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/surface/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/surface/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/surface/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/surface/studio-3f9eaf7b8bd68e.webp",
+        "/catalog-brand-photos/wendelbo/products/surface/studio-5d0a354e3c50e3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/surface/interior-5d25ed3f7e2145.webp",
+        "/catalog-brand-photos/wendelbo/products/surface/interior-64d0653f2cebe8.webp",
+        "/catalog-brand-photos/wendelbo/products/surface/interior-107d812dffe839.webp",
+        "/catalog-brand-photos/wendelbo/products/surface/interior-6bc1d1beaba443.webp"
+      ],
       "options": [
         {
           "id": "097-01",
@@ -15197,7 +15557,13 @@
         "/catalog-brand-photos/wendelbo/products/tip-toe/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/tip-toe/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/tip-toe/interior-7046b91d1cdb9f.webp",
+        "/catalog-brand-photos/wendelbo/products/tip-toe/interior-307dc32ea9874b.webp",
+        "/catalog-brand-photos/wendelbo/products/tip-toe/interior-d2a70c50259244.webp",
+        "/catalog-brand-photos/wendelbo/products/tip-toe/interior-90ad8f0b58cb04.webp",
+        "/catalog-brand-photos/wendelbo/products/tip-toe/interior-6aada5e6806b28.webp"
+      ],
       "options": [
         {
           "id": "119-l-9",
@@ -15290,9 +15656,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/trace/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/trace/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/trace/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/trace/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/trace/studio-6f15f710bed345.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/trace/interior-cc5d6f5008a412.webp",
+        "/catalog-brand-photos/wendelbo/products/trace/interior-647a4fb17a264f.webp",
+        "/catalog-brand-photos/wendelbo/products/trace/interior-53264fe1452028.webp"
+      ],
       "options": [
         {
           "id": "225-1",
@@ -15720,9 +16091,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/trim/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/trim/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/trim/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/trim/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/trim/studio-99b35e729c5089.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/trim/interior-85a6c1b10e4c35.webp",
+        "/catalog-brand-photos/wendelbo/products/trim/interior-84a1e9ce3096d5.webp",
+        "/catalog-brand-photos/wendelbo/products/trim/interior-4b865542c7f645.webp",
+        "/catalog-brand-photos/wendelbo/products/trim/interior-c73919083df069.webp"
+      ],
       "options": [
         {
           "id": "wdt-tmm-18",
@@ -16294,6 +16671,10 @@
         "/catalog-brand-photos/wendelbo/products/vector/main-2.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/vector/interior-a0ce17f135edaf.webp",
+        "/catalog-brand-photos/wendelbo/products/vector/interior-e02556b81f7693.webp",
+        "/catalog-brand-photos/wendelbo/products/vector/interior-61a85063162c07.webp",
+        "/catalog-brand-photos/wendelbo/products/vector/interior-c71c9ed62cdd4c.webp",
         "/catalog-brand-photos/wendelbo/products/vector/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/vector/interior-2.webp"
       ],
@@ -16309,9 +16690,17 @@
       "designer": "",
       "official": "https://wendelbo.com/products/vista-lounge-chair-dark-brown-cuddle-col",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/vista/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/vista/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/studio-d2f1985c85ccbe.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/studio-0633e23efe8281.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/studio-72805e493cdfd3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/vista/interior-a81c80e2c42de7.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/interior-c940aee3ea8b64.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/interior-fd3685ba09b112.webp",
+        "/catalog-brand-photos/wendelbo/products/vista/interior-32d8b0a4f11a33.webp"
+      ],
       "options": [
         {
           "id": "138-1",
@@ -16351,10 +16740,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/wedge/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/wedge/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/wedge/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/wedge/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/studio-2876f1ea860e1e.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/studio-7b8d5b1441d14c.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/wedge/interior-1.webp"
+        "/catalog-brand-photos/wendelbo/products/wedge/interior-1.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/interior-927339270ae8be.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/interior-c2dcea724061e6.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/interior-c7ce6c0610035c.webp",
+        "/catalog-brand-photos/wendelbo/products/wedge/interior-6db4c250732d6f.webp"
       ],
       "options": [
         {
@@ -16395,7 +16790,10 @@
       "designer": "",
       "official": "https://wendelbo.com/products/case-hub-v1-hub-autumn-col-361",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/case-hub-v1/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/case-hub-v1/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/case-hub-v1/studio-61d77c038e16af.webp",
+        "/catalog-brand-photos/wendelbo/products/case-hub-v1/studio-5637eb53fcc208.webp",
+        "/catalog-brand-photos/wendelbo/products/case-hub-v1/studio-90f6ce41644aad.webp"
       ],
       "photos": [],
       "options": [
@@ -16459,9 +16857,15 @@
       "designer": "jonas-wagell",
       "official": "https://wendelbo.com/products/collect-console-table-console-table-console-table",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/collect-console/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/collect-console/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-console/studio-07d25c288e2a76.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-console/studio-3728e50a752bda.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-console/studio-0d64afb66e1bab.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/collect-console/interior-50c29fff07740d.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-console/interior-6e336b5e873151.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-console/interior-4506f7971f3010.webp",
         "/catalog-brand-photos/wendelbo/products/collect-console/interior-1.webp"
       ],
       "options": [
@@ -16490,9 +16894,14 @@
       "designer": "jonas-wagell",
       "official": "https://wendelbo.com/products/collect-side-table-round-round",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/collect-side-table/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/collect-side-table/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-side-table/studio-39ee22669f58c3.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-side-table/studio-51ef09fceba531.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/collect-side-table/interior-2ac89418ebef67.webp",
+        "/catalog-brand-photos/wendelbo/products/collect-side-table/interior-46a322cc8999cc.webp"
+      ],
       "options": [
         {
           "id": "wst-ctr-17",
@@ -16520,9 +16929,14 @@
       "official": "https://wendelbo.com/products/floema-dining-table-dining-table-nero-marquina-marble",
       "main": [
         "/catalog-brand-photos/wendelbo/products/floema-dining-table/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/floema-dining-table/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/floema-dining-table/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/floema-dining-table/studio-e65e6ab4cf6c6b.webp",
+        "/catalog-brand-photos/wendelbo/products/floema-dining-table/studio-da88fe7d26cf6c.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/floema-dining-table/interior-d61ddf941ef8ed.webp",
+        "/catalog-brand-photos/wendelbo/products/floema-dining-table/interior-af5c6c4c5443be.webp"
+      ],
       "options": [
         {
           "id": "wdt-nco-16",
@@ -16551,9 +16965,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/folium-dining-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/folium-dining-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/studio-268905d90b73ab.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/studio-732fc93821b610.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/studio-6ef25bf576cbd4.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/interior-980e59d77c1471.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-dining-chair/interior-33c995315b822f.webp"
+      ],
       "options": [
         {
           "id": "199-9",
@@ -16617,9 +17037,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/folium-bar-stool/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/folium-bar-stool/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/studio-2f094c4d56c0d3.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/studio-f806f0dd8735d3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/interior-b11f20e11d7635.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/interior-a51c3ddd8baabc.webp",
+        "/catalog-brand-photos/wendelbo/products/folium-bar-stool/interior-578b99004919d2.webp"
+      ],
       "options": [
         {
           "id": "199-7",
@@ -16733,7 +17159,10 @@
         "/catalog-brand-photos/wendelbo/products/kin-side-table/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/kin-side-table/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/kin-side-table/interior-43ab16b29bcf6f.webp",
+        "/catalog-brand-photos/wendelbo/products/kin-side-table/interior-ae84136f84fa2d.webp"
+      ],
       "options": [
         {
           "id": "wct-kih-08",
@@ -16801,7 +17230,9 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/kin-duo/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/kin-duo/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/kin-duo/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/kin-duo/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/kin-duo/studio-bb256182746843.webp",
+        "/catalog-brand-photos/wendelbo/products/kin-duo/studio-4c95ee4fcb8bde.webp"
       ],
       "photos": [],
       "options": [
@@ -16858,9 +17289,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/kite-club-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/kite-club-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/kite-club-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/studio-6d82462a04100e.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/studio-8961adc40947f1.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/interior-4a26b37923a282.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/interior-f2c9b255dd7ea2.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/interior-3b61b278584af4.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/interior-7f5fbe8469319b.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-club-chair/interior-6e67b648612ec1.webp"
+      ],
       "options": [
         {
           "id": "165-3-1",
@@ -16900,9 +17339,12 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/kite-high-back/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/kite-high-back/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/kite-high-back/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/kite-high-back/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-high-back/studio-0a77651a4ac999.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/kite-high-back/interior-da3bb2ca1c82d1.webp",
+        "/catalog-brand-photos/wendelbo/products/kite-high-back/interior-4f9bc16275b261.webp",
         "/catalog-brand-photos/wendelbo/products/kite-high-back/interior-1.webp"
       ],
       "options": [
@@ -16968,9 +17410,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/lobby-sofa/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/lobby-sofa/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/lobby-sofa/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/lobby-sofa/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby-sofa/studio-45990cad96f35e.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby-sofa/studio-e421f8f9fb6313.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/lobby-sofa/interior-e8c6fe4e80daad.webp",
+        "/catalog-brand-photos/wendelbo/products/lobby-sofa/interior-b6069235b14d17.webp"
+      ],
       "options": [
         {
           "id": "135-2",
@@ -17010,9 +17457,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/studio-41eab601a24ecf.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/studio-ce42a578c513c5.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/studio-ca79b34e775fd7.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/interior-56ad0269881e86.webp",
+        "/catalog-brand-photos/wendelbo/products/montholon-lounge-chair/interior-b363d4b359328c.webp"
+      ],
       "options": [
         {
           "id": "204-1",
@@ -17052,9 +17505,17 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ovata-dining-table/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ovata-dining-table/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/studio-80dd300808dd4e.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/studio-28a1c9a6e7c927.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/interior-337b27501e3e24.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/interior-b31d7200995f68.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/interior-4e92feb1d24784.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/interior-3c33b2c61413c3.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-table/interior-24a20b7b6d5dd2.webp"
+      ],
       "options": [
         {
           "id": "fdt-ov",
@@ -17084,9 +17545,16 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/studio-a85cb42f43ec24.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/studio-455ba2146fdeb0.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-9e052285c0537d.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-0aca32ba3c3bc1.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-b31d7200995f68.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-4130014d115f36.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-c7e8ce5669e3c0.webp",
         "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-1.webp",
         "/catalog-brand-photos/wendelbo/products/ovata-dining-chair/interior-2.webp"
       ],
@@ -17158,9 +17626,13 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/studio-814c22df9030e1.webp",
+        "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/studio-ebc0df6f4881df.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/ovata-bar-stool/interior-f05043a79d5e55.webp"
+      ],
       "options": [
         {
           "id": "187-5",
@@ -17224,10 +17696,14 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/studio-5ee8459a3a06a3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/studio-037e56aff4671c.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/studio-99f1ce3193973d.webp"
       ],
       "photos": [
-        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/editorial.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/editorial.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-lounge-chair/interior-c58557f34c607a.webp"
       ],
       "options": [
         {
@@ -17343,9 +17819,15 @@
       "main": [
         "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/studio-9be4e9da3dc312.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/studio-6baf3c03a577fe.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/studio-4fea6e38f062b8.webp"
       ],
       "photos": [
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/interior-4140d89676bc11.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/interior-7c5942b1087c8b.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-chair/interior-e623253775d223.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine-table/interior-d.webp"
       ],
       "options": [
@@ -17413,7 +17895,10 @@
         "/catalog-brand-photos/wendelbo/products/panorama-dine-pouf/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-dine-pouf/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-pouf/interior-4140d89676bc11.webp",
+        "/catalog-brand-photos/wendelbo/products/panorama-dine-pouf/interior-e623253775d223.webp"
+      ],
       "options": [
         {
           "id": "236-6",
@@ -17479,7 +17964,9 @@
         "/catalog-brand-photos/wendelbo/products/panorama-studio-pouf/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/panorama-studio-pouf/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/panorama-studio-pouf/interior-8e574fa8e2f80a.webp"
+      ],
       "options": [
         {
           "id": "367-6",
@@ -17553,7 +18040,10 @@
         "/catalog-brand-photos/wendelbo/products/parlour-ottoman/main-2.webp",
         "/catalog-brand-photos/wendelbo/products/parlour-ottoman/main-3.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/parlour-ottoman/interior-10f3dc6d4fd629.webp",
+        "/catalog-brand-photos/wendelbo/products/parlour-ottoman/interior-ef26a805d3cf97.webp"
+      ],
       "options": [
         {
           "id": "237-6",
@@ -17589,13 +18079,18 @@
       "label": "Кресло",
       "description": "Norm Architects уложила горизонтальную линию шва вокруг мягкого объёма Ridge. За счёт выраженной линии округлые секции считываются как единая композиция.",
       "designer": "norm-architects",
-      "official": "https://wendelbo.com/products/ridge-lounge-chair-twisted-flower-col-0682",
+      "official": "https://wendelbo.com/products/ridge-lounge-chair-twisted-flower-col-0682-copy",
       "main": [
         "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/main-1.webp",
         "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/main-2.webp",
-        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/main-3.webp"
+        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/main-3.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/studio-e601503435246b.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/studio-15a533bf7092b8.webp",
+        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/studio-a2a41153f341d9.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/ridge-lounge-chair/interior-3f3780510d7e46.webp"
+      ],
       "options": [
         {
           "id": "334-1",
@@ -17634,7 +18129,10 @@
       "designer": "luca-nichetto",
       "official": "https://wendelbo.com/products/sepal-dining-chair-dining-chair-fiord-col-262",
       "main": [
-        "/catalog-brand-photos/wendelbo/products/sepal-dining-chair/main-1.webp"
+        "/catalog-brand-photos/wendelbo/products/sepal-dining-chair/main-1.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal-dining-chair/studio-bc1355cf977c18.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal-dining-chair/studio-4adbf2ed524b0a.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal-dining-chair/studio-6823a2d473abbd.webp"
       ],
       "photos": [],
       "options": [
@@ -17675,9 +18173,13 @@
       "official": "https://wendelbo.com/products/sepal-sofa-2-seater-lana-col-04",
       "main": [
         "/catalog-brand-photos/wendelbo/products/sepal-sofa/main-1.webp",
-        "/catalog-brand-photos/wendelbo/products/sepal-sofa/main-2.webp"
+        "/catalog-brand-photos/wendelbo/products/sepal-sofa/main-2.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal-sofa/studio-a9027bf14c3f47.webp",
+        "/catalog-brand-photos/wendelbo/products/sepal-sofa/studio-94ac033f2a0fc6.webp"
       ],
-      "photos": [],
+      "photos": [
+        "/catalog-brand-photos/wendelbo/products/sepal/interior-1.webp"
+      ],
       "options": [
         {
           "id": "163-2",
