@@ -12,7 +12,7 @@ import { loadSaloniCatalog } from "./saloni-source.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
-import { compareCatalogPriceAvailability, compareCatalogProductsByName, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
+import { compareCatalogPriceAvailability, compareCatalogNames, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups.ts";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
 import { laudarteCatalogEnabled } from "./laudarte-catalog.ts";
@@ -32,7 +32,7 @@ type Snapshot = {
   products: FurnitureCatalogProduct[];
   unavailableSources: FeedSource[];
   retainedSources: FeedSource[];
-  firstPage: ReturnType<typeof buildFirstPageDetails>;
+  firstPage: ReturnType<typeof buildFirstPage>;
 };
 type SnapshotState = {
   snapshot?: Snapshot;
@@ -44,6 +44,7 @@ type SnapshotState = {
 
 const processScope = globalThis as typeof globalThis & { roomDesignPublicFurnitureSnapshot?: SnapshotState };
 const state = (processScope.roomDesignPublicFurnitureSnapshot ??= { retryAt: 0, started: false });
+const firstPages = new WeakMap<FurnitureCatalogProduct[], ReturnType<typeof buildFirstPage>>();
 const brandsBySnapshot = new WeakMap<FurnitureCatalogProduct[], Map<string, FurnitureCatalogProduct[]>>();
 const snapshotPath = () => resolve(
   process.env.ROOM_DESIGN_DATA_DIR || process.env.DATA_DIR || "data",
@@ -88,9 +89,17 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
   return { ...publicProduct, canonicalUrl: product.url, updatedAt: _updatedAt, provenance };
 }
 
-function buildFirstPageDetails(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
+function firstPageCards(merged: FurnitureCatalogProduct[]) {
+  return [...merged]
+    .sort((left, right) => compareCatalogPriceAvailability(left, right) || compareCatalogNames(left, right))
+    .slice(0, furnitureCatalogPageSize)
+    .map(catalogResponseProduct);
+}
+
+function buildFirstPage(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
   const merged = mergeFugaCatalogCards(products);
   return {
+    products: firstPageCards(merged),
     ...furnitureCatalogNavigation(merged, { publicFurniture: true }),
     total: merged.length, page: 1, limit: furnitureCatalogPageSize,
     tileFormats: [], tileDesigns: [], subtypes: [],
@@ -99,16 +108,22 @@ function buildFirstPageDetails(products: FurnitureCatalogProduct[], unavailableS
   };
 }
 
+function firstPageFor(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
+  let page = firstPages.get(products);
+  if (!page) {
+    page = buildFirstPage(products, unavailableSources);
+    firstPages.set(products, page);
+  }
+  return page;
+}
+
 function catalogNotice(snapshot: Snapshot) {
   const now = Date.now();
   const saved = snapshot.retainedSources.length > 0 || state.retryAt > now || now - snapshot.updatedAt > refreshInterval * 2;
   return saved ? "Показываем сохранённые данные каталога. Цены и наличие могут измениться." : "";
 }
 
-export type PublicFurnitureFirstPage = ReturnType<typeof buildFirstPageDetails> & {
-  products: ReturnType<typeof catalogResponseProduct>[];
-  catalogNotice: string;
-};
+export type PublicFurnitureFirstPage = ReturnType<typeof buildFirstPage> & { catalogNotice: string };
 
 async function readSnapshot() {
   try {
@@ -121,7 +136,7 @@ async function readSnapshot() {
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
       const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo"),
         ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog()];
-      state.snapshot = { ...saved, products, firstPage: buildFirstPageDetails(products, []) };
+      state.snapshot = { ...saved, products, firstPage: firstPageFor(products, []) };
     }
   } catch {
     // An empty, unreadable or invalid snapshot can be replaced by a fresh import.
@@ -158,7 +173,7 @@ function refreshSnapshot(): Promise<Snapshot> {
     const products = [...supplierProducts, ...fresh.filter(product => product.source !== "norrmobler" && product.source !== "leve-home")];
     const snapshot: Snapshot = {
       updatedAt: Date.now(), visibility: visibility(), products, unavailableSources: [], retainedSources,
-      firstPage: buildFirstPageDetails(products, []),
+      firstPage: firstPageFor(products, []),
     };
     if (retainedSources.length) {
       console.warn("Using saved public catalog data for:", retainedSources.join(", "));
@@ -220,11 +235,10 @@ export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFir
   await (state.initialization ??= readSnapshot());
   const snapshot = state.snapshot;
   if (!snapshot) return undefined;
-  const products = mergeFugaCatalogCards(await priceCopenhagenCards(snapshot.products))
-    .sort((left, right) => compareCatalogPriceAvailability(left, right) || compareCatalogProductsByName(left, right))
-    .slice(0, furnitureCatalogPageSize)
-    .map(catalogResponseProduct);
-  return { ...snapshot.firstPage, products, catalogNotice: catalogNotice(snapshot) };
+  const firstPage = firstPageFor(snapshot.products, snapshot.unavailableSources);
+  const priced = await priceCopenhagenCards(snapshot.products);
+  const products = priced === snapshot.products ? firstPage.products : firstPageCards(mergeFugaCatalogCards(priced));
+  return { ...firstPage, products, catalogNotice: catalogNotice(snapshot) };
 }
 
 export async function readSavedFurnitureFeeds(): Promise<FurnitureCatalogProduct[]> {

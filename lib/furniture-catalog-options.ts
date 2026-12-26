@@ -7,10 +7,6 @@ export function compareCatalogNames(left: { name: string }, right: { name: strin
   return catalogNameCollator.compare(left.name, right.name);
 }
 
-export function compareCatalogProductsByName(left: { name: string; id: string }, right: { name: string; id: string }) {
-  return compareCatalogNames(left, right) || left.id.localeCompare(right.id);
-}
-
 export function compareCatalogPriceAvailability(left: { price: number }, right: { price: number }) {
   return Number(right.price > 0) - Number(left.price > 0);
 }
@@ -28,7 +24,8 @@ export const furnitureCatalogCategories = [
 ] as const;
 
 export const publicFurnitureCategories=[
-    ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type)),
+    ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type))
+      .map(category => category.type === "coffee_table" ? { ...category, name: "Журнальные столы" } : category),
     {type:"bar_stool",name:"Барный стул",icon:"stool"},
     {type:"bench",name:"Скамья",icon:"stool"},
     {type:"daybed",name:"Кушетка",icon:"sofa"},
@@ -39,9 +36,10 @@ export const publicFurnitureCategories=[
     {type:"kitchen_accessory",name:"Аксессуар для кухни",icon:"decor"},
     {type:"pet_bed",name:"Лежанка для собаки",icon:"decor"},
     {type:"vase",name:"Ваза",icon:"decor"},
-    {type:"side_table",name:"Приставной столик",icon:"table"},
+    {type:"side_table",name:"Приставные столы",icon:"table"},
     {type:"bar_table",name:"Барный стол",icon:"table"},
     {type:"sideboard",name:"Сервант и буфет",icon:"cabinet"},
     {type:"coat_rack",name:"Вешалка для одежды",icon:"cabinet"},
     {type:"painting",name:"Картина и панно",icon:"decor"},
+    {type:"other",name:"Другие товары",icon:"decor"},
  ] as const;

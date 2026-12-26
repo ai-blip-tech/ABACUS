@@ -6,7 +6,7 @@ export type CatalogFilterProduct = {
   catalogType?: string;
 };
 
-const normalizeCatalogText = (value = "") => value
+export const normalizeCatalogTypeText = (value = "") => value
   .toLocaleLowerCase("ru-RU")
   .replace(/ё/g, "е")
   .replace(/\s+/g, " ")
@@ -21,7 +21,7 @@ const specificTypes: Record<string, RegExp> = {
   bench: /скам[еьяи]|банкетк|\bbench\b/,
   coat_rack: /вешалк|coat[ -](?:rack|stand|hanger)/,
   daybed: /кушетк|day[ -]?bed/,
-  kitchen_accessory: /(?:аксессуар[а-я]* для кухни|посуд[а-я]*|поднос[а-я]*|(?:столов[а-я]* )?прибор[ыа]|сервировочн[а-я]*\s+тележ|(?:миска|чаша|чаши|тарелка|тарелки|чайник|чашки)|tableware)/,
+  kitchen_accessory: /(?:аксессуар[а-я]* для кухни|посуд[а-я]*|поднос[а-я]*|(?:столов[а-я]* )?прибор[ыа]|сервировочн[а-я]*\s+тележ|тележк[а-я]*\s+сервировочн|(?:^|\s)банки\s|(?:миска|чаша|чаши|тарелка|тарелки|чайник|чашки)|tableware)/,
   living_system: /модульн[а-я]*\s+систем/,
   painting: /картин[а-я]*|панно|wall[ -]art|\bpainting\b/,
   pet_bed: /лежанк|pet[ -]bed/,
@@ -37,12 +37,12 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
   if (product.source === "gomoon") return false;
   if (product.catalogType === type) return true;
   if (type === "mirror") {
-    const classification = normalizeCatalogText(`${product.subtype} ${product.category}`);
-    return /зеркал|\bmirror\b/.test(classification) || /^(?:зеркал|mirror\b)/.test(normalizeCatalogText(product.name));
+    const classification = normalizeCatalogTypeText(`${product.subtype} ${product.category}`);
+    return /зеркал|\bmirror\b/.test(classification) || /^(?:зеркал|mirror\b)/.test(normalizeCatalogTypeText(product.name));
   }
   const specificType = specificTypes[type];
   if (specificType instanceof RegExp) {
-    return specificType.test(normalizeCatalogText(`${product.subtype} ${product.category} ${product.name}`));
+    return specificType.test(normalizeCatalogTypeText(`${product.subtype} ${product.category} ${product.name}`));
   }
   if (product.source === "saloni" && product.catalogType) {
     const productType = product.catalogType;
@@ -55,8 +55,8 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
     return type === product.catalogType || (type === "table"
       && ["dining_table", "coffee_table", "desk_table"].includes(product.catalogType));
   }
-  const text = normalizeCatalogText(`${product.name} ${product.subtype} ${product.category} ${categoryTrail}`);
-  const categoryText = normalizeCatalogText(`${product.category} ${categoryTrail}`);
+  const text = normalizeCatalogTypeText(`${product.name} ${product.subtype} ${product.category} ${categoryTrail}`);
+  const categoryText = normalizeCatalogTypeText(`${product.category} ${categoryTrail}`);
   if(type==='porcelain')return /керамогранит|керамическ.{0,10}плит|плитка|мозаика/.test(text);
   if(type==='sanitary')return /(?:^|[^а-я])(унитаз|раковин|умывальник|смесител|биде|ванн[аыу]|душев|санфаянс|сантехник)/.test(text);
   if (type === "sofa") return /диван|модул|кушет/.test(text);

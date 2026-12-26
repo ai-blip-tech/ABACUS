@@ -1,6 +1,7 @@
 import { catalogArticleKey } from "@/lib/catalog-search";
 import { publicCatalogImageResponse } from "@/lib/public-catalog-image";
 import { publicProductHref } from "@/lib/public-catalog";
+import { publicFurnitureType } from "@/lib/public-furniture-taxonomy";
 import type { FurnitureCatalogSource } from "@/lib/furniture-catalog";
 import { catalogDetailFinishes, loadPublicProductDetail } from "@/lib/public-product-detail";
 
@@ -91,7 +92,7 @@ export async function GET(request: Request) {
       .filter(Boolean).join(" · ");
 
     return Response.json({ productPage, product: { name: product.name, image, size, description,
-      catalogType: product.catalogType, category: product.category, subtype: product.subtype } },
+      catalogType: publicFurnitureType(product.card), category: product.category, subtype: product.subtype } },
       { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ error: "Не удалось подготовить товар для In My Room." }, { status: 502 });

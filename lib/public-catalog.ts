@@ -1,4 +1,5 @@
 import {matchesCatalogType} from "./catalog-filter.ts";
+import {publicFurnitureType} from "./public-furniture-taxonomy.ts";
 import {publicFurnitureCategories} from "./furniture-catalog-options.ts";
 export {publicFurnitureCategories} from "./furniture-catalog-options.ts";
 import type {FurnitureCatalogProduct,FurnitureCatalogSource} from "./furniture-catalog";
@@ -27,7 +28,9 @@ export const publicBrandHref=(brand:string)=>`/catalog/brands/${encodeURICompone
 export const publicProductHref=(product:Pick<FurnitureCatalogProduct,"source"|"sourceId">)=>`/catalog/products/${product.source}/${encodeURIComponent(product.sourceId)}`;
 
 export function publicProductType(product:FurnitureCatalogProduct){
- return publicFurnitureCategories.find(({type})=>matchesCatalogType(product,type,product._trail||""))||null;
+ const canonical = publicFurnitureType(product);
+ if (canonical === "other" && ["porcelain", "sanitary"].some(type => matchesCatalogType(product, type, product._trail || ""))) return null;
+ return publicFurnitureCategories.find(({ type }) => type === canonical) ?? null;
 }
 
 export function publicBrandProducts(products:FurnitureCatalogProduct[],slug:string){
@@ -39,10 +42,10 @@ export function publicProductByRoute(products:FurnitureCatalogProduct[],source:s
 }
 
 export function publicBrandTypes(products:FurnitureCatalogProduct[]){
- return publicFurnitureCategories.map(category=>({
-  ...category,
-  count:products.filter(product=>matchesCatalogType(product,category.type,product._trail||"")).length,
- })).filter(category=>category.count>0);
+ const groups = Object.groupBy(products, publicFurnitureType);
+ return publicFurnitureCategories.map(category => ({
+   ...category, count: groups[category.type]?.length ?? 0,
+ })).filter(category => category.count > 0);
 }
 
 export function safeCatalogReturn(value:string|undefined,brand:string){

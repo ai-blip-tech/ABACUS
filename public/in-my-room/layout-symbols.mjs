@@ -133,6 +133,7 @@ export function layoutProductShape(product) {
   const name = product.name.toLowerCase();
   const variant = (product.description || "").toLowerCase();
   const category = catalogShapes[product.catalogType];
+  if (category === "coffee-table" || category === "side-table") return category;
   if (category === "sofa" || /диван|sofa|divano|sectional/.test(name)) {
     if (/углов|chaise|corner|sectional|оттоманк/.test(`${name} ${variant}`)) {
       if (/прав|right|destr/.test(`${name} ${variant}`)) return "sofa-right";

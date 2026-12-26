@@ -3,13 +3,14 @@ import {tileDesigns,matchesTileDesign,prioritizeRecent} from '@/lib/tile-design'
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import { catalogHasModel3D, catalogModelUrl } from "@/lib/catalog-model3d";
 import { matchesCatalogType } from "@/lib/catalog-filter";
+import { publicFurnitureSubtype, publicFurnitureType } from "@/lib/public-furniture-taxonomy";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog } from "@/lib/furniture-catalog";
 import {loadSurfaceCatalog,surfaceCatalogNotice} from "@/lib/surface-catalog";
 import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, matchesCatalogProductSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
-import { compareCatalogPriceAvailability, compareCatalogProductsByName, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
+import { compareCatalogPriceAvailability, compareCatalogNames, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
 import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurnitureProducts, readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
@@ -102,12 +103,14 @@ export async function GET(request: Request) {
         if (!productSearchOnly && !covering) return true;
       }
       if (!matchesFurnitureBrand(product, selectedSources)) return false;
-      if (!allTypes && !matchesCatalogType(product, type, product._trail || "")) return false;
+      if (!allTypes && (scope === "furniture" ? publicFurnitureType(product) !== type
+        : !matchesCatalogType(product, type, product._trail || ""))) return false;
       if (availableOnly && !product.available) return false;
       if (minPrice && (!product.price || product.price < minPrice)) return false;
       if (maxPrice && (!product.price || product.price > maxPrice)) return false;
       if(covering&&search.get("maxPrice")==="0"&&product.price>0)return false;
-      if (subtype && normalize(product.subtype) !== subtype) return false;
+      if (subtype && normalize(product.subtype) !== subtype &&
+          (scope !== "furniture" || normalize(publicFurnitureSubtype(product, type)) !== subtype)) return false;
       if (colors.length?!colors.some(value=>matchesCatalogColor(product,value)):!matchesCatalogColor(product,color)) return false;
       if(!matchesTileDesign(product,designs))return false;
       if(formats.size&&!formats.has(`${product.widthMm}x${product.depthMm}`))return false;
@@ -123,7 +126,7 @@ export async function GET(request: Request) {
       return true;
     });
     if(scope === "furniture" && !ids.size) matched = mergeFugaCatalogCards(matched);
-    if (sort === publicFurnitureDefaultSort) matched.sort(compareCatalogProductsByName);
+    if (sort === publicFurnitureDefaultSort) matched.sort(compareCatalogNames);
     if(sort==="model3d_first")matched.sort((a,b)=>Number(Boolean(catalogModelUrl(b)))*2+Number(catalogHasModel3D(b))-Number(Boolean(catalogModelUrl(a)))*2-Number(catalogHasModel3D(a)));
     if (sort === "price_asc") matched.sort((left, right) => (left.price || Number.POSITIVE_INFINITY) - (right.price || Number.POSITIVE_INFINITY));
     if (sort === "price_desc") matched.sort((left, right) => (right.price || 0) - (left.price || 0));

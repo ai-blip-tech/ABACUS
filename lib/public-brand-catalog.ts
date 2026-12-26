@@ -10,7 +10,7 @@ import { loadNaturedesignCatalog } from "./naturedesign-source";
 import type { FurnitureCatalogProduct } from "./furniture-catalog";
 import { isCeramicBrand } from "./ceramic-brands";
 import { ceramicProductDetails, loadCeramicBrandCatalog } from "./public-ceramic-catalog";
-import { matchesCatalogType } from "./catalog-filter";
+import { publicFurnitureSubtype, publicFurnitureType } from "./public-furniture-taxonomy";
 import { normalizeCatalogText, publicBrandHref, publicBrandTypes, publicProductHref, publicProductType } from "./public-catalog";
 import { publicBrandProfile } from "./public-brand-profiles";
 import { saloniSlug } from "./saloni-brand";
@@ -43,7 +43,7 @@ const typeLabels: Record<string, string> = {
   ottoman: "Пуфы", daybed: "Кушетки", mirror: "Зеркала", screen: "Ширмы", wall_storage: "Настенные секции",
   living_system: "Модульные системы", kitchen_accessory: "Аксессуары для кухни", pet_bed: "Лежанки для собак", vase: "Вазы",
 };
-const tableTypes = ["dining_table", "coffee_table", "desk_table"];
+const tableTypes = ["dining_table", "coffee_table", "side_table", "desk_table", "bar_table"];
 
 export type BrandSearch = Record<string, string | string[] | undefined>;
 export type BrandCard = {
@@ -102,11 +102,15 @@ function brandTypes(items: FurnitureCatalogProduct[]) {
       .map(([type, { label: name }]) => ({ type: "light-" + type, name }));
     const furniture = new Map<string, string>();
     for (const item of items) {
-      if (item.catalogType === "decor") {
+      if (!item.catalogType) continue;
+      const category = publicProductType(item);
+      if (!category || category.type === "light") continue;
+      if (category.type === "decor") {
         furniture.set("decor", "Весь декор");
-        furniture.set("decor-" + normalizeCatalogText(item.subtype), item.subtype);
-      } else if (item.catalogType) {
-        furniture.set(item.catalogType, typeLabels[item.catalogType] ?? item.subtype);
+        const subtype = publicFurnitureSubtype(item, category.type);
+        if (subtype) furniture.set("decor-" + normalizeCatalogText(subtype), subtype);
+      } else {
+        furniture.set(category.type, typeLabels[category.type] ?? category.name);
       }
     }
     if (furniture.size && lighting.length) {
@@ -115,12 +119,6 @@ function brandTypes(items: FurnitureCatalogProduct[]) {
     }
     return [...lighting, ...Array.from(furniture, ([type, name]) => ({ type, name }))]
       .sort((first, second) => first.name.localeCompare(second.name, "ru-RU"));
-  }
-  if (items[0]?.source === saloniSlug) {
-    const types = new Map<string, string>();
-    for (const item of items) if (item.catalogType) types.set(item.catalogType, typeLabels[item.catalogType] || item.category);
-    if (tableTypes.some(type => types.has(type))) types.set("tables", "Столы");
-    return [...types].map(([type, name]) => ({ type, name })).sort((a, b) => a.name.localeCompare(b.name, "ru-RU"));
   }
   const types = publicBrandTypes(items).map(({ type, name }) => ({ type: type as string, name: typeLabels[type] || name }));
   if (types.some(({ type }) => tableTypes.includes(type))) types.push({ type: "tables", name: "Столы" });
@@ -140,14 +138,14 @@ function filterProducts(items: FurnitureCatalogProduct[], query: string, type: s
         if (type !== normalizeCatalogText(product.collection ?? "")) return false;
       } else if (ceramic) {
         if (type !== product.subtype) return false;
-      } else if (local?.type === "decor") {
-        if (type !== "decor" && type !== "decor-" + normalizeCatalogText(local.subtype)) return false;
-      } else if (local?.type === "furniture") {
-        if (type !== "furniture" && !acceptedTypes.includes(local.catalogType)) return false;
-      } else if (local) {
+      } else if (local && local.type !== "decor" && local.type !== "furniture") {
         if (type !== "light" && type !== "light-" + local.type) return false;
-      } else if (!acceptedTypes.some(value => product.source === saloniSlug && product.catalogType
-        ? value === product.catalogType : matchesCatalogType(product, value, product._trail || ""))) return false;
+      } else {
+        const canonical = publicFurnitureType(product);
+        const decorSubtype = canonical === "decor" ? publicFurnitureSubtype(product, canonical) : "";
+        const matchesDecor = decorSubtype && type === "decor-" + normalizeCatalogText(decorSubtype);
+        if (!acceptedTypes.includes(canonical) && !matchesDecor && !(type === "furniture" && local)) return false;
+      }
     }
     const searchable = normalizeCatalogText([product.name, product.article, product.brand, product.subtype, ...(local?.variants.flatMap(option => option.legacyId ? [option.sku, option.finish] : [option.sku]) ?? []),
       ...(product.source === caliaItaliaSlug ? caliaItaliaProduct(product.sourceId)?.variants.map(option => option.article) ?? [] : [])].join(" "));

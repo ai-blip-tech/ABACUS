@@ -194,14 +194,16 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
             || showIndividualCabinets && ["dresser", "tv_stand"].includes(item.type)
             || !browseOnly && filters.brands.length !== 1
             || categoryCounts[item.type] === undefined || categoryCounts[item.type] > 0).map(item=>{
-            const expanded=expandedCategory===item.type;
             const cabinetKind = item.type === "dresser" || item.type === "tv_stand" ? item.type : null;
+            const variants = categorySubtypes[item.type] || [];
+            const hasOptions = variants.length > 0 || Boolean(cabinetKind && (browseOnly && showIndividualCabinets || onCustomCabinet));
+            const expanded = hasOptions && expandedCategory === item.type;
             return <div className="room-catalog-category" key={item.type}>
-              <button type="button" className={filters.type===item.type?"active":""} aria-expanded={expanded} aria-controls={`catalog-variants-${item.type}`} onClick={()=>{setExpandedCategory(expanded?null:item.type);if(filters.type!==item.type)update({type:item.type,subtype:""});}}>{item.name}<span aria-hidden="true">{expanded?"−":"+"}</span></button>
+              <button type="button" className={filters.type===item.type?"active":""} aria-expanded={hasOptions ? expanded : undefined} aria-controls={hasOptions ? `catalog-variants-${item.type}` : undefined} onClick={()=>{setExpandedCategory(hasOptions&&!expanded?item.type:null);if(filters.type!==item.type)update({type:item.type,subtype:""});}}>{item.name}{hasOptions&&<span aria-hidden="true">{expanded?"−":"+"}</span>}</button>
               {expanded&&<div className="room-catalog-variants" id={`catalog-variants-${item.type}`} role="group" aria-label={`Варианты: ${item.name}`}>
                 <button type="button" className={filters.type===item.type&&!filters.subtype?"active":""} aria-pressed={filters.type===item.type&&!filters.subtype} onClick={()=>update({type:item.type,subtype:""})}>Все варианты</button>
                 {browseOnly&&showIndividualCabinets&&cabinetKind&&<Link className="room-catalog-custom-cabinet" href={`/catalog/configurator/${cabinetKind}`}>Индивидуальный вариант</Link>}
-                {(categorySubtypes[item.type]||[]).map(value=><button type="button" key={value} className={filters.type===item.type&&filters.subtype===value?"active":""} aria-pressed={filters.type===item.type&&filters.subtype===value} onClick={()=>update({type:item.type,subtype:value})}>{value}</button>)}
+                {variants.map(value=><button type="button" key={value} className={filters.type===item.type&&filters.subtype===value?"active":""} aria-pressed={filters.type===item.type&&filters.subtype===value} onClick={()=>update({type:item.type,subtype:value})}>{value}</button>)}
                 {onCustomCabinet&&cabinetKind&&<button type="button" onClick={()=>onCustomCabinet(cabinetKind)}>{cabinetKind==="tv_stand"?"Индивидуальная":"Индивидуальный вариант"}</button>}
               </div>}
             </div>;

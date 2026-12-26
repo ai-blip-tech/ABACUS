@@ -3,6 +3,7 @@ import { matchesCatalogType } from "./catalog-filter.ts";
 import { furnitureCatalogCategories, publicFurnitureCategories } from "./furniture-catalog-options.ts";
 import { lightingSubtypeLabels, type StudioCatalogProduct } from "./studio-catalog.ts";
 import { matchesCatalogSearch } from "./catalog-search.ts";
+import { publicFurnitureSubtype, publicFurnitureType } from "./public-furniture-taxonomy.ts";
 
 const normalize = (value:string) => value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/\s+/g," ").trim();
 export const furnitureBrandId = (name:string) => `brand:${normalize(name)}`;
@@ -32,13 +33,20 @@ export function furnitureCatalogNavigation(products:StudioCatalogProduct[],conte
   for(const product of products){const id=furnitureBrandId(product.brand);if(!byBrand.has(id))byBrand.set(id,{id,name:product.brand,count:0});}
   for(const product of brandProducts)byBrand.get(furnitureBrandId(product.brand))!.count++;
   const productBrands=[...byBrand.values()].sort((a,b)=>a.name.localeCompare(b.name,"ru"));
-  const categoryProducts=context.brands?.size===1?products.filter(product=>matchesFurnitureBrand(product,context.brands!)):products;
-  const categoryCounts=Object.fromEntries(categories.map(category=>[category.type,categoryProducts.filter(product=>matchesCatalogType(product,category.type,product._trail||"")).length]));
-  const categorySubtypes=Object.fromEntries(categories.map(category=>[category.type,
-    category.type==="technical_light"?Object.values(lightingSubtypeLabels):[...new Set(categoryProducts.filter(product=>matchesCatalogType(product,category.type,product._trail||"")).map(product=>product.subtype).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru")),
-  ]));
-  const categoryColors=Object.fromEntries(categories.map(category=>[category.type,
-    [...new Map(products.filter(product=>matchesCatalogType(product,category.type,product._trail||"")).flatMap(catalogProductColors).map(value=>[normalize(value),value])).values()].sort((a,b)=>a.localeCompare(b,"ru")),
-  ]));
+  const groups = context.publicFurniture ? Object.groupBy(products, publicFurnitureType) : undefined;
+  const scopedBrands = context.brands?.size && (groups || context.brands.size === 1) ? context.brands : undefined;
+  const categoryCounts: Record<string, number> = {};
+  const categorySubtypes: Record<string, string[]> = {};
+  const categoryColors: Record<string, string[]> = {};
+  for (const { type } of categories) {
+    const inCategory = groups ? groups[type] ?? [] : products.filter(product => matchesCatalogType(product, type, product._trail || ""));
+    const visible = scopedBrands ? inCategory.filter(product => matchesFurnitureBrand(product, scopedBrands)) : inCategory;
+    const subtypes = visible.map(product => groups ? publicFurnitureSubtype(product, type) : product.subtype);
+    categoryCounts[type] = visible.length;
+    categorySubtypes[type] = type === "technical_light" ? Object.values(lightingSubtypeLabels)
+      : [...new Set(subtypes.filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
+    categoryColors[type] = [...new Map(inCategory.flatMap(catalogProductColors).map(value => [normalize(value), value])).values()]
+      .sort((a, b) => a.localeCompare(b, "ru"));
+  }
   return {productBrands,categorySubtypes,categoryColors,categoryCounts};
 }
