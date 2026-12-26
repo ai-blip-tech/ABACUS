@@ -149,6 +149,45 @@ test("success sends clean plus marked images, never a segmentation mask, and cha
   }
 });
 
+test("In My Room sends the full-size max quality upscale and stores it as PNG", async () => {
+  const id = "maximum-upscale";
+  const input = Buffer.from(png.split(",")[1], "base64");
+  const { default: sharp } = await import("sharp");
+  const output = await sharp({ create: { width: 2160, height: 1440, channels: 3, background: "#e4e0d8" } }).png().toBuffer();
+  let calls = 0;
+  globalThis.fetch = async (url, { body, signal }) => {
+    calls++;
+    assert.equal(url, "https://api.openai.com/v1/images/edits");
+    assert.ok(signal);
+    assert.equal(body.get("size"), "2160x1440");
+    assert.equal(body.get("quality"), "max");
+    assert.equal(body.get("output_format"), "png");
+    assert.equal(body.get("stream"), "true");
+    assert.equal(body.get("partial_images"), "3");
+    assert.match(body.get("prompt"), /fit the full original frame/);
+    assert.equal(body.get("mask"), null);
+    const images = body.getAll("image[]");
+    assert.equal(images.length, 1);
+    assert.deepEqual(Buffer.from(await images[0].arrayBuffer()), input);
+    const event = { type: "image_edit.completed", b64_json: output.toString("base64") };
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(`data: ${JSON.stringify(event)}\n\n`));
+      },
+    });
+    return new Response(stream, { headers: { "Content-Type": "text/event-stream" } });
+  };
+  const response = await POST(request({ operation: "upscale", upscale: true, outputSize: "2160x1440", prompt: "Enhance the current image", roomImage: png }, id));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "image/png");
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), output);
+  const stored = await database.prepare("SELECT output_key, content_type FROM generations WHERE id = ?").bind(id).first();
+  assert.match(stored.output_key, /\.png$/);
+  assert.equal(stored.content_type, "image/png");
+  assert.deepEqual(await transactions(id), ["generation"]);
+  assert.equal(calls, 1);
+});
+
 test("In My Room color and texture extend from the clicked part to the complete subject", async () => {
   const cases = [
     [{ kind: "color", hex: "#2156A1" }, /#2156A1.*original texture/],

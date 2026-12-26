@@ -28,6 +28,8 @@ const pointButtons = $$("[data-point-action]");
 const startHint = $("#roomStartHint");
 const roomPrompt = $("#roomPrompt");
 const generate = $("#generateRoom");
+const upscaleButton = $("#upscaleRoom");
+const resetButton = $("#resetRoom");
 const materialGenerate = $("#confirmRoomMaterial");
 const temperature = $("#roomLightTemperature");
 const temperatureMatrix = $("#roomTemperatureMatrix");
@@ -36,6 +38,7 @@ const historyList = $("#renderHistoryList");
 const defaultLighting = { timeOfDay: "day", cctK: 3500 };
 let reference, entrySelection, photoSelection, referenceImageUrl, returnUrl, room, point, action;
 let busy = false, uploading = false, version = 0, toastTimer, openingPicker = false;
+let upscaleSelected = false;
 
 let language = readFurnitureLanguage();
 let lightboxEntry;
@@ -200,17 +203,22 @@ function updateAvailability() {
   const awaitingMode = Boolean(point && !action && !room.materialSelection);
   generate.toggleAttribute("data-awaiting-mode", awaitingMode);
   pointMenu.toggleAttribute("data-awaiting-mode", awaitingMode);
-  const canRender = room.materialSelection ? Boolean(point && action === "material")
-    : point ? Boolean(action && reference?.image) : lightingChanged && !room.isDemo;
+  const canRender = upscaleSelected || (room.materialSelection ? Boolean(point && action === "material")
+    : point ? Boolean(action && reference?.image) : lightingChanged && !room.isDemo);
+  const unavailable = busy || layoutBusy || uploading || materialEditor.loading || !background.complete || !background.naturalWidth;
+  upscaleButton.disabled = unavailable;
+  upscaleButton.setAttribute("aria-pressed", String(upscaleSelected));
+  canvas.toggleAttribute("data-upscale-mode", upscaleSelected);
+  resetButton.disabled = upscaleSelected || busy;
   materialEditor.setDisabled(busy || layoutBusy || uploading);
-  generate.disabled = busy || layoutBusy || uploading || materialEditor.loading || !background.complete || !background.naturalWidth || !canRender;
+  generate.disabled = unavailable || !canRender;
   materialGenerate.disabled = generate.disabled;
 }
 
 function syncLightPreview() {
   const selected = room.lighting.cctK;
   const baseline = room.appliedLighting.cctK;
-  const active = selected !== baseline;
+  const active = !upscaleSelected && selected !== baseline;
   if (active) {
     // Inverse temperature gives smaller color shifts at the cool end of the slider.
     const shift = 1000 / selected - 1000 / baseline;
@@ -235,7 +243,7 @@ function updateLighting(change) {
   room.lighting = { ...room.lighting, ...change };
   syncLighting();
   updateAvailability();
-  if (!room.materialSelection && !point) {
+  if (!upscaleSelected && !room.materialSelection && !point) {
     setStatus(room.isDemo ? "Add your product to the demo room before rendering its lighting." :
       generate.disabled ? "Click the image to add or replace a product, or change the lighting." :
         "Lighting updated. Click Create Render to apply it to this room.");
@@ -246,14 +254,23 @@ function clearPoint() {
   point = action = undefined;
   delete room.photoEdit;
   pointMenu.hidden = pointOrbit.hidden = true;
-  startHint.hidden = !!room.materialSelection || !room.isDemo;
+  startHint.hidden = upscaleSelected || !!room.materialSelection || !room.isDemo;
   $("#roomOrderTargetRow").hidden = true;
   $("#roomResultLabel").classList.remove("show");
   pointButtons.forEach(button => button.classList.remove("active"));
   syncMaterialTarget();
-  if (room.materialSelection) setMaterialPointInstruction();
+  if (upscaleSelected) {
+    setStatus("Click Create Render to enhance the image.", "Enhance image", "2160 × 1440 · PNG");
+  } else if (room.materialSelection) setMaterialPointInstruction();
   else setStatus("Click the image, then choose Add or Replace.", "Click the image to place a point", "Set a point, then choose Add or Replace");
   updateAvailability();
+}
+
+function setUpscaleMode(selected) {
+  upscaleSelected = selected;
+  clearPoint();
+  syncLightPreview();
+  void save();
 }
 
 function setMaterialPointInstruction() {
@@ -261,7 +278,7 @@ function setMaterialPointInstruction() {
 }
 
 function syncMaterialTarget() {
-  const selection = room.materialSelection;
+  const selection = upscaleSelected ? undefined : room.materialSelection;
   const selected = Boolean(selection && action === "material" && point);
   canvas.toggleAttribute("data-material-mode", Boolean(selection));
   const marker = $("#roomMaterialPoint");
@@ -278,10 +295,13 @@ function syncMaterialTarget() {
 
 function selectMaterial(selection) {
   if (!room || busy || layoutBusy) return;
+  const wasUpscaling = upscaleSelected;
+  upscaleSelected = false;
   if (selection) room.materialSelection = selection;
   else delete room.materialSelection;
   materialEditor.renderSelection(selection);
   clearPoint();
+  if (wasUpscaling) syncLightPreview();
   void save();
 }
 
@@ -298,6 +318,7 @@ function placeMaterialPoint(x, y) {
 }
 
 function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
+  upscaleSelected = false;
   room.source = source;
   room.items = items;
   room.isDemo = isDemo;
@@ -621,10 +642,11 @@ async function requestLayoutRender(body, key) {
 async function renderRoom() {
   updateAvailability();
   if (generate.disabled) return;
-  const completedAction = point && action ? action : "lighting";
+  const completedAction = upscaleSelected ? "upscale" : point && action ? action : "lighting";
+  const upscale = completedAction === "upscale";
   const position = point && action ? { ...point } : undefined;
   const material = completedAction === "material" ? room.materialSelection : undefined;
-  const lighting = { ...(material ? room.appliedLighting : room.lighting) };
+  const lighting = { ...(material || upscale ? room.appliedLighting : room.lighting) };
   const items = structuredClone(room.items);
   const brief = roomPrompt.value.trim();
   const currentRoom = room.source;
@@ -649,16 +671,21 @@ async function renderRoom() {
     if (!session.ok) throw new Error("Unable to verify your Room Design session.");
     if (thisVersion !== version) return;
     $("#roomProcessing").classList.add("show");
-    const progress = material ? material.kind === "color" ? "Changing the selected color…" : "Applying the selected texture…"
+    const progress = upscale ? "Enhancing the image…" : material ? material.kind === "color" ? "Changing the selected color…" : "Applying the selected texture…"
       : lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…";
     setCopy("#roomProcessingTitle", progress);
+    setCopy("#roomProcessingDetail", upscale ? "Increasing resolution and detail" : "Matching scale, light and perspective");
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
-    const prompt = material ? roomMaterialInstruction(material, brief) : lightingOnly ? lightInstruction : replace
+    const prompt = upscale ? "Upscale the current image without changing its content."
+      : material ? roomMaterialInstruction(material, brief) : lightingOnly ? lightInstruction : replace
       ? `Replace the entire existing object selected by the marked point with ${reference.name}.`
       : `Place the configured ${reference.name} at the marked point in the room.`;
-    const payload = { roomImage, prompt, outputSize: ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024" };
-    if (material) {
+    const outputSize = upscale ? "2160x1440" : ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024";
+    const payload = { roomImage, prompt, outputSize };
+    if (upscale) {
+      Object.assign(payload, { operation: "upscale", upscale: true });
+    } else if (material) {
       Object.assign(payload, {
         operation: "material",
         material: { scope: "whole-subject", instruction: prompt },
@@ -709,17 +736,17 @@ async function renderRoom() {
     if (!result.size || !result.type.startsWith("image/")) throw new Error("The render service did not return an image.");
     const source = await imageData(result);
     if (thisVersion !== version) return;
-    const label = material ? material.kind === "color" ? "Room · color changed" : "Room · texture applied"
+    const label = upscale ? "Room · image enhanced" : material ? material.kind === "color" ? "Room · color changed" : "Room · texture applied"
       : lightingOnly ? "Room · lighting updated" : `${reference.name} · ${replace ? "replaced in room" : "added to room"}`;
     room.history.unshift({ id: crypto.randomUUID(), source, label, items, lighting, created: new Date().toISOString() });
     room.appliedLighting = lighting;
     setPhoto(source, false, items);
     const resultLabel = $("#roomResultLabel");
-    const resultCopy = material ? material.kind === "color" ? "AI result · Color changed" : "AI result · Texture applied"
+    const resultCopy = upscale ? "AI result · Image enhanced" : material ? material.kind === "color" ? "AI result · Color changed" : "AI result · Texture applied"
       : lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added";
     setCopy("#roomResultLabel", resultCopy);
     resultLabel.classList.add("show");
-    setStatus(label, "AI render ready", material ? "Click the surface you want to change." : "Click the image to set another point");
+    setStatus(label, "AI render ready", room.materialSelection ? "Click the surface you want to change." : "Click the image to set another point");
     await save();
     renderHistory();
   } catch (error) {
@@ -920,7 +947,7 @@ const materialEditor = mountRoomMaterial($("#roomMaterial"), {
 });
 new ResizeObserver(() => { if (action !== "material") layoutPointActions(); }).observe(canvas);
 canvas.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || !background.complete || !background.naturalWidth ||
+  if (event.button !== 0 || upscaleSelected || !background.complete || !background.naturalWidth ||
       event.target.closest("[data-point-action], #roomProcessing, #roomStartHint, #confirmRoomMaterial")) return;
   const box = canvas.getBoundingClientRect();
   const x = (event.clientX - box.left) * 100 / box.width;
@@ -930,7 +957,8 @@ canvas.addEventListener("pointerdown", event => {
 });
 startHint.addEventListener("click", () => { placePoint(50, 55); chooseAction("add"); });
 pointButtons.forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
-$("#resetRoom").addEventListener("click", () => {
+upscaleButton.addEventListener("click", () => setUpscaleMode(!upscaleSelected));
+resetButton.addEventListener("click", () => {
   if (!busy) {
     clearPoint();
     void save();
@@ -992,6 +1020,7 @@ document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   for (const overlay of [$("#roomCatalog"), $("#renderLightbox")]) if (!overlay.hidden) showOverlay(overlay, false);
   materialEditor.close();
+  if (upscaleSelected && !upscaleButton.disabled && !$("#roomPanel").hidden) setUpscaleMode(false);
 });
 const languagePicker = mountFurnitureLanguagePicker($("#roomLanguage"), language, next => {
   if (next === language) return;

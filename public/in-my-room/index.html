@@ -95,7 +95,13 @@
           <p data-product-copy="Your configured {product} will be ready to add or replace directly on the image.">Your configured product will be ready to add or replace directly on the image.</p>
         </div>
         <div class="room-workspace" id="roomWorkspace" hidden>
-          <div class="workspace-bar"><span id="roomWorkspaceTitle">Click the image to place a point</span><button id="resetRoom" type="button">Clear point</button></div>
+          <div class="workspace-bar">
+            <span id="roomWorkspaceTitle">Click the image to place a point</span>
+            <div class="room-workspace-actions">
+              <button id="upscaleRoom" type="button" aria-pressed="false" disabled>Enhance image</button>
+              <button id="resetRoom" type="button">Clear point</button>
+            </div>
+          </div>
           <div class="room-image-stage">
             <div class="room-canvas" id="roomCanvas">
               <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
@@ -127,7 +133,7 @@
                 <p id="roomMaterialConfirmationText" role="status"></p>
                 <button id="confirmRoomMaterial" class="primary-button" type="button" disabled>Create render</button>
               </div>
-              <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
+              <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span id="roomProcessingDetail">Matching scale, light and perspective</span></div>
               <span class="result-label" id="roomResultLabel">AI result · Your product</span>
             </div>
           </div>

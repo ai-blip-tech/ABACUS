@@ -1,6 +1,7 @@
 .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger,
 .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"],
 .rd-gradient-button,
+.placement-point-menu[data-awaiting-mode] .point-action,
 .room-modes button[aria-selected="true"] {
   color: #fff;
   background: linear-gradient(110deg, #932451, #7935a3, #384db5, #0a6878, #a54c1e, #932451);

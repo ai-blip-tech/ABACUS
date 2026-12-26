@@ -635,6 +635,7 @@ async function generateResponse(request: Request) {
     : body.roomImage && body.furnitureCasting?.markedImage && furnitureCastingItems.length ? "furniture_casting"
     : body.roomImage && body.templateEdit?.instructions ? "template_edit"
     : body.roomImage && body.referenceImage && body.material && body.pointEdit?.markedImage ? "material"
+    : body.roomImage && body.upscale ? "upscale"
     : body.roomImage && body.globalEdit?.instruction ? "global_edit"
     : body.roomImage && body.referenceImage && body.replacement && body.pointEdit?.markedImage ? "replace"
     : body.roomImage && body.removal && body.pointEdit?.markedImage ? "remove"
@@ -694,7 +695,12 @@ async function generateResponse(request: Request) {
       refunded = true;
     }
   };
-  const providerTimeout = isTechnicalLighting ? operationDeadline : body.lightingPlan || body.lightingEdit || ["material", "global_edit", "remove", "replace", "place"].includes(operation) ? AbortSignal.timeout(body.furnitureCasting || isMoodboardComposition ? 360_000 : 180_000) : undefined;
+  const maximumUpscale = !isTechnicalLighting && operation === "upscale" && requestedSize === "2160x1440";
+  const providerTimeout = isTechnicalLighting ? operationDeadline
+    : maximumUpscale ? AbortSignal.timeout(360_000)
+    : body.lightingPlan || body.lightingEdit || ["material", "global_edit", "remove", "replace", "place"].includes(operation)
+      ? AbortSignal.timeout(body.furnitureCasting || isMoodboardComposition ? 360_000 : 180_000)
+      : undefined;
   const providerTimedOut = (error?: unknown) => providerTimeout?.aborted || error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
   const providerTimeoutMessage = body.furnitureCasting ? "Создание единого рендера заняло больше 6 минут. Попробуйте ещё раз с фотографиями меньшего размера." : isMoodboardComposition ? "Сборка мудборда заняла больше 6 минут. Попробуйте ещё раз с меньшим количеством или размером изображений." : "Сервис генерации не ответил вовремя. Попробуйте ещё раз.";
 
@@ -712,8 +718,7 @@ async function generateResponse(request: Request) {
     }
   };
 
-  const fetchLightingProvider = async (formFactory: () => FormData) => {
-    const maximumAttempts = disableProviderRetry ? 1 : 2;
+  const fetchStreamingEditProvider = async (formFactory: () => FormData, maximumAttempts = disableProviderRetry ? 1 : 2) => {
     for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
       const form = formFactory();
       trace("multipart_build", "succeeded", { attempt, imageCount: form.getAll("image[]").length, binaryPayloadBytes: form.getAll("image[]").reduce((total, value) => total + (value instanceof Blob ? value.size : 0), 0) });
@@ -755,9 +760,13 @@ async function generateResponse(request: Request) {
             const blocks = buffer.split(/\r?\n\r?\n/);
             buffer = blocks.pop() || "";
             blocks.forEach(consumeBlock);
+            if (completed.value?.b64_json) {
+              void reader.cancel().catch(() => undefined);
+              break;
+            }
             if (done) break;
           }
-          if (buffer.trim()) consumeBlock(buffer);
+          if (!completed.value && buffer.trim()) consumeBlock(buffer);
         } catch (error) {
           trace("provider_stream", "failed", { attempt, providerRequestId, eventCount, partialCount, outcome: "unknown_provider_outcome", ...safeNetworkError(error) });
           throw error;
@@ -778,9 +787,10 @@ async function generateResponse(request: Request) {
   };
 
   let response: Response;
+  let outputFormat: "webp" | "png" = "webp";
   try {
     if (body.lightingPlan?.planImage) {
-      response = await fetchLightingProvider(() => {
+      response = await fetchStreamingEditProvider(() => {
         const form = new FormData();
         form.append("model", model);
         form.append("prompt", lightingPlanPrompt);
@@ -794,7 +804,7 @@ async function generateResponse(request: Request) {
         return form;
       });
     } else if (body.roomImage && body.lightingEdit?.overlayImage) {
-      response = await fetchLightingProvider(() => {
+      response = await fetchStreamingEditProvider(() => {
         const form = new FormData();
         form.append("model", model);
         form.append("prompt", lightingEditPrompt);
@@ -836,14 +846,25 @@ async function generateResponse(request: Request) {
       form.append("output_format", "webp");
       response = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { "Authorization": `Bearer ${apiKey}` }, body: form, signal: providerTimeout });
     } else if (body.roomImage && body.upscale) {
+      if (maximumUpscale) outputFormat = "png";
       const form = new FormData();
+      const instruction = maximumUpscale
+        ? `${upscalePrompt}
+If the source and target have different aspect ratios, fit the full original frame with neutral padding. Do not crop, stretch, or extend the scene.`
+        : upscalePrompt;
       form.append("model", model);
-      form.append("prompt", upscalePrompt);
+      form.append("prompt", instruction);
       form.append("image[]", isTechnicalLighting ? await imageSourceToBlob(body.roomImage, providerTimeout) : dataUrlToBlob(body.roomImage), "source-image.png");
-      form.append("size", outputSize);
-      form.append("quality", "high");
-      form.append("output_format", "webp");
-      response = await fetchCorrectionProvider(form, "upscale");
+      form.append("size", maximumUpscale ? requestedSize : outputSize);
+      form.append("quality", maximumUpscale ? "max" : "high");
+      form.append("output_format", outputFormat);
+      if (maximumUpscale) {
+        form.append("stream", "true");
+        form.append("partial_images", "3");
+        response = await fetchStreamingEditProvider(() => form, 1);
+      } else {
+        response = await fetchCorrectionProvider(form, "upscale");
+      }
     } else if (body.roomImage && body.pointEdit?.markedImage && body.referenceImage && body.material) {
       const form = new FormData();
       form.append("model", model);
@@ -941,8 +962,9 @@ async function generateResponse(request: Request) {
     await completeAiCostLedgerEntry(operationId, "provider_failed", null, providerTimedOut(error) ? "provider_timeout" : "provider_request_failed");
     await refundReservation("Возврат после технической ошибки подготовки AI-операции");
     trace("provider_submit", "failed", { outcome: providerTimedOut(error) ? "timeout" : "request_failed", ...safeNetworkError(error) });
-    const connectionFailed = error instanceof TypeError && /fetch|network/i.test(error.message);
-    console.error("[image-provider-submit-failed]", JSON.stringify({ requestId: operationId, operation, ...safeNetworkError(error) }));
+    const networkError = safeNetworkError(error);
+    const connectionFailed = error instanceof TypeError && (/fetch|network|terminated/i.test(error.message) || networkError.causeCode === "ECONNRESET");
+    console.error("[image-provider-submit-failed]", JSON.stringify({ requestId: operationId, operation, ...networkError }));
     return Response.json({ error: providerTimedOut(error) ? providerTimeoutMessage : connectionFailed ? "Прервалось соединение с сервисом генерации. Повторите действие." : error instanceof Error ? error.message : "Не удалось подготовить изображения." }, { status: providerTimedOut(error) ? 504 : connectionFailed ? 502 : 400 });
   }
   console.info("[generate-runtime-diagnostic]", JSON.stringify({
@@ -1024,14 +1046,15 @@ async function generateResponse(request: Request) {
     await refundReservation("Возврат после некорректного изображения AI-провайдера");
     return Response.json({ error: "Сервис генерации вернул некорректное изображение." }, { status: 502 });
   }
-  const outputKey = `${tenantStoragePrefix(user)}/generations/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.webp`;
+  const contentType = `image/${outputFormat}`;
+  const outputKey = `${tenantStoragePrefix(user)}/generations/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${outputFormat}`;
   try {
     trace("storage_write", "begin", { outputKeyHash: createHash("sha256").update(outputKey).digest("hex").slice(0, 16) });
-    await storage().put(outputKey, binary, { httpMetadata: { contentType: "image/webp" } });
+    await storage().put(outputKey, binary, { httpMetadata: { contentType } });
     trace("storage_write", "succeeded", { outputBytes: binary.byteLength });
     const tokenTransaction = reservation.transaction as { id?: string } | null;
     const recordedPrompt = body.lightingPlan ? lightingPlanPrompt : body.lightingEdit ? lightingEditPrompt : body.prompt || "";
-    await recordGeneration(user, { id: operationId, operation, prompt: recordedPrompt, outputKey, contentType: "image/webp", bytes: binary.byteLength, inputTokens: result.usage?.input_tokens, outputTokens: result.usage?.output_tokens, totalTokens: result.usage?.total_tokens, tokenTransactionId: tokenTransaction?.id || null, tokenCost: reservation.quote.tokenCost, bruttoCoefficientSnapshot: reservation.quote.bruttoCoefficient });
+    await recordGeneration(user, { id: operationId, operation, prompt: recordedPrompt, outputKey, contentType, bytes: binary.byteLength, inputTokens: result.usage?.input_tokens, outputTokens: result.usage?.output_tokens, totalTokens: result.usage?.total_tokens, tokenTransactionId: tokenTransaction?.id || null, tokenCost: reservation.quote.tokenCost, bruttoCoefficientSnapshot: reservation.quote.bruttoCoefficient });
     trace("generation_record", "succeeded", { usageInputTokens: result.usage?.input_tokens ?? null, usageOutputTokens: result.usage?.output_tokens ?? null, localTokenCharge: reservation.quote.tokenCost });
   } catch (error) {
     await completeAiCostLedgerEntry(operationId, "result_save_failed", null, "result_save_failed");
@@ -1041,7 +1064,7 @@ async function generateResponse(request: Request) {
   await completeAiCostLedgerEntry(operationId, "succeeded", operationId);
   trace("response_deliver", "succeeded", { outputBytes: binary.byteLength });
   const usageHeaders: Record<string, string> = {
-    "Content-Type": "image/webp",
+    "Content-Type": contentType,
     "Cache-Control": "no-store",
     "X-Room-AI-Model": model,
     "X-Room-AI-Operation": operation,
