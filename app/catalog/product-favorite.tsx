@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { favoriteHeartPath } from "@/public/in-my-room/favorite-heart.mjs";
 
 type FavoriteProduct = { href: string; name: string; image: string; brand?: string; article?: string };
 export type CatalogFavoriteEntry = FavoriteProduct & { createdAt: number };
@@ -77,7 +78,7 @@ export function restoreCatalogFavorite(item: CatalogFavoriteEntry) {
 export function FavoriteHeart({ filled }: { filled: boolean }) {
   return <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor"
     fill={filled ? "currentColor" : "none"} strokeWidth="1.5" strokeLinejoin="round">
-    <path d="M12 21 3.8 13a5.3 5.3 0 0 1 7.5-7.5l.7.7.7-.7a5.3 5.3 0 0 1 7.5 7.5Z"/>
+    <path d={favoriteHeartPath} />
   </svg>;
 }
 

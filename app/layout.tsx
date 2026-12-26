@@ -21,6 +21,7 @@ import "./wordmark.css";
 import "./account-dropdown.css";
 import "./site-account.css";
 import "./site-navigation.css";
+import "../public/in-my-room/favorite-heart.css";
 import "./product-favorite.css";
 import "../public/in-my-room/language-picker.css";
 import "../public/site-language/site-language.css";

@@ -10,10 +10,11 @@ import { cabinetEuroCents, cabinetRubles, useCabinetEuroRate } from "@/room-desi
 import { removeCabinetSpecification, saveCabinetSpecification } from "@/lib/specification-store";
 import { isCaliaSpecification } from "@/lib/specification-item";
 import { photoBlob, readConfigurations, type Configuration } from "./configurations";
+import FavoriteRenders, { useFavoriteRenders } from "./favorite-renders";
 import { catalogProductReturnUrl, loadCatalogReference } from "@/public/in-my-room/catalog.mjs";
 import { readLayoutPicker, returnLayoutProduct } from "@/public/in-my-room/layout-picker.mjs";
 
-type Filter = "all" | "configurator" | "catalog";
+type Filter = "all" | "configurator" | "catalog" | "renders";
 type CatalogDetail = { article?: string; dimensions?: string; price?: number; unit?: string; image?: string };
 type Saved = { source: "catalog"; item: CatalogFavoriteEntry } | { source: "configurator"; item: Configuration };
 type Row = Saved & {
@@ -23,7 +24,7 @@ const groups = [
   { id: "configurator", label: "Из конфигуратора" },
   { id: "catalog", label: "Из каталога" },
 ] as const;
-const filters = [{ id: "all", label: "Все" }, ...groups] as const;
+const filters = [{ id: "all", label: "Все" }, ...groups, { id: "renders", label: "Рендеры" }] as const;
 const ruble = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 const plural = new Intl.PluralRules("ru-RU");
 const positionLabel = { one: "позиция", few: "позиции", many: "позиций", other: "позиции", zero: "позиций", two: "позиции" };
@@ -65,6 +66,8 @@ function DocumentIcon() {
 
 export default function FavoriteList({ pickerId }: { pickerId?: string }) {
   const products = useCatalogFavorites();
+  const renders = useFavoriteRenders(!pickerId);
+  const renderCount = renders.entries?.length ?? 0;
   const [configurations, setConfigurations] = useState<Configuration[]>();
   const [details, setDetails] = useState<Record<string, CatalogDetail | null>>({});
   const [failed, setFailed] = useState(false);
@@ -158,7 +161,9 @@ export default function FavoriteList({ pickerId }: { pickerId?: string }) {
     };
   });
   const all = [...configurationRows, ...catalogRows];
-  const visible = filter === "all" ? all : filter === "configurator" ? configurationRows : catalogRows;
+  const visible = filter === "all" ? all : filter === "configurator" ? configurationRows : filter === "catalog" ? catalogRows : [];
+  const counts: Record<Filter, number> = { all: all.length + renderCount, configurator: configurationRows.length, catalog: catalogRows.length, renders: renderCount };
+  const showRenders = !pickerId && (filter === "renders" || filter === "all" && renderCount > 0);
   const summary = rowSummary(visible);
   const selected = all.find(row => row.key === opened);
   const proposalHref = "/favorites/specification" + (filter === "all" ? "" : `?source=${filter}`);
@@ -230,18 +235,18 @@ export default function FavoriteList({ pickerId }: { pickerId?: string }) {
 
   return <>
     {picker && <a className="favorite-picker-back" href={picker.returnTo}>{picker.mode === "layout" ? "← К планировке" : "← В In My Room"}</a>}
-    <h1 tabIndex={-1} ref={mainTitle}>Избранное<sup>{all.length}</sup></h1>
+    <h1 tabIndex={-1} ref={mainTitle}>Избранное<sup>{counts.all}</sup></h1>
     {pickerId && <p className="favorite-picker-hint">{picker
       ? "Дважды нажмите на товар или нажмите «Выбрать», чтобы добавить его."
       : picker === null ? "Откройте «Избранное» из In My Room, чтобы выбрать товар." : "Открываем избранное…"}</p>}
     <div className="favorite-toolbar">
-      <div className="favorite-filters" role="group" aria-label="Источник товаров">
-        {filters.map(({ id, label }) => <button key={id} type="button"
+      <div className="favorite-filters" role="group" aria-label="Разделы избранного">
+        {filters.filter(({ id }) => !pickerId || id !== "renders").map(({ id, label }) => <button key={id} type="button"
           aria-pressed={filter === id} onClick={() => setFilter(id)}>
-          {label} <span>{id === "all" ? all.length : id === "configurator" ? configurationRows.length : catalogRows.length}</span>
+          {label} <span>{counts[id]}</span>
         </button>)}
       </div>
-      {!pickerId && <div className="favorite-toolbar-total">
+      {!pickerId && filter !== "renders" && <div className="favorite-toolbar-total">
         <div className="favorite-total" aria-live="polite">
           <small>{summary.text}{summary.count < visible.length && ` · с ценой ${summary.count}`}</small>
           {summary.total}
@@ -286,9 +291,10 @@ export default function FavoriteList({ pickerId }: { pickerId?: string }) {
         </li>)}</ul>
       </section>;
     })}
-    {filter !== "catalog" && failed && <p className="favorite-empty" role="alert">Не удалось загрузить избранное конфигуратора.</p>}
-    {filter !== "catalog" && !failed && !configurations && <p className="favorite-empty" role="status">Загружаем избранное…</p>}
-    {!visible.length && (filter === "catalog" || configurations) && <div className="favorite-empty">
+    {showRenders && <FavoriteRenders {...renders} showHeading={filter === "all"} />}
+    {(filter === "all" || filter === "configurator") && failed && <p className="favorite-empty" role="alert">Не удалось загрузить избранное конфигуратора.</p>}
+    {(filter === "all" || filter === "configurator") && !failed && !configurations && <p className="favorite-empty" role="status">Загружаем избранное…</p>}
+    {filter !== "renders" && !showRenders && !visible.length && (filter === "catalog" || configurations) && <div className="favorite-empty">
       <p>Здесь пока нет избранных товаров.</p>
       {filter !== "configurator" && <Link href={picker ? `/catalog?layoutPicker=${pickerId}` : "/catalog"}>Перейти в каталог</Link>}
     </div>}

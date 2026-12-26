@@ -302,3 +302,35 @@
   .favorite-toolbar .favorite-filters button { padding-inline: 6px; font-size: 11px; }
   .favorite-specification { padding-inline: 12px; }
 }
+
+.favorite-filters { flex-wrap: wrap; }
+.favorite-group ul.favorite-render-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+}
+.favorite-render-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--favorite-line);
+  border-radius: 12px;
+}
+.favorite-render-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #f6f3f2;
+  cursor: pointer;
+}
+.favorite-render-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.favorite-render-caption { padding: 12px 14px; }
+.favorite-render-caption h3 { margin: 0; font-size: 15px; }
+.favorite-render-caption small { color: var(--favorite-muted); }
+.favorite-render-dialog { width: min(980px, 94vw); }
+.favorite-render-dialog > img { display: block; width: 100%; max-height: 70dvh; object-fit: contain; }

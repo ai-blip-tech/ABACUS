@@ -1,6 +1,5 @@
 const labels = [
   ["Room workspace", "Режим работы с интерьером", "Modalità di progettazione"],
-  ["Room layout", "Планировка", "Planimetria"],
   ["Compose the whole room.", "Создайте планировку комнаты", "Progetta tutta la stanza."],
   ["Arrange your selected furniture on a measured plan, add key pieces and generate a realistic interior from the layout.", "Задайте размеры комнаты, расставьте мебель и создайте фотореалистичное изображение по плану.", "Imposta le misure, disponi i mobili e crea un render dalla pianta."],
   ["Room size", "Размеры комнаты", "Dimensioni della stanza"],
@@ -18,6 +17,9 @@ const labels = [
   ["Rug", "Ковёр", "Tappeto"],
   ["Add from catalog", "Добавить из каталога", "Aggiungi dal catalogo"],
   ["Add from favorites", "Добавить из избранного", "Aggiungi dai preferiti"],
+  ["Save render to favorites", "Добавить рендер в избранное", "Salva il render nei preferiti"],
+  ["Remove render from favorites", "Удалить рендер из избранного", "Rimuovi il render dai preferiti"],
+  ["Could not update favorite renders.", "Не удалось обновить избранные рендеры.", "Impossibile aggiornare i render preferiti."],
   ["Add furniture from catalog", "Добавить мебель из каталога", "Aggiungi mobili dal catalogo"],
   ["Selected item", "Выбранный предмет", "Elemento selezionato"],
   ["Selected item preview", "Фото выбранного предмета", "Anteprima dell’elemento"],

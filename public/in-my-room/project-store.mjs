@@ -32,3 +32,24 @@ export async function writeRoomRecord(key, value) {
 export function isRoomId(value) {
   return typeof value === "string" && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value);
 }
+
+export async function listRoomRecords(prefix, keysOnly = false) {
+  const database = await openRoomStore();
+  return new Promise((resolve, reject) => {
+    const store = database.transaction("records").objectStore("records");
+    const range = IDBKeyRange.bound(prefix, `${prefix}\uffff`);
+    const request = keysOnly ? store.getAllKeys(range) : store.getAll(range);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+export async function deleteRoomRecord(key) {
+  const database = await openRoomStore();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction("records", "readwrite");
+    transaction.objectStore("records").delete(key);
+    transaction.oncomplete = resolve;
+    transaction.onabort = transaction.onerror = () => reject(transaction.error);
+  });
+}

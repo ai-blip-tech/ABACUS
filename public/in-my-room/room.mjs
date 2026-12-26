@@ -1,5 +1,7 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
 import { clearLayoutPicker, startLayoutPicker, takeLayoutProduct } from "./layout-picker.mjs";
+import { favoriteHeartPath } from "./favorite-heart.mjs";
+import { readFavoriteRenderIds, removeFavoriteRender, saveFavoriteRender, watchRenderFavorites } from "./render-favorites.mjs";
 import { mountRoomLayout } from "./room-layout.mjs";
 import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
@@ -36,6 +38,8 @@ let language = readFurnitureLanguage();
 let lightboxEntry;
 let layout, layoutBusy = false;
 const dynamicCopy = new Map();
+const pendingRenderFavorites = new Set();
+let favoriteRenderIds, favoriteReadVersion = 0;
 const roomTranslations = { ru: russianRoomCopy, en: {}, it: italianRoomCopy };
 function roomCopy(value) {
   const label = roomLayoutCopy[value]?.[language];
@@ -380,6 +384,46 @@ function editRender(entry) {
   void save();
 }
 
+function updateRenderHeart(button) {
+  const id = button.dataset.favoriteRender;
+  const selected = favoriteRenderIds?.has(id) ?? false;
+  const label = roomCopy(selected ? "Remove render from favorites" : "Save render to favorites");
+  button.disabled = !favoriteRenderIds || pendingRenderFavorites.has(id);
+  button.setAttribute("aria-pressed", String(selected));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.firstElementChild.setAttribute("fill", selected ? "currentColor" : "none");
+}
+
+async function refreshRenderFavorites() {
+  const version = ++favoriteReadVersion;
+  try {
+    const ids = await readFavoriteRenderIds();
+    if (version === favoriteReadVersion) favoriteRenderIds = new Set(ids);
+  } catch {
+    favoriteRenderIds ??= new Set();
+  }
+  $$("[data-favorite-render]").forEach(updateRenderHeart);
+}
+
+async function toggleRenderFavorite(entry, button) {
+  if (button.disabled) return;
+  const selected = favoriteRenderIds.has(entry.id);
+  pendingRenderFavorites.add(entry.id);
+  updateRenderHeart(button);
+  try {
+    if (selected) await removeFavoriteRender(entry.id);
+    else await saveFavoriteRender({ ...entry, label: renderLabel(entry.label) });
+    if (selected) favoriteRenderIds.delete(entry.id);
+    else favoriteRenderIds.add(entry.id);
+  } catch {
+    toast("Could not update favorite renders.");
+  } finally {
+    pendingRenderFavorites.delete(entry.id);
+    $$("[data-favorite-render]").forEach(updateRenderHeart);
+  }
+}
+
 function renderHistory() {
   const layouts = room.history.filter(entry => entry.mode === "layout");
   renderHistoryList(historyList, "#renderHistoryCount", "#renderHistoryEmpty", room.history.filter(entry => entry.mode !== "layout"));
@@ -398,6 +442,9 @@ function renderHistoryList(container, countSelector, emptySelector, entries) {
     const template = document.createElement("template");
     template.innerHTML = `<article class="render-history-card">
       <button class="render-history-thumb" type="button"><img></button>
+      <button class="product-favorite" type="button" data-favorite-render>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="${favoriteHeartPath}"/></svg>
+      </button>
       <div class="render-history-card-foot">
         <time></time>
         <span class="render-history-actions"><button class="edit-render" type="button">${roomCopy("Edit")}</button><a class="download-render" download>${roomCopy("Download")}</a><a class="order-render" target="_blank" rel="noopener">${roomCopy("To Order")}</a></span>
@@ -420,6 +467,10 @@ function renderHistoryList(container, countSelector, emptySelector, entries) {
     card.querySelector(".order-render").hidden = entry.items.length === 0;
     thumbnail.setAttribute("aria-label", roomCopy("Open {render} full screen").replace("{render}", label));
     thumbnail.onclick = () => openRender(entry);
+    const favorite = card.querySelector("[data-favorite-render]");
+    favorite.dataset.favoriteRender = entry.id;
+    favorite.onclick = () => void toggleRenderFavorite(entry, favorite);
+    updateRenderHeart(favorite);
     card.querySelector(".edit-render").onclick = () => editRender(entry);
     return card;
   }));
@@ -839,5 +890,7 @@ $("#roomModes").addEventListener("keydown", event => {
   changeMode(plan ? "layout" : "photo");
   $(plan ? "#roomModePlan" : "#roomModePhoto").focus();
 });
+watchRenderFavorites(refreshRenderFavorites);
+void refreshRenderFavorites();
 applyLanguage();
 initialize().catch(error => { setCopy("#roomLoadingStatus", error.message); });

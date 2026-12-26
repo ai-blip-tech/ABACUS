@@ -254,3 +254,11 @@ main { padding-bottom: 62px; }
   .workspace-caption strong { text-align: right; }
   .plan-catalog-panel { padding: 24px; }
 }
+
+.render-history-card { position: relative; }
+.render-history-thumb::after { left: 8px; right: auto; }
+.render-history-card > .product-favorite:not(:disabled):hover {
+  border-color: #94162f !important;
+  outline: 0;
+}
+.render-history-card > .product-favorite:disabled { opacity: .55; cursor: wait; }
