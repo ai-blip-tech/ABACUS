@@ -103,7 +103,7 @@ async function generateResponse(request: Request) {
   type LightingFixture = { marker?: number; name?: string; article?: string; mounting?: "track" | "ceiling" };
   type LightingOutlinePoint = { number?: number; xMm?: number; yMm?: number };
   type LightingBrief = { referenceImages?: string[]; referenceManifest?: LightingReferenceInput[]; products?: LightingProduct[]; tracks?: LightingTrack[]; fixtures?: LightingFixture[]; ceilingOutline?: LightingOutlinePoint[]; trackCount?: number; fixtureCount?: number; cctK?: number; timeOfDay?: "day" | "night" };
-  const body = await request.json() as { technicalLighting?: boolean; projectId?: string; operation?: string; prompt?: string; preserved?: string[]; creativity?: string; product?: string; roomImage?: string; referenceImage?: string; furnitureReference?: { name?: string; description?: string; widthMm?: number; depthMm?: number; heightMm?: number }; outputSize?: string; pointEdit?: { x?: number; y?: number; markedImage?: string }; furnitureCasting?: { markedImage?: string; items?: Array<{ x?: number; y?: number; name?: string; referenceImage?: string }> }; templateEdit?: { templateId?: string; instructions?: string; referenceImages?: string[]; outputLabel?: string }; removal?: { name?: string }; replacement?: { name?: string }; placement?: { x?: number; y?: number }; adjustment?: { instruction?: string; mask?: string }; globalEdit?: { instruction?: string }; material?: { instruction?: string }; upscale?: boolean; planRender?: { planImage?: string; room?: { width?: number; length?: number }; items?: Array<{ name?: string; width?: number; depth?: number; x?: number; y?: number; rotation?: number; referenceName?: string }>; referenceImages?: string[]; instruction?: string }; lightingPlan?: LightingBrief & { planImage?: string; room?: { width?: number; length?: number } }; lightingEdit?: LightingBrief & { overlayImage?: string } };
+  const body = await request.json() as { technicalLighting?: boolean; projectId?: string; operation?: string; prompt?: string; preserved?: string[]; creativity?: string; product?: string; roomImage?: string; referenceImage?: string; furnitureReference?: { name?: string; description?: string; widthMm?: number; depthMm?: number; heightMm?: number }; outputSize?: string; pointEdit?: { x?: number; y?: number; markedImage?: string }; furnitureCasting?: { markedImage?: string; items?: Array<{ x?: number; y?: number; name?: string; referenceImage?: string }> }; templateEdit?: { templateId?: string; instructions?: string; referenceImages?: string[]; outputLabel?: string }; removal?: { name?: string }; replacement?: { name?: string; instruction?: string }; placement?: { x?: number; y?: number }; adjustment?: { instruction?: string; mask?: string }; globalEdit?: { instruction?: string }; material?: { instruction?: string }; upscale?: boolean; planRender?: { planImage?: string; room?: { width?: number; length?: number }; items?: Array<{ name?: string; width?: number; depth?: number; x?: number; y?: number; rotation?: number; referenceName?: string }>; referenceImages?: string[]; instruction?: string }; lightingPlan?: LightingBrief & { planImage?: string; room?: { width?: number; length?: number } }; lightingEdit?: LightingBrief & { overlayImage?: string } };
   const mixedFurniturePayload = Boolean(body.planRender || body.furnitureCasting || body.templateEdit || body.material || body.adjustment || body.product && body.placement && !body.lightingEdit);
   if (body.technicalLighting && mixedFurniturePayload) {
     return Response.json({ error: "Нельзя объединять технический свет и мебельную операцию в одном запросе." }, { status: 400 });
@@ -336,14 +336,17 @@ async function generateResponse(request: Request) {
     body.prompt?.trim() || "Integrate the selected technical lighting naturally.",
     "Do not change anything outside the ceiling-lighting installation. Do not add unmarked tracks or luminaires. No people, text, labels, logos or watermark.",
   ].join("\n");
+  const replacementInstruction = typeof body.replacement?.instruction === "string" ? body.replacement.instruction.trim().slice(0, 800) : "";
   const replacementPrompt = body.replacement?.name ? [
     "Use image 1 as the clean finished interior to preserve.",
-    "Image 2 is the same interior with a temporary crosshair marker. Identify the complete semantic object containing the marker centre; the marker must not appear in the result.",
-    `Replace only that selected object: ${body.replacement.name}.`,
-    "Image 3 is the exact furniture reference to place instead of the selected object.",
-    furnitureReferenceBrief,
-    "Reproduce the furniture from image 3 faithfully: preserve its exact number of modules, silhouette, proportions, upholstery, seams, legs, colour, and distinctive details.",
+    "Image 2 is the same interior with a temporary crosshair. Use the exact open centre to identify the existing object in image 1. The marker must not appear in the result.",
     pointDescription,
+    `Replace only the specified existing object: ${body.replacement.name}.`,
+    replacementInstruction ? `The user's brief is mandatory: ${replacementInstruction}. When the brief identifies an existing target, use that identification to resolve ambiguity at the marked location and preserve all other objects.` : "",
+    "Ignore objects crossed by the outer circle or lines. Preserve nearby and overlapping objects even if they are closer or bigger; for example, a chair seen in front of a marked wall picture must stay if the picture is the target.",
+    "Image 3 shows only the new item. Do not use its category to infer which existing item to remove. Use the target's location and mounting surface for the new item.",
+    furnitureReferenceBrief,
+    "Reproduce the item from image 3 faithfully, including its silhouette, proportions, colour, materials, and distinctive details.",
     additionalInstructionPrompt,
     "Do not add a second item. The reference furniture must occupy the position of the selected existing object only, with believable scale, perspective, contact shadows, and lighting.",
     "Preserve all other furniture, décor, architecture, lighting, materials and composition as closely as possible.",

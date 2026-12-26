@@ -14,9 +14,33 @@ const normalizeCatalogText = (value = "") => value
 
 const belongsToTableCategory = (categoryText: string) => /(?:^|[\s/])стол(?:ы|ов)?(?:$|[\s/])/.test(categoryText);
 
+// Broad supplier categories can still have a more precise type in the subtype or product title.
+const specificTypes: Record<string, RegExp> = {
+  bar_stool: /(?:полу)?барн[а-я]*\s+стул|стул\s+(?:полу)?барн|bar[ -]stool/,
+  bar_table: /барн[а-я]*\s+стол(?!б)|стол\s+барн|bar[ -]table/,
+  bench: /скам[еьяи]|банкетк|\bbench\b/,
+  coat_rack: /вешалк|coat[ -](?:rack|stand|hanger)/,
+  daybed: /кушетк|day[ -]?bed/,
+  kitchen_accessory: /(?:аксессуар[а-я]* для кухни|посуд[а-я]*|поднос[а-я]*|(?:столов[а-я]* )?прибор[ыа]|сервировочн[а-я]*\s+тележ|(?:миска|чаша|чаши|тарелка|тарелки|чайник|чашки)|tableware)/,
+  living_system: /модульн[а-я]*\s+систем/,
+  mirror: /зеркал|\bmirror\b/,
+  painting: /картин[а-я]*|панно|wall[ -]art|\bpainting\b/,
+  pet_bed: /лежанк|pet[ -]bed/,
+  screen: /ширм|room[ -]divider/,
+  side_table: /приставн|side[ -]table/,
+  sideboard: /сервант|буфет|sideboard/,
+  vase: /(?:^|[^а-я])ваз[а-я]*|\bvase\b/,
+  wall_storage: /настенн[а-я]*\s+секци|wall[ -]storage/,
+};
+
 export const matchesCatalogType = (product: CatalogFilterProduct, type: string, categoryTrail: string) => {
   if (type === "technical_light") return product.source === "gomoon";
   if (product.source === "gomoon") return false;
+  if (product.catalogType === type) return true;
+  const specificType = specificTypes[type];
+  if (specificType instanceof RegExp) {
+    return specificType.test(normalizeCatalogText(`${product.subtype} ${product.category} ${product.name}`));
+  }
   if (product.source === "saloni" && product.catalogType) {
     const productType = product.catalogType;
     return type === productType
@@ -34,8 +58,6 @@ export const matchesCatalogType = (product: CatalogFilterProduct, type: string, 
   if(type==='sanitary')return /(?:^|[^а-я])(унитаз|раковин|умывальник|смесител|биде|ванн[аыу]|душев|санфаянс|сантехник)/.test(text);
   if (type === "sofa") return /диван|модул|кушет/.test(text);
   if (type === "armchair") return /кресл/.test(text);
-  if (type === "bar_stool") return product.source === "naturedesign" && /барн.{0,12}стул/.test(text);
-  if (type === "bench") return product.source === "naturedesign" && /скамь/.test(text);
   if (type === "chair") return /стул/.test(text) && !(product.source === "naturedesign" && /барн.{0,12}стул/.test(text));
   if (type === "ottoman") return /пуф|банкетк|оттоманк/.test(text);
   if (type === "dining_table") return /обеденн/.test(text);

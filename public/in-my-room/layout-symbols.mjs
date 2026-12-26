@@ -32,6 +32,10 @@ export function planSymbolMarkup(type) {
       return footprint(disk(50, 48, 30) + trace("M50 8V18M34 51H66M50 34V64M34 34L66 64M66 34L34 64"));
     case "sconce":
       return footprint(panel(22, 18, 56, 14, 3) + trace("M31 38H69L77 70Q50 88 23 70ZM50 32V40"));
+    case "bar-table":
+      return footprint(disk(50, 50, 32) + disk(50, 50, 17) + trace("M50 41V59M41 50H59"));
+    case "coat-rack":
+      return footprint(disk(50, 68, 16) + trace("M50 68V15M31 29L50 43L69 29M34 14L50 28L66 14"));
     case "side-table":
       return footprint(panel(12, 12, 76, 76, 19) + disk(34, 38, 9) + trace("M58 29H72M58 37H72"));
     case "desk":
@@ -81,7 +85,8 @@ export function planSymbolMarkup(type) {
 const catalogShapes = {
   sofa: "sofa", armchair: "armchair", chair: "chair", bar_stool: "stool",
   ottoman: "ottoman", bench: "bench", daybed: "daybed", bed: "bed", pet_bed: "pet-bed",
-  dining_table: "dining-table", coffee_table: "coffee-table", desk_table: "desk", table: "dining-table",
+  dining_table: "dining-table", coffee_table: "coffee-table", side_table: "side-table",
+  bar_table: "bar-table", desk_table: "desk", table: "dining-table", coat_rack: "coat-rack",
   console: "console", rug: "rug", cabinet: "cabinet", shoe_rack: "shoe-rack", shelving: "shelving",
   sideboard: "dresser", dresser: "dresser", nightstand: "nightstand", tv_stand: "tv-stand",
   shelf: "shelf", wall_storage: "wall-storage", living_system: "living-system", mirror: "mirror",
@@ -95,6 +100,8 @@ const textShapes = [
   ["pendant", /люстр|подвесн.{0,12}светил|pendant|chandelier/],
   ["sconce", /\bбра\b|(?:^|\s)бра(?:\s|$)|настенн.{0,12}(?:светил|ламп)|wall[ -](?:lamp|light)|sconce/],
   ["side-table", /приставн|side[ -]table/],
+  ["bar-table", /барн.{0,12}стол|стол.{0,12}барн|bar[ -]table/],
+  ["coat-rack", /вешалк|coat[ -](?:rack|stand|hanger)/],
   ["coffee-table", /журнальн|coffee[ -]table/],
   ["vase", /(?:^|\s)ваз[ауыое](?:\s|$)|\bvase\b/],
   ["stool", /барн.{0,12}стул|bar[ -]stool|табурет|\bstool\b/],
@@ -118,7 +125,7 @@ const textShapes = [
   ["cabinet", /тумб|шкаф|cabinet/],
   ["screen", /ширм|\bscreen\b/],
   ["mirror", /зеркал|mirror/],
-  ["picture", /картин|painting/],
+  ["picture", /картин|панно|wall[ -]art|painting/],
   ["plant", /растени|\bplant\b/],
 ];
 
@@ -145,6 +152,7 @@ const typicalFootprints = {
   armchair: [800, 800], chair: [500, 520], stool: [450, 450], ottoman: [600, 600],
   bench: [1000, 380], daybed: [1900, 850], bed: [1600, 2000], "pet-bed": [660, 510],
   "dining-table": [1600, 850], "coffee-table": [850, 600], "side-table": [420, 420],
+  "bar-table": [650, 650], "coat-rack": [420, 420],
   desk: [1200, 600], console: [1000, 330], rug: [2000, 1400],
   cabinet: [1000, 550], shelving: [900, 350], dresser: [1000, 450], nightstand: [450, 420],
   "tv-stand": [1400, 420], shelf: [780, 230], mirror: [600, 100], screen: [1000, 170],

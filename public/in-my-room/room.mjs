@@ -19,6 +19,8 @@ const demoRoom = new URL("./assets/room-demo-scene-1.jpg", location.href).href;
 const background = $("#roomBackground");
 const canvas = $("#roomCanvas");
 const pointMenu = $("#placementPoint");
+const pointOrbit = $("#placementOrbit");
+const pointButtons = $$("[data-point-action]");
 const startHint = $("#roomStartHint");
 const roomPrompt = $("#roomPrompt");
 const generate = $("#generateRoom");
@@ -152,14 +154,19 @@ function markedRoomImage(sourceImage, position) {
   context.drawImage(sourceImage, 0, 0);
   const x = frame.width * position.x / 100;
   const y = frame.height * position.y / 100;
-  const radius = Math.max(18, Math.min(frame.width, frame.height) * .027);
-  const line = Math.max(4, radius * .16);
+  const radius = Math.max(6, Math.min(frame.width, frame.height) * .009);
+  const line = Math.max(2, radius * .17);
+  const crosshairGap = radius * .42;
   context.lineCap = "round";
   context.beginPath();
   context.arc(x, y, radius, 0, Math.PI * 2);
   context.moveTo(x - radius * 1.55, y);
+  context.lineTo(x - crosshairGap, y);
+  context.moveTo(x + crosshairGap, y);
   context.lineTo(x + radius * 1.55, y);
   context.moveTo(x, y - radius * 1.55);
+  context.lineTo(x, y - crosshairGap);
+  context.moveTo(x, y + crosshairGap);
   context.lineTo(x, y + radius * 1.55);
   context.strokeStyle = "rgba(255,255,255,.96)";
   context.lineWidth = line * 2.5;
@@ -179,8 +186,8 @@ function setStatus(message, title, instruction) {
 function updateAvailability() {
   if (!room) return;
   const lightingChanged = room.lighting.cctK !== room.appliedLighting.cctK || room.lighting.timeOfDay !== room.appliedLighting.timeOfDay;
-  generate.disabled = busy || layoutBusy || uploading || !background.complete || !background.naturalWidth ||
-    !(point && action || lightingChanged && !room.isDemo);
+  const canRender = point && action ? Boolean(reference?.image) : lightingChanged && !room.isDemo;
+  generate.disabled = busy || layoutBusy || uploading || !background.complete || !background.naturalWidth || !canRender;
 }
 
 function syncLightPreview() {
@@ -220,11 +227,12 @@ function updateLighting(change) {
 
 function clearPoint() {
   point = action = undefined;
-  pointMenu.hidden = true;
+  delete room.photoEdit;
+  pointMenu.hidden = pointOrbit.hidden = true;
   startHint.hidden = !room.isDemo;
   $("#roomOrderTargetRow").hidden = true;
   $("#roomResultLabel").classList.remove("show");
-  $$("[data-point-action]").forEach(button => button.classList.remove("active"));
+  pointButtons.forEach(button => button.classList.remove("active"));
   setStatus("Click the image, then choose Add or Replace.", "Click the image to place a point", "Set a point, then choose Add or Replace");
   updateAvailability();
 }
@@ -244,33 +252,86 @@ function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
   clearPoint();
 }
 
+const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
+
+function layoutPointActions() {
+  if (!point) return;
+  const { width, height } = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+
+  const centerX = point.x * width / 100;
+  const centerY = point.y * height / 100;
+  const shortEdge = Math.min(width, height);
+  const diameter = Math.min(54, shortEdge / 3);
+  const radius = Math.min(108, shortEdge * .47);
+  const inset = diameter / 2 + Math.min(8, diameter / 5);
+  const toRadians = degrees => degrees * Math.PI / 180;
+  function positions(direction, spread) {
+    return [direction - spread, direction + spread].map(degrees => {
+      const angle = toRadians(degrees);
+      return { x: centerX + radius * Math.cos(angle), y: centerY + radius * Math.sin(angle) };
+    });
+  }
+  const fits = ({ x, y }) => x >= inset && x <= width - inset && y >= inset && y <= height - inset;
+  // Keep the actions above the point when they fit, then turn the arc toward the interior of the image.
+  const directions = [[-90, 46], [90, 46], [-45, 28], [-135, 28], [45, 28], [135, 28], [0, 38], [180, 38]];
+  let pair = directions.map(([direction, spread]) => positions(direction, spread)).find(candidate => candidate.every(fits));
+  if (!pair) {
+    // Extremely shallow or narrow images may not fit a pair at the preferred radius.
+    const halfGap = Math.min(radius * .72, width / 2 - inset);
+    const midpoint = clamp(centerX, inset + halfGap, width - inset - halfGap);
+    const side = centerY < height / 2 ? 1 : -1;
+    const row = clamp(centerY + side * radius * .7, inset, height - inset);
+    pair = [{ x: midpoint - halfGap, y: row }, { x: midpoint + halfGap, y: row }];
+  }
+  pair.sort((a, b) => a.x - b.x || a.y - b.y);
+  const markerSize = Math.min(62, diameter * 62 / 54);
+  pointMenu.style.setProperty("--marker-size", `${markerSize}px`);
+  pointMenu.style.setProperty("--marker-scale", String(markerSize / 62));
+  pointMenu.style.setProperty("--action-size", `${diameter}px`);
+  pointButtons.forEach((button, index) => {
+    button.style.left = `${pair[index].x - centerX - diameter / 2}px`;
+    button.style.top = `${pair[index].y - centerY - diameter / 2}px`;
+  });
+
+  const [left, right] = pair;
+  const midX = (left.x + right.x) / 2;
+  const midY = (left.y + right.y) / 2;
+  const bendX = clamp(midX + (midX - centerX) * .5, 1, width - 1);
+  const bendY = clamp(midY + (midY - centerY) * .5, 1, height - 1);
+  pointOrbit.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  pointOrbit.firstElementChild.setAttribute("d", `M ${left.x} ${left.y} Q ${bendX} ${bendY} ${right.x} ${right.y}`);
+}
+
 function placePoint(x, y) {
   if (busy) return;
-  point = { x: Math.max(15, Math.min(85, x)), y: Math.max(20, Math.min(88, y)) };
+  point = { x: clamp(x, 0, 100), y: clamp(y, 0, 100) };
   action = undefined;
+  room.photoEdit = { point };
   pointMenu.style.left = `${point.x}%`;
   pointMenu.style.top = `${point.y}%`;
-  pointMenu.hidden = false;
+  pointMenu.hidden = pointOrbit.hidden = false;
+  layoutPointActions();
   startHint.hidden = true;
   $("#roomOrderTargetRow").hidden = true;
   $("#roomResultLabel").classList.remove("show");
-  $$("[data-point-action]").forEach(button => button.classList.remove("active"));
+  pointButtons.forEach(button => button.classList.remove("active"));
   setStatus("Point selected. Choose Add or Replace beside it.", "Choose an action beside the point",
     "Add places your product here · Replace swaps the object underneath");
   updateAvailability();
 }
 
-function chooseAction(nextAction) {
+function chooseAction(nextAction, previousTarget) {
   if (!point || busy) return;
   action = nextAction;
   const replace = action === "replace";
   const target = $("#roomOrderTarget");
   target.replaceChildren(new Option(roomCopy("Existing room furniture (not in this order)"), "existing"));
   room.items.forEach((item, index) => target.add(new Option(roomCopy(item.name), String(index))));
-  const matchingIndex = room.items.findLastIndex(item => item.name === reference.name);
-  if (room.items.length) target.value = String(matchingIndex < 0 ? room.items.length - 1 : matchingIndex);
-  $("#roomOrderTargetRow").hidden = !replace || room.items.length < 2;
-  $$("[data-point-action]").forEach(button => button.classList.toggle("active", button.dataset.pointAction === action));
+  if ([...target.options].some(option => option.value === previousTarget)) target.value = previousTarget;
+  room.photoEdit = { point, action, target: target.value };
+  $("#roomOrderTargetRow").hidden = !replace || !room.items.length;
+  pointButtons.forEach(button => button.classList.toggle("active", button.dataset.pointAction === action));
   setStatus(replace ? "Replace selected. The object under the point will be replaced with your product." :
     "Add selected. Your product will be placed at this point.", `${replace ? "Replace" : "Add"} · point selected`,
     replace ? "The item at the point will be replaced with your product" : "Your product will be added at the selected point");
@@ -441,7 +502,7 @@ async function renderRoom() {
       ? "Show a true nighttime exterior. Remove daylight and illuminate the room with existing artificial lights."
       : "Show daytime natural light, consistent with the visible windows and the original architecture.",
     `Set artificial lighting to ${lighting.cctK} K. Preserve the geometry, materials, and camera framing.`,
-    brief,
+    !replace && brief,
   ].filter(Boolean).join(" ");
   busy = true;
   updateAvailability();
@@ -458,7 +519,7 @@ async function renderRoom() {
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
     const prompt = lightingOnly ? lightInstruction : replace
-      ? `Replace the furniture at the marked point with the configured ${reference.name}.`
+      ? `Replace the existing object at the marked point with ${reference.name}.`
       : `Place the configured ${reference.name} at the marked point in the room.`;
     const payload = { roomImage, prompt, outputSize: ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024" };
     if (lightingOnly) {
@@ -476,7 +537,10 @@ async function renderRoom() {
         : "";
       Object.assign(payload, {
         operation: replace ? "replace" : "place",
-        ...(replace ? { replacement: { name: targetName || "the furniture under the marker" } } : { placement: position }),
+        ...(replace ? { replacement: {
+          name: targetName || "the existing object at the exact centre of the crosshair",
+          ...(brief && { instruction: brief }),
+        } } : { placement: position }),
         referenceImage: await imageData(reference.image),
         ...(hasExactSize ? { furnitureReference: {
           name: item.name, description: item.description, widthMm: item.size.width, depthMm: item.size.depth, heightMm: item.size.height,
@@ -625,6 +689,7 @@ async function initialize() {
   roomPrompt.value = room.prompt;
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
   syncLighting();
+  const photoEdit = room.photoEdit;
   setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
   layout = mountRoomLayout($("#interiorPanel"), {
     reference: transfer.product, referenceKey: transfer.productPage || transferId, draft: room.layout,
@@ -645,21 +710,25 @@ async function initialize() {
   $("#roomModes").hidden = false;
   changeMode(url.searchParams.get("mode"), false);
   const pickerId = url.searchParams.get("layoutPick");
-  if (pickerId) {
-    try {
-      const pick = await takeLayoutProduct(pickerId, roomId, transferId);
+  try {
+    const pick = pickerId ? await takeLayoutProduct(pickerId, roomId, transferId) : null;
+    if (pick?.mode === "photo") {
+      room.photoSelection = { ...pick.selection, transferId };
+      selectPhotoProduct(room.photoSelection);
+    }
+    if (photoEdit?.point && Number.isFinite(photoEdit.point.x) && Number.isFinite(photoEdit.point.y)) {
+      placePoint(photoEdit.point.x, photoEdit.point.y);
+      if (photoEdit.action === "add" || photoEdit.action === "replace") chooseAction(photoEdit.action, photoEdit.target);
+    }
+    if (pickerId) {
       if (pick?.mode === "layout") await layout.addFromCatalog(pick.selection, pickerId);
-      else if (pick) {
-        room.photoSelection = { ...pick.selection, transferId };
-        await writeRoomRecord(`room:${roomId}`, room);
-        selectPhotoProduct(room.photoSelection);
-      }
+      else if (pick) await writeRoomRecord(`room:${roomId}`, room);
       if (pick) await clearLayoutPicker(pickerId);
       url.searchParams.delete("layoutPick");
       history.replaceState(history.state, "", url);
-    } catch {
-      toast("This browser could not save the room. Keep this tab open.");
     }
+  } catch {
+    toast("This browser could not save the room. Keep this tab open.");
   }
 }
 
@@ -682,15 +751,24 @@ for (const button of $$("[data-room-product-source]")) {
   });
 }
 
+new ResizeObserver(layoutPointActions).observe(canvas);
 canvas.addEventListener("pointerdown", event => {
   if (event.button !== 0 || !background.complete || !background.naturalWidth ||
-      event.target.closest(".placement-point-menu, #roomProcessing, #roomStartHint")) return;
+      event.target.closest("[data-point-action], #roomProcessing, #roomStartHint")) return;
   const box = canvas.getBoundingClientRect();
   placePoint((event.clientX - box.left) * 100 / box.width, (event.clientY - box.top) * 100 / box.height);
 });
 startHint.addEventListener("click", () => { placePoint(50, 55); chooseAction("add"); });
-$$("[data-point-action]").forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
-$("#resetRoom").addEventListener("click", () => { if (!busy) clearPoint(); });
+pointButtons.forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
+$("#resetRoom").addEventListener("click", () => {
+  if (!busy) {
+    clearPoint();
+    void save();
+  }
+});
+$("#roomOrderTarget").addEventListener("change", event => {
+  if (room?.photoEdit?.action === "replace") room.photoEdit.target = event.target.value;
+});
 background.addEventListener("load", syncPhotoDimensions);
 temperature.addEventListener("input", () => updateLighting({ cctK: Number(temperature.value) }));
 temperature.addEventListener("change", () => { void save(); });

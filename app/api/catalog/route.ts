@@ -28,7 +28,8 @@ export async function GET(request: Request) {
   const ids = new Set((search.get("ids") || "").split(",").map((id) => id.trim()).filter(Boolean));
   const type = search.get("type") || "sofa";
   const query = normalize(search.get("q") || "");
-  const matchQuery = search.get("searchBy") === "product" ? matchesCatalogProductSearch : matchesCatalogSearch;
+  const productSearchOnly = search.get("searchBy") === "product";
+  const matchQuery = productSearchOnly ? matchesCatalogProductSearch : matchesCatalogSearch;
   const subtype = normalize(search.get("subtype") || "");
   const selectedSources = new Set((search.get("brands") || search.get("brand") || "").split(",").map(normalize).filter(Boolean));
   const availableOnly = search.get("available") === "1";
@@ -88,15 +89,18 @@ export async function GET(request: Request) {
     const loadedProducts = scope === "furniture" && !usePublicSnapshot ? await preparePublicFurnitureProducts(sourceProducts) : sourceProducts;
     const products=search.get("covering")==="1"?loadedProducts.map(p=>{if(!matchesCatalogType(p,'porcelain',p._trail||''))return p;try{const tile=floorTileFromProduct(p);return{...p,catalogImage:p.image,widthMm:tile.widthMm,depthMm:tile.heightMm,heightMm:tile.thicknessMm||null,price:tile.price||0,oldPrice:0};}catch{return p;}}):loadedProducts;
     const allTypes = scope === "furniture" && type === "all";
-    const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query});
+    const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query,publicFurniture:scope === "furniture"});
     // Facets describe the full available assortment, independent of pagination or active filters.
     const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>`${p.widthMm}x${p.depthMm}`))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
     const tileDesignOptions=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')).flatMap(tileDesigns))].sort((a,b)=>a.localeCompare(b,'ru')):[];
     let matched = products.filter((product) => {
       if (search.get("model3d") === "1" && !catalogHasModel3D(product)) return false;
       if (ids.size) return ids.has(product.id) || (product.source === "norrmobler" && ids.has(product.sourceId));
-      // Global search deliberately bypasses sidebar filters; clearing it restores them.
-      if (query) {if(!matchQuery(product,query))return false;if(search.get("covering")!=="1")return true;}
+      if (query) {
+        if (!matchQuery(product, query)) return false;
+        // The public global search can span categories. The room picker keeps its active filters.
+        if (!productSearchOnly && !covering) return true;
+      }
       if (!matchesFurnitureBrand(product, selectedSources)) return false;
       if (!allTypes && !matchesCatalogType(product, type, product._trail || "")) return false;
       if (availableOnly && !product.available) return false;

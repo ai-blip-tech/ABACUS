@@ -1,5 +1,6 @@
 import {matchesCatalogType} from "./catalog-filter.ts";
-import {furnitureCatalogCategories} from "./furniture-catalog-options.ts";
+import {publicFurnitureCategories} from "./furniture-catalog-options.ts";
+export {publicFurnitureCategories} from "./furniture-catalog-options.ts";
 import type {FurnitureCatalogProduct,FurnitureCatalogSource} from "./furniture-catalog";
 
 const latinBrandSlugs:Record<string,string>={
@@ -24,20 +25,6 @@ export function publicBrandSlug(name:string){
 }
 export const publicBrandHref=(brand:string)=>`/catalog/brands/${encodeURIComponent(publicBrandSlug(brand))}`;
 export const publicProductHref=(product:Pick<FurnitureCatalogProduct,"source"|"sourceId">)=>`/catalog/products/${product.source}/${encodeURIComponent(product.sourceId)}`;
-
-export const publicFurnitureCategories=[
-    ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type)),
-    {type:"bar_stool",name:"Барный стул",icon:"stool"},
-    {type:"bench",name:"Скамья",icon:"stool"},
-    {type:"daybed",name:"Кушетка",icon:"sofa"},
-    {type:"mirror",name:"Зеркало",icon:"decor"},
-    {type:"screen",name:"Ширма",icon:"decor"},
-    {type:"wall_storage",name:"Настенная секция",icon:"cabinet"},
-    {type:"living_system",name:"Модульная система",icon:"cabinet"},
-    {type:"kitchen_accessory",name:"Аксессуар для кухни",icon:"decor"},
-    {type:"pet_bed",name:"Лежанка для собаки",icon:"decor"},
-    {type:"vase",name:"Ваза",icon:"decor"},
- ] as const;
 
 export function publicProductType(product:FurnitureCatalogProduct){
  return publicFurnitureCategories.find(({type})=>matchesCatalogType(product,type,product._trail||""))||null;

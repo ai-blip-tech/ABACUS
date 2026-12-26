@@ -15,7 +15,7 @@ import caliaItaliaLogo from "@/assets/brands/calia-italia/logo.webp";
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
-import { furnitureCatalogCategories, furnitureCatalogPageSize } from "@/lib/furniture-catalog-options";
+import { furnitureCatalogCategories, furnitureCatalogPageSize, publicFurnitureCategories } from "@/lib/furniture-catalog-options";
 import { catalogDiscount } from "@/lib/catalog-search";
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import {catalogModelPreviewStatus} from "@/lib/catalog-model3d";
@@ -47,7 +47,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
     if (layoutPickerId) setLayoutPicker(readLayoutPicker(layoutPickerId));
   }, [layoutPickerId]);
   const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
-  const categories = browseOnly ? furnitureCatalogCategories.filter(({ type }) => !["technical_light", "porcelain", "sanitary"].includes(type)) : furnitureCatalogCategories;
+  const categories = browseOnly ? publicFurnitureCategories : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
     : furnitureCatalogCategories.some(category=>category.type===initialCategory) ? initialCategory : "sofa";
   const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,brands:initialBrandId?[initialBrandId]:[],format:requiredFormat,sort:surfaceOnly&&surfaceDetails?"price_asc":prefer3D?"model3d_first":"",type:defaultType}));
@@ -186,7 +186,10 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         <details className="room-catalog-types" open={cabinetCategory ? true : undefined}><summary>Тип товара <span>{filters.type==="all"?"Все":selectedCategory?.name}{filters.subtype?` · ${filters.subtype}`:""}</span></summary>
           <div className="room-catalog-category-list">
           {browseOnly&&<div className="room-catalog-category"><button type="button" className={filters.type==="all"?"active":""} onClick={showAllFurniture}>Все типы</button></div>}
-          {categories.filter(item=>showIndividualCabinets&&["dresser","tv_stand"].includes(item.type)||filters.brands.length!==1||categoryCounts[item.type]===undefined||categoryCounts[item.type]>0).map(item=>{
+          {categories.filter(item => item.type === filters.type
+            || showIndividualCabinets && ["dresser", "tv_stand"].includes(item.type)
+            || !browseOnly && filters.brands.length !== 1
+            || categoryCounts[item.type] === undefined || categoryCounts[item.type] > 0).map(item=>{
             const expanded=expandedCategory===item.type;
             const cabinetKind = item.type === "dresser" || item.type === "tv_stand" ? item.type : null;
             return <div className="room-catalog-category" key={item.type}>

@@ -11,3 +11,22 @@ export const furnitureCatalogCategories = [
   {type:"shelving",name:"Стеллаж",icon:"cabinet"}, {type:"shelf",name:"Полка",icon:"cabinet"},
   {type:"porcelain",name:"Керамогранит и плитка",icon:"decor"}, {type:"sanitary",name:"Сантехника",icon:"decor"},
 ] as const;
+
+export const publicFurnitureCategories=[
+    ...furnitureCatalogCategories.filter(({type})=>!["technical_light","porcelain","sanitary"].includes(type)),
+    {type:"bar_stool",name:"Барный стул",icon:"stool"},
+    {type:"bench",name:"Скамья",icon:"stool"},
+    {type:"daybed",name:"Кушетка",icon:"sofa"},
+    {type:"mirror",name:"Зеркало",icon:"decor"},
+    {type:"screen",name:"Ширма",icon:"decor"},
+    {type:"wall_storage",name:"Настенная секция",icon:"cabinet"},
+    {type:"living_system",name:"Модульная система",icon:"cabinet"},
+    {type:"kitchen_accessory",name:"Аксессуар для кухни",icon:"decor"},
+    {type:"pet_bed",name:"Лежанка для собаки",icon:"decor"},
+    {type:"vase",name:"Ваза",icon:"decor"},
+    {type:"side_table",name:"Приставной столик",icon:"table"},
+    {type:"bar_table",name:"Барный стол",icon:"table"},
+    {type:"sideboard",name:"Сервант и буфет",icon:"cabinet"},
+    {type:"coat_rack",name:"Вешалка для одежды",icon:"cabinet"},
+    {type:"painting",name:"Картина и панно",icon:"decor"},
+ ] as const;

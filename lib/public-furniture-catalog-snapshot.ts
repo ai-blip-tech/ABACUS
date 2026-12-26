@@ -92,7 +92,7 @@ function buildFirstPage(products: FurnitureCatalogProduct[], unavailableSources:
   const merged = mergeFugaCatalogCards(products);
   return {
     products: merged.slice(0, furnitureCatalogPageSize).map(catalogResponseProduct),
-    ...furnitureCatalogNavigation(merged),
+    ...furnitureCatalogNavigation(merged, { publicFurniture: true }),
     total: merged.length, page: 1, limit: furnitureCatalogPageSize,
     tileFormats: [], tileDesigns: [], subtypes: [],
     brands: FURNITURE_CATALOG_SOURCES.map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),
