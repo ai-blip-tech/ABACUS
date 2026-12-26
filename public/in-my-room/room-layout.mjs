@@ -1,4 +1,4 @@
-import { planSymbolMarkup, layoutProductShape, layoutFootprint } from "./layout-symbols.mjs";
+import { planSymbolMarkup, layoutProductShape, layoutFootprint, layoutCeilingMounting } from "./layout-symbols.mjs";
 import { promptForPlan } from "./room-layout-prompt.mjs";
 
 const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -10,18 +10,28 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   const layer = $("#planItemsLayer");
   const instruction = $("#planInstruction");
   const generate = $("#generateInterior");
+  const camera = $("#planCamera");
   const plan = {
     room: { width: 6000, depth: 4500 }, items: [], zoom: 1, floor: null, wall: null, camera: null, ...draft,
-    selectedId: null, editingId: null, undo: [], clipboard: null, pasteIndex: 0, snapGuides: [],
+    selectedId: null, editingId: null, cameraSelected: false, undo: [], clipboard: null, pasteIndex: 0, snapGuides: [],
   };
   const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
   const handles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
   const selectedItem = () => plan.items.find(item => item.id === plan.selectedId) || null;
+  function clearSelection() {
+    plan.selectedId = plan.editingId = null;
+    plan.cameraSelected = false;
+  }
   const itemWidthPercent = item => item.width / plan.room.width * 100;
   const itemDepthPercent = item => item.depth / plan.room.depth * 100;
   let busy = false, pending, pendingUploads = 0, activePointer;
   let previewBlob, previewUrl;
   let initialized = Array.isArray(draft?.items);
+  for (const item of plan.items) {
+    if (item.shape !== "furniture") continue;
+    const shape = layoutProductShape(item);
+    if (layoutCeilingMounting(shape)) item.shape = shape;
+  }
 
   instruction.value = draft?.brief || "";
   function save(requirePersistence = false) {
@@ -38,7 +48,8 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     const previous = plan.undo.pop();
     if (!previous) return toast("Nothing to undo");
     plan.items = previous.items; plan.room = previous.room; plan.camera = previous.camera;
-    plan.selectedId = null; plan.editingId = null; plan.snapGuides = [];
+    clearSelection();
+    plan.snapGuides = [];
     renderPlan();
   }
 
@@ -210,8 +221,8 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       icon.className = "selected-plan-symbol";
       icon.innerHTML = planSymbolMarkup(item.shape);
     }
-    const camera = $("#planCamera");
     camera.hidden = !plan.camera;
+    camera.setAttribute("aria-pressed", String(plan.cameraSelected));
     if (plan.camera) Object.assign(camera.style, {
       left: `${plan.camera.x}%`, top: `${plan.camera.y}%`, transform: `translate(-50%, -50%) rotate(${plan.camera.rotation}deg)`,
     });
@@ -234,6 +245,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     pushUndo();
     keepInside(item);
     plan.items.push(item);
+    plan.cameraSelected = false;
     plan.selectedId = item.id;
     plan.editingId = null;
     renderPlan();
@@ -260,13 +272,13 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     }
   }
 
-  function begin(event, gesture) {
+  function begin(event, gesture, captureTarget = board) {
     event.preventDefault();
     event.stopPropagation();
     board.focus({preventScroll:true});
     const box = board.getBoundingClientRect();
     activePointer = { id:event.pointerId, x:event.clientX, y:event.clientY, box, ...gesture };
-    board.setPointerCapture(event.pointerId);
+    captureTarget.setPointerCapture(event.pointerId);
   }
 
   layer.addEventListener("pointerdown", event => {
@@ -280,6 +292,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     const now = performance.now();
     const double = !handle && !rotate && previous?.id === item.id && now - previous.time < 430 &&
       Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 22;
+    plan.cameraSelected = false;
     if (item.id !== plan.selectedId) plan.editingId = null;
     plan.selectedId = item.id;
     if (double) {
@@ -305,16 +318,35 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   });
   board.addEventListener("pointerdown", event => {
     if (event.button !== 0 || event.target.closest("[data-plan-id],button")) return;
-    plan.selectedId = plan.editingId = null;
+    clearSelection();
     renderPlan();
   });
-  for (const [selector, type, axis] of [
-    ["#resizeRoomWidth","room","width"], ["#resizeRoomDepth","room","depth"], ["#planCamera","camera",null],
-  ]) {
+  for (const [selector, axis] of [["#resizeRoomWidth", "width"], ["#resizeRoomDepth", "depth"]]) {
     $(selector).addEventListener("pointerdown", event => {
-      if (event.button === 0 && !activePointer) begin(event, {type, axis, room:{...plan.room}});
+      if (event.button === 0 && !activePointer) begin(event, { type: "room", axis, room: { ...plan.room } });
     });
   }
+  camera.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || activePointer) return;
+    plan.selectedId = plan.editingId = null;
+    plan.lastPointer = null;
+    begin(event, { type: "camera" }, camera);
+    renderPlan();
+  });
+
+  function selectCamera() {
+    clearSelection();
+    plan.cameraSelected = true;
+    renderPlan();
+    camera.focus({ preventScroll: true });
+  }
+  camera.addEventListener("dblclick", event => {
+    event.stopPropagation();
+    selectCamera();
+  });
+  camera.addEventListener("click", event => {
+    if (event.detail === 0) selectCamera();
+  });
 
   function setRoom(next, retainMillimeters) {
     if (!plan.items.every(item => fits(item, next))) return false;
@@ -411,9 +443,12 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     const key = event.key.toLowerCase();
     if (event.target.closest("input,textarea,select,[contenteditable]")) return;
     const item = selectedItem(), command = event.ctrlKey || event.metaKey;
-    if (key === "escape") { plan.selectedId = plan.editingId = null; renderPlan(); }
+    if (key === "escape") { clearSelection(); renderPlan(); }
     else if (event.target.dataset.planId && ["enter"," "].includes(key)) {
-      event.preventDefault(); plan.selectedId = plan.editingId = event.target.dataset.planId; renderPlan();
+      event.preventDefault();
+      clearSelection();
+      plan.selectedId = plan.editingId = event.target.dataset.planId;
+      renderPlan();
     } else if (command && key === "z") { event.preventDefault(); restoreUndo(); void save(); }
     else if (command && key === "v" && plan.clipboard) {
       event.preventDefault();
@@ -423,8 +458,16 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       copy.id = crypto.randomUUID();
       copy.x += 2.5 * ++plan.pasteIndex; copy.y += 2.5 * plan.pasteIndex;
       keepInside(copy);
-      plan.items.push(copy); plan.selectedId = copy.id; plan.editingId = null;
+      plan.items.push(copy); clearSelection(); plan.selectedId = copy.id;
       renderPlan(); void save();
+    } else if (plan.cameraSelected && plan.camera && ["delete", "backspace"].includes(key)) {
+      event.preventDefault();
+      pushUndo();
+      plan.camera = null;
+      clearSelection();
+      renderPlan();
+      board.focus({ preventScroll: true });
+      void save();
     } else if (item && (command && ["c","x"].includes(key) || ["delete","backspace"].includes(key))) {
       event.preventDefault();
       if (command && ["c","x"].includes(key)) {
@@ -433,7 +476,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       }
       pushUndo();
       plan.items = plan.items.filter(other => other.id !== item.id);
-      plan.selectedId = plan.editingId = null; renderPlan(); void save();
+      clearSelection(); renderPlan(); void save();
     }
   });
 
@@ -478,9 +521,13 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
         add(await preparePhoto(reference.image),`exact reference for ${item.name}`,item.name);
         keys.add(reference.key);
       }
+      const mounting = layoutCeilingMounting(item.shape);
+      const { width, depth } = item;
       items.push({
-        name:item.name, type:item.shape, width:item.width, depth:item.depth,
-        x:item.x, y:item.y, rotation:item.rotation, upholstery:reference?.description,
+        name:item.name, type:item.shape, width, depth, mounting,
+        x: item.x + (mounting ? width / snapshot.room.width * 50 : 0),
+        y: item.y + (mounting ? depth / snapshot.room.depth * 50 : 0),
+        rotation:item.rotation, upholstery:reference?.description,
         referenceName:keys.has(reference?.key) ? item.name : undefined,
       });
     }

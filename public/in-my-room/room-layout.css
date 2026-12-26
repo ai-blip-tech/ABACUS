@@ -81,6 +81,7 @@
 [data-create-interior] .plan-snap-guide.vertical b { left: 5px; top: 7px; }
 [data-create-interior] .plan-snap-guide.horizontal b { left: 7px; top: 5px; }
 [data-create-interior] .plan-camera { position: absolute; z-index: 7; width: 28px; height: 22px; padding: 0; border: 3px solid #fff; border-radius: 5px; background: #8a5d32; box-shadow: 0 2px 7px rgba(0,0,0,.3); cursor: move; }
+[data-create-interior] .plan-camera[aria-pressed="true"] { outline: 2px solid #911b36; outline-offset: 3px; }
 [data-create-interior] .plan-camera i { position: absolute; left: 22px; top: 4px; width: 65px; height: 12px; background: linear-gradient(90deg,rgba(138,93,50,.32),transparent); clip-path: polygon(0 45%,100% 0,100% 100%); }
 [data-create-interior] .plan-camera span { position: absolute; left: 7px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 [data-create-interior] .plan-processing { z-index: 20; }

@@ -1,4 +1,4 @@
-// Exact source prompt; export added for integration.
+// Interior rendering brief for the room planner.
 export function promptForPlan(planRender, userPrompt) {
   const room = planRender.room || {};
   const items = Array.isArray(planRender.items) ? planRender.items.slice(0, 40) : [];
@@ -12,13 +12,16 @@ export function promptForPlan(planRender, userPrompt) {
     bed: "a contemporary upholstered bed with a full mattress, soft headboard, bedding and pillows",
     cabinet: "a refined contemporary storage cabinet with realistic doors, joins and a discreet base",
     plant: "a natural indoor plant with believable leaves in a simple contemporary planter",
+    pendant: "a ceiling-suspended light fixture with a realistic canopy and suspension",
+    "ceiling-light": "a compact light fixture mounted directly to the ceiling",
   };
   const itemBrief = items.map((item, index) => {
     const type = item.type || item.kind || "furniture";
     const appearance = item.referenceName
       ? `match its supplied visual reference exactly (${item.referenceName})`
       : neutralFurniture[type] || `choose a neutral, stylish and contemporary real-world ${item.name || item.kind || "furniture item"}`;
-    return `${index + 1}. ${item.name || item.kind || "Furniture"}: ${Math.round(item.width || 0)} × ${Math.round(item.depth || 0)} mm; plan position ${Math.round(item.x || 0)}% from the left and ${Math.round(item.y || 0)}% from the top; rotation ${Math.round(item.rotation || 0)} degrees; appearance: ${appearance}; upholstery: ${String(item.upholstery || 'neutral premium materials').slice(0,100)}.`;
+    const position = item.mounting ? "ceiling anchor above the plan point" : "plan position";
+    return `${index + 1}. ${item.name || item.kind || "Furniture"}: ${Math.round(item.width || 0)} × ${Math.round(item.depth || 0)} mm; ${position} ${Math.round(item.x || 0)}% from the left and ${Math.round(item.y || 0)}% from the top; rotation ${Math.round(item.rotation || 0)} degrees; appearance: ${appearance}; upholstery: ${String(item.upholstery || 'neutral premium materials').slice(0,100)}.`;
   }).join("\n");
   const references = Array.isArray(planRender.referenceManifest) ? planRender.referenceManifest.slice(0, 8).map(item => `Image ${Math.round(item.imageNumber || 0)}: ${item.role || "visual reference"}${item.name ? ` (${item.name})` : ""}.`).join("\n") : "";
   const camera = planRender.camera

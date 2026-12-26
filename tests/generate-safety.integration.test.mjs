@@ -124,7 +124,7 @@ test("success sends clean plus marked images, never a segmentation mask, and cha
       assert.equal(options.body.getAll("image[]").length, images);
       assert.equal(options.body.get("mask"), null);
       const providerPrompt = String(options.body.get("prompt"));
-      if (!["global_edit", "template_edit"].includes(name)) assert.match(providerPrompt, /temporary crosshair marker/);
+      if (!["global_edit", "template_edit"].includes(name)) assert.match(providerPrompt, /temporary crosshair\b/);
       if (name === "material") assert.match(providerPrompt, /exclusively as a source of colour, material, texture/);
       if (name === "template_edit") assert.match(providerPrompt, /Images 2–3 are supporting references/);
       return Response.json({ data: [{ b64_json: png.split(",")[1] }], usage: { input_tokens: 11, output_tokens: 22, total_tokens: 33 } });
@@ -146,6 +146,35 @@ test("success sends clean plus marked images, never a segmentation mask, and cha
     assert.equal(calls, 1);
     assert.equal(await balance(), before - cost);
   }
+});
+
+test("planner ceiling fixtures are attached to their marked ceiling positions in the provider prompt", async () => {
+  let calls = 0;
+  globalThis.fetch = async (url, options) => {
+    calls += 1;
+    assert.equal(url, "https://api.openai.com/v1/images/edits");
+    const prompt = String(options.body.get("prompt"));
+    assert.match(prompt, /Item 2: anchor it to the ceiling directly above the plan point 50% from the left and 50% from the top.*Hang the body below its ceiling canopy/);
+    assert.match(prompt, /Item 3: anchor it to the ceiling directly above the plan point 72% from the left and 28% from the top.*Fit its base against or into the ceiling/);
+    assert.doesNotMatch(prompt, /Item 1: anchor/);
+    assert.equal(options.body.getAll("image[]").length, 3);
+    return Response.json({ data: [{ b64_json: png.split(",")[1] }] });
+  };
+  const response = await POST(request({
+    operation: "plan_render",
+    prompt: "Plan contains a sofa and two ceiling fixtures.",
+    planRender: {
+      planImage: png,
+      referenceImages: [png, png],
+      items: [
+        { name: "Sofa", x: 12, y: 40 },
+        { name: "Pendant", mounting: "suspended", x: 50, y: 50 },
+        { name: "Ceiling light", mounting: "direct", x: 72, y: 28 },
+      ],
+    },
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(calls, 1);
 });
 
 test("combined furniture edit forwards the saved text instruction to the provider prompt", async () => {

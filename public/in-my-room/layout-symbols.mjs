@@ -30,6 +30,8 @@ export function planSymbolMarkup(type) {
       return footprint(disk(50, 53, 31) + disk(50, 53, 22) + `<circle cx="50" cy="53" r="6" fill="${dark}"/>`);
     case "pendant":
       return footprint(disk(50, 48, 30) + trace("M50 8V18M34 51H66M50 34V64M34 34L66 64M66 34L34 64"));
+    case "ceiling-light":
+      return footprint(disk(50, 50, 33) + disk(50, 50, 23) + trace("M50 39V61M39 50H61"));
     case "sconce":
       return footprint(panel(22, 18, 56, 14, 3) + trace("M31 38H69L77 70Q50 88 23 70ZM50 32V40"));
     case "bar-table":
@@ -94,11 +96,20 @@ const catalogShapes = {
   light: "furniture", technical_light: "furniture",
 };
 
-const textShapes = [
+const lightingShapes = [
   ["floor-lamp", /торшер|floor[ -]lamp|piantana/],
   ["table-lamp", /настольн.{0,18}(?:ламп|светильник)|table[ -]lamp/],
-  ["pendant", /люстр|подвесн.{0,12}светил|pendant|chandelier/],
-  ["sconce", /\bбра\b|(?:^|\s)бра(?:\s|$)|настенн.{0,12}(?:светил|ламп)|wall[ -](?:lamp|light)|sconce/],
+  ["pendant", /люстр|подвесн.{0,12}(?:светил|ламп)|(?:светильник|ламп)[а-я]*\s+подвесн|pendant|chandelier/],
+  ["ceiling-light", /(?:^|[\s(])потолочн[а-я]*\s+(?:светил|ламп)|(?:светильник|ламп)[а-я]*\s+потолочн|\bceiling[ -](?:light|lamp|fixture)|\bflush[ -]mount/],
+  ["sconce", /(?:^|\s)бра(?:\s|$)|настенно[-– ]потолочн|настенн.{0,12}(?:светил|ламп)|wall[ -](?:lamp|light)|sconce/],
+];
+
+export function layoutCeilingMounting(shape) {
+  if (shape === "pendant") return "suspended";
+  if (shape === "ceiling-light") return "direct";
+}
+
+const textShapes = [
   ["side-table", /приставн|side[ -]table/],
   ["bar-table", /барн.{0,12}стол|стол.{0,12}барн|bar[ -]table/],
   ["coat-rack", /вешалк|coat[ -](?:rack|stand|hanger)/],
@@ -141,10 +152,14 @@ export function layoutProductShape(product) {
     }
     return "sofa";
   }
-  const text = `${name} ${product.subtype || ""} ${product.category || ""}`.toLowerCase();
-  // Named subtypes take precedence over broader catalog groups such as lamps and occasional tables.
-  const named = textShapes.find(([, pattern]) => pattern.test(text))?.[0];
-  if (["floor-lamp", "table-lamp", "pendant", "sconce", "side-table", "vase"].includes(named)) return named;
+  const subtype = (product.subtype || "").toLowerCase();
+  const catalogCategory = (product.category || "").toLowerCase();
+  const lightingShape = (text) => lightingShapes.find(([, pattern]) => pattern.test(text))?.[0];
+  const light = lightingShape(subtype) || lightingShape(name) || lightingShape(catalogCategory);
+  if (light) return light;
+
+  const named = textShapes.find(([, pattern]) => pattern.test(`${name} ${subtype} ${catalogCategory}`))?.[0];
+  if (["side-table", "vase"].includes(named)) return named;
   return category || named || "furniture";
 }
 
@@ -160,7 +175,7 @@ const typicalFootprints = {
   "shoe-rack": [700, 320], "wall-storage": [1000, 350], "living-system": [1600, 450],
   "kitchen-accessory": [280, 280], vase: [240, 240], decor: [350, 300], picture: [500, 100], plant: [500, 500],
   "floor-lamp": [350, 420], "table-lamp": [260, 260],
-  pendant: [450, 450], sconce: [180, 220], furniture: [450, 450],
+  pendant: [450, 450], "ceiling-light": [350, 350], sconce: [180, 220], furniture: [450, 450],
 };
 
 export function layoutFootprint(product, shape) {
