@@ -1,4 +1,4 @@
-import {vankovCloudSofaName, vankovFurnitureFactory} from './planning-plan/furniture-configurator-factories';
+import {vankovCloudSofaName, vankovFurnitureFactory} from './planning-plan/furniture-configurator-factories.ts';
 
 export type Finish = {material: string; article?: string};
 export type ModuleFinish = Finish & {surface: string};

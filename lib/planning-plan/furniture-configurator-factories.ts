@@ -1,4 +1,4 @@
-import { cabinetConfiguratorOptions, furnitureConfiguratorOptions } from './cabinet-configurator-kinds';
+import { cabinetConfiguratorOptions, furnitureConfiguratorOptions } from './cabinet-configurator-kinds.ts';
 import type { TableConfiguratorKind } from './table-configurator-kinds';
 
 const diningTables: TableConfiguratorKind = 'dining_table';
