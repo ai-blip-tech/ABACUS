@@ -181,7 +181,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
     {matrixProduct && <span className="order">{configuredPrice ? "Наличие уточняется" : "Комплектация уточняется по заявке"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {!isLightingBrand(source) && !unitedAlabaster && !matrixProduct && !saloni && <span className={!customConfiguration&&product.available?"available":"order"}>{customConfiguration?"Доступность уточняется":product.available?"В наличии":"Под заказ"}{quote?.stale && quote.effectiveDate && ` · Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
     {saloni && quote?.stale && quote.effectiveDate && <span className="order">{`Курс ЦБ от ${quote.effectiveDate.split("-").reverse().join(".")}`}</span>}
-    {wendelbo && wendelboPreview() && configuredPrice > 0 && <p className="public-product-variant-note">Расчёт в превью по прайсу, действующему с 1 февраля 2027 года.</p>}
+    {product.priceNotice && configuredPrice > 0 && <p className="public-product-variant-note">{product.priceNotice}.</p>}
     {wendelbo && <p className="public-product-variant-note">Фото показывает одно из исполнений коллекции. Размеры и цена относятся к выбранному артикулу.</p>}
     {wendelbo?.variant?.option.part === "module" && <p className="public-product-variant-note">Указана цена отдельного модуля. Стоимость всей композиции рассчитывается по составу.</p>}
     {wendelbo?.variant?.option.part === "accessory" && <p className="public-product-variant-note">Выбрана отдельная принадлежность из коллекции.</p>}
@@ -235,7 +235,6 @@ export default async function ProductPage({params,searchParams}:PageProps){
      <p>{product.description}</p>
      {editorialDescription && <p>{editorialDescription}</p>}
      {wendelbo?.item.editorialDescription && <p className="public-product-description-paragraph">{wendelbo.item.editorialDescription}</p>}
-     {wendelbo && <p className="public-product-description-paragraph"><a href={wendelbo.item.official} target="_blank" rel="noreferrer">Модель на сайте Wendelbo ↗</a></p>}
      {wendelbo && <p><a className="public-product-spec-link" href={wendelbo.variant?.option.dimensionsSource ?? wendelbo.item.official} target="_blank" rel="noreferrer">Модель на сайте Wendelbo ↗</a></p>}
      {giovannetti?.item.editorialDescription.map(paragraph =>
       <p className="public-product-description-paragraph" key={paragraph}>{paragraph}</p>

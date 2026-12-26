@@ -5,6 +5,7 @@ import type { PublicDesignerProfile } from "./public-designers";
 export const wendelboSlug = "wendelbo";
 export const wendelboLogo = "/catalog-brand-photos/wendelbo/logo.webp";
 export const wendelboWebsite = "https://wendelbo.com";
+export const wendelboPriceNotice = "По прайсу с 1 февраля 2027 года";
 export const wendelboPreview = () => process.env.NODE_ENV === "development" && process.env.ROOM_DESIGN_WENDELBO_PREVIEW === "1";
 export const wendelboPublished = () => process.env.NODE_ENV === "production" && process.env.ROOM_DESIGN_WENDELBO_CATALOG_ENABLED === "1";
 export const wendelboEnabled = () => wendelboPreview() || wendelboPublished();
@@ -35,6 +36,7 @@ export function wendelboProfile(): PublicBrandProfile | undefined {
   });
   return {
     displayName: "Wendelbo",
+    catalogIntro: "Рублёвые цены рассчитаны по прайсу фабрики, действующему с 1 февраля 2027 года.",
     manufacturer: "Мебельная фабрика",
     listWithoutProducts: true,
     logoInset: true,

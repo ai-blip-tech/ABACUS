@@ -219,6 +219,7 @@ export async function POST(request: Request) {
     ["Размер", isLightingBrand(catalogSource) ? selection?.specs.find(spec => spec.name === "Размеры")?.value : selection?.size], [configurable || isLightingBrand(catalogSource) ? "Исполнение" : "Отделка", selection?.finish], ["Фабричные отделки", finishes?.label], ["Свет", selection?.light],
     ["Материал", variant || selection || matrixProduct ? "" : catalogProduct.material], ["Цвет", variant || selection ? "" : catalogProduct.color],
     ["Стоимость", ceramic?.priceLabel ?? (catalogPrice ? `${catalogPrice.toLocaleString("ru-RU")} ₽` : !isModelRequest && (selection || variant || priceEur !== undefined) ? "По запросу" : "")],
+    ["Прайс", catalogProduct.priceNotice],
     ["Курс ЦБ от", matrixProduct?.effectiveDate ?? quote?.effectiveDate],
     ["Карточка Room Design", `https://roomdesign.com.ru${publicProductHref(card ?? catalogProduct)}${cardParams.size ? `?${cardParams}` : ""}`],
     ["Карточка партнёра", catalogProduct.url], ["Фото", finishes?.image ?? selection?.image ?? catalogProduct.image],

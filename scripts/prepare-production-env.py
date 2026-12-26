@@ -93,6 +93,25 @@ giovannetti_configurations = {
 if set(giovannetti_prices) != giovannetti_configurations:
     raise SystemExit("Giovannetti private prices do not match the catalog configurations")
 print("GIOVANNETTI_PRIVATE_PRICES=verified")
+wendelbo_price_data = os.environ.get("ROOM_DESIGN_WENDELBO_PRICES", "").strip()
+wendelbo_catalog = json.loads(subprocess.check_output([
+    "git", "show", f"{sys.argv[4]}:lib/wendelbo-products.json"
+]))
+wendelbo_groups = {
+    option["id"]: set(option["groups"]) for item in wendelbo_catalog["products"] for option in item["options"]
+}
+try:
+    wendelbo_prices = json.loads(gzip.decompress(base64.b64decode(wendelbo_price_data, validate=True)))
+    if not isinstance(wendelbo_prices, dict) or set(wendelbo_prices) != set(wendelbo_groups):
+        raise ValueError
+    for option, groups in wendelbo_prices.items():
+        if not isinstance(groups, dict) or set(groups) != wendelbo_groups[option] or any(
+            type(cents) is not int or cents <= 0 or cents > 2**53 - 1 for cents in groups.values()
+        ):
+            raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private Wendelbo price data") from None
+print("WENDELBO_PRIVATE_PRICES=verified")
 copenhagen_data = os.environ.get("ROOM_DESIGN_101_COPENHAGEN_PRICES", "").strip()
 try:
     copenhagen_prices = json.loads(gzip.decompress(base64.b64decode(copenhagen_data, validate=True)))
@@ -223,6 +242,8 @@ updates = {
     "ROOM_DESIGN_NATUREDESIGN_PRICES": naturedesign_price_data,
     "ROOM_DESIGN_GIOVANNETTI_CATALOG_ENABLED": "1",
     "ROOM_DESIGN_GIOVANNETTI_PRICES": giovannetti_price_data,
+    "ROOM_DESIGN_WENDELBO_CATALOG_ENABLED": "1",
+    "ROOM_DESIGN_WENDELBO_PRICES": wendelbo_price_data,
     "ROOM_DESIGN_101_COPENHAGEN_PRICES": copenhagen_data,
     "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
     "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,

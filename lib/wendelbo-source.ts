@@ -1,16 +1,16 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
 import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
 import type { FurnitureCatalogProduct } from "./furniture-catalog.ts";
-import { wendelboEnabled, wendelboPreview } from "./wendelbo.ts";
+import { wendelboEnabled, wendelboPreview, wendelboPriceNotice } from "./wendelbo.ts";
 import catalog from "./wendelbo-products.json" with { type: "json" };
 
 type Item = typeof catalog.products[number];
 type Option = Item["options"][number] & { dimensionsSource?: string; image?: string };
 type Prices = Record<string, Record<string, unknown>>;
 type Rate = Awaited<ReturnType<typeof getCabinetEuroRate>>;
-const effectiveFrom = "2027-02-01";
 const multiplier = 0.60 * 1.4 * 1.76;
 const byId = new Map(catalog.products.map(item => [item.id, item]));
 const upholstery: Readonly<Record<string, ReadonlyArray<{ name: string; maker: string; limited: boolean }>>> = catalog.upholstery;
@@ -19,8 +19,9 @@ let prices: Promise<Prices> | undefined;
 function readPrices(): Promise<Prices> {
   const data = process.env.ROOM_DESIGN_WENDELBO_PRICES;
   const file = wendelboPreview() ? process.env.ROOM_DESIGN_WENDELBO_PRICE_FILE : undefined;
-  return prices ??= (data ? Promise.resolve(Buffer.from(data, "base64").toString("utf8")) : file ? readFile(file, "utf8") : Promise.resolve("{}"))
-    .then(text => {
+  return prices ??= Promise.resolve().then(() =>
+    data ? gunzipSync(Buffer.from(data, "base64")).toString("utf8") : file ? readFile(file, "utf8") : "{}"
+  ).then(text => {
       const parsed: unknown = JSON.parse(text);
       return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Prices : {};
     })
@@ -72,8 +73,7 @@ function productFor(item: Item, variant: Variant | undefined, priceList: Prices,
   const [widthMm, depthMm, heightMm] = variant?.option.dimensions ?? [null, null, null];
   const cents = variant && priceList[variant.option.id]?.[variant.group];
   const quote = rate.quote;
-  const valid = wendelboPreview() || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Moscow", dateStyle: "short" }).format(new Date()) >= effectiveFrom;
-  const price = valid && quote && typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0
+  const price = quote && typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0
     ? rublesWithCurrencyMarkup(cents, quote.rublesPerEuro, multiplier) : 0;
   return {
     id: `wendelbo:${item.id}`, source: "wendelbo", sourceId: item.id,
@@ -82,6 +82,7 @@ function productFor(item: Item, variant: Variant | undefined, priceList: Prices,
     catalogType: catalogType(item), material: variant?.finish ?? "", color: "",
     url: item.official, image: variant?.option.image ?? item.main[0], images: item.main,
     available: false, price, priceUnit: variant?.option.part === "module" ? "модуль" : undefined, oldPrice: 0,
+    priceNotice: price > 0 ? wendelboPriceNotice : undefined,
     widthMm: widthMm ?? null, depthMm: depthMm ?? null, heightMm: heightMm ?? null,
     description: item.description,
     parameters: [
