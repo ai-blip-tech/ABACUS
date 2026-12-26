@@ -1,7 +1,7 @@
 import { normalizeCatalogTypeText } from "./catalog-filter.ts";
 import { publicFurnitureType } from "./public-furniture-taxonomy.ts";
 
-type Product = Parameters<typeof publicFurnitureType>[0] & { brand: string };
+type Product = Parameters<typeof publicFurnitureType>[0] & { brand: string; price: number };
 type BrandQueue = { brand: string; positions: number[]; offset: number };
 const maxConsecutive = 2;
 
@@ -35,8 +35,10 @@ export function mixArmchairBrands<T extends Product>(products: T[]) {
       if (groupSize > maxConsecutive * (remaining - groupSize)) dominant = queue;
     }
 
-    // The input already prioritizes price. A card can move ahead of that order to break a brand run.
-    const next = dominant ?? earliest ?? queues.get(previousBrand)!;
+    // Prefer a priced eligible card. The exception is when only an on-request card can break the run.
+    const first = earliest ?? queues.get(previousBrand)!;
+    const next = dominant && (products[first.positions[first.offset]].price <= 0 ||
+      products[dominant.positions[dominant.offset]].price > 0) ? dominant : first;
     ordered[position] = products[next.positions[next.offset++]];
     if (next.offset === next.positions.length) queues.delete(next.brand);
     streak = next.brand === previousBrand ? streak + 1 : 1;
