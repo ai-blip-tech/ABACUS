@@ -32,8 +32,6 @@ export function planSymbolMarkup(type) {
       return footprint(disk(50, 48, 30) + trace("M50 8V18M34 51H66M50 34V64M34 34L66 64M66 34L34 64"));
     case "sconce":
       return footprint(panel(22, 18, 56, 14, 3) + trace("M31 38H69L77 70Q50 88 23 70ZM50 32V40"));
-    case "lamp":
-      return footprint(disk(50, 50, 29) + trace("M50 11V5M50 95V89M11 50H5M95 50H89M36 50H64M50 36V64"));
     case "side-table":
       return footprint(panel(12, 12, 76, 76, 19) + disk(34, 38, 9) + trace("M58 29H72M58 37H72"));
     case "desk":
@@ -88,7 +86,7 @@ const catalogShapes = {
   sideboard: "dresser", dresser: "dresser", nightstand: "nightstand", tv_stand: "tv-stand",
   shelf: "shelf", wall_storage: "wall-storage", living_system: "living-system", mirror: "mirror",
   screen: "screen", vase: "vase", decor: "decor", kitchen_accessory: "kitchen-accessory", painting: "picture",
-  light: "lamp", technical_light: "lamp",
+  light: "furniture", technical_light: "furniture",
 };
 
 const textShapes = [
@@ -122,7 +120,6 @@ const textShapes = [
   ["mirror", /зеркал|mirror/],
   ["picture", /картин|painting/],
   ["plant", /растени|\bplant\b/],
-  ["lamp", /светильник|ламп|\blight\b/],
 ];
 
 export function layoutProductShape(product) {
@@ -153,7 +150,7 @@ const typicalFootprints = {
   "tv-stand": [1400, 420], shelf: [780, 230], mirror: [600, 100], screen: [1000, 170],
   "shoe-rack": [700, 320], "wall-storage": [1000, 350], "living-system": [1600, 450],
   "kitchen-accessory": [280, 280], vase: [240, 240], decor: [350, 300], picture: [500, 100], plant: [500, 500],
-  lamp: [350, 350], "floor-lamp": [350, 420], "table-lamp": [260, 260],
+  "floor-lamp": [350, 420], "table-lamp": [260, 260],
   pendant: [450, 450], sconce: [180, 220], furniture: [450, 450],
 };
 
