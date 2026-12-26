@@ -4,6 +4,7 @@ import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import { catalogHasModel3D, catalogModelUrl } from "@/lib/catalog-model3d";
 import { matchesCatalogType } from "@/lib/catalog-filter";
 import { publicFurnitureSubtype, publicFurnitureType } from "@/lib/public-furniture-taxonomy";
+import { mixArmchairBrands } from "@/lib/armchair-brand-order";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog } from "@/lib/furniture-catalog";
 import {loadSurfaceCatalog,surfaceCatalogNotice} from "@/lib/surface-catalog";
 import { loadStudioCatalog } from "@/lib/studio-catalog";
@@ -133,7 +134,7 @@ export async function GET(request: Request) {
     if (sort === "discount_desc") matched.sort((left,right)=>catalogDiscount(right)-catalogDiscount(left));
     const hasSurfaceFilter=query||selectedSources.size||availableOnly||colors.length||formats.size||designs.length||minPrice||search.has("maxPrice")||widthMinMm||widthMaxMm||subtype||color||material||depthMinMm||depthMaxMm||heightMinMm||heightMaxMm;
     if(covering&&!hasSurfaceFilter)matched=prioritizeRecent(matched,(search.get("recent")||"").split(",").filter(Boolean));
-    if (scope === "furniture" && !ids.size) matched.sort(compareCatalogPriceAvailability);
+    if (scope === "furniture" && !ids.size) matched = mixArmchairBrands(matched.sort(compareCatalogPriceAvailability));
     const subtypes = navigation.categorySubtypes[type] || [];
     const start = (page - 1) * limit;
     let selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);

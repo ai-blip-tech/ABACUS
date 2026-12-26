@@ -47,7 +47,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   useEffect(() => {
     if (layoutPickerId) setLayoutPicker(readLayoutPicker(layoutPickerId));
   }, [layoutPickerId]);
-  const showIndividualCabinets = !surfaceOnly && (browseOnly || !!onCustomCabinet);
+  const showIndividualCabinets = !surfaceOnly && !layoutPickerId && (browseOnly || !!onCustomCabinet);
   const categories = browseOnly && !surfaceOnly ? alphabeticalPublicCategories : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
     : categories.some(category => category.type === initialCategory) ? initialCategory : "sofa";

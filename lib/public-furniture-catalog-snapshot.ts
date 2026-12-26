@@ -13,6 +13,7 @@ import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
 import { compareCatalogPriceAvailability, compareCatalogNames, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
+import { mixArmchairBrands } from "./armchair-brand-order.ts";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups.ts";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
 import { laudarteCatalogEnabled } from "./laudarte-catalog.ts";
@@ -90,8 +91,8 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
 }
 
 function firstPageCards(merged: FurnitureCatalogProduct[]) {
-  return [...merged]
-    .sort((left, right) => compareCatalogPriceAvailability(left, right) || compareCatalogNames(left, right))
+  const sorted = [...merged].sort((left, right) => compareCatalogPriceAvailability(left, right) || compareCatalogNames(left, right));
+  return mixArmchairBrands(sorted)
     .slice(0, furnitureCatalogPageSize)
     .map(catalogResponseProduct);
 }
