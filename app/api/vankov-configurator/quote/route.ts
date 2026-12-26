@@ -1,17 +1,7 @@
-import {readFile} from 'node:fs/promises';
-import {join} from 'node:path';
 import {modularSofaMaximumModules} from '@/lib/calia-modular-sofas';
-import {readVankovCatalog, vankovAssetDirectory, vankovConfiguratorEnabled} from '@/lib/vankov-configurator';
+import {readVankovInventory, vankovCategoryPrice, vankovConfiguratorEnabled} from '@/lib/vankov-configurator';
 
 type Line = {article: string; category?: string; fabric?: string};
-type Price = Record<string, number>;
-type Variant = {article: string; prices: Price; estimated?: boolean; mechanismSurcharge?: number; supportSurcharges?: Price};
-type Offers = {variants?: Record<string, Variant>; modules?: Record<string, Price>};
-type Catalog = {
-  models: {id: string; fabricIds: string[]}[];
-  fabrics: Record<string, {priceGroups: string[]; samples: {id: string}[]}>;
-};
-
 function isLine(value: unknown): value is Line {
   return !!value && typeof value === 'object' && 'article' in value
     && typeof value.article === 'string' && /^[a-z0-9 .-]{1,40}$/i.test(value.article)
@@ -20,15 +10,6 @@ function isLine(value: unknown): value is Line {
 }
 
 const absent = () => Response.json({priceInCents: null, priceRubles: null}, {headers: {'Cache-Control': 'no-store'}});
-
-function categoryPrice(prices: Price | undefined, category: string | undefined) {
-  if (!prices || !category) return undefined;
-  const key = category === '10+2%' ? '10' : category;
-  const amount = Object.hasOwn(prices, key) ? prices[key] : undefined;
-  return typeof amount === 'number' && Number.isSafeInteger(amount) && amount > 0
-    ? amount * (category === '10+2%' ? 1.02 : 1)
-    : undefined;
-}
 
 export async function POST(request: Request) {
   if (!vankovConfiguratorEnabled(request.headers.get('host'))) return new Response(null, {status: 404});
@@ -39,19 +20,22 @@ export async function POST(request: Request) {
     return new Response(null, {status: 400});
   }
 
-  const [offers, catalogText] = await Promise.all([
-    readFile(join(vankovAssetDirectory(), 'prices.json'), 'utf8')
-      .then(text => JSON.parse(text) as Record<string, Offers>).catch(() => undefined),
-    readVankovCatalog(),
-  ]);
-  const catalog: Catalog | undefined = catalogText ? JSON.parse(catalogText) : undefined;
-  const allowedFabrics = new Map(catalog?.models.find(item => item.id === body.model)?.fabricIds.flatMap(id => {
+  const inventory = await readVankovInventory();
+  const visibleModel = inventory?.catalog.models.find(item => item.id === body.model);
+  if (!inventory || !visibleModel) return absent();
+
+  const {catalog, offers} = inventory;
+  const allowedFabrics = new Map(visibleModel.fabricIds.flatMap(id => {
     const entry = catalog.fabrics[id];
     return entry?.priceGroups.length === 1 ? entry.samples.map(sample => [sample.id, entry.priceGroups[0]] as const) : [];
   }));
-  const model = offers && Object.hasOwn(offers, body.model) ? offers[body.model] : undefined;
-  const variant = 'variant' in body && typeof body.variant === 'string' && model?.variants
-    && Object.hasOwn(model.variants, body.variant) ? model.variants[body.variant] : undefined;
+  const offer = offers[visibleModel.id];
+  const visibleModules = new Set(catalog.modules[visibleModel.id]?.map(module => module.code));
+  const variantId = 'variant' in body ? body.variant : undefined;
+  const allowedVariant = typeof variantId === 'string' && visibleModel.variants.some(item => item.id === variantId);
+  if (variantId !== undefined && !allowedVariant) return absent();
+  const variant = allowedVariant ? offer.variants?.[variantId] : undefined;
+
   // Only quote optional finishes with a documented surcharge for this variant.
   const support = 'support' in body ? body.support : undefined;
   const supportSurcharges = variant?.supportSurcharges;
@@ -64,12 +48,13 @@ export async function POST(request: Request) {
   const selected = lines.map(({article, category, fabric}) => {
     if (!fabric || !category || allowedFabrics.get(fabric) !== category) return undefined;
     const prices = variant ? lines.length === 1 && variant.article === article ? variant.prices : undefined
-      : model?.modules && Object.hasOwn(model.modules, article) ? model.modules[article] : undefined;
-    return categoryPrice(prices, category);
+      : visibleModules.has(article) ? offer.modules?.[article] : undefined;
+    return vankovCategoryPrice(prices, category);
   });
   const category = 'defaultFabric' in body && typeof body.defaultFabric === 'string' ? allowedFabrics.get(body.defaultFabric) : undefined;
-  const modulePricesRubles = Object.fromEntries(Object.entries(model?.modules ?? {}).flatMap(([article, prices]) => {
-    const amount = categoryPrice(prices, category);
+  const modulePricesRubles = Object.fromEntries([...visibleModules].flatMap(article => {
+    const prices = offer.modules?.[article];
+    const amount = vankovCategoryPrice(prices, category);
     return amount === undefined ? [] : [[article, Math.round(amount * .5 * 3)]];
   }));
   const total = selected.some(amount => amount === undefined) ? undefined

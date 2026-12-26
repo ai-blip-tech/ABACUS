@@ -25,7 +25,7 @@ export default async function FurnitureConfigurators() {
     <section className="public-product-breadcrumb" aria-labelledby="configurators-title">
       <h1 id="configurators-title">Конфигуратор мебели</h1>
       <ul>
-        {vankovConfiguratorEnabled(host) && await readVankovCatalog() && <li><Link href={vankovFurnitureFactory.href}>VANKOV</Link></li>}
+        {vankovConfiguratorEnabled(host) && await readVankovCatalog() && <li><Link href={vankovFurnitureFactory.href}>{vankovFurnitureFactory.label}</Link></li>}
         {caliaAvailable && <li><Link href={caliaConfiguratorHref}>Calia Italia</Link></li>}
         {giovannettiConfiguratorEnabled(host) && <li><Link href={giovannettiFurnitureFactory.href}>Giovannetti</Link></li>}
         {saloniConfiguratorEnabled() && <li><Link href={saloniFurnitureFactory.href}>{isNorrConfiguratorHost(host) ? 'MEGA' : 'Saloni'}</Link></li>}

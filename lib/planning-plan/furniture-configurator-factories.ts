@@ -31,11 +31,13 @@ export const giovannettiFurnitureFactory = {
 
 export const vankovFurnitureFactory = {
   value: 'vankov',
-  label: 'VANKOV',
+  label: 'NORR Russia',
   href: '/catalog/configurator/vankov',
   productTypes: [{value: 'sofa', label: 'Диваны'}, {value: 'armchair', label: 'Кресла'},
     {value: 'bed', label: 'Кровати'}, {value: 'pouf', label: 'Пуфы'}, {value: 'chair', label: 'Стулья'}],
 };
+
+export const vankovCloudSofaName = 'LEMME';
 
 export const saloniFurnitureFactory = {
   value: 'saloni',

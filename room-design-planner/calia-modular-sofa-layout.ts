@@ -296,7 +296,10 @@ export function modularSofaLayout(sofa:ModularSofaDefinition,placements:ModularS
   const existing=placed.get(placement.id);
   if(existing){row.push(existing);continue;}
   const ordered=[...row].reverse();
-  const anchors=fixed?[...ordered.filter(item=>!item.parked),...ordered.filter(item=>item.parked)]:ordered.slice(0,1);
+  const connected=ordered.filter(item=>!item.parked);
+  // A second end module may need the free joint at the opposite end of the row.
+  const anchors=fixed?[...connected,...ordered.filter(item=>item.parked)]
+   :sofa.searchOppositeEnd&&placement.module.terminal?connected:ordered.slice(0,1);
   const joints=anchors.map(anchor=>({
    right:canJoin(anchor.module,placement.module)?after(placement,anchor):undefined,
    left:hasTerminalModules&&canJoin(placement.module,anchor.module)?before(placement,anchor):undefined,

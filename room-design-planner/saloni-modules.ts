@@ -57,8 +57,8 @@ export const saloniModules = {
  'plus-poufy-modular-sofa': tableVariants('plus-poufy-modular-sofa'),
 } as Record<string, SaloniModule[]>;
 
-export function saloniModuleDefinition(id: string, name: string, modules: SaloniModule[]): ModularSofaDefinition {
- return {id, label: name, articlePrefix: '', categories: [], baseMaterials: [], recentModuleFirst: id === 'cubic', modules: modules.flatMap(module => {
+export function saloniModuleDefinition(id: string, name: string, modules: SaloniModule[], searchOppositeEnd = false): ModularSofaDefinition {
+ return {id, label: name, articlePrefix: '', categories: [], baseMaterials: [], recentModuleFirst: id === 'cubic', searchOppositeEnd, modules: modules.flatMap(module => {
   if (!module.geometry) return [];
   const [width, height, depth] = module.geometry.dimensions;
   return [{
@@ -213,7 +213,10 @@ function refitAutomaticPlacements(definition: ModularSofaDefinition, previous: M
  return restored;
 }
 
-export function initialSaloniModules(modules: SaloniModule[]): ModularSofaPlacement[] {
+export function initialSaloniModules(modules: SaloniModule[], initialCodes?: readonly string[]): ModularSofaPlacement[] {
+ if (initialCodes?.length && initialCodes.every(code => modules.some(item => item.code === code && item.geometry))) {
+  return initialCodes.map((code, index) => ({id: `initial-${index}`, code}));
+ }
  const center = modules.find(item => item.geometry && item.geometry.dimensions[1] > 550 && !item.kind && !item.terminal)
   ?? modules.find(item => item.geometry);
  return center ? [{id: 'initial', code: center.code}] : [];

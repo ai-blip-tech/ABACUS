@@ -222,7 +222,7 @@ gio_dir = Path.home() / "roomdesign-assets" / "giovannetti-e1d10432d77c"
 for filename in ("catalog.json", "rates.json"):
     if not json.loads((gio_dir / filename).read_text(encoding="utf-8")):
         raise SystemExit("Missing Giovannetti configurator data")
-vankov_dir = Path.home() / "roomdesign-assets" / "vankov-20261222"
+vankov_dir = Path.home() / "roomdesign-assets" / "vankov-6355a6b80622"
 for filename in ("catalog.json", "prices.json"):
     if not json.loads((vankov_dir / filename).read_text(encoding="utf-8")):
         raise SystemExit("Missing VANKOV server data")

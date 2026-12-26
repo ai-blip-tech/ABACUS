@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {caliaConfiguratorEnabled, isNorrConfiguratorHost} from '@/lib/calia-configurator';
 import {giovannettiConfiguratorEnabled, readGiovannettiCatalog} from '@/lib/giovannetti-configurator';
 import {readVankovCatalog, vankovConfiguratorEnabled} from '@/lib/vankov-configurator';
+import {vankovFurnitureFactory} from '@/lib/planning-plan/furniture-configurator-factories';
 import {saloniConfiguratorEnabled} from '@/lib/saloni-configurator';
 import {caliaFirstPreviewGeometryUrl} from '@/lib/calia-preview-geometry.mjs';
 import type {ProposalFactoryProfile} from '@/lib/proposal-brand';
@@ -99,7 +100,7 @@ export async function GET(request: Request) {
         .replace('<html ', '<html data-vankov-configurator="1" ');
       if (vankov) {
         const json = vankovCatalog.replaceAll('<', '\\u003c');
-        content = content.replace('<title>Конфигуратор мебели Saloni', '<title>Конфигуратор мебели VANKOV')
+        content = content.replace('<title>Конфигуратор мебели Saloni', `<title>Конфигуратор мебели ${vankovFurnitureFactory.label}`)
           .replace('</body>', () => `<script type="application/json" id="vankov-catalog">${json}</script></body>`);
       }
     }

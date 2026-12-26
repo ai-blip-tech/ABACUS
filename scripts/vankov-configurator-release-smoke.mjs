@@ -49,3 +49,49 @@ const result = JSON.parse((await check(true, quote, 200, {model:m.id, variant:v.
   lines:[{article:v.article, category:f.priceGroups[0], fabric:f.samples[0].id}]})).toString());
 assert.ok(Number.isSafeInteger(result.priceRubles) && result.priceRubles > 0);
 console.log('VANKOV NORR only, preview, GLB and quote verified', c.models.length);
+
+assert.ok(html.includes('NORR Russia'));
+assert.ok(c.models.filter(model => model.type === 'sofa').length >= 15);
+for (const id of ['case', 'flip', 'nirvana', 'dao', 'vankov-chair-band-b', 'vankov-chair-compact']) {
+  assert.ok(!c.models.some(model => model.id === id), id);
+}
+assert.equal(c.models.find(model => model.id === 'cloud')?.name, 'LEMME');
+assert.ok(!c.modules.cloud.some(module => module.code === '6-1080'));
+
+async function quotePrice(model, article, variant) {
+  const fabric = c.fabrics[model.fabricIds[0]];
+  const response = await check(true, quote, 200, {
+    model: model.id, variant,
+    lines: [{article, category: fabric.priceGroups[0], fabric: fabric.samples[0].id}],
+  });
+  const {priceRubles} = JSON.parse(response);
+  assert.ok(Number.isSafeInteger(priceRubles) && priceRubles > 0, model.id + '/' + article);
+  return priceRubles;
+}
+
+const lemmePouf = c.models.find(model => model.id === 'vankov-pouf-lemme');
+assert.equal(lemmePouf?.type, 'pouf');
+await quotePrice(lemmePouf, lemmePouf.variants[0].article, lemmePouf.variants[0].id);
+
+for (const [modelId, left, right] of [
+  ['cloud', '2.3-L-1440', '2.3-R-1440'],
+  ['cloud', '1.1-L-1440', '1.1-R-1440'],
+  ['devel', '1.1-L', '1.1-R'],
+  ['devel', '2.1-L', '2.1-R'],
+]) {
+  const model = c.models.find(item => item.id === modelId);
+  assert.ok([left, right].every(code => c.modules[modelId].some(module => module.code === code)));
+  assert.equal(await quotePrice(model, left), await quotePrice(model, right));
+}
+for (const id of ['westside', 'plaid', 'arflex', 'fold']) {
+  const suffix = id === 'plaid' ? '-black-legs.glb' : '-joint-v4.glb';
+  assert.ok(c.modules[id].length >= 3);
+  assert.ok(c.modules[id].every(module => module.geometry.file.endsWith(suffix)), id);
+}
+const bellport = c.models.find(model => model.id === 'bellport');
+const right = bellport.variants.find(variant => variant.id === 'bellport-2');
+const left = bellport.variants.find(variant => variant.id === 'bellport-2-left');
+assert.equal(await quotePrice(bellport, left.article, left.id), await quotePrice(bellport, right.article, right.id));
+assert.ok((await check(true, left.file, 200)).subarray(0,4).equals(Buffer.from('glTF')));
+await check(false, left.file, 404);
+console.log('NORR Russia priced assortment, module pairs and Kane mirror verified');

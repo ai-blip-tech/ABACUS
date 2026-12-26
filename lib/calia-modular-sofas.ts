@@ -21,6 +21,7 @@ export type ModularSofaDefinition={
   id:string;label:string;articlePrefix:string;baseMaterials:readonly string[];
   categories:readonly string[];modules:readonly ModularSofaModule[];
   recentModuleFirst?:boolean;
+  searchOppositeEnd?:boolean;
 };
 
 const banjoModules = [

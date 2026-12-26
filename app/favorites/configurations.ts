@@ -1,4 +1,4 @@
-import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification} from "@/lib/specification-item";
+import {catalogSpecificationScope, saloniSpecificationScope, withCurrentVankovNames, type CabinetSpecification} from "@/lib/specification-item";
 
 // Read only the two public configurator scopes. Project drafts and the proposal
 // editor stay private to the planner. Never create or migrate its database here.
@@ -25,7 +25,7 @@ export function readConfigurations(): Promise<Configuration[]> {
         const tx = db.transaction("items", "readonly");
         const index = tx.objectStore("items").index("scope");
         const requests = [catalogSpecificationScope, saloniSpecificationScope].map(scope => index.getAll(scope));
-        tx.oncomplete = () => resolve(requests.flatMap(r => r.result).sort((a,b) => b.createdAt - a.createdAt));
+        tx.oncomplete = () => resolve(requests.flatMap(r => r.result as Configuration[]).map(withCurrentVankovNames).sort((a,b) => b.createdAt - a.createdAt));
         tx.onabort = () => reject(tx.error);
       } catch (err) { reject(err); }
       finally { db.close(); }

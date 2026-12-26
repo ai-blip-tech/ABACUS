@@ -1,3 +1,5 @@
+import {vankovCloudSofaName, vankovFurnitureFactory} from './planning-plan/furniture-configurator-factories';
+
 export type Finish = {material: string; article?: string};
 export type ModuleFinish = Finish & {surface: string};
 
@@ -27,6 +29,15 @@ export type CabinetSpecification = {
   priceNote?: string;
   photos: {front: Blob; view: Blob};
 };
+
+export function withCurrentVankovNames<T extends Pick<CabinetSpecification, 'factory' | 'factoryName' | 'name'>>(item: T): T {
+  if (item.factory !== vankovFurnitureFactory.value) return item;
+  const factoryName = vankovFurnitureFactory.label;
+  const name = item.name
+    .replace(/^(Диван )?Саймон(?= · |$)/i, (_, prefix: string | undefined) => (prefix ?? '') + vankovCloudSofaName)
+    .replace(/ · VANKOV$/i, ` · ${factoryName}`);
+  return {...item, name, factoryName};
+}
 
 export function isCaliaSpecification(item:Pick<CabinetSpecification, "factory" | "fingerprint" | "name">):boolean {
   if (item.factory) return item.factory === 'calia-italia';

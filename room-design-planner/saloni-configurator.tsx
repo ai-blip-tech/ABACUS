@@ -1,3 +1,4 @@
+import {vankovFurnitureFactory} from '../lib/planning-plan/furniture-configurator-factories';
 import {saloniModelName} from '../lib/saloni-mega-model-names';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FurnitureConfiguratorHeader} from './furniture-configurator-header';
@@ -60,7 +61,7 @@ const productTypeLabels = {
 } as const;
 type SaloniProductType = keyof typeof productTypeLabels;
 type Model = {
- connectors?: string[]; supportLabel?: string;
+ connectors?: string[]; supportLabel?: string; initialModuleCodes?: string[];
  id: string; name: string; type: SaloniProductType; variants: SaloniGeometry[]; collection?: string;
  upholstery: Upholstery[]; flatUpholsteryPrice?: boolean; legs: Support[]; defaultSupport?: string; castingFinishes?: Support[]; baseFinishSurface?: 'frame'; seatHeight?: number;
 };
@@ -117,7 +118,7 @@ const upholsteryTabs = [
 const upholsterySurfaceTabs = [['sofa', 'Обивка дивана'], ['piping', 'Кант'], ['bolster', 'Обивка валика'], ['armrests', 'Подлокотники']] as const;
 const mega = document.documentElement.dataset.saloniBrand === 'mega';
 const factory = giovannetti ? 'giovannetti' : vankov ? 'vankov' : 'saloni';
-const factoryName = giovannetti ? 'Giovannetti' : vankov ? 'VANKOV' : mega ? 'MEGA' : 'Saloni';
+const factoryName = giovannetti ? 'Giovannetti' : vankov ? vankovFurnitureFactory.label : mega ? 'MEGA' : 'Saloni';
 const scope = mega || externalCatalog ? catalogSpecificationScope : saloniSpecificationScope;
 const moduleLibraries = factoryCatalog?.modules ?? saloniModules;
 const atlantaBlack = products.find(model => model.id === 'atlanta-bedstead');
@@ -211,7 +212,13 @@ function initialDraft(model = requestedModel, type = requestedType): Draft {
  const saved = readFurnitureDraft<StoredDraft>(modelDraftKey(product.id)) ?? legacy ?? {};
  const retained = product?.id === saved.model;
  const modules = product && moduleLibraries[product.id];
- const restoreModules = retained && Array.isArray(saved.modules) ? saved.modules : undefined;
+ const savedModules = retained && Array.isArray(saved.modules) ? saved.modules : undefined;
+ // Reconnect the remaining modules when an older LEMME draft contains the former backless section.
+ const movedBacklessSection = vankov && product.id === 'cloud' && savedModules?.some(item => item?.code === '6-1080');
+ const restoreModules = movedBacklessSection
+  ? savedModules?.filter(item => item?.code !== '6-1080')
+   .map(item => item ? {...item, position: undefined, parked: undefined} : item)
+  : savedModules;
  const allowedSamples = externalCatalog ? new Set(product?.upholstery.flatMap(group => group.samples.map(item => item.id))) : undefined;
  // Collection names on the Giovannetti sample cards can change, sample IDs stay stable.
  const savedCollection = giovannetti && retained && saved.fabric
@@ -222,19 +229,21 @@ function initialDraft(model = requestedModel, type = requestedType): Draft {
  const isBonBon = product?.id === 'bon-bon';
  const restoredArisSwatch = retained && product.id === arisPoufId && saved.fabric
   ? legacyArisSwatches[saved.fabric] : undefined;
- let placements = modules ? initialSaloniModules(modules) : [];
+ let placements = modules ? initialSaloniModules(modules, product.initialModuleCodes) : [];
  if (modules && retained && (product.id.startsWith('gio-link-') || product.id === 'gio-i-girovaghi-sofa') && !restoreModules?.length && saved.geometry) {
   const previous = modules.find(item => item.geometry?.id === saved.geometry);
   if (previous) placements = initialSaloniModules([previous]);
  } else if (product && modules && restoreModules) {
-  const definition = saloniModuleDefinition(product.id, product.name, modules);
+  const definition = saloniModuleDefinition(product.id, product.name, modules, vankov);
   const restore = isBonBon && !saved.curvedLayout
    ? restoreModules.map(item => item && !item.parked ? {...item, position: undefined} : item) : restoreModules;
   placements = readModularSofaComposition(definition, restore);
   if (allowedSamples) placements = placements.map(part => part.fabricId && !allowedSamples.has(part.fabricId)
    ? {...part, fabricId: undefined} : part);
   // Older Domino drafts had no selectable modules and saved an empty composition.
-  if (product.id === 'domino' && !placements.length) placements = initialSaloniModules(modules);
+  if (!placements.length && (product.id === 'domino' || movedBacklessSection)) {
+   placements = initialSaloniModules(modules);
+  }
   if (isBonBon && !saved.frontAlignedJoints) {
    const standalone = new Set(modules.filter(module => module.freestanding).map(module => module.code));
    const sofa = placements.filter(item => !standalone.has(item.code));
@@ -398,7 +407,7 @@ export function SaloniConfigurator() {
   .sort((a, b) => Number(b.ready) - Number(a.ready)), [moduleCatalog]);
  const definition = useMemo(() => {
   if (!moduleCatalog?.some(module => module.geometry) || !product) return undefined;
-  return saloniModuleDefinition(product.id, product.name, moduleCatalog);
+  return saloniModuleDefinition(product.id, product.name, moduleCatalog, vankov);
  }, [product, moduleCatalog]);
  const composition = useMemo(() => definition ? saloniModuleLayout(definition, moduleCatalog ?? noModules, draft.modules) : undefined, [definition, moduleCatalog, draft.modules]);
  const armrestPatchworkArticle = geometry?.armrestPatchworkArticle;
@@ -1117,7 +1126,7 @@ export function SaloniConfigurator() {
      {error && <p role="alert">{t(error)}</p>}
      {panel === 'model' && <section>
       <h3>{t(!vankov && productGroup(type) === 'bed' ? 'Спальни' : productLabels.plural)}</h3>
-      <FurnitureModelPicker key={productGroup(type)} collections={modelGroups} selected={product?.id ?? ''} onSelect={id => {
+      <FurnitureModelPicker key={productGroup(type)} flat={vankov && type === 'sofa'} collections={modelGroups} selected={product?.id ?? ''} onSelect={id => {
        if (id !== product?.id) selectModel(id);
       }} models={models.filter(item => productGroup(item.type) === productGroup(type)).map(item => ({
        id: item.id, label: item.name, preview: modelPreview(factory,item.id),

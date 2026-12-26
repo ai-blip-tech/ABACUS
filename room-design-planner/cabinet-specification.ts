@@ -1,7 +1,7 @@
 import type {CabinetCatalog,CabinetConfig} from './modular-cabinets';
 import {cabinetFrontFinish,glassCabinetArticle,isFixedCabinetFront} from './cabinet-front-finishes.mjs';
 
-import {catalogSpecificationScope, saloniSpecificationScope, type CabinetSpecification, type Finish, type ModuleFinish} from '../lib/specification-item.ts';
+import {catalogSpecificationScope, saloniSpecificationScope, withCurrentVankovNames, type CabinetSpecification, type Finish, type ModuleFinish} from '../lib/specification-item.ts';
 import {openSpecificationStore} from '../lib/specification-store.ts';
 export {removeCabinetSpecification, saveCabinetSpecification} from '../lib/specification-store.ts';
 export {catalogSpecificationScope, saloniSpecificationScope, isCaliaSpecification, type CabinetSpecification} from '../lib/specification-item.ts';
@@ -118,7 +118,7 @@ export async function loadCabinetSpecification(scope: string): Promise<CabinetSp
       request.onerror = () => reject(request.error);
     });
     return entries.sort((left, right) => left.createdAt - right.createdAt).map(item => ({
-      ...item, photos:{front:restorePhoto(item.photos.front),view:restorePhoto(item.photos.view)},
+      ...withCurrentVankovNames(item), photos:{front:restorePhoto(item.photos.front),view:restorePhoto(item.photos.view)},
     }));
   } finally {
     db.close();
