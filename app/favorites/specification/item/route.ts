@@ -32,7 +32,10 @@ export async function GET(request: Request) {
     return Response.json({name,brand,article,image,dimensions,finish,price,unit:"1 м²"});
   }
   const {name, brand, article, selection, variants} = product;
-  const {configuredPrice} = await catalogDetailPrice(product, Boolean(finishes?.query));
+  const {configuredPrice} = await catalogDetailPrice(product, Boolean(finishes?.query), {
+    variant: options.get("variant") ?? undefined,
+    fabric: options.get("fabric") ?? undefined,
+  });
   const fabric = "saloni" in product ? product.saloni?.selectedFabric : undefined;
   return Response.json({
     name, brand, article:article || selection?.sku, price:configuredPrice,

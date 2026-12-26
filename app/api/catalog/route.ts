@@ -21,7 +21,7 @@ import { loadGiovannettiSelection } from "@/lib/giovannetti-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniProduct } from "@/lib/saloni-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
-import { previewLightingSelectionPrice } from "@/lib/preview-lighting-retail";
+import { applyPreviewCatalogRetail, previewCatalogSelectionPrice } from "@/lib/preview-catalog-retail";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 
@@ -90,7 +90,10 @@ export async function GET(request: Request) {
         ? loadSurfaceCatalog().then(products => ({ products, unavailableSources: [] }))
         : loadStudioCatalog());
     const { products:sourceProducts, unavailableSources } = catalog;
-    const loadedProducts = scope === "furniture" && !usePublicSnapshot ? await preparePublicFurnitureProducts(sourceProducts) : sourceProducts;
+    const selectedVariant = ids.size === 1 && (search.has("variant") || search.has("fabric"));
+    const preparedProducts = scope === "furniture" && !usePublicSnapshot
+      ? await preparePublicFurnitureProducts(sourceProducts) : sourceProducts;
+    const loadedProducts = usePublicSnapshot || selectedVariant ? preparedProducts : await applyPreviewCatalogRetail(preparedProducts);
     const products=search.get("covering")==="1"?loadedProducts.map(p=>{if(!matchesCatalogType(p,'porcelain',p._trail||''))return p;try{const tile=floorTileFromProduct(p);return{...p,catalogImage:p.image,widthMm:tile.widthMm,depthMm:tile.heightMm,heightMm:tile.thicknessMm||null,price:tile.price||0,oldPrice:0};}catch{return p;}}):loadedProducts;
     const allTypes = scope === "furniture" && type === "all";
     const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query,publicFurniture:scope === "furniture"});
@@ -149,15 +152,22 @@ export async function GET(request: Request) {
       const finishes = laudarteFinishes(item, search.get("finishes") ?? "");
       const image = finishes.image || variant.image || base.image;
       const quote = finishes.query ? undefined : await (unitedAlabaster ? unitedAlabasterRetailQuote : laudarteRetailQuote)(variant.sku);
-      const publishedPrice = finishes.query ? undefined : await previewLightingSelectionPrice(
-        base.source, base.sourceId, variant.sku === item.variants[0].sku ? undefined : variant.sku,
-      );
+      const publishedPrice = finishes.query ? undefined : await previewCatalogSelectionPrice(base, {
+        variant: variant.sku === item.variants[0].sku ? undefined : variant.sku,
+      });
       const mainPhotos = unitedAlabaster && variant.image ? base.images.filter(photo => photo !== base.image) : base.images;
       selectedProducts = [{ ...base, article: variant.article ?? variant.sku, image, images: [...new Set([image, ...mainPhotos])],
         price: publishedPrice ?? quote?.rubles ?? 0, color: [variant.finish, finishes.label].filter(Boolean).join(" · "),
         widthMm: variant.dimensionsMm ? variant.dimensionsMm.width : base.widthMm,
         depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,
         heightMm: variant.dimensionsMm ? variant.dimensionsMm.height : base.heightMm, parameters: variant.specs }];
+    } else if (selectedVariant && selectedProducts[0]) {
+      const base = selectedProducts[0];
+      const price = await previewCatalogSelectionPrice(base, {
+        variant: search.get("variant") ?? undefined,
+        fabric: search.get("fabric") ?? undefined,
+      });
+      if (price !== undefined) selectedProducts = [{ ...base, price }];
     }
     if ((directId?.[1] === "naturedesign" || directId?.[1] === "calia-italia" || directId?.[1] === "giovannetti" || directId?.[1] === "wendelbo") && (!sourceProducts.length || search.has("finishes"))) {
       return Response.json({ error: "Эта комплектация недоступна." }, { status: 404 });

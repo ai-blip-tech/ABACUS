@@ -1,5 +1,4 @@
 import "server-only";
-import { previewLightingPrice, previewLightingPrices } from "./preview-lighting-retail.ts";
 import { readFile } from "node:fs/promises";
 import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
 import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
@@ -48,13 +47,13 @@ export async function unitedAlabasterRetailQuote(sku: string) {
 
 export async function loadUnitedAlabasterCatalog() {
   if (!unitedAlabasterCatalogEnabled()) return [];
-  const [prices, { quote }, published] = await Promise.all([readPrices(), getCabinetEuroRate(), previewLightingPrices("united-alabaster")]);
-  return products.map(item => lightingFurnitureProduct(item, previewLightingPrice(published, item.id) ?? priceInRubles(prices[item.variants[0].sku], quote?.rublesPerEuro), "united-alabaster", "United Alabaster"));
+  const [prices, { quote }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
+  return products.map(item => lightingFurnitureProduct(item, priceInRubles(prices[item.variants[0].sku], quote?.rublesPerEuro), "united-alabaster", "United Alabaster"));
 }
 
 export async function loadUnitedAlabasterCatalogProduct(id: string) {
   const item = unitedAlabasterProduct(id);
   if (!item) return null;
-  const [{ rubles }, published] = await Promise.all([unitedAlabasterRetailQuote(item.variants[0].sku), previewLightingPrices("united-alabaster")]);
-  return lightingFurnitureProduct(item, previewLightingPrice(published, item.id) ?? rubles, "united-alabaster", "United Alabaster");
+  const { rubles } = await unitedAlabasterRetailQuote(item.variants[0].sku);
+  return lightingFurnitureProduct(item, rubles, "united-alabaster", "United Alabaster");
 }

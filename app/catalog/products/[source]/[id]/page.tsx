@@ -95,7 +95,10 @@ export default async function ProductPage({params,searchParams}:PageProps){
   || /^(?:Кресло|Стул|Пуф|Банкетка)\s/i.test(product.name);
  const hasModel = catalogHasModel3D(product);
  const modelStatus = hasModel ? "Есть у поставщика" : "Не указано поставщиком";
- const {retailQuote,configuredPrice} = await catalogDetailPrice(product,Boolean(finishes?.query));
+ const {retailQuote,configuredPrice} = await catalogDetailPrice(product,Boolean(finishes?.query), {
+  variant: typeof query.variant === "string" ? query.variant : undefined,
+  fabric: typeof query.fabric === "string" ? query.fabric : undefined,
+ });
  const quote = matrixProduct ?? saloni ?? retailQuote;
  const articleLabel = source==="vibia" ? "Базовый код" : customFinish || (unitedAlabaster && finishes?.query) ? "Артикул базовой модели" : "Артикул";
  const price = configuredPrice > 0 ? `${configuredPrice.toLocaleString("ru-RU")} ₽${wendelbo?.variant?.option.part === "module" ? " за модуль" : ""}` : isLightingBrand(source) ? "По запросу" : "Цена по запросу";

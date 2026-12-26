@@ -20,7 +20,7 @@ import { laudarteFinishes } from "./laudarte-catalog";
 import { catalogFactoryBaseSelection, catalogFactoryVariant, catalogMatrixVariants, lumenProductVariants, publicProductVariants } from "./public-product-variants";
 import { fugaCatalogGroup, fugaCatalogMember } from "./fuga-catalog-groups";
 import { fugaEditorialDescription } from "./fuga-editorial-description";
-import { previewLightingSelectionPrice } from "./preview-lighting-retail";
+import { previewCatalogSelectionPrice } from "./preview-catalog-retail";
 import { publicProductByRoute } from "./public-catalog";
 
 export async function loadPublicProductDetail(source:string,id:string,variantId?:string,fabric?:string){
@@ -119,10 +119,13 @@ export function catalogDetailFinishes(product: CatalogDetail, query = "") {
   return configurable ? laudarteFinishes(configurable, query) : undefined;
 }
 
-export async function catalogDetailPrice(product: CatalogDetail, onRequest: boolean) {
+export async function catalogDetailPrice(
+ product: CatalogDetail, onRequest: boolean, options: { variant?: string; fabric?: string } = {},
+) {
  const {source,variant,selection,unitedAlabaster,laudarte,local}=product;
- if (!onRequest && local && selection) {
-  const published = await previewLightingSelectionPrice(source, product.sourceId, selection.sku === local.variants[0]?.sku ? undefined : selection.sku);
+ if (!onRequest) {
+  const selectedVariant = options.variant ?? (selection && selection.sku !== local?.variants[0]?.sku ? selection.sku : variant?.id);
+  const published = await previewCatalogSelectionPrice(product, { variant: selectedVariant, fabric: options.fabric });
   if (published !== undefined) return {retailQuote:null,configuredPrice:published};
  }
  const priceEur = catalogFactoryPriceEur(variant?.id ?? catalogFactoryBaseSelection(product));

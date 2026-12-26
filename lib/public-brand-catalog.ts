@@ -1,3 +1,4 @@
+import { applyPreviewCatalogRetail, previewCatalogSelectionPrice } from "./preview-catalog-retail";
 import { copenhagenPriceLookup } from "./copenhagen-prices";
 import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-source";
 import { cache } from "react";
@@ -77,18 +78,18 @@ const localFactoryCatalogs = new Map([
 ] satisfies [string, () => Promise<FurnitureCatalogProduct[]>][]);
 
 const brandData = cache(async (slug: string) => {
-  if (isLightingBrand(slug)) return loadLightingBrand(slug);
+  if (isLightingBrand(slug)) return applyPreviewCatalogRetail(await loadLightingBrand(slug));
   if (isCeramicBrand(slug)) return loadCeramicBrandCatalog(slug).catch(() => []);
   if (slug === saloniSlug) {
     const [factoryItems, savedItems] = await Promise.all([
       loadSaloniCatalog(),
       loadPublicFurnitureBrandProducts(slug).catch(() => []),
     ]);
-    return [...factoryItems, ...savedItems.filter(product => product.brandId === saloniSlug && product.source !== saloniSlug)];
+    return applyPreviewCatalogRetail([...factoryItems, ...savedItems.filter(product => product.brandId === saloniSlug && product.source !== saloniSlug)]);
   }
   const loadFactoryCatalog = localFactoryCatalogs.get(slug);
-  if (loadFactoryCatalog) return loadFactoryCatalog();
-  return applyFugaCatalogPrices(await loadPublicFurnitureBrandProducts(slug));
+  if (loadFactoryCatalog) return applyPreviewCatalogRetail(await loadFactoryCatalog());
+  return applyPreviewCatalogRetail(await applyFugaCatalogPrices(await loadPublicFurnitureBrandProducts(slug)));
 });
 
 function brandTypes(items: FurnitureCatalogProduct[]) {
@@ -219,8 +220,11 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const sku = brand === "101-copenhagen" && query.match(/\b\d{6}\b/)?.[0];
   if (sku) {
     const priceFor = await copenhagenPriceLookup();
-    matches = matches.map(product => lightingModel(product.source, product.sourceId)?.variants.some(v => v.sku === sku)
-      ? {...product, price:priceFor(sku)} : product);
+    matches = await Promise.all(matches.map(async product => {
+      if (!lightingModel(product.source, product.sourceId)?.variants.some(v => v.sku === sku)) return product;
+      const price = await previewCatalogSelectionPrice(product, { variant: sku });
+      return { ...product, price: price ?? priceFor(sku) };
+    }));
   }
   const matchedWendelboVariants = new Map<string, string>();
   if (brand === "wendelbo" && query) {
@@ -230,7 +234,8 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
       const selection = await loadWendelboSelection(product.sourceId, id);
       if (!selection) return product;
       matchedWendelboVariants.set(product.sourceId, id);
-      return selection.product;
+      const price = await previewCatalogSelectionPrice(selection.product, { variant: id });
+      return price === undefined ? selection.product : { ...selection.product, price };
     }));
   }
   const filtered = sortProducts(mergeFugaCatalogCards(matches), sort, profile?.featuredSourceIds, ceramic);

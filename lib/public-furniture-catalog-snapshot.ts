@@ -13,7 +13,7 @@ import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
 import { compareCatalogPriceAvailability, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
-import { applyPreviewLightingPrices } from "./preview-lighting-retail.ts";
+import { applyPreviewCatalogRetail } from "./preview-catalog-retail.ts";
 import { mixCatalogBrands } from "./catalog-brand-order.ts";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups.ts";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
@@ -136,8 +136,8 @@ async function readSnapshot() {
       && Array.isArray(saved.products)
       && saved.products.every(product => product && typeof product.id === "string" && typeof product.image === "string")
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
-      const products = await applyPreviewLightingPrices([...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo"),
-        ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog()]);
+      const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo"),
+        ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog()];
       state.snapshot = { ...saved, products, firstPage: firstPageFor(products, []) };
     }
   } catch {
@@ -211,7 +211,7 @@ export async function loadPublicFurnitureSnapshot() {
   if (!state.snapshot && state.retryAt > Date.now()) throw new Error("Public furniture catalog refresh failed");
   const snapshot = state.snapshot ?? await refreshSnapshot();
   return {
-    products: await priceCopenhagenCards(snapshot.products),
+    products: await applyPreviewCatalogRetail(await priceCopenhagenCards(snapshot.products)),
     unavailableSources: snapshot.unavailableSources,
     catalogNotice: catalogNotice(snapshot),
   };
@@ -238,7 +238,7 @@ export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFir
   const snapshot = state.snapshot;
   if (!snapshot) return undefined;
   const firstPage = firstPageFor(snapshot.products, snapshot.unavailableSources);
-  const priced = await priceCopenhagenCards(snapshot.products);
+  const priced = await applyPreviewCatalogRetail(await priceCopenhagenCards(snapshot.products));
   const products = priced === snapshot.products ? firstPage.products : firstPageCards(mergeFugaCatalogCards(priced));
   return { ...firstPage, products, catalogNotice: catalogNotice(snapshot) };
 }
