@@ -65,6 +65,29 @@
             <textarea id="roomPrompt" maxlength="800" data-product-placeholder="For example: place the {product} against the wall and keep the coffee table." placeholder="For example: place the product against the wall and keep the coffee table."></textarea>
             <output id="roomPromptCount">0/800</output>
           </label>
+          <div class="room-material" id="roomMaterial">
+            <button class="room-material-toggle" id="roomMaterialToggle" type="button" aria-expanded="false" aria-controls="roomMaterialOptions">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a1.6 1.6 0 0 0 1.2-2.7 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="12" r=".7"/><circle cx="10" cy="7.7" r=".7"/><circle cx="14.5" cy="7.5" r=".7"/><circle cx="17.8" cy="11" r=".7"/></svg>
+              <span>Color and texture</span>
+              <span class="room-material-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="roomMaterialOptions" class="room-material-options" hidden>
+              <div id="roomMaterialSpectrum" class="room-material-spectrum" role="slider" tabindex="0" aria-label="Color saturation and brightness" aria-valuemin="0" aria-valuemax="100"><i aria-hidden="true"></i></div>
+              <input id="roomMaterialHue" class="room-material-hue" type="range" min="0" max="359" aria-label="Hue">
+              <div class="room-material-color-row">
+                <label for="roomMaterialHex">HEX <input id="roomMaterialHex" type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>
+                <button class="primary-button" id="useRoomMaterialColor" type="button">Choose color</button>
+              </div>
+              <input id="roomMaterialFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button class="room-material-upload" id="uploadRoomMaterial" type="button"><span aria-hidden="true">↥</span> Upload texture</button>
+              <p id="roomMaterialMessage" role="status"></p>
+            </div>
+            <div class="room-material-active" id="roomMaterialActive" hidden>
+              <span id="roomActiveMaterialColor" aria-hidden="true"></span><img id="roomActiveMaterialTexture" alt="">
+              <div><strong id="roomActiveMaterialLabel"></strong><small id="roomActiveMaterialValue"></small></div>
+              <button id="clearRoomMaterial" type="button" aria-label="Exit color and texture mode">×</button>
+            </div>
+          </div>
         </div>
         <div class="room-empty-state" id="roomEmptyState">
           <span>Room image</span>
@@ -99,12 +122,17 @@
                 </button>
                 <span class="point-marker" role="img" aria-label="Selected point"><span class="room-target" aria-hidden="true"></span></span>
               </div>
+              <span id="roomMaterialPoint" class="room-material-point" aria-hidden="true" hidden></span>
+              <div id="roomMaterialConfirmation" class="room-material-confirmation" hidden>
+                <p id="roomMaterialConfirmationText" role="status"></p>
+                <button id="confirmRoomMaterial" class="primary-button" type="button" disabled>Create render</button>
+              </div>
               <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
               <span class="result-label" id="roomResultLabel">AI result · Your product</span>
             </div>
           </div>
           <div class="workspace-caption"><span id="roomCanvasInstruction">Set a point, then choose Add or Replace</span><strong>Room geometry preserved</strong></div>
-          <div class="room-render-bar">
+          <div class="room-render-bar" id="roomRenderBar">
             <button class="primary-button" id="generateRoom" type="button" disabled>Create render <span>AI</span></button>
           </div>
           <section class="render-history" id="renderHistory" aria-labelledby="renderHistoryTitle">

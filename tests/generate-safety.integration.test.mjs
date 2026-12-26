@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import test, { after } from "node:test";
+import { roomMaterialInstruction } from "../public/in-my-room/room-material.mjs";
 
 const root = await mkdtemp(join(tmpdir(), "room-design-generate-safety-"));
 process.env.ROOM_DESIGN_DATA_DIR = root;
@@ -145,6 +146,36 @@ test("success sends clean plus marked images, never a segmentation mask, and cha
     assert.equal((await POST(request(body, id))).status, 409);
     assert.equal(calls, 1);
     assert.equal(await balance(), before - cost);
+  }
+});
+
+test("In My Room color and texture affect the marked surface in the material provider request", async () => {
+  const cases = [
+    [{ kind: "color", hex: "#2156A1" }, /#2156A1.*original texture/],
+    [{ kind: "texture" }, /Transfer the color, texture, relief and finish/],
+  ];
+  for (const [selection, instructions] of cases) {
+    const instruction = roomMaterialInstruction(selection, "Only the marked upholstery.");
+    let calls = 0;
+    globalThis.fetch = async (url, options) => {
+      calls += 1;
+      assert.equal(url, "https://api.openai.com/v1/images/edits");
+      const providerPrompt = String(options.body.get("prompt"));
+      assert.match(providerPrompt, instructions);
+      assert.match(providerPrompt, /27% from the left and 61% from the top/);
+      assert.match(providerPrompt, /Keep adjacent objects and surfaces, the rest of the image, and its lighting unchanged/);
+      assert.match(providerPrompt, /User's preference for the marked surface only: Only the marked upholstery/);
+      const images = options.body.getAll("image[]");
+      assert.equal(images.length, 3);
+      assert.match(images[2].name, /^material-reference\./);
+      return Response.json({ data: [{ b64_json: png.split(",")[1] }] });
+    };
+    const response = await POST(request({
+      operation: "material", prompt: instruction, material: { instruction },
+      roomImage: png, referenceImage: png, pointEdit: { x: 27, y: 61, markedImage: png },
+    }));
+    assert.equal(response.status, 200);
+    assert.equal(calls, 1);
   }
 });
 

@@ -3,6 +3,7 @@ import { clearLayoutPicker, startLayoutPicker, takeLayoutProduct } from "./layou
 import { favoriteHeartPath } from "./favorite-heart.mjs";
 import { readFavoriteRenderIds, removeFavoriteRender, saveFavoriteRender, watchRenderFavorites } from "./render-favorites.mjs";
 import { mountRoomLayout } from "./room-layout.mjs";
+import { mountRoomMaterial, roomMaterialInstruction, roomMaterialReference } from "./room-material.mjs";
 import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
 import { importRoomProductHistory, readRoomProductHistory, rememberRoomProduct } from "./product-history.mjs";
@@ -27,6 +28,7 @@ const pointButtons = $$("[data-point-action]");
 const startHint = $("#roomStartHint");
 const roomPrompt = $("#roomPrompt");
 const generate = $("#generateRoom");
+const materialGenerate = $("#confirmRoomMaterial");
 const temperature = $("#roomLightTemperature");
 const temperatureMatrix = $("#roomTemperatureMatrix");
 const lightPreview = $("#roomLightPreview");
@@ -88,6 +90,8 @@ function applyLanguage() {
   dynamicCopy.forEach((value, selector) => updateCopy(selector, value));
   if (!room) return;
   syncProductCopy();
+  materialEditor.translate(room.materialSelection);
+  syncMaterialTarget();
   syncLighting();
   for (const option of $("#roomOrderTarget").options) {
     const name = option.value === "existing"
@@ -123,7 +127,7 @@ function imageData(blob) {
   });
 }
 
-async function preparePhoto(file) {
+async function preparePhoto(file, { maxSide = 1600, unreadable = "Unable to open the room photo." } = {}) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024) {
     throw new Error("Choose a JPG, PNG or WebP image up to 15 MB.");
   }
@@ -131,8 +135,8 @@ async function preparePhoto(file) {
   try {
     const image = new Image();
     image.src = url;
-    await image.decode().catch(() => { throw new Error("Unable to open the room photo."); });
-    const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+    await image.decode().catch(() => { throw new Error(unreadable); });
+    const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
     const frame = document.createElement("canvas");
     frame.width = Math.max(1, Math.round(image.naturalWidth * scale));
     frame.height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -193,8 +197,11 @@ function setStatus(message, title, instruction) {
 function updateAvailability() {
   if (!room) return;
   const lightingChanged = room.lighting.cctK !== room.appliedLighting.cctK || room.lighting.timeOfDay !== room.appliedLighting.timeOfDay;
-  const canRender = point && action ? Boolean(reference?.image) : lightingChanged && !room.isDemo;
-  generate.disabled = busy || layoutBusy || uploading || !background.complete || !background.naturalWidth || !canRender;
+  const canRender = room.materialSelection ? Boolean(point && action === "material")
+    : point && action ? Boolean(reference?.image) : lightingChanged && !room.isDemo;
+  materialEditor.setDisabled(busy || layoutBusy || uploading);
+  generate.disabled = busy || layoutBusy || uploading || materialEditor.loading || !background.complete || !background.naturalWidth || !canRender;
+  materialGenerate.disabled = generate.disabled;
 }
 
 function syncLightPreview() {
@@ -225,7 +232,7 @@ function updateLighting(change) {
   room.lighting = { ...room.lighting, ...change };
   syncLighting();
   updateAvailability();
-  if (!point || !action) {
+  if (!room.materialSelection && (!point || !action)) {
     setStatus(room.isDemo ? "Add your product to the demo room before rendering its lighting." :
       generate.disabled ? "Click the image to add or replace a product, or change the lighting." :
         "Lighting updated. Click Create Render to apply it to this room.");
@@ -236,12 +243,55 @@ function clearPoint() {
   point = action = undefined;
   delete room.photoEdit;
   pointMenu.hidden = pointOrbit.hidden = true;
-  startHint.hidden = !room.isDemo;
+  startHint.hidden = !!room.materialSelection || !room.isDemo;
   $("#roomOrderTargetRow").hidden = true;
   $("#roomResultLabel").classList.remove("show");
   pointButtons.forEach(button => button.classList.remove("active"));
-  setStatus("Click the image, then choose Add or Replace.", "Click the image to place a point", "Set a point, then choose Add or Replace");
+  syncMaterialTarget();
+  if (room.materialSelection) setMaterialPointInstruction();
+  else setStatus("Click the image, then choose Add or Replace.", "Click the image to place a point", "Set a point, then choose Add or Replace");
   updateAvailability();
+}
+
+function setMaterialPointInstruction() {
+  setStatus("Click the surface you want to change.", "Select the surface to edit", "Affects the selected object or surface");
+}
+
+function syncMaterialTarget() {
+  const selection = room.materialSelection;
+  const selected = Boolean(selection && action === "material" && point);
+  canvas.toggleAttribute("data-material-mode", Boolean(selection));
+  const marker = $("#roomMaterialPoint");
+  marker.hidden = $("#roomMaterialConfirmation").hidden = !selected;
+  $("#roomRenderBar").hidden = selected;
+  if (!selected) return;
+  marker.style.left = `${point.x}%`;
+  marker.style.top = `${point.y}%`;
+  marker.style.setProperty("--material-point-color", selection.kind === "color" ? selection.hex : "var(--olive-dark)");
+  $("#roomMaterialConfirmationText").textContent = selection.kind === "color"
+    ? roomCopy("The selected surface will change to {color}.").replace("{color}", selection.hex)
+    : roomCopy("The selected texture will be applied here.");
+}
+
+function selectMaterial(selection) {
+  if (!room || busy || layoutBusy) return;
+  if (selection) room.materialSelection = selection;
+  else delete room.materialSelection;
+  materialEditor.renderSelection(selection);
+  clearPoint();
+  void save();
+}
+
+function placeMaterialPoint(x, y) {
+  if (busy || uploading || materialEditor.loading) return;
+  point = { x: clamp(x, 0, 100), y: clamp(y, 0, 100) };
+  action = "material";
+  room.photoEdit = { point, action };
+  $("#roomResultLabel").classList.remove("show");
+  syncMaterialTarget();
+  setStatus("Surface selected", "Surface selected", "Affects the selected object or surface");
+  updateAvailability();
+  void save();
 }
 
 function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
@@ -377,7 +427,7 @@ function editRender(entry) {
   room.appliedLighting = { ...entry.lighting };
   syncLighting();
   setPhoto(entry.source, false, structuredClone(entry.items));
-  setStatus("Interior render loaded. Set a point and choose Add or Replace.");
+  if (!room.materialSelection) setStatus("Interior render loaded. Set a point and choose Add or Replace.");
   void background.decode().then(() => {
     if (room.source === entry.source && !$("#roomPanel").hidden) {
       syncPhotoDimensions();
@@ -570,7 +620,8 @@ async function renderRoom() {
   if (generate.disabled) return;
   const completedAction = point && action ? action : "lighting";
   const position = point && action ? { ...point } : undefined;
-  const lighting = { ...room.lighting };
+  const material = completedAction === "material" ? room.materialSelection : undefined;
+  const lighting = { ...(material ? room.appliedLighting : room.lighting) };
   const items = structuredClone(room.items);
   const brief = roomPrompt.value.trim();
   const currentRoom = room.source;
@@ -595,14 +646,23 @@ async function renderRoom() {
     if (!session.ok) throw new Error("Unable to verify your Room Design session.");
     if (thisVersion !== version) return;
     $("#roomProcessing").classList.add("show");
-    setCopy("#roomProcessingTitle", lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…");
+    const progress = material ? material.kind === "color" ? "Changing the selected color…" : "Applying the selected texture…"
+      : lightingOnly ? "Updating the room lighting…" : replace ? "Replacing the selected item…" : "Placing your product…";
+    setCopy("#roomProcessingTitle", progress);
     const roomImage = currentRoom.startsWith("data:") ? currentRoom : await imageData(await (await fetch(currentRoom)).blob());
     const ratio = background.naturalWidth / background.naturalHeight;
-    const prompt = lightingOnly ? lightInstruction : replace
+    const prompt = material ? roomMaterialInstruction(material, brief) : lightingOnly ? lightInstruction : replace
       ? `Replace the existing object at the marked point with ${reference.name}.`
       : `Place the configured ${reference.name} at the marked point in the room.`;
     const payload = { roomImage, prompt, outputSize: ratio > 1.12 ? "1536x1024" : ratio < .89 ? "1024x1536" : "1024x1024" };
-    if (lightingOnly) {
+    if (material) {
+      Object.assign(payload, {
+        operation: "material",
+        material: { instruction: prompt },
+        referenceImage: roomMaterialReference(material),
+        pointEdit: { ...position, markedImage: markedRoomImage(background, position) },
+      });
+    } else if (lightingOnly) {
       Object.assign(payload, { operation: "global_edit", globalEdit: { instruction: lightInstruction } });
     } else {
       const item = { name: reference.name, size: reference.size, description: reference.description };
@@ -645,14 +705,17 @@ async function renderRoom() {
     if (!result.size || !result.type.startsWith("image/")) throw new Error("The render service did not return an image.");
     const source = await imageData(result);
     if (thisVersion !== version) return;
-    const label = lightingOnly ? "Room · lighting updated" : `${reference.name} · ${replace ? "replaced in room" : "added to room"}`;
+    const label = material ? material.kind === "color" ? "Room · color changed" : "Room · texture applied"
+      : lightingOnly ? "Room · lighting updated" : `${reference.name} · ${replace ? "replaced in room" : "added to room"}`;
     room.history.unshift({ id: crypto.randomUUID(), source, label, items, lighting, created: new Date().toISOString() });
     room.appliedLighting = lighting;
     setPhoto(source, false, items);
     const resultLabel = $("#roomResultLabel");
-    setCopy("#roomResultLabel", lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added");
+    const resultCopy = material ? material.kind === "color" ? "AI result · Color changed" : "AI result · Texture applied"
+      : lightingOnly ? "AI result · Lighting updated" : replace ? "AI result · Product replaced" : "AI result · Product added";
+    setCopy("#roomResultLabel", resultCopy);
     resultLabel.classList.add("show");
-    setStatus(label, "AI render ready", "Click the image to set another point");
+    setStatus(label, "AI render ready", material ? "Click the surface you want to change." : "Click the image to set another point");
     await save();
     renderHistory();
   } catch (error) {
@@ -770,6 +833,7 @@ async function initialize() {
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
   syncLighting();
   const photoEdit = room.photoEdit;
+  materialEditor.renderSelection(room.materialSelection);
   setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
   layout = mountRoomLayout($("#interiorPanel"), {
     reference: transfer.product, referenceKey: transfer.productPage || transferId, draft: room.layout,
@@ -803,8 +867,11 @@ async function initialize() {
       selectPhotoProduct(room.photoSelection);
     }
     if (photoEdit?.point && Number.isFinite(photoEdit.point.x) && Number.isFinite(photoEdit.point.y)) {
-      placePoint(photoEdit.point.x, photoEdit.point.y);
-      if (photoEdit.action === "add" || photoEdit.action === "replace") chooseAction(photoEdit.action, photoEdit.target);
+      if (photoEdit.action === "material" && room.materialSelection) placeMaterialPoint(photoEdit.point.x, photoEdit.point.y);
+      else if (!room.materialSelection) {
+        placePoint(photoEdit.point.x, photoEdit.point.y);
+        if (photoEdit.action === "add" || photoEdit.action === "replace") chooseAction(photoEdit.action, photoEdit.target);
+      }
     }
     if (pickerId) {
       if (pick?.mode === "layout") await layout.addFromCatalog(pick.selection, pickerId);
@@ -841,12 +908,21 @@ for (const button of $$("[data-room-product-source]")) {
   });
 }
 
-new ResizeObserver(layoutPointActions).observe(canvas);
+const materialEditor = mountRoomMaterial($("#roomMaterial"), {
+  choose: selectMaterial,
+  prepareTexture: file => preparePhoto(file, { maxSide: 1024, unreadable: "Unable to open the texture." }),
+  onBusy: updateAvailability,
+  t: roomCopy,
+});
+new ResizeObserver(() => { if (action !== "material") layoutPointActions(); }).observe(canvas);
 canvas.addEventListener("pointerdown", event => {
   if (event.button !== 0 || !background.complete || !background.naturalWidth ||
-      event.target.closest("[data-point-action], #roomProcessing, #roomStartHint")) return;
+      event.target.closest("[data-point-action], #roomProcessing, #roomStartHint, #confirmRoomMaterial")) return;
   const box = canvas.getBoundingClientRect();
-  placePoint((event.clientX - box.left) * 100 / box.width, (event.clientY - box.top) * 100 / box.height);
+  const x = (event.clientX - box.left) * 100 / box.width;
+  const y = (event.clientY - box.top) * 100 / box.height;
+  if (room.materialSelection) placeMaterialPoint(x, y);
+  else placePoint(x, y);
 });
 startHint.addEventListener("click", () => { placePoint(50, 55); chooseAction("add"); });
 pointButtons.forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
@@ -892,7 +968,7 @@ $("#roomUpload").addEventListener("change", async event => {
     if (uploadVersion !== version) return;
     room.appliedLighting = { ...room.lighting, cctK: defaultLighting.cctK };
     setPhoto(photo, false, [], file.name);
-    setStatus("New room photo loaded. Click the image, then choose Add or Replace.");
+    if (!room.materialSelection) setStatus("New room photo loaded. Click the image, then choose Add or Replace.");
     void save();
   } catch (error) {
     if (uploadVersion === version) setStatus(error.message);
@@ -904,12 +980,14 @@ $("#roomUpload").addEventListener("change", async event => {
   }
 });
 generate.addEventListener("click", () => void renderRoom());
+materialGenerate.addEventListener("click", () => void renderRoom());
 $("#changeRoomConfiguration").addEventListener("click", () => showOverlay($("#roomCatalog"), true));
 $$("[data-close-room-catalog]").forEach(button => button.addEventListener("click", () => showOverlay($("#roomCatalog"), false)));
 $$("[data-close-render]").forEach(button => button.addEventListener("click", () => showOverlay($("#renderLightbox"), false)));
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   for (const overlay of [$("#roomCatalog"), $("#renderLightbox")]) if (!overlay.hidden) showOverlay(overlay, false);
+  materialEditor.close();
 });
 const languagePicker = mountFurnitureLanguagePicker($("#roomLanguage"), language, next => {
   if (next === language) return;
