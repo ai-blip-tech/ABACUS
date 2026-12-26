@@ -1,4 +1,4 @@
-const referenceFields = ["source", "product", "variant", "finishes", "fabric"];
+const referenceFields = ["source", "product", "variant", "finishes", "fabric", "article"];
 
 export function catalogProductReturnUrl(value) {
   const url = new URL(value, location.origin);

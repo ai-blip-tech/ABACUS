@@ -1,3 +1,4 @@
+import { catalogArticleKey } from "@/lib/catalog-search";
 import { publicCatalogImageResponse } from "@/lib/public-catalog-image";
 import { publicProductHref } from "@/lib/public-catalog";
 import type { FurnitureCatalogSource } from "@/lib/furniture-catalog";
@@ -14,28 +15,43 @@ export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
   const source = query.get("source") ?? "";
   const id = query.get("product") ?? "";
-  const variant = query.get("variant") ?? undefined;
+  let variant = query.get("variant") ?? undefined;
+  const article = query.get("article") ?? "";
   const fabric = query.get("fabric") ?? undefined;
   const requestedFinishes = query.get("finishes") ?? "";
-  if (!sources.has(source) || !/^[a-z\d._-]{1,140}$/i.test(id) || (variant?.length ?? 0) > 200
+  if (!sources.has(source) || !/^[a-z\d._-]{1,140}$/i.test(id) || (variant?.length ?? 0) > 200 || article.length > 100
       || (fabric?.length ?? 0) > 200 || requestedFinishes.length > 800) {
     return Response.json({ error: "Не указан товар для примерки." }, { status: 400 });
   }
 
   try {
-    const product = await loadPublicProductDetail(source, id, variant, fabric);
+    let product = await loadPublicProductDetail(source, id, variant, fabric);
     if (!product || product.ceramic) return Response.json({ error: "Товар не найден в каталоге мебели." }, { status: 404 });
+
+    if (article && !variant && catalogArticleKey(product.article) !== catalogArticleKey(article)) {
+      const { variants } = product;
+      const options = ("configurations" in variants && variants.configurations) || [];
+      const match = options.find(option => option.article && catalogArticleKey(option.article) === catalogArticleKey(article));
+      const selected = match && new URL(match.href, request.url);
+      variant = selected ? selected.searchParams.get("variant") ?? undefined : undefined;
+      if (variant) {
+        const matched = await loadPublicProductDetail(source, id, variant, fabric);
+        if (matched && !matched.ceramic) product = matched;
+        else variant = undefined;
+      }
+    }
 
     if (query.get("options") === "1") {
       const { variants } = product;
       const configurations = ("configurations" in variants && variants.configurations) || [];
-      const options = new Map<string, { href: string; label: string }>();
+      const options = new Map<string, { href: string; label: string; article: string }>();
       for (const candidate of [variants.current, ...configurations, ...variants.sizes, ...variants.finishes]) {
         if (("disabled" in candidate && candidate.disabled) || options.has(candidate.href)) continue;
         const url = new URL(candidate.href, request.url);
         if (!/^\/catalog\/products\/[a-z0-9-]+\/[a-zA-Z0-9._-]+$/.test(url.pathname)) continue;
         options.set(candidate.href, {
           href: url.pathname + url.search,
+          article: "article" in candidate && typeof candidate.article === "string" ? candidate.article : "",
           label: [...new Set([candidate.dimensions, candidate.finish, "article" in candidate ? candidate.article : ""].filter(Boolean))].join(" · "),
         });
       }

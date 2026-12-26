@@ -44,9 +44,9 @@ const labels = [
   ["Plan renders will appear here.", "Здесь появятся визуализации по плану.", "Qui appariranno i render della pianta."],
   ["Room Design catalog", "Каталог Room Design", "Catalogo Room Design"],
   ["Close catalog", "Закрыть каталог", "Chiudi catalogo"],
-  ["Product or brand", "Товар или бренд", "Prodotto o marchio"],
+  ["Product name or article number", "Название товара или артикул", "Nome o codice articolo"],
   ["Search", "Найти", "Cerca"],
-  ["Use current configuration", "Использовать текущую комплектацию", "Usa la configurazione attuale"],
+  ["Choose from catalog", "Выбрать из каталога", "Scegli dal catalogo"],
   ["Size and finish", "Размер и отделка", "Misure e finitura"],
   ["Apply to plan", "Применить на плане", "Applica alla pianta"],
   ["Rotate item", "Повернуть предмет", "Ruota l’elemento"],
@@ -67,6 +67,7 @@ const labels = [
   ["Interior from plan", "Интерьер по плану", "Interno dalla planimetria"],
   ["Interior created successfully.", "Визуализация готова.", "Render completato."],
   ["Unable to create the interior.", "Не удалось создать визуализацию.", "Impossibile creare il render."],
+  ["The selected item is no longer on the plan.", "Предмет для замены больше не на плане.", "L’elemento da sostituire non è più sulla pianta."],
   ["A render is already in progress.", "Визуализация уже выполняется.", "È già in corso un render."],
 ];
 

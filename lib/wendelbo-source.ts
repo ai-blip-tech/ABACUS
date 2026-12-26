@@ -78,7 +78,7 @@ function productFor(item: Item, variant: Variant | undefined, priceList: Prices,
   return {
     id: `wendelbo:${item.id}`, source: "wendelbo", sourceId: item.id,
     brand: "Wendelbo", brandId: "wendelbo", collection: item.collection,
-    name: item.name, article: variant?.article ?? "", category: item.label, subtype: item.label,
+    name: item.name, article: variant?.article ?? "", variantCodes: [...new Set(item.options.map(option => option.sku).filter(Boolean))], category: item.label, subtype: item.label,
     catalogType: catalogType(item), material: variant?.finish ?? "", color: "",
     url: item.official, image: variant?.option.image ?? item.main[0], images: item.main,
     available: false, price, priceUnit: variant?.option.part === "module" ? "модуль" : undefined, oldPrice: 0,

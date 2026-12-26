@@ -91,13 +91,17 @@ export const loadSaloniCatalog = cache(async (): Promise<FurnitureCatalogProduct
   if (!active()) return [];
   const { prices, rate } = await pricing();
   return items.map(item => {
-    const entry = prices[item.id]?.[0];
+    const entries = prices[item.id] ?? [];
+    const entry = entries[0];
     const [variant] = entry ? variants(item, [entry], rate?.quote?.rublesPerEuro) : [];
     const product = catalogProduct(item, variant);
     // Product options have exact prices. The catalogue tile shows the price of
     // the least expensive confirmed option.
-    return { ...product, priceFrom: (prices[item.id]?.length ?? 0) > 1
-      || (product.catalogType === "sofa" && Boolean(entry)) };
+    return {
+      ...product,
+      variantCodes: [...new Set(entries.flatMap(option => option.article ? [option.article] : []))],
+      priceFrom: entries.length > 1 || (product.catalogType === "sofa" && Boolean(entry)),
+    };
   });
 });
 

@@ -1,4 +1,5 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
+import { clearLayoutPicker, takeLayoutProduct } from "./layout-picker.mjs";
 import { mountRoomLayout } from "./room-layout.mjs";
 import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
@@ -610,7 +611,10 @@ async function initialize() {
   setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
   layout = mountRoomLayout($("#interiorPanel"), {
     reference, referenceKey: transfer.productPage || transferId, draft: room.layout,
-    onSave: draft => { room.layout = draft; return save(); },
+    onSave: (draft, requirePersistence) => {
+      room.layout = draft;
+      return requirePersistence ? writeRoomRecord(`room:${roomId}`, room) : save();
+    },
     onResult: async entry => {
       room.history.unshift({ ...entry, lighting: { ...defaultLighting } });
       await save();
@@ -623,6 +627,21 @@ async function initialize() {
   $("#roomLoadingStatus").hidden = true;
   $("#roomModes").hidden = false;
   changeMode(url.searchParams.get("mode"), false);
+  const pickerId = url.searchParams.get("layoutPick");
+  if (pickerId) {
+    try {
+      const pick = await takeLayoutProduct(pickerId, roomId, transferId);
+      if (pick) {
+        changeMode("layout", false);
+        await layout.addFromCatalog(pick, pickerId);
+        await clearLayoutPicker(pickerId);
+      }
+      url.searchParams.delete("layoutPick");
+      history.replaceState(history.state, "", url);
+    } catch {
+      toast("This browser could not save the room. Keep this tab open.");
+    }
+  }
 }
 
 canvas.addEventListener("pointerdown", event => {

@@ -5,10 +5,11 @@ import { catalogCollectionsHref, catalogCollectionSiteMode, visibleEditorialColl
 import { readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { furnitureBrandId } from "@/lib/furniture-catalog-navigation";
 import { giovannettiHref, giovannettiLogo, giovannettiName } from "@/lib/giovannetti";
+import { isRoomId } from "@/public/in-my-room/project-store.mjs";
 import FurnitureCatalogPage from "../furniture-catalog-page";
 
 type CatalogPageProps = {
-  searchParams: Promise<{ type?: string | string[]; brand?: string | string[] }>;
+  searchParams: Promise<{ type?: string | string[]; brand?: string | string[]; layoutPicker?: string | string[] }>;
 };
 
 const catalogSections = {
@@ -34,8 +35,9 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
 }
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
-  const [{ type, brand }, requestHeaders] = await Promise.all([searchParams, headers()]);
-  const initialCategory = catalogSection(type);
+  const [{ type, brand, layoutPicker }, requestHeaders] = await Promise.all([searchParams, headers()]);
+  const pickerId = typeof layoutPicker === "string" && isRoomId(layoutPicker) ? layoutPicker : undefined;
+  const initialCategory = pickerId ? "all" : catalogSection(type);
   const introduction = catalogSections[initialCategory].description;
   if (initialCategory === "porcelain") {
     const initialBrandId = typeof brand === "string" && brand.trim() ? furnitureBrandId(brand) : undefined;
@@ -47,6 +49,6 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
     : undefined;
   const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
   const editorialBrand = { href: giovannettiHref, logo: giovannettiLogo, name: giovannettiName };
-  return <FurnitureCatalogPage key={initialCategory} initialCategory={initialCategory} initialPage={firstPage}
+  return <FurnitureCatalogPage key={pickerId ?? initialCategory} initialCategory={initialCategory} initialPage={firstPage} layoutPickerId={pickerId}
     headerAction={collectionsLink} editorialBrand={editorialBrand} introduction={introduction} />;
 }

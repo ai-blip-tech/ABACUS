@@ -1,4 +1,5 @@
 import { loadCatalogReference } from "./catalog.mjs";
+import { startLayoutPicker } from "./layout-picker.mjs";
 import { promptForPlan } from "./room-layout-prompt.mjs";
 
 const templates = {
@@ -54,9 +55,9 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   let catalogRequest, catalogTarget, previewBlob, previewUrl;
 
   instruction.value = draft?.brief || "";
-  function save() {
-    const { room, items, zoom, floor, wall, camera } = plan;
-    return onSave(structuredClone({ room, items, zoom, floor, wall, camera, brief: instruction.value }));
+  function save(requirePersistence = false) {
+    const { room, items, zoom, floor, wall, camera, lastCatalogPick } = plan;
+    return onSave(structuredClone({ room, items, zoom, floor, wall, camera, lastCatalogPick, brief: instruction.value }), requirePersistence === true);
   }
   instruction.addEventListener("change", save);
   const snapshot = () => ({ items: structuredClone(plan.items), room: { ...plan.room }, camera: plan.camera ? { ...plan.camera } : null });
@@ -267,7 +268,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     renderSnapGuides();
   }
 
-  function putItem(product, key, target) {
+  function putItem(product, key, target, persist = true) {
     if (!target && plan.items.length >= 40) { toast("The plan can contain up to 40 items."); return false; }
     if (product && ![product.size?.width, product.size?.depth].every(value => Number.isFinite(value) && value > 0)) {
       toast("This product has no confirmed width and depth.");
@@ -288,7 +289,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     plan.selectedId = item.id;
     plan.editingId = null;
     renderPlan();
-    void save();
+    if (persist) void save();
     return true;
   }
 
@@ -321,7 +322,32 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   $("#closePlanCatalog").onclick = closeCatalog;
   catalog.addEventListener("close", () => catalogRequest?.abort());
   const targetItem = () => plan.items.find(item => item.id === catalogTarget);
-  $("#planUseCurrent").onclick = () => { if (putItem(reference, referenceKey, targetItem())) closeCatalog(); };
+  $("#planBrowseCatalog").onclick = async () => {
+    const button = $("#planBrowseCatalog");
+    button.disabled = true;
+    try {
+      await save(true);
+      if (catalog.open) location.assign(startLayoutPicker(catalogTarget));
+    } catch {
+      toast("This browser could not save the room. Keep this tab open.");
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  async function addFromCatalog(pick, id) {
+    if (draft?.lastCatalogPick === id) return;
+    const target = plan.items.find(item => item.id === pick.targetId);
+    if (pick.targetId && !target) {
+      toast("The selected item is no longer on the plan.");
+      return;
+    }
+    if (putItem(pick.product, pick.productPage, target, false)) {
+      plan.lastCatalogPick = id;
+      await save(true);
+      board.scrollIntoView({ block: "center" });
+    }
+  }
 
   function catalogSignal() {
     catalogRequest?.abort();
@@ -337,7 +363,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     $("#planVariants").hidden = true;
     results.replaceChildren();
     try {
-      const response = await fetch(`/api/catalog?${new URLSearchParams({scope:"furniture", q:query, limit:"24"})}`, {signal});
+      const response = await fetch(`/api/catalog?${new URLSearchParams({scope:"furniture", q:query, limit:"24", searchBy:"product"})}`, {signal});
       if (!response.ok) throw new Error();
       const { products } = await response.json();
       if (signal.aborted) return;
@@ -346,8 +372,8 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       for (const product of matching) {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = [product.name, product.brand].filter(Boolean).join(" · ");
-        button.onclick = () => void loadVariants(product);
+        button.textContent = [product.name, product.article, product.brand].filter(Boolean).join(" · ");
+        button.onclick = () => void loadVariants(product, query);
         results.append(button);
       }
     } catch {
@@ -355,12 +381,12 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     }
   });
 
-  async function loadVariants(product) {
+  async function loadVariants(product, article) {
     const signal = catalogSignal(), status = $("#planSearchStatus"), variants = $("#planVariants");
     variants.hidden = true;
     status.textContent = t("Loading configurations…");
     try {
-      const query = new URLSearchParams({source:product.source, product:product.sourceId, options:"1"});
+      const query = new URLSearchParams({source:product.source, product:product.sourceId, options:"1", article});
       const response = await fetch(`/api/catalog/room-reference?${query}`, {signal});
       if (!response.ok) throw new Error();
       const { options } = await response.json();
@@ -684,5 +710,5 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     $("#toOrder").href = orderUrl(entry);
   }
   updateSurfaces(); renderPlan();
-  return {renderPlan,updateSurfaces,showResult};
+  return {renderPlan,updateSurfaces,showResult,addFromCatalog};
 }

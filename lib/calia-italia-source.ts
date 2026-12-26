@@ -77,7 +77,7 @@ function furnitureProduct(item: CaliaProduct, variant: CaliaVariant, cents: unkn
   const [widthMm, depthMm, heightMm] = variant.dimensions;
   return {
     id: `${caliaItaliaSlug}:${item.id}`, source: caliaItaliaSlug, sourceId: item.id, brand: "Calia Italia",
-    name: item.name, article: variant.article, image: item.image, images: item.mainPhotos, url: item.url,
+    name: item.name, article: variant.article, variantCodes: [...new Set(item.variants.map(option => option.article).filter(Boolean))], image: item.image, images: item.mainPhotos, url: item.url,
     price: typeof cents === "number" && Number.isSafeInteger(cents) && cents > 0 && rate
       ? rublesWithCurrencyMarkup(cents, rate, caliaItaliaListPriceMultiplier) : 0,
     oldPrice: 0, available: false, category: item.type, subtype: item.type, catalogType: item.catalogType,
