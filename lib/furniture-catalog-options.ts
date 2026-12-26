@@ -11,6 +11,10 @@ export function compareCatalogProductsByName(left: { name: string; id: string },
   return compareCatalogNames(left, right) || left.id.localeCompare(right.id);
 }
 
+export function compareCatalogPriceAvailability(left: { price: number }, right: { price: number }) {
+  return Number(right.price > 0) - Number(left.price > 0);
+}
+
 export const furnitureCatalogCategories = [
   {type:"sofa",name:"Диван",icon:"sofa"}, {type:"armchair",name:"Кресло",icon:"chair"},
   {type:"chair",name:"Стул",icon:"stool"}, {type:"ottoman",name:"Пуфы",icon:"stool"}, {type:"dining_table",name:"Стол обеденный",icon:"table"},

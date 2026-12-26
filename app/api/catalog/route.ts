@@ -9,7 +9,7 @@ import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, matchesCatalogProductSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
-import { compareCatalogProductsByName, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
+import { compareCatalogPriceAvailability, compareCatalogProductsByName, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
 import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurnitureProducts, readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
@@ -130,6 +130,7 @@ export async function GET(request: Request) {
     if (sort === "discount_desc") matched.sort((left,right)=>catalogDiscount(right)-catalogDiscount(left));
     const hasSurfaceFilter=query||selectedSources.size||availableOnly||colors.length||formats.size||designs.length||minPrice||search.has("maxPrice")||widthMinMm||widthMaxMm||subtype||color||material||depthMinMm||depthMaxMm||heightMinMm||heightMaxMm;
     if(covering&&!hasSurfaceFilter)matched=prioritizeRecent(matched,(search.get("recent")||"").split(",").filter(Boolean));
+    if (scope === "furniture" && !ids.size) matched.sort(compareCatalogPriceAvailability);
     const subtypes = navigation.categorySubtypes[type] || [];
     const start = (page - 1) * limit;
     let selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);

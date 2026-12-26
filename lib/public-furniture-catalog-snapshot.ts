@@ -12,7 +12,7 @@ import { loadSaloniCatalog } from "./saloni-source.ts";
 import { matchesCatalogType } from "./catalog-filter.ts";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog, type FurnitureCatalogProduct, type FurnitureCatalogSource } from "./furniture-catalog.ts";
 import { furnitureCatalogNavigation } from "./furniture-catalog-navigation.ts";
-import { compareCatalogProductsByName, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
+import { compareCatalogPriceAvailability, compareCatalogProductsByName, furnitureCatalogPageSize } from "./furniture-catalog-options.ts";
 import { mergeFugaCatalogCards } from "./fuga-catalog-groups.ts";
 import { applyFugaCatalogPrices } from "./fuga-catalog-price.ts";
 import { laudarteCatalogEnabled } from "./laudarte-catalog.ts";
@@ -32,7 +32,7 @@ type Snapshot = {
   products: FurnitureCatalogProduct[];
   unavailableSources: FeedSource[];
   retainedSources: FeedSource[];
-  firstPage: ReturnType<typeof buildFirstPage>;
+  firstPage: ReturnType<typeof buildFirstPageDetails>;
 };
 type SnapshotState = {
   snapshot?: Snapshot;
@@ -88,10 +88,9 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
   return { ...publicProduct, canonicalUrl: product.url, updatedAt: _updatedAt, provenance };
 }
 
-function buildFirstPage(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
-  const merged = mergeFugaCatalogCards(products).sort(compareCatalogProductsByName);
+function buildFirstPageDetails(products: FurnitureCatalogProduct[], unavailableSources: FeedSource[]) {
+  const merged = mergeFugaCatalogCards(products);
   return {
-    products: merged.slice(0, furnitureCatalogPageSize).map(catalogResponseProduct),
     ...furnitureCatalogNavigation(merged, { publicFurniture: true }),
     total: merged.length, page: 1, limit: furnitureCatalogPageSize,
     tileFormats: [], tileDesigns: [], subtypes: [],
@@ -106,7 +105,10 @@ function catalogNotice(snapshot: Snapshot) {
   return saved ? "Показываем сохранённые данные каталога. Цены и наличие могут измениться." : "";
 }
 
-export type PublicFurnitureFirstPage = ReturnType<typeof buildFirstPage> & { catalogNotice: string };
+export type PublicFurnitureFirstPage = ReturnType<typeof buildFirstPageDetails> & {
+  products: ReturnType<typeof catalogResponseProduct>[];
+  catalogNotice: string;
+};
 
 async function readSnapshot() {
   try {
@@ -119,7 +121,7 @@ async function readSnapshot() {
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
       const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo"),
         ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog()];
-      state.snapshot = { ...saved, products, firstPage: buildFirstPage(products, []) };
+      state.snapshot = { ...saved, products, firstPage: buildFirstPageDetails(products, []) };
     }
   } catch {
     // An empty, unreadable or invalid snapshot can be replaced by a fresh import.
@@ -156,7 +158,7 @@ function refreshSnapshot(): Promise<Snapshot> {
     const products = [...supplierProducts, ...fresh.filter(product => product.source !== "norrmobler" && product.source !== "leve-home")];
     const snapshot: Snapshot = {
       updatedAt: Date.now(), visibility: visibility(), products, unavailableSources: [], retainedSources,
-      firstPage: buildFirstPage(products, []),
+      firstPage: buildFirstPageDetails(products, []),
     };
     if (retainedSources.length) {
       console.warn("Using saved public catalog data for:", retainedSources.join(", "));
@@ -218,11 +220,11 @@ export async function readPublicFurnitureFirstPage(): Promise<PublicFurnitureFir
   await (state.initialization ??= readSnapshot());
   const snapshot = state.snapshot;
   if (!snapshot) return undefined;
-  return {
-    ...snapshot.firstPage,
-    products: await priceCopenhagenCards(snapshot.firstPage.products),
-    catalogNotice: catalogNotice(snapshot),
-  };
+  const products = mergeFugaCatalogCards(await priceCopenhagenCards(snapshot.products))
+    .sort((left, right) => compareCatalogPriceAvailability(left, right) || compareCatalogProductsByName(left, right))
+    .slice(0, furnitureCatalogPageSize)
+    .map(catalogResponseProduct);
+  return { ...snapshot.firstPage, products, catalogNotice: catalogNotice(snapshot) };
 }
 
 export async function readSavedFurnitureFeeds(): Promise<FurnitureCatalogProduct[]> {
