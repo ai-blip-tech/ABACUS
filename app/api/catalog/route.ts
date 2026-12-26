@@ -4,14 +4,14 @@ import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import { catalogHasModel3D, catalogModelUrl } from "@/lib/catalog-model3d";
 import { matchesCatalogType } from "@/lib/catalog-filter";
 import { publicFurnitureSubtype, publicFurnitureType } from "@/lib/public-furniture-taxonomy";
-import { mixArmchairBrands } from "@/lib/armchair-brand-order";
+import { mixCatalogBrands } from "@/lib/catalog-brand-order";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog } from "@/lib/furniture-catalog";
 import {loadSurfaceCatalog,surfaceCatalogNotice} from "@/lib/surface-catalog";
 import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, matchesCatalogProductSearch, catalogDiscount } from "@/lib/catalog-search";
 import { matchesCatalogFeature } from "@/lib/catalog-features";
 import { furnitureCatalogNavigation, matchesFurnitureBrand, matchesCatalogColor } from "@/lib/furniture-catalog-navigation";
-import { compareCatalogPriceAvailability, compareCatalogNames, furnitureCatalogPageSize, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
+import { compareCatalogPriceAvailability, compareCatalogNames, furnitureCatalogPageSize, catalogAlphabeticalSort } from "@/lib/furniture-catalog-options";
 import { catalogResponseProduct, loadPublicFurnitureSnapshot, preparePublicFurnitureProducts, readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
 import { mergeFugaCatalogCards } from "@/lib/fuga-catalog-groups";
 import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from "@/lib/laudarte-source";
@@ -21,6 +21,7 @@ import { loadGiovannettiSelection } from "@/lib/giovannetti-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniProduct } from "@/lib/saloni-source";
 import { loadUnitedAlabasterCatalogProduct, unitedAlabasterProduct, unitedAlabasterRetailQuote } from "@/lib/united-alabaster-source";
+import { previewLightingSelectionPrice } from "@/lib/preview-lighting-retail";
 import { laudarteFinishes } from "@/lib/laudarte-catalog";
 const normalize = (value = "") => value.toLocaleLowerCase("ru-RU").replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 
@@ -54,7 +55,8 @@ export async function GET(request: Request) {
   const depthMaxMm = Math.max(0, Number(search.get("depthMaxMm")) || 0);
   const heightMinMm = Math.max(0, Number(search.get("heightMinMm")) || 0);
   const heightMaxMm = Math.max(0, Number(search.get("heightMaxMm")) || 0);
-  const sort = search.get("sort") ?? (covering ? "price_asc" : scope === "furniture" && !ids.size ? publicFurnitureDefaultSort : "");
+  const publicBrowse = scope === "furniture" || (scope === "surfaces" && search.get("publicBrowse") === "1");
+  const sort = search.get("sort") ?? (covering && !publicBrowse ? "price_asc" : "");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
   const directId = ids.size === 1 ? /^(flos|artemide|vibia|andtradition|101-copenhagen|acf|a-emotional-light|aiardini|album|a-n-d|and-costa|anna-lari|arizzi|laudarte|united-alabaster|naturedesign|calia-italia|saloni|giovannetti|wendelbo):([a-z0-9-]+)$/.exec([...ids][0]) : null;
@@ -73,7 +75,7 @@ export async function GET(request: Request) {
     : directId?.[1] === "united-alabaster" ? loadUnitedAlabasterCatalogProduct : loadLaudarteCatalogProduct;
 
   try {
-    if (usePublicSnapshot && type === "all" && page === 1 && limit === furnitureCatalogPageSize && sort === publicFurnitureDefaultSort
+    if (usePublicSnapshot && type === "all" && page === 1 && limit === furnitureCatalogPageSize && !sort
       && [...search.keys()].every(key => ["scope", "type", "page", "limit", "sort"].includes(key))) {
       const firstPage = await readPublicFurnitureFirstPage();
       if (firstPage) return Response.json(firstPage);
@@ -127,14 +129,14 @@ export async function GET(request: Request) {
       return true;
     });
     if(scope === "furniture" && !ids.size) matched = mergeFugaCatalogCards(matched);
-    if (sort === publicFurnitureDefaultSort) matched.sort(compareCatalogNames);
+    if (sort === catalogAlphabeticalSort) matched.sort(compareCatalogNames);
     if(sort==="model3d_first")matched.sort((a,b)=>Number(Boolean(catalogModelUrl(b)))*2+Number(catalogHasModel3D(b))-Number(Boolean(catalogModelUrl(a)))*2-Number(catalogHasModel3D(a)));
     if (sort === "price_asc") matched.sort((left, right) => (left.price || Number.POSITIVE_INFINITY) - (right.price || Number.POSITIVE_INFINITY));
     if (sort === "price_desc") matched.sort((left, right) => (right.price || 0) - (left.price || 0));
     if (sort === "discount_desc") matched.sort((left,right)=>catalogDiscount(right)-catalogDiscount(left));
     const hasSurfaceFilter=query||selectedSources.size||availableOnly||colors.length||formats.size||designs.length||minPrice||search.has("maxPrice")||widthMinMm||widthMaxMm||subtype||color||material||depthMinMm||depthMaxMm||heightMinMm||heightMaxMm;
-    if(covering&&!hasSurfaceFilter)matched=prioritizeRecent(matched,(search.get("recent")||"").split(",").filter(Boolean));
-    if (scope === "furniture" && !ids.size) matched = mixArmchairBrands(matched.sort(compareCatalogPriceAvailability));
+    if(covering&&!publicBrowse&&!hasSurfaceFilter)matched=prioritizeRecent(matched,(search.get("recent")||"").split(",").filter(Boolean));
+    if (publicBrowse && !ids.size) matched = mixCatalogBrands(matched.sort(compareCatalogPriceAvailability), Boolean(sort));
     const subtypes = navigation.categorySubtypes[type] || [];
     const start = (page - 1) * limit;
     let selectedProducts = ids.size ? matched.slice(0, 100) : matched.slice(start, start + limit);
@@ -147,9 +149,12 @@ export async function GET(request: Request) {
       const finishes = laudarteFinishes(item, search.get("finishes") ?? "");
       const image = finishes.image || variant.image || base.image;
       const quote = finishes.query ? undefined : await (unitedAlabaster ? unitedAlabasterRetailQuote : laudarteRetailQuote)(variant.sku);
+      const publishedPrice = finishes.query ? undefined : await previewLightingSelectionPrice(
+        base.source, base.sourceId, variant.sku === item.variants[0].sku ? undefined : variant.sku,
+      );
       const mainPhotos = unitedAlabaster && variant.image ? base.images.filter(photo => photo !== base.image) : base.images;
       selectedProducts = [{ ...base, article: variant.article ?? variant.sku, image, images: [...new Set([image, ...mainPhotos])],
-        price: quote?.rubles ?? 0, color: [variant.finish, finishes.label].filter(Boolean).join(" · "),
+        price: publishedPrice ?? quote?.rubles ?? 0, color: [variant.finish, finishes.label].filter(Boolean).join(" · "),
         widthMm: variant.dimensionsMm ? variant.dimensionsMm.width : base.widthMm,
         depthMm: variant.dimensionsMm ? variant.dimensionsMm.depth : base.depthMm,
         heightMm: variant.dimensionsMm ? variant.dimensionsMm.height : base.heightMm, parameters: variant.specs }];

@@ -155,6 +155,7 @@ export const italianFurnitureCopy = {
   "Размеры стула": "Dimensioni della sedia",
   "Без подлокотников": "Senza braccioli",
   "Вернитесь в конфигуратор и снова нажмите кнопку печати.": "Torna al configuratore e fai di nuovo clic sul pulsante di stampa.",
+  "Избранные товары": "Preferiti",
   "Личный кабинет": "Area personale",
   "Меню пользователя": "Menu utente",
   "Навигация по аккаунту": "Navigazione account",

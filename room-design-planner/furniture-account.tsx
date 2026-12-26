@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AuthModal, type AuthMode, type SignedInUser } from '../app/auth-modal';
 import { accountInitial, configuratorAccountReturnPath, isNorrConfiguratorHost } from '../lib/configurator-account';
 import './furniture-account.css';
@@ -7,10 +7,12 @@ export function FurnitureAccount({
   t,
   registrationRequest = 0,
   configurator = false,
+  renderSignedIn,
 }: {
   t: (text: string) => string;
   registrationRequest?: number;
   configurator?: boolean;
+  renderSignedIn?: (user: SignedInUser) => ReactNode;
 }) {
   const norr = isNorrConfiguratorHost(location.host);
   let returnTo: string | null = null;
@@ -71,7 +73,7 @@ export function FurnitureAccount({
 
   return (
     <div className="furniture-account">
-      {user ? (
+      {user ? renderSignedIn?.(user) ?? (
         <a className="furniture-account-entry furniture-account-avatar"
           href={`/account${accountQuery}#profile`} target="_top" aria-label={t('Личный кабинет')} title={t('Личный кабинет')}>
           {accountInitial(user.firstName)}

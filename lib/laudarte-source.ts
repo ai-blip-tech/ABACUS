@@ -1,4 +1,5 @@
 import "server-only";
+import { previewLightingPrice, previewLightingPrices } from "./preview-lighting-retail.ts";
 import { readFile } from "node:fs/promises";
 import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
 import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
@@ -42,13 +43,13 @@ export async function laudarteRetailQuote(sku: string) {
 
 export async function loadLaudarteCatalog() {
   if (!laudarteCatalogEnabled()) return [];
-  const [prices, { quote }] = await Promise.all([readPrices(), getCabinetEuroRate()]);
-  return products.map(item => lightingFurnitureProduct(item, priceInRubles(prices[item.variants[0].sku], quote?.rublesPerEuro), "laudarte", "Laudarte"));
+  const [prices, { quote }, published] = await Promise.all([readPrices(), getCabinetEuroRate(), previewLightingPrices("laudarte")]);
+  return products.map(item => lightingFurnitureProduct(item, previewLightingPrice(published, item.id) ?? priceInRubles(prices[item.variants[0].sku], quote?.rublesPerEuro), "laudarte", "Laudarte"));
 }
 
 export async function loadLaudarteCatalogProduct(id: string) {
   const item = laudarteProduct(id);
   if (!item) return null;
-  const { rubles } = await laudarteRetailQuote(item.variants[0].sku);
-  return lightingFurnitureProduct(item, rubles, "laudarte", "Laudarte");
+  const [{ rubles }, published] = await Promise.all([laudarteRetailQuote(item.variants[0].sku), previewLightingPrices("laudarte")]);
+  return lightingFurnitureProduct(item, previewLightingPrice(published, item.id) ?? rubles, "laudarte", "Laudarte");
 }

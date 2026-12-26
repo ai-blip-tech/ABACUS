@@ -25,7 +25,7 @@ button:not(:disabled):hover { outline: 2px solid rgba(95,112,85,.45); outline-of
 img { display: block; max-width: 100%; }
 
 
-main { max-width: 1180px; margin: 0 auto; padding: 62px 32px 0; }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 32px 62px; }
 .eyebrow { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .hero { max-width: 860px; }
 .hero h1, .ai-intro h2 { max-width: 780px; margin: 16px 0 0; font: 400 clamp(56px, 7vw, 100px)/.94 var(--serif); letter-spacing: -.04em; }
@@ -224,10 +224,28 @@ main { max-width: 1180px; margin: 0 auto; padding: 62px 32px 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-main { padding-bottom: 62px; }
-.room-page-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-.room-page-links a { font-size: 13px; color: var(--olive-dark); text-underline-offset: 3px; }
-.room-language { margin-left: auto; }
+.room-header {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+#backToConfigurator, .room-account > a { font-size: 13px; color: var(--olive-dark); text-underline-offset: 3px; }
+#backToConfigurator { justify-self: start; }
+.room-header-controls {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 620px) {
+  .room-header { grid-template-columns: minmax(0, 1fr) auto; row-gap: 14px; }
+  .room-header-controls { grid-column: 2; grid-row: 1; }
+  .room-header .room-modes { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}
 .ai-intro h2, .ai-intro h2.long-product-name { white-space: normal; }
 .plan-catalog-panel > a.primary-button { text-decoration: none; }
 .upload-control { position: relative; }
@@ -238,7 +256,7 @@ main { padding-bottom: 62px; }
   .room-controls { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
-  main { padding: 34px 24px 36px; }
+  main { padding: 12px 24px 36px; }
   .eyebrow { font-size: 10px; }
   .ai-intro { padding: 8px 0 30px; }
   .ai-intro h2, .ai-intro h2.long-product-name { font-size: clamp(22px, 6.4vw, 34px); letter-spacing: -.045em; }

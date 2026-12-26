@@ -1,5 +1,5 @@
 export const furnitureCatalogPageSize = 24;
-export const publicFurnitureDefaultSort = "name";
+export const catalogAlphabeticalSort = "name";
 
 const catalogNameCollator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
 

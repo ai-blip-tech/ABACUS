@@ -1,4 +1,5 @@
 import "server-only";
+import { previewLightingPrice, previewLightingPrices } from "./preview-lighting-retail.ts";
 import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
 import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
 import { lumenFurnitureProduct, lumenCatalogEnabled, type LumenProduct } from "./lumen-center-catalog.ts";
@@ -37,6 +38,7 @@ export async function lumenRetailQuote(sku: string) {
 
 export async function loadLumenCenterCatalog() {
   if (!lumenCatalogEnabled()) return [];
-  const { quote } = await getCabinetEuroRate();
-  return products.map(product => lumenFurnitureProduct(product, listingRubles(product.variants[0].sku, quote?.rublesPerEuro)));
+  const [{ quote }, published] = await Promise.all([getCabinetEuroRate(), previewLightingPrices("lumen-center")]);
+  return products.map(product => lumenFurnitureProduct(product,
+    previewLightingPrice(published, product.id) ?? listingRubles(product.variants[0].sku, quote?.rublesPerEuro)));
 }

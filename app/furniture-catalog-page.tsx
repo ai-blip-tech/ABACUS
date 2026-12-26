@@ -15,7 +15,7 @@ import caliaItaliaLogo from "@/assets/brands/calia-italia/logo.webp";
 import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import unitedAlabasterLogo from "@/assets/brands/united-alabaster/logo.webp";
 import laudarteLogo from "@/assets/brands/laudarte/logo.webp";
-import { compareCatalogNames, furnitureCatalogCategories, furnitureCatalogPageSize, publicFurnitureCategories, publicFurnitureDefaultSort } from "@/lib/furniture-catalog-options";
+import { compareCatalogNames, furnitureCatalogCategories, furnitureCatalogPageSize, publicFurnitureCategories, catalogAlphabeticalSort } from "@/lib/furniture-catalog-options";
 import { catalogDiscount } from "@/lib/catalog-search";
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
 import {catalogModelPreviewStatus} from "@/lib/catalog-model3d";
@@ -51,8 +51,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   const categories = browseOnly && !surfaceOnly ? alphabeticalPublicCategories : furnitureCatalogCategories;
   const defaultType = browseOnly && initialCategory === "all" ? "all"
     : categories.some(category => category.type === initialCategory) ? initialCategory : "sofa";
-  const defaultSort = surfaceOnly && surfaceDetails ? "price_asc"
-    : prefer3D ? "model3d_first" : browseOnly ? publicFurnitureDefaultSort : "";
+  const defaultSort = surfaceOnly && surfaceDetails && !browseOnly ? "price_asc"
+    : prefer3D && !browseOnly ? "model3d_first" : "";
   const [filters,setFilters]=useState<Filters>(()=>({...initialFilters,brands:initialBrandId?[initialBrandId]:[],format:requiredFormat,sort:defaultSort,type:defaultType}));
   const firstFilters = useRef(initialPage ? filters : null);
   const coveringHistory=useCoveringHistory();
@@ -86,7 +86,10 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
     const controller=new AbortController();setLoading(true);setError("");
     const params=new URLSearchParams({type:filters.type,page:String(filters.page),limit:String(furnitureCatalogPageSize)});
     if(layoutPickerId)params.set("searchBy","product");
-    if(surfaceOnly)params.set("scope","surfaces");
+    if(surfaceOnly){
+      params.set("scope","surfaces");
+      if(browseOnly)params.set("publicBrowse","1");
+    }
     else if(browseOnly)params.set("scope","furniture");
     if(surfaceDetails){params.set("covering","1");if(filters.format)params.set("format",filters.format);}
     if(recentIds)params.set("recent",recentIds);
@@ -138,8 +141,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
   const sortOptions = [
-    ...(browseOnly ? [{ value: publicFurnitureDefaultSort, label: "По алфавиту" }] : []),
     { value: "", label: "Без сортировки" },
+    ...(browseOnly ? [{ value: catalogAlphabeticalSort, label: "По алфавиту" }] : []),
     ...(prefer3D ? [{ value: "model3d_first", label: "Сначала с 3D-моделью" }] : []),
     { value: "price_asc", label: "Сначала дешевле" },
     { value: "price_desc", label: "Сначала дороже" },

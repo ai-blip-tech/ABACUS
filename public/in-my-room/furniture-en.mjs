@@ -155,6 +155,7 @@ export const englishFurnitureCopy = {
   "Размеры стула": "Chair dimensions",
   "Без подлокотников": "Armless",
   "Вернитесь в конфигуратор и снова нажмите кнопку печати.": "Return to the configurator and click the print button again.",
+  "Избранные товары": "Favorites",
   "Личный кабинет": "My account",
   "Меню пользователя": "User menu",
   "Навигация по аккаунту": "Account navigation",

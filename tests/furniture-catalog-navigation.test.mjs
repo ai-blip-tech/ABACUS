@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { mixCatalogBrands } from "../lib/catalog-brand-order.ts";
 import { parseFurnitureCatalog } from "../lib/furniture-catalog.ts";
 import { furnitureBrandId, furnitureCatalogNavigation, matchesFurnitureBrand, catalogProductColors, matchesCatalogColor } from "../lib/furniture-catalog-navigation.ts";
 
@@ -73,4 +74,31 @@ test("sofas and armchairs use only upholstery color with no fallback to fabric o
     assert.deepEqual(catalogProductColors({...product,parameters:product.parameters.filter(p=>p.name!=="Цвет обивки")}),[]);
     assert.deepEqual(catalogProductColors({...product,parameters:[{name:"Цвет обивки",value:"23c39be4-1193-11f1-a5fb-ac1f6bf10149"}]}),[]);
   }
+});
+
+test("brand runs are limited across mixed product types and page boundaries", () => {
+  const products = [
+    { id: "sofa", brand: "NORR Møbler", price: 100 },
+    { id: "lamp", brand: "NORR Møbler", price: 90 },
+    { id: "mirror", brand: " norr møbler ", price: 80 },
+    { id: "chair", brand: "NORR Møbler", price: 70 },
+    { id: "rug", brand: "NORR Møbler", price: 60 },
+    { id: "pendant", brand: "Lumen Center", price: 50 },
+    { id: "vase", brand: "FUGA", price: 0 },
+  ];
+  assert.deepEqual(
+    mixCatalogBrands(products).map(product => product.id),
+    ["sofa", "lamp", "pendant", "mirror", "chair", "vase", "rug"],
+  );
+});
+
+test("explicit catalog sorting is kept wherever a brand run permits it", () => {
+  const products = [
+    { brand: "A", price: 10 },
+    { brand: "B", price: 20 },
+    { brand: "A", price: 30 },
+    { brand: "B", price: 40 },
+    { brand: "A", price: 50 },
+  ];
+  assert.deepEqual(mixCatalogBrands(products, true), products);
 });

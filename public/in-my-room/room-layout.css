@@ -160,9 +160,9 @@
 }
 
 .room-modes[hidden], [data-create-interior][hidden] { display: none; }
-.room-modes { margin: 23px 0 0; display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+.room-modes { grid-column: 2; display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
 .room-modes button { min-height: 42px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink); font-size: 13px; }
-.room-modes button[aria-selected="true"] { background: var(--olive-dark); color: #fff; }
+
 #interiorPanel .ai-intro { max-width: none; padding-bottom: 32px; }
 #interiorPanel .ai-intro h2 { white-space: normal; font-size: clamp(36px, 5vw, 64px); }
 [data-create-interior] .room-size-heading { grid-template-columns: minmax(0, 1fr) auto; }
