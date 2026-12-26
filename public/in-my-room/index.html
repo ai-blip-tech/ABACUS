@@ -113,7 +113,12 @@
               <small id="renderHistoryCount">0 renders</small>
             </div>
             <div class="render-history-empty" id="renderHistoryEmpty">Generated images will appear here.</div>
-            <div class="render-history-list" id="renderHistoryList"></div>
+            <div class="history-strip render-history-list" id="renderHistoryList" role="group" aria-labelledby="renderHistoryTitle" tabindex="0"></div>
+          </section>
+          <section class="product-history" aria-labelledby="roomProductHistoryTitle">
+            <div class="render-history-head"><h3 id="roomProductHistoryTitle">Product history</h3></div>
+            <div class="render-history-empty" data-product-history-empty>Products selected from the catalog will appear here.</div>
+            <div class="history-strip product-history-list" data-product-history-list role="group" aria-labelledby="roomProductHistoryTitle" tabindex="0"></div>
           </section>
         </div>
       </div>
@@ -171,7 +176,12 @@
             <button id="openInteriorResult" type="button" aria-label="Open plan render"><img id="interiorResultImage" alt="Interior from plan"></button>
             <div><small>AI render from your layout</small><strong>Your furniture, composed for the room.</strong><span><button id="editInteriorResult" type="button">Edit</button><a id="downloadInteriorResult" href="#" download>Download</a><a id="toOrder" target="_blank" rel="noopener">To Order</a></span></div>
           </div>
-          <section class="render-history plan-render-history" aria-labelledby="planHistoryTitle"><div class="render-history-head"><div><h3 id="planHistoryTitle">Interior history</h3></div><small id="planHistoryCount">0 renders</small></div><div class="render-history-empty" id="planHistoryEmpty">Plan renders will appear here.</div><div class="render-history-list" id="planHistoryList"></div></section>
+          <section class="render-history plan-render-history" aria-labelledby="planHistoryTitle"><div class="render-history-head"><div><h3 id="planHistoryTitle">Interior history</h3></div><small id="planHistoryCount">0 renders</small></div><div class="render-history-empty" id="planHistoryEmpty">Plan renders will appear here.</div><div class="history-strip render-history-list" id="planHistoryList" role="group" aria-labelledby="planHistoryTitle" tabindex="0"></div></section>
+          <section class="product-history" aria-labelledby="planProductHistoryTitle">
+            <div class="render-history-head"><h3 id="planProductHistoryTitle">Product history</h3></div>
+            <div class="render-history-empty" data-product-history-empty>Products selected from the catalog will appear here.</div>
+            <div class="history-strip product-history-list" data-product-history-list role="group" aria-labelledby="planProductHistoryTitle" tabindex="0"></div>
+          </section>
         </div>
       </div>
     </section>

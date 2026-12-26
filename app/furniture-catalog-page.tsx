@@ -126,7 +126,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       const article = filters.query.trim();
       if (article && article.length <= 100) query.set("article", article);
       const selection = await loadCatalogReference(query);
-      if (await returnLayoutProduct(layoutPickerId, selection)) return;
+      if (await returnLayoutProduct(layoutPickerId, selection, "catalog")) return;
       setLayoutPickError("Откройте каталог заново из In My Room.");
     } catch {
       setLayoutPickError("Не удалось загрузить товар. Попробуйте ещё раз.");

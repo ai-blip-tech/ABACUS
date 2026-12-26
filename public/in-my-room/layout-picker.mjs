@@ -11,6 +11,7 @@ export function startLayoutPicker(source, mode) {
   returnUrl.searchParams.delete("layoutPick");
   sessionStorage.setItem(key(id), JSON.stringify({
     returnTo: returnUrl.pathname + returnUrl.search + returnUrl.hash,
+    source,
   }));
   return `/${source === "favorites" ? "favorites" : "catalog"}?layoutPicker=${id}`;
 }
@@ -24,16 +25,20 @@ export function readLayoutPicker(id) {
     const [room, transfer, extra] = url.hash.slice(1).split("/");
     if (url.origin !== location.origin || url.pathname !== "/in-my-room/index.html"
       || extra || !isRoomId(room) || !isRoomId(transfer)) return null;
-    return { returnTo: url.pathname + url.search + url.hash, mode: url.searchParams.get("mode") === "layout" ? "layout" : "photo" };
+    return {
+      returnTo: url.pathname + url.search + url.hash,
+      mode: url.searchParams.get("mode") === "layout" ? "layout" : "photo",
+      source: value.source === "favorites" ? "favorites" : "catalog",
+    };
   } catch {
     return null;
   }
 }
 
-export async function returnLayoutProduct(id, selection) {
+export async function returnLayoutProduct(id, selection, source) {
   const picker = readLayoutPicker(id);
   if (!picker) return false;
-  await writeRoomRecord(key(id), selection);
+  await writeRoomRecord(key(id), { selection, source: source ?? picker.source });
   const url = new URL(picker.returnTo, location.origin);
   url.searchParams.set("layoutPick", id);
   location.replace(url.href);
@@ -43,9 +48,9 @@ export async function returnLayoutProduct(id, selection) {
 export async function takeLayoutProduct(id, roomId, transferId) {
   const picker = readLayoutPicker(id);
   if (!picker || new URL(picker.returnTo, location.origin).hash !== `#${roomId}/${transferId}`) return null;
-  const selection = await readRoomRecord(key(id));
-  if (!selection) return null;
-  return { selection, mode: picker.mode };
+  const pick = await readRoomRecord(key(id));
+  if (!pick) return null;
+  return { selection: pick.selection ?? pick, mode: picker.mode, source: pick.source ?? picker.source };
 }
 
 export async function clearLayoutPicker(id) {

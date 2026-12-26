@@ -43,6 +43,8 @@ const labels = [
   ["Open plan render", "Открыть визуализацию", "Apri il render"],
   ["AI render from your layout", "Визуализация по плану", "Render dalla tua planimetria"],
   ["Your furniture, composed for the room.", "Интерьер готов", "Il tuo interno è pronto."],
+  ["Product history", "История товаров", "Cronologia dei prodotti"],
+  ["Products selected from the catalog will appear here.", "Здесь появятся товары, выбранные из каталога.", "Qui appariranno i prodotti selezionati dal catalogo."],
   ["Interior history", "История визуализаций", "Cronologia dei render"],
   ["Plan renders will appear here.", "Здесь появятся визуализации по плану.", "Qui appariranno i render della pianta."],
   ["Rotate item", "Повернуть предмет", "Ruota l’elemento"],

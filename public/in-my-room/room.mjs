@@ -5,6 +5,7 @@ import { readFavoriteRenderIds, removeFavoriteRender, saveFavoriteRender, watchR
 import { mountRoomLayout } from "./room-layout.mjs";
 import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
+import { importRoomProductHistory, readRoomProductHistory, rememberRoomProduct } from "./product-history.mjs";
 import { isRoomId, readRoomRecord, writeRoomRecord } from "./project-store.mjs";
 import { configuratorReturnUrl, norrConfiguratorOrigin, roomDesignOrigin, roomReadyMessage, roomTransferMessage } from "./handoff.mjs";
 
@@ -36,6 +37,7 @@ let busy = false, uploading = false, version = 0, toastTimer, openingPicker = fa
 
 let language = readFurnitureLanguage();
 let lightboxEntry;
+let productHistory = [];
 let layout, layoutBusy = false;
 const dynamicCopy = new Map();
 const pendingRenderFavorites = new Set();
@@ -95,6 +97,7 @@ function applyLanguage() {
   }
   if (lightboxEntry) $("#renderLightboxTitle").textContent = renderLabel(lightboxEntry.label);
   renderHistory();
+  renderProductHistory();
   layout?.renderPlan();
   layout?.updateSurfaces();
 }
@@ -476,6 +479,32 @@ function renderHistoryList(container, countSelector, emptySelector, entries) {
   }));
 }
 
+function renderProductHistory() {
+  for (const empty of $$("[data-product-history-empty]")) empty.hidden = productHistory.length > 0;
+  for (const list of $$("[data-product-history-list]")) {
+    list.replaceChildren(...productHistory.map(product => {
+      const link = document.createElement("a");
+      link.className = "product-history-card";
+      link.href = product.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const image = document.createElement("img");
+      image.src = product.thumbnail;
+      image.alt = "";
+      image.loading = "lazy";
+      const name = document.createElement("strong");
+      name.textContent = renderLabel(product.name);
+      link.append(image, name);
+      return link;
+    }));
+  }
+}
+
+async function refreshProductHistory() {
+  productHistory = await readRoomProductHistory(roomId);
+  renderProductHistory();
+}
+
 async function openRegistration() {
   try {
     await import("/room-design-planner/view?account=1");
@@ -757,6 +786,12 @@ async function initialize() {
     requestRender: requestLayoutRender, toast, t: roomCopy,
   });
   renderHistory();
+  try {
+    await importRoomProductHistory(roomId, room, transfer.productPage);
+    await refreshProductHistory();
+  } catch {
+    toast("This browser could not save the room. Keep this tab open.");
+  }
   $("#roomLoadingStatus").hidden = true;
   $("#roomModes").hidden = false;
   changeMode(url.searchParams.get("mode"), false);
@@ -774,6 +809,10 @@ async function initialize() {
     if (pickerId) {
       if (pick?.mode === "layout") await layout.addFromCatalog(pick.selection, pickerId);
       else if (pick) await writeRoomRecord(`room:${roomId}`, room);
+      if (pick?.source === "catalog") {
+        await rememberRoomProduct(roomId, pick.selection);
+        await refreshProductHistory();
+      }
       if (pick) await clearLayoutPicker(pickerId);
       url.searchParams.delete("layoutPick");
       history.replaceState(history.state, "", url);

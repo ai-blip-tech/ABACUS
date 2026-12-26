@@ -29,5 +29,9 @@ export async function loadCatalogReference(search, { signal } = {}) {
   if (!imageResponse.ok || !["image/png", "image/jpeg", "image/webp"].includes(mime)) throw new Error(failure);
   const image = await imageResponse.blob();
   if (!image.size || image.size > 15 * 1024 * 1024) throw new Error(failure);
-  return { product: { ...product, image }, productPage: returnUrl.pathname + returnUrl.search };
+  return {
+    product: { ...product, image },
+    productPage: returnUrl.pathname + returnUrl.search,
+    thumbnail: imageUrl.pathname + imageUrl.search,
+  };
 }

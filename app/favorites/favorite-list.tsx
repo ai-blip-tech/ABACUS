@@ -191,7 +191,7 @@ export default function FavoriteList({ pickerId }: { pickerId?: string }) {
         const description = [row.brand, ...new Set(finishes.map(({ material, article }) => [material, article].filter(Boolean).join(" ")))].filter(Boolean).join(" · ");
         selection = { product: { name, size, image, description }, productKey: row.key };
       }
-      if (await returnLayoutProduct(pickerId, selection)) return;
+      if (await returnLayoutProduct(pickerId, selection, "favorites")) return;
       setError("Откройте «Избранное» заново из In My Room.");
     } catch {
       setError("Не удалось загрузить товар. Попробуйте ещё раз.");
