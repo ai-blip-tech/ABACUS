@@ -16,6 +16,8 @@ const labels = [
   ["Zoom out", "Уменьшить масштаб", "Riduci zoom"],
   ["Zoom in", "Увеличить масштаб", "Aumenta zoom"],
   ["Rug", "Ковёр", "Tappeto"],
+  ["Add from catalog", "Добавить из каталога", "Aggiungi dal catalogo"],
+  ["Add from favorites", "Добавить из избранного", "Aggiungi dai preferiti"],
   ["Add furniture from catalog", "Добавить мебель из каталога", "Aggiungi mobili dal catalogo"],
   ["Selected item", "Выбранный предмет", "Elemento selezionato"],
   ["Selected item preview", "Фото выбранного предмета", "Anteprima dell’elemento"],

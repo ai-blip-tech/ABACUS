@@ -67,33 +67,35 @@
         </div>
         <div class="room-workspace" id="roomWorkspace" hidden>
           <div class="workspace-bar"><span id="roomWorkspaceTitle">Click the image to place a point</span><button id="resetRoom" type="button">Clear point</button></div>
-          <div class="room-canvas" id="roomCanvas">
-            <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
-            <svg class="room-filter-definitions" width="0" height="0" aria-hidden="true">
-              <defs>
-                <filter id="roomTemperatureFilter" color-interpolation-filters="sRGB">
-                  <feColorMatrix id="roomTemperatureMatrix" type="matrix" />
-                </filter>
-              </defs>
-            </svg>
-            <span class="room-light-preview" id="roomLightPreview" hidden>Light preview</span>
-            <button class="room-start-hint" id="roomStartHint" type="button" data-product-label="Click to place your {product}" aria-label="Click to place your product">
-              <span class="room-start-icon" aria-hidden="true"><span class="room-target"></span></span>
-              <strong data-product-copy="Click to place your {product}">Click to place your product</strong>
-              <small>Choose a point, then Create Render</small>
-            </button>
-            <div id="placementPoint" class="placement-point-menu" hidden>
-              <span class="point-orbit" aria-hidden="true"></span>
-              <button class="point-action point-action-add" data-point-action="add" data-label="Add" type="button" aria-label="Add the configured product at this point">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <div class="room-image-stage">
+            <div class="room-canvas" id="roomCanvas">
+              <img id="roomBackground" class="room-background" alt="Room selected for AI editing">
+              <svg class="room-filter-definitions" width="0" height="0" aria-hidden="true">
+                <defs>
+                  <filter id="roomTemperatureFilter" color-interpolation-filters="sRGB">
+                    <feColorMatrix id="roomTemperatureMatrix" type="matrix" />
+                  </filter>
+                </defs>
+              </svg>
+              <span class="room-light-preview" id="roomLightPreview" hidden>Light preview</span>
+              <button class="room-start-hint" id="roomStartHint" type="button" data-product-label="Click to place your {product}" aria-label="Click to place your product">
+                <span class="room-start-icon" aria-hidden="true"><span class="room-target"></span></span>
+                <strong data-product-copy="Click to place your {product}">Click to place your product</strong>
+                <small>Choose a point, then Create Render</small>
               </button>
-              <button class="point-action point-action-replace" data-point-action="replace" data-label="Replace" type="button" aria-label="Replace the item at this point with the configured product">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.5A7 7 0 0 1 18 7l2 5M17.9 15.5A7 7 0 0 1 6 17l-2-5"/></svg>
-              </button>
-              <button class="point-marker" type="button" aria-label="Selected point"><span class="room-target" aria-hidden="true"></span></button>
+              <div id="placementPoint" class="placement-point-menu" hidden>
+                <span class="point-orbit" aria-hidden="true"></span>
+                <button class="point-action point-action-add" data-point-action="add" data-label="Add" type="button" aria-label="Add the configured product at this point">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <button class="point-action point-action-replace" data-point-action="replace" data-label="Replace" type="button" aria-label="Replace the item at this point with the configured product">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.5A7 7 0 0 1 18 7l2 5M17.9 15.5A7 7 0 0 1 6 17l-2-5"/></svg>
+                </button>
+                <button class="point-marker" type="button" aria-label="Selected point"><span class="room-target" aria-hidden="true"></span></button>
+              </div>
+              <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
+              <span class="result-label" id="roomResultLabel">AI result · Your product</span>
             </div>
-            <div class="processing" id="roomProcessing"><i></i><strong id="roomProcessingTitle">Placing your product…</strong><span>Matching scale, light and perspective</span></div>
-            <span class="result-label" id="roomResultLabel">AI result · Your product</span>
           </div>
           <div class="workspace-caption"><span id="roomCanvasInstruction">Set a point, then choose Add or Replace</span><strong>Room geometry preserved</strong></div>
           <div class="room-render-bar">
@@ -123,7 +125,10 @@
             <label>Width<input id="roomWidth" type="number" min="2500" max="14000" step="100" value="6000"><span>mm</span></label>
             <label>Depth<input id="roomDepth" type="number" min="2200" max="11000" step="100" value="4500"><span>mm</span></label>
           </div>
-          <button class="primary-button layout-catalog-trigger" id="planFind" type="button">Add furniture from catalog</button>
+          <div class="plan-product-actions">
+            <button class="primary-button" data-room-product-source="catalog" data-room-product-mode="layout" type="button">Add furniture from catalog</button>
+            <button class="primary-button" data-room-product-source="favorites" data-room-product-mode="layout" type="button">Add from favorites</button>
+          </div>
           <div class="selected-item" id="selectedItem" hidden>
             <span>Selected item</span>
             <div class="selected-item-preview">
@@ -190,6 +195,10 @@
       </div>
       <div class="plan-catalog-summary"><span>Configuration dimensions</span><strong id="roomCatalogDimensions"></strong></div>
       <a class="primary-button" id="editConfiguration" href="/catalog/configurator">Edit in configurator <span>↗</span></a>
+      <div class="room-product-actions">
+        <button class="primary-button" data-room-product-source="catalog" data-room-product-mode="photo" type="button">Add from catalog</button>
+        <button class="primary-button" data-room-product-source="favorites" data-room-product-mode="photo" type="button">Add from favorites</button>
+      </div>
     </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

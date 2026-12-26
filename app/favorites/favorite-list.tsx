@@ -10,6 +10,8 @@ import { cabinetEuroCents, cabinetRubles, useCabinetEuroRate } from "@/room-desi
 import { removeCabinetSpecification, saveCabinetSpecification } from "@/lib/specification-store";
 import { isCaliaSpecification } from "@/lib/specification-item";
 import { photoBlob, readConfigurations, type Configuration } from "./configurations";
+import { catalogProductReturnUrl, loadCatalogReference } from "@/public/in-my-room/catalog.mjs";
+import { readLayoutPicker, returnLayoutProduct } from "@/public/in-my-room/layout-picker.mjs";
 
 type Filter = "all" | "configurator" | "catalog";
 type CatalogDetail = { article?: string; dimensions?: string; price?: number; unit?: string; image?: string };
@@ -61,7 +63,7 @@ function DocumentIcon() {
   </svg>;
 }
 
-export default function FavoriteList() {
+export default function FavoriteList({ pickerId }: { pickerId?: string }) {
   const products = useCatalogFavorites();
   const [configurations, setConfigurations] = useState<Configuration[]>();
   const [details, setDetails] = useState<Record<string, CatalogDetail | null>>({});
@@ -72,9 +74,16 @@ export default function FavoriteList() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [opened, setOpened] = useState<string>();
+  const [picker, setPicker] = useState<ReturnType<typeof readLayoutPicker>>();
+  const [picking, setPicking] = useState<string>();
+  const pickingRef = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const mainTitle = useRef<HTMLHeadingElement>(null);
   const rate = useCabinetEuroRate(Boolean(configurations?.some(item => !/^\d+₽$/u.test(item.price.replace(/\s/gu, "")) && cabinetEuroCents(item.price, item.priceInCents) !== undefined)));
+
+  useEffect(() => {
+    if (pickerId) setPicker(readLayoutPicker(pickerId));
+  }, [pickerId]);
 
   useEffect(() => {
     let current = 0;
@@ -154,6 +163,38 @@ export default function FavoriteList() {
   const selected = all.find(row => row.key === opened);
   const proposalHref = "/favorites/specification" + (filter === "all" ? "" : `?source=${filter}`);
 
+  async function pickFavorite(row: Row) {
+    if (!pickerId || !picker || pickingRef.current) return;
+    pickingRef.current = true;
+    setPicking(row.key);
+    setError("");
+    try {
+      let selection;
+      if (row.source === "catalog") {
+        const url = catalogProductReturnUrl(row.item.href);
+        const [, , , source, product] = url.pathname.split("/");
+        url.searchParams.set("source", source);
+        url.searchParams.set("product", product);
+        if (row.article && row.article.length <= 100) url.searchParams.set("article", row.article);
+        selection = await loadCatalogReference(url.searchParams);
+      } else {
+        const { name, size, photos, modules, table } = row.item;
+        const view = photoBlob(photos.view);
+        const image = view.size ? view : photoBlob(photos.front);
+        if (!image.size) throw new Error("Missing configuration photo");
+        const finishes = table?.finishes || modules.flatMap(module => module.finishes ?? []);
+        const description = [row.brand, ...new Set(finishes.map(({ material, article }) => [material, article].filter(Boolean).join(" ")))].filter(Boolean).join(" · ");
+        selection = { product: { name, size, image, description }, productKey: row.key };
+      }
+      if (await returnLayoutProduct(pickerId, selection)) return;
+      setError("Откройте «Избранное» заново из In My Room.");
+    } catch {
+      setError("Не удалось загрузить товар. Попробуйте ещё раз.");
+    }
+    pickingRef.current = false;
+    setPicking(undefined);
+  }
+
   function recordRemoval(saved: Saved) {
     setError("");
     setRemovedItems(previous => [...previous, saved]);
@@ -188,7 +229,11 @@ export default function FavoriteList() {
   }
 
   return <>
+    {picker && <a className="favorite-picker-back" href={picker.returnTo}>{picker.mode === "layout" ? "← К планировке" : "← В In My Room"}</a>}
     <h1 tabIndex={-1} ref={mainTitle}>Избранное<sup>{all.length}</sup></h1>
+    {pickerId && <p className="favorite-picker-hint">{picker
+      ? "Дважды нажмите на товар или нажмите «Выбрать», чтобы добавить его."
+      : picker === null ? "Откройте «Избранное» из In My Room, чтобы выбрать товар." : "Открываем избранное…"}</p>}
     <div className="favorite-toolbar">
       <div className="favorite-filters" role="group" aria-label="Источник товаров">
         {filters.map(({ id, label }) => <button key={id} type="button"
@@ -196,7 +241,7 @@ export default function FavoriteList() {
           {label} <span>{id === "all" ? all.length : id === "configurator" ? configurationRows.length : catalogRows.length}</span>
         </button>)}
       </div>
-      <div className="favorite-toolbar-total">
+      {!pickerId && <div className="favorite-toolbar-total">
         <div className="favorite-total" aria-live="polite">
           <small>{summary.text}{summary.count < visible.length && ` · с ценой ${summary.count}`}</small>
           {summary.total}
@@ -206,7 +251,7 @@ export default function FavoriteList() {
         </a> : <button className="favorite-specification rd-gradient-button" type="button" disabled>
           <DocumentIcon /> Спецификация
         </button>}
-      </div>
+      </div>}
     </div>
     <div className="favorite-notice" role="status">
       {removed && <>«{removed.item.name}» удалено из избранного <button type="button" disabled={busy} onClick={() => void changeFavorite(removed, true)}>Вернуть</button></>}
@@ -220,16 +265,20 @@ export default function FavoriteList() {
         <div className="favorite-row favorite-row-header" aria-hidden="true">
           <span>Товар / фабрика</span><span>Артикул</span><span>Размеры, мм</span><span>Стоимость</span>
         </div>
-        <ul>{rows.map(row => <li className="favorite-row" key={row.key}>
+        <ul>{rows.map(row => <li className="favorite-row" key={row.key}
+          onDoubleClick={picker ? () => void pickFavorite(row) : undefined}>
           <FavoritePhoto row={row} />
           <div className="favorite-row-name">
-            <h3><button className="favorite-row-open" onClick={() => setOpened(row.key)} type="button">{row.item.name}</button></h3>
+            <h3>{pickerId ? row.item.name : <button className="favorite-row-open" onClick={() => setOpened(row.key)} type="button">{row.item.name}</button>}</h3>
             <small>{row.brand}</small>
           </div>
           <span className="favorite-article">{row.article || "—"}</span>
           <span className="favorite-dimensions">{row.dimensions || "—"}</span>
           <Price row={row} />
-          {row.source === "catalog" ? <ProductFavorite product={row.item} onRemove={() => recordRemoval(row)} /> :
+          {pickerId ? <button className="favorite-pick" type="button" disabled={!picker || !!picking}
+            aria-label={`Выбрать — ${row.item.name}`} onClick={() => void pickFavorite(row)}>
+            {picking === row.key ? "…" : "Выбрать"}
+          </button> : row.source === "catalog" ? <ProductFavorite product={row.item} onRemove={() => recordRemoval(row)} /> :
             <button className="product-favorite" type="button" title="Удалить из избранного"
               aria-label={`Удалить из избранного — ${row.item.name}`} disabled={busy} onClick={() => void changeFavorite(row, false)}>
               <FavoriteHeart filled />
@@ -241,7 +290,7 @@ export default function FavoriteList() {
     {filter !== "catalog" && !failed && !configurations && <p className="favorite-empty" role="status">Загружаем избранное…</p>}
     {!visible.length && (filter === "catalog" || configurations) && <div className="favorite-empty">
       <p>Здесь пока нет избранных товаров.</p>
-      {filter !== "configurator" && <Link href="/catalog">Перейти в каталог</Link>}
+      {filter !== "configurator" && <Link href={picker ? `/catalog?layoutPicker=${pickerId}` : "/catalog"}>Перейти в каталог</Link>}
     </div>}
     <dialog className="favorite-dialog" ref={dialog} aria-labelledby="favorite-dialog-title" onClose={() => { setOpened(undefined); setError(""); }}>
       <button className="favorite-dialog-close" type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>×</button>

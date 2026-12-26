@@ -1,5 +1,4 @@
 import { planSymbolMarkup, layoutProductShape, layoutFootprint } from "./layout-symbols.mjs";
-import { startLayoutPicker } from "./layout-picker.mjs";
 import { promptForPlan } from "./room-layout-prompt.mjs";
 
 const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -252,21 +251,9 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     const box = board.getBoundingClientRect();
     return { x: clamp(0, (event.clientX - box.left) / box.width, 1), y: clamp(0, (event.clientY - box.top) / box.height, 1), box };
   }
-  $("#planFind").onclick = async () => {
-    const button = $("#planFind");
-    button.disabled = true;
-    try {
-      await save(true);
-      location.assign(startLayoutPicker());
-    } catch {
-      toast("This browser could not save the room. Keep this tab open.");
-      button.disabled = false;
-    }
-  };
-
   async function addFromCatalog(pick, id) {
-    if (draft?.lastCatalogPick === id) return;
-    if (putItem(pick.product, pick.productPage, false)) {
+    if (plan.lastCatalogPick === id) return;
+    if (putItem(pick.product, pick.productPage || pick.productKey, false)) {
       plan.lastCatalogPick = id;
       await save(true);
       board.scrollIntoView({ block: "center" });
@@ -549,5 +536,5 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     $("#toOrder").href = orderUrl(entry);
   }
   updateSurfaces(); renderPlan();
-  return {renderPlan,updateSurfaces,showResult,addFromCatalog,initializePlan};
+  return {renderPlan,updateSurfaces,showResult,addFromCatalog,initializePlan,save};
 }

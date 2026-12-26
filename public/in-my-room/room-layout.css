@@ -181,7 +181,8 @@
 [data-create-interior] .interior-result > button { width: 100%; padding: 0; display: block; border: 0; background: none; }
 [data-create-interior] .interior-result > div { display: grid; gap: 8px; margin-top: 12px; }
 [data-create-interior] .interior-result div > span { grid-column: 1; grid-row: auto; flex-wrap: wrap; }
-[data-create-interior] .layout-catalog-trigger { width: 100%; margin-top: 24px; }
+[data-create-interior] .plan-product-actions { display: grid; gap: 10px; margin-top: 24px; }
+[data-create-interior] .plan-product-actions .primary-button { width: 100%; margin: 0; }
 @media (max-width: 760px) {
   [data-create-interior] .layout-tool { grid-template-columns: minmax(0,1fr); }
   [data-create-interior] .layout-controls { padding: 20px; border-right: 0; border-bottom: 1px solid var(--line); }

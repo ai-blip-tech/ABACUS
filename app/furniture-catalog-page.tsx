@@ -121,9 +121,9 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       if (article && article.length <= 100) query.set("article", article);
       const selection = await loadCatalogReference(query);
       if (await returnLayoutProduct(layoutPickerId, selection)) return;
-      setLayoutPickError("Откройте каталог заново из планировки.");
+      setLayoutPickError("Откройте каталог заново из In My Room.");
     } catch {
-      setLayoutPickError("Не удалось загрузить товар для плана. Попробуйте ещё раз.");
+      setLayoutPickError("Не удалось загрузить товар. Попробуйте ещё раз.");
     }
     pickerBusy.current = false;
     setPickingProduct("");
@@ -147,7 +147,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   return <section className={"room-catalog-page"+(surfaceOnly?" room-catalog-surfaces":"")+(onClose?"":" room-catalog-browse")}
     role={onClose?"dialog":undefined} aria-modal={onClose?true:undefined} aria-labelledby="room-catalog-title">
     <header className="room-catalog-header">
-      {layoutPicker ? <a className="room-catalog-home" href={layoutPicker.returnTo}>← К планировке</a>
+      {layoutPicker ? <a className="room-catalog-home" href={layoutPicker.returnTo}>{layoutPicker.mode === "layout" ? "← К планировке" : "← В In My Room"}</a>
         : onClose?<button className="room-catalog-selection-count" ref={firstControl} type="button" onClick={onClose} title="Вернуться в проект">Выбрано товаров — <span aria-live="polite" aria-atomic="true">{new Set(selectedIds).size}</span></button>
         :<Link href="/" className="room-catalog-home">← На главную</Link>}
       <div>
@@ -158,8 +158,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       {!onClose && <div className="room-catalog-header-actions">{!layoutPickerId && headerAction}<SiteLanguageControl /><SiteAccountControl /></div>}
     </header>
     {layoutPickerId ? <p className="room-catalog-intro">
-      {layoutPicker ? "Дважды нажмите на карточку или нажмите «Выбрать», чтобы вернуться к планировке." :
-        layoutPicker === null ? "Откройте каталог из планировки, чтобы выбрать товар для плана." : "Открываем каталог для планировки…"}
+      {layoutPicker ? "Дважды нажмите на карточку или нажмите «Выбрать», чтобы добавить товар." :
+        layoutPicker === null ? "Откройте каталог из In My Room, чтобы выбрать товар." : "Открываем каталог…"}
     </p> : introduction && <p className="room-catalog-intro">{introduction}</p>}
     <section className="room-catalog-brands" aria-label="Выбор бренда">
       <button type="button" className={(browseOnly&&!layoutPickerId?filters.type==="all":!filters.brands.length)?"active":""} aria-pressed={browseOnly&&!layoutPickerId?filters.type==="all":!filters.brands.length} onClick={()=>browseOnly?showAllFurniture():update({brands:[]})}><i>RD</i><span><b>Все бренды</b>{!browseOnly&&<small>Вся мебель</small>}</span></button>
@@ -242,7 +242,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
           {layoutPickerId ? <button className="room-catalog-choose" type="button"
             disabled={!layoutPicker || !canOpenProduct || !!pickingProduct}
             onClick={() => void pickForLayout(product)}>
-              {pickingProduct === product.id ? "Загружаем…" : layoutPicker?.targetId ? "Заменить" : "Выбрать"}
+              {pickingProduct === product.id ? "Загружаем…" : "Выбрать"}
             </button> : onSelect
             ? <button className="room-catalog-choose" type="button" onClick={()=>onSelect(product,filters.type)}>{selectedIds.includes(product.id)?"Уже выбран":actionLabel||"Выбрать"}</button>
             : product.source && product.source !== "gomoon" && product.sourceId

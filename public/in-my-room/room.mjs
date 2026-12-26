@@ -1,5 +1,5 @@
 // In My Room, adapted from Escapade ea024f9 for Room Design furniture and renders.
-import { clearLayoutPicker, takeLayoutProduct } from "./layout-picker.mjs";
+import { clearLayoutPicker, startLayoutPicker, takeLayoutProduct } from "./layout-picker.mjs";
 import { mountRoomLayout } from "./room-layout.mjs";
 import { roomLayoutCopy } from "./room-layout-copy.mjs";
 import { catalogProductReturnUrl, loadCatalogReference } from "./catalog.mjs";
@@ -27,7 +27,8 @@ const temperatureMatrix = $("#roomTemperatureMatrix");
 const lightPreview = $("#roomLightPreview");
 const historyList = $("#renderHistoryList");
 const defaultLighting = { timeOfDay: "day", cctK: 3500 };
-let reference, returnUrl, room, point, action, catalogReference = false, busy = false, uploading = false, version = 0, toastTimer;
+let reference, entrySelection, photoSelection, referenceImageUrl, returnUrl, room, point, action;
+let busy = false, uploading = false, version = 0, toastTimer, openingPicker = false;
 
 let language = readFurnitureLanguage();
 let lightboxEntry;
@@ -136,16 +137,11 @@ async function preparePhoto(file) {
   }
 }
 
-function pointInOriginalImage() {
-  // Escapade displays a cover crop. Send the matching point in the uncropped photo.
-  const { width, height } = canvas.getBoundingClientRect();
-  const scale = Math.max(width / background.naturalWidth, height / background.naturalHeight);
-  const imageWidth = background.naturalWidth * scale;
-  const imageHeight = background.naturalHeight * scale;
-  return {
-    x: (point.x * width + (imageWidth - width) * 50) / imageWidth,
-    y: (point.y * height + (imageHeight - height) * 50) / imageHeight,
-  };
+function syncPhotoDimensions() {
+  if (background.naturalWidth && background.naturalHeight) {
+    canvas.style.setProperty("--room-photo-ratio", String(background.naturalWidth / background.naturalHeight));
+  }
+  updateAvailability();
 }
 
 function markedRoomImage(sourceImage, position) {
@@ -244,6 +240,7 @@ function setPhoto(source, isDemo, items = [], uploadLabel = "Interior render") {
   $("#roomEmptyState").hidden = true;
   $("#roomWorkspace").hidden = false;
   setCopy("#roomUploadLabel", uploadLabel);
+  if (background.complete) syncPhotoDimensions();
   clearPoint();
 }
 
@@ -313,7 +310,12 @@ function editRender(entry) {
   syncLighting();
   setPhoto(entry.source, false, structuredClone(entry.items));
   setStatus("Interior render loaded. Set a point and choose Add or Replace.");
-  canvas.scrollIntoView({ block: "center" });
+  void background.decode().then(() => {
+    if (room.source === entry.source && !$("#roomPanel").hidden) {
+      syncPhotoDimensions();
+      canvas.scrollIntoView({ block: "center" });
+    }
+  }).catch(() => {});
   void save();
 }
 
@@ -426,7 +428,7 @@ async function renderRoom() {
   updateAvailability();
   if (generate.disabled) return;
   const completedAction = point && action ? action : "lighting";
-  const position = point && action ? pointInOriginalImage() : undefined;
+  const position = point && action ? { ...point } : undefined;
   const lighting = { ...room.lighting };
   const items = structuredClone(room.items);
   const brief = roomPrompt.value.trim();
@@ -469,14 +471,14 @@ async function renderRoom() {
       else items.push(item);
       const dimensions = Object.entries(item.size).filter(([, value]) => Number.isFinite(value) && value > 0);
       const hasExactSize = dimensions.length === 3;
-      const catalogBrief = !hasExactSize && catalogReference
+      const catalogBrief = !hasExactSize && photoSelection.productPage
         ? [item.description, dimensions.length && `Confirmed dimensions: ${dimensions.map(([axis, value]) => `${axis} ${value} mm`).join(", ")}.`, "Preserve the proportions in the catalogue photo."].filter(Boolean).join(" ")
         : "";
       Object.assign(payload, {
         operation: replace ? "replace" : "place",
         ...(replace ? { replacement: { name: targetName || "the furniture under the marker" } } : { placement: position }),
         referenceImage: await imageData(reference.image),
-        ...((hasExactSize || !catalogReference) ? { furnitureReference: {
+        ...(hasExactSize ? { furnitureReference: {
           name: item.name, description: item.description, widthMm: item.size.width, depthMm: item.size.depth, heightMm: item.size.height,
         } } : {}),
         pointEdit: { ...position, markedImage: markedRoomImage(background, position) },
@@ -556,10 +558,30 @@ async function receiveSelection() {
   return transfer;
 }
 
+function selectPhotoProduct(selection) {
+  photoSelection = selection;
+  reference = selection.product;
+  if (referenceImageUrl) URL.revokeObjectURL(referenceImageUrl);
+  referenceImageUrl = URL.createObjectURL(reference.image);
+  $("#roomProductImage").src = $("#roomCatalogImage").src = referenceImageUrl;
+  syncProductCopy();
+}
+
 function syncProductCopy() {
   returnUrl.searchParams.set("inMyRoom", roomId);
   returnUrl.searchParams.set("lang", language);
-  $("#backToConfigurator").href = $("#editConfiguration").href = returnUrl.href;
+  const back = $("#backToConfigurator");
+  back.href = returnUrl.href;
+  back.textContent = roomCopy(entrySelection.productPage ? "← Product page" : "← Configuration");
+
+  const edit = $("#editConfiguration");
+  edit.hidden = !photoSelection.productPage && photoSelection !== entrySelection;
+  const editUrl = photoSelection.productPage ? catalogProductReturnUrl(photoSelection.productPage) : new URL(returnUrl);
+  editUrl.searchParams.set("inMyRoom", roomId);
+  editUrl.searchParams.set("lang", language);
+  edit.href = editUrl.href;
+  if (photoSelection.productPage) edit.textContent = roomCopy("Open product page");
+  else if (!edit.hidden) edit.firstChild.nodeValue = roomCopy("Edit in configurator") + " ";
 
   const name = reference.name.split(" · ")[0].replace(/^(Диван|Кресло|Стол|Столик|Sofa|Armchair|Table)\s+/i, "");
   const dimensions = [reference.size.width, reference.size.depth, reference.size.height];
@@ -574,10 +596,6 @@ function syncProductCopy() {
   $("#roomProductImage").alt = name;
   $("#roomCatalogLabel").textContent = roomCopy(reference.name);
   $("#roomCatalogDimensions").textContent = size;
-  if (catalogReference) {
-    $("#backToConfigurator").textContent = roomCopy("← Product page");
-    $("#editConfiguration").textContent = roomCopy("Open product page");
-  }
 }
 
 async function initialize() {
@@ -597,22 +615,19 @@ async function initialize() {
     transfer = await receiveSelection();
   }
   if (!transfer?.product) throw new Error(transfer?.error || "The furniture preview could not be loaded. Open In My Room from the configurator again.");
-  reference = transfer.product;
+  entrySelection = transfer;
   room = await readRoomRecord(`room:${roomId}`) || {
     source: demoRoom, isDemo: true, items: [], history: [], lighting: { ...defaultLighting },
     appliedLighting: { ...defaultLighting }, prompt: "", uploadLabel: "Upload your own room",
   };
-  catalogReference = Boolean(transfer.productPage);
-  returnUrl = catalogReference ? catalogProductReturnUrl(transfer.productPage) : configuratorReturnUrl(transfer.configurator);
-  const productUrl = URL.createObjectURL(reference.image);
-  $("#roomProductImage").src = $("#roomCatalogImage").src = productUrl;
-  syncProductCopy();
+  returnUrl = transfer.productPage ? catalogProductReturnUrl(transfer.productPage) : configuratorReturnUrl(transfer.configurator);
+  selectPhotoProduct(room.photoSelection?.transferId === transferId ? room.photoSelection : transfer);
   roomPrompt.value = room.prompt;
   $("#roomPromptCount").textContent = `${roomPrompt.value.length}/800`;
   syncLighting();
   setPhoto(room.source, room.isDemo, room.items, room.uploadLabel);
   layout = mountRoomLayout($("#interiorPanel"), {
-    reference, referenceKey: transfer.productPage || transferId, draft: room.layout,
+    reference: transfer.product, referenceKey: transfer.productPage || transferId, draft: room.layout,
     onSave: (draft, requirePersistence) => {
       room.layout = draft;
       return requirePersistence ? writeRoomRecord(`room:${roomId}`, room) : save();
@@ -633,11 +648,13 @@ async function initialize() {
   if (pickerId) {
     try {
       const pick = await takeLayoutProduct(pickerId, roomId, transferId);
-      if (pick) {
-        changeMode("layout", false);
-        await layout.addFromCatalog(pick, pickerId);
-        await clearLayoutPicker(pickerId);
+      if (pick?.mode === "layout") await layout.addFromCatalog(pick.selection, pickerId);
+      else if (pick) {
+        room.photoSelection = { ...pick.selection, transferId };
+        await writeRoomRecord(`room:${roomId}`, room);
+        selectPhotoProduct(room.photoSelection);
       }
+      if (pick) await clearLayoutPicker(pickerId);
       url.searchParams.delete("layoutPick");
       history.replaceState(history.state, "", url);
     } catch {
@@ -646,15 +663,35 @@ async function initialize() {
   }
 }
 
+for (const button of $$("[data-room-product-source]")) {
+  button.addEventListener("click", async () => {
+    if (openingPicker || busy || layoutBusy || uploading) return;
+    openingPicker = true;
+    button.disabled = true;
+    const { roomProductSource, roomProductMode } = button.dataset;
+    try {
+      if (roomProductMode === "layout") await layout.save(true);
+      else await writeRoomRecord(`room:${roomId}`, room);
+      location.assign(startLayoutPicker(roomProductSource, roomProductMode));
+    } catch {
+      toast("This browser could not save the room. Keep this tab open.");
+    } finally {
+      button.disabled = false;
+      openingPicker = false;
+    }
+  });
+}
+
 canvas.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || event.target.closest(".placement-point-menu, #roomProcessing, #roomStartHint")) return;
+  if (event.button !== 0 || !background.complete || !background.naturalWidth ||
+      event.target.closest(".placement-point-menu, #roomProcessing, #roomStartHint")) return;
   const box = canvas.getBoundingClientRect();
   placePoint((event.clientX - box.left) * 100 / box.width, (event.clientY - box.top) * 100 / box.height);
 });
 startHint.addEventListener("click", () => { placePoint(50, 55); chooseAction("add"); });
 $$("[data-point-action]").forEach(button => button.addEventListener("click", () => chooseAction(button.dataset.pointAction)));
 $("#resetRoom").addEventListener("click", () => { if (!busy) clearPoint(); });
-background.addEventListener("load", updateAvailability);
+background.addEventListener("load", syncPhotoDimensions);
 temperature.addEventListener("input", () => updateLighting({ cctK: Number(temperature.value) }));
 temperature.addEventListener("change", () => { void save(); });
 $$("[data-room-time]").forEach(button => button.addEventListener("click", () => {
