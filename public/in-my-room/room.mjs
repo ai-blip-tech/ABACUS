@@ -377,6 +377,7 @@ function changeMode(mode, updateUrl = true) {
   const showPlan = mode === "layout";
   $("#interiorPanel").hidden = !showPlan;
   $("#roomPanel").hidden = showPlan;
+  if (showPlan) layout?.initializePlan();
   for (const [id, active] of [["#roomModePhoto", !showPlan], ["#roomModePlan", showPlan]]) {
     const tab = $(id);
     tab.setAttribute("aria-selected", String(active));
@@ -407,8 +408,9 @@ async function requestLayoutRender(body, key) {
     if (result.status === 401) { await openRegistration(); return null; }
     if (!result.ok) {
       const detail = await result.json().catch(() => ({}));
-      const error = new Error(detail.error || "Unable to create the interior.");
-      error.permanent = result.status < 500 && ![408, 409, 425, 429].includes(result.status);
+      const creditsExhausted = detail.code === "provider_quota_exhausted";
+      const error = new Error(creditsExhausted ? "OpenAI has run out of credits." : detail.error || "Unable to create the interior.");
+      error.permanent = creditsExhausted || result.status < 500 && ![408, 425, 429].includes(result.status);
       throw error;
     }
     const image = await result.blob();

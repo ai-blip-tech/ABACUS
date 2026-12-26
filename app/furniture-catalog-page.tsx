@@ -120,14 +120,8 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       const article = filters.query.trim();
       if (article && article.length <= 100) query.set("article", article);
       const selection = await loadCatalogReference(query);
-      const { width, depth } = selection.product.size ?? {};
-      if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(depth) || depth <= 0) {
-        setLayoutPickError("У товара нет подтверждённых габаритов для плана.");
-      } else if (await returnLayoutProduct(layoutPickerId, selection)) {
-        return;
-      } else {
-        setLayoutPickError("Откройте каталог заново из планировки.");
-      }
+      if (await returnLayoutProduct(layoutPickerId, selection)) return;
+      setLayoutPickError("Откройте каталог заново из планировки.");
     } catch {
       setLayoutPickError("Не удалось загрузить товар для плана. Попробуйте ещё раз.");
     }

@@ -90,7 +90,8 @@ export async function GET(request: Request) {
       wendelboModule ? "Фото композиции из коллекции" : undefined]
       .filter(Boolean).join(" · ");
 
-    return Response.json({ productPage, product: { name: product.name, image, size, description } },
+    return Response.json({ productPage, product: { name: product.name, image, size, description,
+      catalogType: product.catalogType, category: product.category, subtype: product.subtype } },
       { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ error: "Не удалось подготовить товар для In My Room." }, { status: 502 });

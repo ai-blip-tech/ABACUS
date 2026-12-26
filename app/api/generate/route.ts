@@ -948,7 +948,7 @@ async function generateResponse(request: Request) {
     trace("provider_body", "failed", { httpStatus: response.status });
     return Response.json({ error: providerTimedOut() ? providerTimeoutMessage : "Не удалось получить ответ сервиса генерации." }, { status: providerTimedOut() ? 504 : 502 });
   }
-  let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string }; usage?: ImageProviderUsage } = {};
+  let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string; code?: string }; usage?: ImageProviderUsage } = {};
   try {
     result = JSON.parse(responseText);
   } catch {
@@ -972,6 +972,16 @@ async function generateResponse(request: Request) {
     await refundReservation("Возврат после ошибки AI-провайдера");
     console.error("Image edit failed", { status: response.status, operation, message: result.error?.message });
     trace("provider_result", "failed", { httpStatus: response.status, errorType: "provider_error" });
+    const insufficientCredits = response.status === 429 && (
+      result.error?.code === "insufficient_quota" ||
+      /no credits remaining|billing hard limit|exceeded your current quota/i.test(result.error?.message || "")
+    );
+    if (body.planRender && insufficientCredits) {
+      return Response.json({
+        code: "provider_quota_exhausted",
+        error: "У сервиса генерации OpenAI закончились кредиты.",
+      }, { status: 429 });
+    }
     return Response.json({ error: result.error?.message || `Сервис генерации временно недоступен (код ${response.status}). Попробуйте ещё раз.` }, { status: response.status });
   }
 

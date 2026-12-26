@@ -29,16 +29,6 @@
 [data-create-interior] .interior-result.show { display: block; }
 [data-create-interior] .interior-result small { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 [data-create-interior] .interior-result strong { font: 400 21px var(--serif); }
-[data-create-interior] .plan-template-grid { padding-right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; overflow: visible; }
-[data-create-interior] .plan-template-grid button { min-height: 52px; padding: 8px 9px; display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 8px; text-align: left; }
-[data-create-interior] .plan-template-grid button:hover { border-color: var(--olive); }
-[data-create-interior] .plan-template-grid i { width: 28px; height: 20px; flex: 0 0 auto; display: block; border: 1.5px solid var(--olive); background: #e4e8df; }
-[data-create-interior] .plan-template-grid .shape-sofa { border-radius: 6px; box-shadow: inset 5px 0 #b9c4b2, inset -5px 0 #b9c4b2; }
-[data-create-interior] .plan-template-grid .shape-chair { width: 22px; border-radius: 7px; }
-[data-create-interior] .plan-template-grid .shape-table, [data-create-interior] .plan-template-grid .shape-plant { width: 22px; height: 22px; border-radius: 50%; }
-[data-create-interior] .plan-template-grid .shape-rug { border-style: dashed; border-radius: 7px; }
-[data-create-interior] .plan-template-grid .shape-bed { border-radius: 3px; box-shadow: inset 0 6px #b9c4b2; }
-[data-create-interior] .plan-template-grid .shape-cabinet { width: 25px; height: 13px; }
 [data-create-interior] .selected-item[hidden], [data-create-interior] .plan-select-note[hidden] { display: none; }
 [data-create-interior] .plan-select-note { margin: 14px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 [data-create-interior] .plan-brief { display: block; margin-top: 20px; color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
@@ -90,10 +80,6 @@
 [data-create-interior] .plan-snap-guide b { position: absolute; padding: 3px 5px; border-radius: 4px; background: #616c2f; color: #fff; font-size: 6px; font-weight: 600; white-space: nowrap; }
 [data-create-interior] .plan-snap-guide.vertical b { left: 5px; top: 7px; }
 [data-create-interior] .plan-snap-guide.horizontal b { left: 7px; top: 5px; }
-[data-create-interior] .plan-context-menu { position: absolute; z-index: 30; min-width: 154px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: rgba(250,249,245,.98); box-shadow: 0 12px 32px rgba(31,38,30,.18); }
-[data-create-interior] .plan-context-menu[hidden] { display: none; }
-[data-create-interior] .plan-context-menu button { width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font-size: 9px; text-align: left; }
-[data-create-interior] .plan-context-menu button:hover { background: var(--panel); color: var(--olive-dark); }
 [data-create-interior] .plan-camera { position: absolute; z-index: 7; width: 28px; height: 22px; padding: 0; border: 3px solid #fff; border-radius: 5px; background: #8a5d32; box-shadow: 0 2px 7px rgba(0,0,0,.3); cursor: move; }
 [data-create-interior] .plan-camera i { position: absolute; left: 22px; top: 4px; width: 65px; height: 12px; background: linear-gradient(90deg,rgba(138,93,50,.32),transparent); clip-path: polygon(0 45%,100% 0,100% 100%); }
 [data-create-interior] .plan-camera span { position: absolute; left: 7px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
@@ -122,16 +108,6 @@
 [data-create-interior] .interior-result div > span a:hover, [data-create-interior] .interior-result div > span button:hover { border-color: var(--olive); outline: 2px solid rgba(95,112,85,.45); outline-offset: 2px; background: #f5f7f1; color: var(--olive-dark); }
 [data-create-interior] .plan-render-history { padding: 20px 19px 24px; border-top: 1px solid var(--line); background: var(--white); }
 [data-create-interior] .plan-symbol { width: 100%; height: 100%; display: block; overflow: visible; }
-[data-create-interior] .plan-template-grid .plan-symbol-slot {
-  width: 34px;
-  height: 30px;
-  flex: 0 0 34px;
-  display: block;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
 [data-create-interior] .plan-item {
   border: 0 !important;
   border-radius: 0;
@@ -198,32 +174,14 @@
 [data-create-interior] .room-resize-handle, [data-create-interior] .plan-camera { touch-action: none; }
 [data-create-interior] .plan-item.rug { z-index: 0; }
 [data-create-interior] .plan-item.selected { z-index: 3; }
-[data-create-interior] .plan-template-grid button, [data-create-interior] .plan-select-note,
+[data-create-interior] .plan-select-note,
 [data-create-interior] .plan-brief textarea, [data-create-interior] .plan-render-status { font-size: 12px; }
-[data-create-interior] .plan-template-grid button { min-width: 0; }
-[data-create-interior] .plan-template-grid button span { overflow-wrap: anywhere; }
 [data-create-interior] .plan-final-actions { grid-template-columns: repeat(2,minmax(0,1fr)) minmax(124px,1.15fr); }
 [data-create-interior] .plan-final-actions .primary-button { min-height: 48px; font-size: 12px; padding: 0 12px; gap: 8px; }
 [data-create-interior] .interior-result > button { width: 100%; padding: 0; display: block; border: 0; background: none; }
 [data-create-interior] .interior-result > div { display: grid; gap: 8px; margin-top: 12px; }
 [data-create-interior] .interior-result div > span { grid-column: 1; grid-row: auto; flex-wrap: wrap; }
-[data-create-interior] .layout-catalog { width: min(470px,calc(100vw - 24px)); max-height: 86dvh; padding: 24px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--paper); }
-[data-create-interior] .layout-catalog::backdrop { background: #262d28a6; }
-[data-create-interior] .layout-catalog h3 { margin: 0; font: 400 28px var(--serif); }
-[data-create-interior] #planSearch { margin-top: 20px; }
-[data-create-interior] #planSearch > div { display: flex; gap: 7px; margin-top: 7px; }
-[data-create-interior] #planSearch input, [data-create-interior] #planSearch button,
-[data-create-interior] #planVariant, [data-create-interior] #planSearchResults button,
-[data-create-interior] .layout-catalog-trigger {
-  min-height: 39px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--white); color: var(--ink); font: inherit;
-}
-[data-create-interior] #planSearch input { flex: 1; min-width: 0; }
-[data-create-interior] #planSearchResults { display: grid; gap: 6px; }
-[data-create-interior] #planSearchResults button { text-align: start; }
-[data-create-interior] .layout-catalog-trigger { width: 100%; margin-top: 10px; font-size: 12px; }
-[data-create-interior] .layout-variants:not([hidden]) { display: grid; gap: 8px; margin-top: 13px; }
-[data-create-interior] .layout-variants .primary-button { min-height: 40px; font-size: 13px; }
+[data-create-interior] .layout-catalog-trigger { width: 100%; margin-top: 24px; }
 @media (max-width: 760px) {
   [data-create-interior] .layout-tool { grid-template-columns: minmax(0,1fr); }
   [data-create-interior] .layout-controls { padding: 20px; border-right: 0; border-bottom: 1px solid var(--line); }

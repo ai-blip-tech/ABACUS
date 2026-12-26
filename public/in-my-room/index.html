@@ -123,21 +123,13 @@
             <label>Width<input id="roomWidth" type="number" min="2500" max="14000" step="100" value="6000"><span>mm</span></label>
             <label>Depth<input id="roomDepth" type="number" min="2200" max="11000" step="100" value="4500"><span>mm</span></label>
           </div>
-          <h3>Add items</h3>
-          <div class="plan-template-grid" id="planTemplates">
-            <button data-plan-add="arc" type="button"><i class="shape-sofa"></i><span>Configured furniture</span></button>
-            <button data-plan-add="armchair" type="button"><i class="shape-chair"></i><span>Armchair</span></button>
-            <button data-plan-add="coffee-table" type="button"><i class="shape-table"></i><span>Table</span></button>
-            <button data-plan-add="rug" type="button"><i class="shape-rug"></i><span>Rug</span></button>
-          </div>
-          <button class="layout-catalog-trigger" id="planFind" type="button">Add from catalog</button>
+          <button class="primary-button layout-catalog-trigger" id="planFind" type="button">Add furniture from catalog</button>
           <div class="selected-item" id="selectedItem" hidden>
             <span>Selected item</span>
             <div class="selected-item-preview">
               <div class="selected-item-media"><img id="selectedItemImage" alt="Selected item preview"><i id="selectedItemShape"></i></div>
               <div><strong id="selectedItemName">Selected product</strong><small id="selectedItemSize">2000 × 1070 mm</small></div>
             </div>
-            <button class="layout-catalog-trigger" id="planSwap" type="button">Change item</button>
           </div>
           <p class="plan-select-note" id="planSelectNote">Double-click an item to rotate or resize it. Double-click the floor to place the camera.</p>
           <label class="plan-brief" for="planInstruction"><span>Interior brief <small>Optional</small></span><textarea id="planInstruction" maxlength="1000" placeholder="For example: calm premium living room, light walls, natural oak floor and daylight."></textarea></label>
@@ -153,12 +145,11 @@
               <div class="plan-snap-guides" id="planSnapGuides" aria-hidden="true"></div>
               <div class="plan-items-layer" id="planItemsLayer"></div>
               <button class="plan-camera" id="planCamera" type="button" aria-label="Camera position" hidden><i></i><span></span></button>
-              <div class="plan-context-menu" id="planContextMenu" hidden><button id="openPlanCatalog" type="button">Add from catalog</button></div>
-              <div class="plan-empty" id="planEmpty"><strong>Start with your configured product</strong><span>Add it from the left panel, then arrange the room.</span></div>
+              <div class="plan-empty" id="planEmpty"><strong>Start with your configured product</strong><span>Add furniture from the catalog to begin.</span></div>
             </div>
             <div class="processing plan-processing" id="planProcessing"><i></i><strong>Creating the interior…</strong><span>Matching the plan, furniture and finishes</span></div>
           </div>
-          <div class="workspace-caption"><span>Drag · double-click to resize · right-click for catalog · Ctrl C/V/X · Ctrl Z · Esc · Delete</span><strong id="itemCount">0 items</strong></div>
+          <div class="workspace-caption"><span>Drag · double-click to edit · Ctrl C/V/X/Z · Esc · Delete</span><strong id="itemCount">0 items</strong></div>
           <div class="plan-final-actions">
             <label class="plan-surface-reference" for="floorUpload"><input id="floorUpload" type="file" accept="image/png,image/jpeg,image/webp"><span>↥</span><div><small>Floor</small><b id="floorUploadLabel">Add reference</b></div></label>
             <label class="plan-surface-reference" for="wallUpload"><input id="wallUpload" type="file" accept="image/png,image/jpeg,image/webp"><span>↥</span><div><small>Walls</small><b id="wallUploadLabel">Add reference</b></div></label>
@@ -172,16 +163,6 @@
           <section class="render-history plan-render-history" aria-labelledby="planHistoryTitle"><div class="render-history-head"><div><h3 id="planHistoryTitle">Interior history</h3></div><small id="planHistoryCount">0 renders</small></div><div class="render-history-empty" id="planHistoryEmpty">Plan renders will appear here.</div><div class="render-history-list" id="planHistoryList"></div></section>
         </div>
       </div>
-      <dialog class="layout-catalog" id="planCatalog" aria-labelledby="planCatalogTitle">
-        <div class="plan-catalog-head"><h3 id="planCatalogTitle">Room Design catalog</h3><button id="closePlanCatalog" type="button" aria-label="Close catalog">×</button></div>
-        <form id="planSearch"><label for="planQuery">Product name or article number</label><div><input id="planQuery" type="search" maxlength="100" required><button type="submit">Search</button></div></form>
-        <button class="layout-catalog-trigger" id="planBrowseCatalog" type="button">Choose from catalog</button>
-        <div class="layout-variants" id="planVariants" hidden>
-          <label for="planVariant">Size and finish</label><select id="planVariant"></select>
-          <button class="primary-button" id="planApply" type="button">Apply to plan</button>
-        </div>
-        <p id="planSearchStatus" role="status"></p><div id="planSearchResults"></div>
-      </dialog>
     </section>
   </main>
 

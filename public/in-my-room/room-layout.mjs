@@ -1,45 +1,14 @@
-import { loadCatalogReference } from "./catalog.mjs";
+import { planSymbolMarkup, layoutProductShape, layoutFootprint } from "./layout-symbols.mjs";
 import { startLayoutPicker } from "./layout-picker.mjs";
 import { promptForPlan } from "./room-layout-prompt.mjs";
 
-const templates = {
-  armchair: { name: "Armchair", kind: "chair", width: 800, depth: 800 },
-  "coffee-table": { name: "Coffee table", kind: "table", width: 1100, depth: 650 },
-  rug: { name: "Rug", kind: "rug", width: 2000, depth: 1400 },
-};
 const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escape = value => String(value).replace(/[&<>"']/g, character => htmlEntities[character]);
-function planSymbolMarkup(type) {
-  const olive = "#66745f", dark = "#7c8975", light = "#e7ebe4", seam = "#aab3a5", soft = "#f0ede5";
-  const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" class="plan-symbol" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${body}</svg>`;
-  const footprint = (shape, extra = "") => svg(`${shape}${extra}`);
-  if (["sofa", "sofa-left", "sofa-right"].includes(type)) {
-    const left = type === "sofa-left", right = type === "sofa-right";
-    const outline = left ? "M1 1H99V60H48V99H1Z" : right ? "M1 1H99V99H52V60H1Z" : "M1 1H99V99H1Z";
-    return footprint(`<path d="${outline}" fill="${light}" stroke="${olive}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M3 4H97V24H17V${left || !right ? 98 : 58}H3ZM83 24H97V${right || !left ? 98 : 58}H83Z" fill="${dark}"/>
-      <path d="M50 25V${left || right ? 58 : 98}" stroke="${seam}" stroke-width="1.5"/>`);
-  }
-  if (type === "armchair") return footprint(`<rect x="8" y="6" width="84" height="88" rx="17" fill="${light}" stroke="${olive}" stroke-width="4"/><path d="M13 11H87V31H13ZM13 11H29V88H13ZM71 11H87V88H71Z" fill="${dark}"/>`);
-  if (type === "chair") return footprint(`<rect x="13" y="8" width="74" height="84" rx="16" fill="${light}" stroke="${olive}" stroke-width="4"/><path d="M17 12H83V35H17Z" rx="12" fill="${dark}"/>`);
-  if (type === "ottoman") return footprint(`<rect x="9" y="7" width="82" height="86" rx="22" fill="${light}" stroke="${olive}" stroke-width="4"/><path d="M50 10V90M12 51H88" stroke="${seam}" stroke-width="2"/>`);
-  if (type === "dining-table") return footprint(`<rect x="18" y="22" width="64" height="56" rx="23" fill="${light}" stroke="${olive}" stroke-width="4"/><g fill="${dark}"><rect x="26" y="5" width="16" height="12" rx="4"/><rect x="58" y="5" width="16" height="12" rx="4"/><rect x="26" y="83" width="16" height="12" rx="4"/><rect x="58" y="83" width="16" height="12" rx="4"/></g>`);
-  if (type === "coffee-table" || type === "table") return footprint(`<circle cx="50" cy="50" r="40" fill="${light}" stroke="${olive}" stroke-width="4"/><circle cx="50" cy="50" r="11" fill="${dark}"/>`);
-  if (type === "rug") return footprint(`<rect x="7" y="12" width="86" height="76" rx="7" fill="${soft}" stroke="#a89c86" stroke-width="3" stroke-dasharray="6 4"/><path d="M12 34H88M12 55H88M12 76H88" stroke="#d3cab9" stroke-width="2"/>`);
-  if (type === "bed") return footprint(`<rect x="16" y="5" width="68" height="90" rx="7" fill="${light}" stroke="${olive}" stroke-width="4"/><rect x="22" y="12" width="24" height="22" rx="7" fill="${dark}"/><rect x="54" y="12" width="24" height="22" rx="7" fill="${dark}"/><path d="M19 41H81" stroke="${seam}" stroke-width="2"/>`);
-  if (type === "cabinet") return footprint(`<rect x="5" y="27" width="90" height="46" rx="4" fill="${light}" stroke="${olive}" stroke-width="4"/><path d="M35 29V71M65 29V71" stroke="${seam}" stroke-width="2"/>`);
-  if (type === "plant") return footprint(`<circle cx="50" cy="50" r="40" fill="${light}" stroke="${olive}" stroke-width="4"/><path d="M50 50C28 47 27 28 36 21C48 27 53 38 50 50ZM50 50C53 28 72 27 79 36C73 48 62 53 50 50ZM50 50C72 53 73 72 64 79C52 73 47 62 50 50ZM50 50C47 72 28 73 21 64C27 52 38 47 50 50Z" fill="${dark}"/>`);
-  return footprint(`<rect x="8" y="8" width="84" height="84" rx="12" fill="${light}" stroke="${olive}" stroke-width="4"/>`);
-}
-
-
 export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave, onResult,
   onEdit, onOpen, orderUrl, imageData, preparePhoto, requestRender, toast, t }) {
   const $ = selector => panel.querySelector(selector);
-  const $$ = selector => [...panel.querySelectorAll(selector)];
   const board = $("#planBoard");
   const layer = $("#planItemsLayer");
-  const catalog = $("#planCatalog");
   const instruction = $("#planInstruction");
   const generate = $("#generateInterior");
   const plan = {
@@ -52,7 +21,8 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   const itemWidthPercent = item => item.width / plan.room.width * 100;
   const itemDepthPercent = item => item.depth / plan.room.depth * 100;
   let busy = false, pending, pendingUploads = 0, activePointer;
-  let catalogRequest, catalogTarget, previewBlob, previewUrl;
+  let previewBlob, previewUrl;
+  let initialized = Array.isArray(draft?.items);
 
   instruction.value = draft?.brief || "";
   function save(requirePersistence = false) {
@@ -70,7 +40,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     if (!previous) return toast("Nothing to undo");
     plan.items = previous.items; plan.room = previous.room; plan.camera = previous.camera;
     plan.selectedId = null; plan.editingId = null; plan.snapGuides = [];
-    hideContextMenu(); closeCatalog(); renderPlan();
+    renderPlan();
   }
 
   function itemBoundsPercent(item) {
@@ -188,24 +158,6 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     return canvas.toDataURL("image/png");
   }
 
-  function shape(product) {
-    const name = `${product.name} ${product.description || ""}`.toLowerCase();
-    if (/кресло|armchair|poltrona/.test(name)) return "armchair";
-    if (/столик|coffee table/.test(name)) return "coffee-table";
-    if (/стол|table/.test(name)) return "dining-table";
-    if (/ков[её]р|rug|carpet/.test(name)) return "rug";
-    if (/пуф|ottoman|pouf/.test(name)) return "ottoman";
-    if (/стул|chair|sedia/.test(name)) return "chair";
-    if (/диван|sofa|sectional|chaise|divano/.test(name)) {
-      if (/углов|chaise|corner|sectional|оттоманк/.test(name)) {
-        if (/прав|right|destr/.test(name)) return "sofa-right";
-        if (/лев|left|sinistr/.test(name)) return "sofa-left";
-      }
-      return "sofa";
-    }
-    return "furniture";
-  }
-
   function fits(item, room = plan.room) {
     const angle = item.rotation * Math.PI / 180;
     const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
@@ -232,8 +184,8 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       const selected = item.id === plan.selectedId;
       const editing = item.id === plan.editingId;
       const name = escape(t(item.name));
-      const dimensions = `${item.width} × ${item.depth} ${t("mm")}`;
-      const controls = !editing ? "" : `<button class="plan-rotate-handle" data-rotate type="button" aria-label="${t("Rotate item")}">↻</button>${item.reference ? "" : handles.map(handle => `<button class="plan-resize-handle ${handle}" data-resize="${handle}" type="button" aria-label="${t("Resize item")} ${handle}"></button>`).join("")}`;
+      const dimensions = `${item.estimated ? "≈ " : ""}${item.width} × ${item.depth} ${t("mm")}`;
+      const controls = !editing ? "" : `<button class="plan-rotate-handle" data-rotate type="button" aria-label="${t("Rotate item")}">↻</button>${item.reference && !item.estimated ? "" : handles.map(handle => `<button class="plan-resize-handle ${handle}" data-resize="${handle}" type="button" aria-label="${t("Resize item")} ${handle}"></button>`).join("")}`;
       return `<div class="plan-item ${item.kind}${selected ? " selected" : ""}${editing ? " editing" : ""}"
         data-plan-id="${item.id}" role="button" tabindex="0" aria-label="${name}" aria-pressed="${selected}"
         style="left:${item.x}%;top:${item.y}%;width:${itemWidthPercent(item)}%;height:${itemDepthPercent(item)}%;transform:rotate(${item.rotation}deg)">
@@ -245,7 +197,7 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     $("#planSelectNote").hidden = !!item;
     if (item) {
       $("#selectedItemName").textContent = t(item.name);
-      $("#selectedItemSize").textContent = `${item.width} × ${item.depth} ${t("mm")}`;
+      $("#selectedItemSize").textContent = `${item.estimated ? "≈ " : ""}${item.width} × ${item.depth} ${t("mm")}`;
       const blob = item.reference?.image;
       if (previewBlob !== blob) {
         if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -268,24 +220,21 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     renderSnapGuides();
   }
 
-  function putItem(product, key, target, persist = true) {
-    if (!target && plan.items.length >= 40) { toast("The plan can contain up to 40 items."); return false; }
-    if (product && ![product.size?.width, product.size?.depth].every(value => Number.isFinite(value) && value > 0)) {
-      toast("This product has no confirmed width and depth.");
-      return false;
-    }
-    const data = product ? { shape: shape(product), name: product.name, width: product.size.width, depth: product.size.depth,
-      kind: "catalog-item", reference: { key, description: product.description, image: product.image, height: product.size.height ?? null } }
-      : { ...templates[key], shape: key };
+  function putItem(product, key, persist = true) {
+    if (plan.items.length >= 40) { toast("The plan can contain up to 40 items."); return false; }
+    const shape = layoutProductShape(product);
+    const footprint = layoutFootprint(product, shape);
+    const { width, depth, estimated } = footprint;
     const item = {
       id: crypto.randomUUID(), rotation: 0, x: 8 + plan.items.length % 2 * 43,
-      y: Math.min(70, 12 + Math.floor(plan.items.length / 2) * 24), ...target, ...data,
+      y: Math.min(70, 12 + Math.floor(plan.items.length / 2) * 24),
+      shape, name: product.name, width, depth, estimated, kind: "catalog-item",
+      reference: { key, description: product.description, image: product.image, height: product.size?.height ?? null },
     };
     if (!fits(item)) { toast("This item does not fit in the room."); return false; }
     pushUndo();
     keepInside(item);
-    if (target) plan.items = plan.items.map(other => other.id === target.id ? item : other);
-    else plan.items.push(item);
+    plan.items.push(item);
     plan.selectedId = item.id;
     plan.editingId = null;
     renderPlan();
@@ -293,149 +242,40 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     return true;
   }
 
-  for (const button of $$("[data-plan-add]")) {
-    const type = button.dataset.planAdd;
-    const icon = button.querySelector("i");
-    icon.className = "plan-symbol-slot";
-    icon.innerHTML = planSymbolMarkup(type === "arc" ? shape(reference) : type);
-    button.addEventListener("click", () => type === "arc" ? putItem(reference, referenceKey) : putItem(null, type));
+  function initializePlan() {
+    if (initialized) return;
+    initialized = true;
+    putItem(reference, referenceKey);
   }
 
   function pointerPosition(event) {
     const box = board.getBoundingClientRect();
     return { x: clamp(0, (event.clientX - box.left) / box.width, 1), y: clamp(0, (event.clientY - box.top) / box.height, 1), box };
   }
-  function hideContextMenu() { $("#planContextMenu").hidden = true; }
-  function closeCatalog() { catalogRequest?.abort(); if (catalog.open) catalog.close(); }
-  function openCatalog(target) {
-    hideContextMenu();
-    catalogTarget = target?.id;
-    $("#planSearchResults").replaceChildren();
-    $("#planVariants").hidden = true;
-    $("#planSearchStatus").textContent = "";
-    $("#planQuery").value = "";
-    catalog.showModal();
-    $("#planQuery").focus();
-  }
-  $("#planFind").onclick = () => openCatalog();
-  $("#planSwap").onclick = $("#openPlanCatalog").onclick = () => openCatalog(selectedItem());
-  $("#closePlanCatalog").onclick = closeCatalog;
-  catalog.addEventListener("close", () => catalogRequest?.abort());
-  const targetItem = () => plan.items.find(item => item.id === catalogTarget);
-  $("#planBrowseCatalog").onclick = async () => {
-    const button = $("#planBrowseCatalog");
+  $("#planFind").onclick = async () => {
+    const button = $("#planFind");
     button.disabled = true;
     try {
       await save(true);
-      if (catalog.open) location.assign(startLayoutPicker(catalogTarget));
+      location.assign(startLayoutPicker());
     } catch {
       toast("This browser could not save the room. Keep this tab open.");
-    } finally {
       button.disabled = false;
     }
   };
 
   async function addFromCatalog(pick, id) {
     if (draft?.lastCatalogPick === id) return;
-    const target = plan.items.find(item => item.id === pick.targetId);
-    if (pick.targetId && !target) {
-      toast("The selected item is no longer on the plan.");
-      return;
-    }
-    if (putItem(pick.product, pick.productPage, target, false)) {
+    if (putItem(pick.product, pick.productPage, false)) {
       plan.lastCatalogPick = id;
       await save(true);
       board.scrollIntoView({ block: "center" });
     }
   }
 
-  function catalogSignal() {
-    catalogRequest?.abort();
-    catalogRequest = new AbortController();
-    return catalogRequest.signal;
-  }
-  $("#planSearch").addEventListener("submit", async event => {
-    event.preventDefault();
-    const query = $("#planQuery").value.trim();
-    if (!query) return;
-    const signal = catalogSignal(), status = $("#planSearchStatus"), results = $("#planSearchResults");
-    status.textContent = t("Searching the catalog…");
-    $("#planVariants").hidden = true;
-    results.replaceChildren();
-    try {
-      const response = await fetch(`/api/catalog?${new URLSearchParams({scope:"furniture", q:query, limit:"24", searchBy:"product"})}`, {signal});
-      if (!response.ok) throw new Error();
-      const { products } = await response.json();
-      if (signal.aborted) return;
-      const matching = products.filter(product => product.sourceId && product.image);
-      status.textContent = matching.length ? "" : t("No products found.");
-      for (const product of matching) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = [product.name, product.article, product.brand].filter(Boolean).join(" · ");
-        button.onclick = () => void loadVariants(product, query);
-        results.append(button);
-      }
-    } catch {
-      if (!signal.aborted) status.textContent = t("The catalog is unavailable.");
-    }
-  });
-
-  async function loadVariants(product, article) {
-    const signal = catalogSignal(), status = $("#planSearchStatus"), variants = $("#planVariants");
-    variants.hidden = true;
-    status.textContent = t("Loading configurations…");
-    try {
-      const query = new URLSearchParams({source:product.source, product:product.sourceId, options:"1", article});
-      const response = await fetch(`/api/catalog/room-reference?${query}`, {signal});
-      if (!response.ok) throw new Error();
-      const { options } = await response.json();
-      if (signal.aborted) return;
-      $("#planVariant").replaceChildren(...options.map(option => new Option(option.label || product.name, option.href)));
-      variants.hidden = !options.length;
-      status.textContent = options.length ? "" : t("No products found.");
-      if (options.length) $("#planVariant").focus();
-    } catch {
-      if (!signal.aborted) status.textContent = t("The configuration is unavailable.");
-    }
-  }
-  $("#planApply").onclick = async () => {
-    const href = $("#planVariant").value;
-    if (!href) return;
-    const signal = catalogSignal(), status = $("#planSearchStatus");
-    const url = new URL(href, location.origin);
-    const [, , , source, product] = url.pathname.split("/");
-    const query = new URLSearchParams(url.search);
-    query.set("source", source);
-    query.set("product", decodeURIComponent(product));
-    status.textContent = t("Loading configurations…");
-    try {
-      const { product: selection, productPage } = await loadCatalogReference(query, {signal});
-      if (signal.aborted) return;
-      if (putItem(selection, productPage, targetItem())) closeCatalog();
-      else status.textContent = "";
-    } catch {
-      if (!signal.aborted) status.textContent = t("The configuration is unavailable.");
-    }
-  };
-
-  layer.addEventListener("contextmenu", event => {
-    const node = event.target.closest("[data-plan-id]");
-    if (!node) return;
-    event.preventDefault();
-    plan.selectedId = node.dataset.planId;
-    plan.editingId = null;
-    const { x, y } = pointerPosition(event), menu = $("#planContextMenu");
-    menu.style.left = `${clamp(2, x * 100, 57)}%`;
-    menu.style.top = `${clamp(2, y * 100, 78)}%`;
-    menu.hidden = false;
-    renderPlan();
-  });
-
   function begin(event, gesture) {
     event.preventDefault();
     event.stopPropagation();
-    hideContextMenu();
     board.focus({preventScroll:true});
     const box = board.getBoundingClientRect();
     activePointer = { id:event.pointerId, x:event.clientX, y:event.clientY, box, ...gesture };
@@ -478,7 +318,6 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   });
   board.addEventListener("pointerdown", event => {
     if (event.button !== 0 || event.target.closest("[data-plan-id],button")) return;
-    hideContextMenu();
     plan.selectedId = plan.editingId = null;
     renderPlan();
   });
@@ -581,11 +420,11 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
   }
 
   panel.addEventListener("keydown", event => {
-    if (panel.hidden || catalog.open || event.defaultPrevented) return;
+    if (panel.hidden || event.defaultPrevented) return;
     const key = event.key.toLowerCase();
     if (event.target.closest("input,textarea,select,[contenteditable]")) return;
     const item = selectedItem(), command = event.ctrlKey || event.metaKey;
-    if (key === "escape") { hideContextMenu(); plan.selectedId = plan.editingId = null; renderPlan(); }
+    if (key === "escape") { plan.selectedId = plan.editingId = null; renderPlan(); }
     else if (event.target.dataset.planId && ["enter"," "].includes(key)) {
       event.preventDefault(); plan.selectedId = plan.editingId = event.target.dataset.planId; renderPlan();
     } else if (command && key === "z") { event.preventDefault(); restoreUndo(); void save(); }
@@ -710,5 +549,5 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
     $("#toOrder").href = orderUrl(entry);
   }
   updateSurfaces(); renderPlan();
-  return {renderPlan,updateSurfaces,showResult,addFromCatalog};
+  return {renderPlan,updateSurfaces,showResult,addFromCatalog,initializePlan};
 }
