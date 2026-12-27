@@ -1,8 +1,10 @@
-import { catalogDescription, porcelainDescription, publicPageMetadata } from "@/lib/public-seo";
+import { porcelainDescription, publicPageMetadata } from "@/lib/public-seo";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { catalogCollectionsHref, catalogCollectionSiteMode, visibleEditorialCollections } from "@/lib/editorial-catalog-collections";
 import { readPublicFurnitureFirstPage } from "@/lib/public-furniture-catalog-snapshot";
+import { ceramicBrandProfiles } from "@/lib/ceramic-brands";
+import { publicBrandLogo } from "@/lib/public-brand-profiles";
 import { furnitureBrandId } from "@/lib/furniture-catalog-navigation";
 import { giovannettiHref, giovannettiLogo, giovannettiName } from "@/lib/giovannetti";
 import { isRoomId } from "@/public/in-my-room/project-store.mjs";
@@ -17,7 +19,7 @@ const catalogSections = {
   dresser: { title: "Комоды", description: "Комоды разных фабрик в Room Design. Сравните размеры, материалы и варианты отделки и подберите модель для своего интерьера." },
   tv_stand: { title: "ТВ-тумбы", description: "ТВ-тумбы разных фабрик в Room Design. Сравните габариты, отделку и варианты хранения, чтобы подобрать модель для гостиной." },
   porcelain: { title: "Плитка и керамогранит", description: porcelainDescription },
-  all: { title: "Каталог мебели и света", description: catalogDescription },
+  all: { title: "Каталог товаров", description: "Мебель, свет и керамогранит разных фабрик в каталоге Room Design. Сравните характеристики, цены и наличие." },
 };
 
 function catalogSection(type?: string | string[]) {
@@ -39,17 +41,17 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   const [{ type, brand, layoutPicker }, requestHeaders] = await Promise.all([searchParams, headers()]);
   const pickerId = typeof layoutPicker === "string" && isRoomId(layoutPicker) ? layoutPicker : undefined;
   const initialCategory = pickerId ? "all" : catalogSection(type);
-  const introduction = catalogSections[initialCategory].description;
+  const collectionsLink = visibleEditorialCollections(catalogCollectionSiteMode(requestHeaders.get("host"))).length > 0
+    ? <a key="collections" className="room-catalog-home room-catalog-collections-link" href={catalogCollectionsHref}>Подборки</a>
+    : undefined;
   if (initialCategory === "porcelain") {
     const initialBrandId = typeof brand === "string" && brand.trim() ? furnitureBrandId(brand) : undefined;
+    const ceramicLogos = Object.fromEntries(Object.keys(ceramicBrandProfiles).map(slug => [slug, publicBrandLogo(slug)]));
     return <FurnitureCatalogPage key={initialBrandId ?? initialCategory} initialCategory={initialCategory}
-      initialBrandId={initialBrandId} introduction={introduction} surfaceOnly surfaceDetails />;
+      initialBrandId={initialBrandId} headerAction={collectionsLink} ceramicLogos={ceramicLogos} surfaceOnly surfaceDetails />;
   }
-  const collectionsLink = visibleEditorialCollections(catalogCollectionSiteMode(requestHeaders.get("host"))).length > 0
-    ? <a className="room-catalog-home room-catalog-collections-link" href={catalogCollectionsHref}>Подборки</a>
-    : undefined;
   const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
   const editorialBrand = { href: giovannettiHref, logo: giovannettiLogo, name: giovannettiName };
   return <FurnitureCatalogPage key={pickerId ?? initialCategory} initialCategory={initialCategory} initialPage={firstPage} layoutPickerId={pickerId}
-    headerAction={collectionsLink} editorialBrand={editorialBrand} introduction={introduction} />;
+    headerAction={collectionsLink} editorialBrand={editorialBrand} />;
 }

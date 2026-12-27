@@ -23,6 +23,10 @@
   padding: 24px clamp(16px, 6vw, 100px) 20px;
 }
 
+.brands-directory-categories--centered {
+  justify-content: center;
+}
+
 .brands-directory-categories .rd-in-my-room-trigger {
   text-align: center;
   text-decoration: none;

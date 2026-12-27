@@ -10,8 +10,10 @@ function isPublicCeramic(product: FurnitureCatalogProduct) {
   return isCeramicBrand(publicBrandSlug(product.brand)) && matchesCatalogType(product, "porcelain", product._trail || "");
 }
 
+export const loadPublicCeramicCatalog = cache(async () => (await loadSurfaceCatalog()).filter(isPublicCeramic));
+
 export const loadCeramicBrandCatalog = cache(async (slug: string) =>
-  (await loadSurfaceCatalog()).filter(product => publicBrandSlug(product.brand) === slug && isPublicCeramic(product))
+  (await loadPublicCeramicCatalog()).filter(product => publicBrandSlug(product.brand) === slug)
 );
 
 export const findPublicCeramicProduct = cache(async (id: string) => {

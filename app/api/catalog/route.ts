@@ -6,6 +6,8 @@ import { matchesCatalogType } from "@/lib/catalog-filter";
 import { publicFurnitureSubtype, publicFurnitureType } from "@/lib/public-furniture-taxonomy";
 import { mixCatalogBrands } from "@/lib/catalog-brand-order";
 import { FURNITURE_CATALOG_SOURCES, loadFurnitureCatalog } from "@/lib/furniture-catalog";
+import { loadPublicCeramicCatalog } from "@/lib/public-ceramic-catalog";
+import { ceramicFacetValues, collectCeramicFacets, matchesCeramicFacets } from "@/lib/public-ceramic-facets";
 import {loadSurfaceCatalog,surfaceCatalogNotice} from "@/lib/surface-catalog";
 import { loadStudioCatalog } from "@/lib/studio-catalog";
 import { matchesCatalogSearch, matchesCatalogProductSearch, catalogDiscount } from "@/lib/catalog-search";
@@ -55,7 +57,12 @@ export async function GET(request: Request) {
   const depthMaxMm = Math.max(0, Number(search.get("depthMaxMm")) || 0);
   const heightMinMm = Math.max(0, Number(search.get("heightMinMm")) || 0);
   const heightMaxMm = Math.max(0, Number(search.get("heightMaxMm")) || 0);
+  const publicCeramic = scope === "surfaces" && type === "porcelain" && search.get("publicBrowse") === "1";
   const publicBrowse = scope === "furniture" || (scope === "surfaces" && search.get("publicBrowse") === "1");
+  const ceramicFilters = {
+    tileTypes: search.getAll("tileTypes"), finishes: search.getAll("finishes"),
+    thicknesses: search.getAll("thicknesses"), slipRatings: search.getAll("slipRatings"),
+  };
   const sort = search.get("sort") ?? (covering && !publicBrowse ? "price_asc" : "");
   const page = Math.max(1, Number(search.get("page")) || 1);
   const limit = Math.min(30, Math.max(6, Number(search.get("limit")) || 18));
@@ -86,6 +93,7 @@ export async function GET(request: Request) {
       ? loadDirectProduct(directId[2]).then(product => ({ products: product ? [product] : [], unavailableSources: [] }))
       : scope === "furniture"
       ? loadFurnitureCatalog()
+      : publicCeramic ? loadPublicCeramicCatalog().then(products => ({ products, unavailableSources: [] }))
       : (scope === "surfaces" || (type === "porcelain" && !query && !ids.size))
         ? loadSurfaceCatalog().then(products => ({ products, unavailableSources: [] }))
         : loadStudioCatalog());
@@ -100,13 +108,18 @@ export async function GET(request: Request) {
     // Facets describe the full available assortment, independent of pagination or active filters.
     const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>`${p.widthMm}x${p.depthMm}`))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
     const tileDesignOptions=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')).flatMap(tileDesigns))].sort((a,b)=>a.localeCompare(b,'ru')):[];
+    const ceramicFacets = publicCeramic ? collectCeramicFacets(products.map(ceramicFacetValues)) : undefined;
+    if (publicCeramic) {
+      navigation.categoryColors.porcelain = [...new Set(products.map(product => product.color.trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "ru"));
+    }
     let matched = products.filter((product) => {
       if (search.get("model3d") === "1" && !catalogHasModel3D(product)) return false;
       if (ids.size) return ids.has(product.id) || (product.source === "norrmobler" && ids.has(product.sourceId));
       if (query) {
         if (!matchQuery(product, query)) return false;
         // The public global search can span categories. The room picker keeps its active filters.
-        if (!productSearchOnly && !covering) return true;
+        if (!productSearchOnly && !covering && !publicCeramic) return true;
       }
       if (!matchesFurnitureBrand(product, selectedSources)) return false;
       if (!allTypes && (scope === "furniture" ? publicFurnitureType(product) !== type
@@ -119,6 +132,7 @@ export async function GET(request: Request) {
           (scope !== "furniture" || normalize(publicFurnitureSubtype(product, type)) !== subtype)) return false;
       if (colors.length?!colors.some(value=>matchesCatalogColor(product,value)):!matchesCatalogColor(product,color)) return false;
       if(!matchesTileDesign(product,designs))return false;
+      if (publicCeramic && !matchesCeramicFacets(ceramicFilters, product)) return false;
       if(formats.size&&!formats.has(`${product.widthMm}x${product.depthMm}`))return false;
       if ((type==="sofa"||type==="armchair")&&(!matchesCatalogFeature(product,"recliner",recliner)||!matchesCatalogFeature(product,"sleeper",sleeper))) return false;
       if (type==="sofa"&&!matchesCatalogFeature(product,"ottoman",ottoman)) return false;
@@ -174,7 +188,7 @@ export async function GET(request: Request) {
     }
     const pageProducts = selectedProducts.map(catalogResponseProduct);
     return Response.json({
-      products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, total: matched.length, page, limit, subtypes, ...navigation,
+      products: pageProducts, tileFormats, tileDesigns:tileDesignOptions, ceramicFacets, total: matched.length, page, limit, subtypes, ...navigation,
       brands: (scope === "furniture" ? FURNITURE_CATALOG_SOURCES : [...FURNITURE_CATALOG_SOURCES, {id:"gomoon",name:"GoMoon"}]).map(({ id, name }) => ({ id, name, available: !unavailableSources.includes(id) })),
       unavailableSources, catalogNotice:scope === "furniture"
         ? ("catalogNotice" in catalog ? catalog.catalogNotice : "") : surfaceCatalogNotice(),

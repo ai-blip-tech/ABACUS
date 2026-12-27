@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { BrandSearchField } from "../catalog-category-controls";
 
 const pathname = "/catalog/brands";
 
@@ -47,26 +48,11 @@ export default function BrandsDirectorySearch({ category, query }: { category?: 
       }}
     >
       {category && <input type="hidden" name="category" value={category} />}
-      <button type="submit" aria-label="Найти бренд">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
-      </button>
-      <input
-        ref={input}
-        type="search"
-        name="q"
-        placeholder="Найти бренд"
-        aria-label="Поиск по названию бренда"
-        maxLength={100}
-        defaultValue={query}
-        onChange={event => {
-          const form = event.currentTarget.form;
-          clearTimeout(timer.current);
-          if (form) timer.current = setTimeout(() => apply(form), 220);
-        }}
-      />
+      <BrandSearchField inputRef={input} defaultValue={query} onChange={event => {
+        const form = event.currentTarget.form;
+        clearTimeout(timer.current);
+        if (form) timer.current = setTimeout(() => apply(form), 220);
+      }} />
     </form>
   );
 }

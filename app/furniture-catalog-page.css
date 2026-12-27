@@ -99,3 +99,10 @@
 
 .room-catalog-page .room-catalog-brands .room-catalog-brand-public--wordmark { justify-content: center; }
 .room-catalog-brand-public--wordmark img { display: block; width: 100%; max-width: 96px; height: auto; }
+
+.room-catalog-page .room-catalog-brand-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #6b6059;
+  font-size: 13px;
+}
