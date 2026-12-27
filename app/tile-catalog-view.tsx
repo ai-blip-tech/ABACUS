@@ -6,6 +6,7 @@ import ProductFavorite from "@/app/catalog/product-favorite";
 import Link from 'next/link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import type {CatalogProduct,Filters} from './furniture-catalog-page';
+import CatalogSortMenu from './catalog-sort-menu';
 import './tile-catalog.css';
 
 type Facet='color'|'format'|'design'|'brand'|'price'|CeramicFacet;
@@ -15,6 +16,13 @@ type Props={publicCatalog?:boolean;ceramicFacets?:CeramicFacetValues;designs:str
  onSelect?:(product:CatalogProduct,category:string)=>void;selectedIds:string[];requiredFormat:string};
 const money=(value:number)=>new Intl.NumberFormat('ru-RU').format(value);
 const format=(value:string)=>value.replace('x',' × ')+' мм';
+const sortOptions = [
+ {value:'',label:'Без сортировки'},
+ {value:catalogAlphabeticalSort,label:'По алфавиту'},
+ {value:'price_asc',label:'Сначала дешевле'},
+ {value:'price_desc',label:'Сначала дороже'},
+ {value:'discount_desc',label:'По величине скидки'},
+];
 const pickerGroups = {color:'Цвет',format:'Формат',design:'Дизайн',brand:'Бренд',price:'Цена'};
 const groups = {...pickerGroups, ...ceramicFacetLabels};
 const facetText = (key: CeramicFacet, value: string) => key === "thicknesses"
@@ -46,9 +54,7 @@ export default function TileCatalogView(p:Props){
  const active=Boolean(p.search||p.filters.available||p.filters.designs.length||p.filters.colors.length||p.filters.formats.length||p.filters.brands.length||p.filters.priceMin||p.filters.priceMax||p.filters.widthMin||p.filters.widthMax||ceramicFacetKeys.some(key=>p.filters[key].length)||priceError||widthError);
  const reset=()=>{setPrice(['','']);setWidth(['','']);setPriceError('');setWidthError('');p.reset();};
  const additionalFacets = p.publicCatalog ? ceramicFacetKeys.filter(key => p.ceramicFacets?.[key].length) : [];
- const facets = p.publicCatalog
-  ? (['brand','format','price','color','design',...additionalFacets] satisfies Facet[])
-  : Object.keys(pickerGroups) as Facet[];
+ const sidebarFacets: Facet[] = ['brand','format','color','design',...additionalFacets];
  const label=(key:Facet)=>{
   if(key in ceramicFacetLabels){
    const facet = key as CeramicFacet;
@@ -59,6 +65,50 @@ export default function TileCatalogView(p:Props){
   const values=key==='design'?p.filters.designs:key==='color'?p.filters.colors:key==='brand'?p.filters.brands:p.requiredFormat?[p.requiredFormat]:p.filters.formats;
   return values.length>1?groups[key]+' · '+values.length:values.length?key==='format'?format(values[0]):key==='brand'?p.brands.find(b=>b.id===values[0])?.name||values[0]:values[0]:groups[key];
  };
+ const rangeInputs = (kind: 'price' | 'width') => {
+  const unit = kind === 'price' ? '₽/м²' : 'мм';
+  const field = kind === 'price' ? 'цена' : 'ширина';
+  const values = kind === 'price' ? price : width;
+  const error = kind === 'price' ? priceError : widthError;
+  return <fieldset>
+   <legend>{kind === 'price' ? 'Цена, ₽/м²' : 'Ширина, мм'}</legend>
+   <div className={p.publicCatalog ? 'room-catalog-range' : 'rd-tile-range'}>
+    {['От','До'].map((placeholder,index)=><input key={placeholder} type="number" min="0" step={kind==='price'?'any':1}
+      placeholder={placeholder} aria-label={`${index===0?'Минимальная':'Максимальная'} ${field}, ${unit}`}
+      value={values[index]} onChange={e=>range(kind,index,e.target.value)}/>)}
+   </div>
+   {error&&<p role="alert">{error}</p>}
+  </fieldset>;
+ };
+ const facetOptions = (key: Facet) => {
+  switch (key) {
+   case 'color':
+    return <div className="rd-tile-color-options">{p.colors.map(value=><label key={value}><input type="checkbox"
+      checked={p.filters.colors.includes(value)} onChange={()=>toggle('colors',value)}/>
+      <i style={{background:swatch(value)}} aria-hidden="true"/><span>{value}</span></label>)}
+      {!p.colors.length&&<p>Поставщик не указал цвета.</p>}</div>;
+   case 'format':
+    return <><div className="rd-tile-format-options">
+      {[...new Set([...(p.requiredFormat?[p.requiredFormat]:[]),...p.formats])].map(value=><label key={value}>
+        <input type="checkbox" disabled={!!p.requiredFormat}
+          checked={p.requiredFormat?value===p.requiredFormat:p.filters.formats.includes(value)}
+          onChange={()=>toggle('formats',value)}/>{format(value)}</label>)}
+     </div>{!p.publicCatalog&&rangeInputs('width')}</>;
+   case 'design':
+    return <>{p.designs.map(value=><label key={value}><input type="checkbox" checked={p.filters.designs.includes(value)}
+      onChange={()=>toggle('designs',value)}/><span>{value}</span></label>)}
+      {!p.designs.length&&<p>Дизайн не указан поставщиком.</p>}</>;
+   case 'brand':
+    return p.brands.map(b=><label key={b.id}><input type="checkbox" checked={p.filters.brands.includes(b.id)}
+      onChange={()=>toggle('brands',b.id)}/><span>{b.name}</span></label>);
+   case 'price':
+    return rangeInputs('price');
+   default:
+    return p.ceramicFacets?.[key].map(value=><label key={value}><input type="checkbox"
+      checked={p.filters[key].includes(value)} onChange={()=>toggle(key,value)}/><span>{facetText(key,value)}</span></label>);
+  }
+ };
+ const count = p.loading&&p.filters.page===1 ? 'Загружаем материалы…' : `${money(p.total)} материалов`;
  const choose=async(product:CatalogProduct)=>{if(choosing)return;setChoosing(product.id);setChoiceError('');try{await p.onSelect?.(product,'porcelain');}catch(e){setChoiceError((e as Error).message);}finally{setChoosing('');}};
  return <section className={"rd-tile-catalog" + (p.publicCatalog ? " rd-tile-catalog--public" : "")} ref={root} aria-label="Каталог плитки и керамогранита">
   {!p.publicCatalog && <header className="rd-tile-catalog-header">
@@ -66,32 +116,49 @@ export default function TileCatalogView(p:Props){
    <div><h1>Плитка и керамогранит</h1></div>
    {p.onClose && <button type="button" className="rd-tile-close" aria-label="Закрыть каталог" onClick={p.onClose}>×</button>}
   </header>}
-  <div className="rd-tile-catalog-content">
-   <div className="rd-tile-catalog-tools">
-    <label className="rd-tile-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Название, бренд или артикул" aria-label="Название, бренд или артикул" value={p.search} onChange={e=>p.onSearch(e.target.value)}/></label>
-    <label className="rd-tile-stock"><input type="checkbox" role="switch" checked={p.filters.available} onChange={e=>p.update({available:e.target.checked})}/><span aria-hidden="true"/>Только в наличии</label>
-    <select aria-label="Сортировка" value={p.filters.sort} onChange={e=>p.update({sort:e.target.value})}><option value="">Без сортировки</option>{p.publicCatalog && <option value={catalogAlphabeticalSort}>По алфавиту</option>}<option value="price_asc">Сначала дешевле</option><option value="price_desc">Сначала дороже</option><option value="discount_desc">По величине скидки</option></select>
-   </div>
-   <div className="rd-tile-filterbar" aria-label="Фильтры плитки">
-    {facets.map(key=><div key={key} className="rd-tile-facet" data-tile-facet={key}>
-     <button ref={node=>{buttons.current[key]=node;}} type="button" className="rd-tile-facet-button" data-active={label(key)!==groups[key]||key==='format'&&Boolean(p.filters.widthMin||p.filters.widthMax)} aria-expanded={open===key} aria-controls={id+'-'+key} aria-label={groups[key]+': '+label(key)} title={groups[key]+': '+label(key)} onClick={()=>setOpen(current=>current===key?null:key)}><span>{label(key)}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
-     {open===key&&<div className="rd-tile-options" id={id+'-'+key} role="group" aria-label={'Фильтр: '+groups[key]}>
-      {key==='color'&&<div className="rd-tile-color-options">{p.colors.map(value=><label key={value}><input type="checkbox" checked={p.filters.colors.includes(value)} onChange={()=>toggle('colors',value)}/><i style={{background:swatch(value)}} aria-hidden="true"/><span>{value}</span></label>)}{!p.colors.length&&<p>Поставщик не указал цвета.</p>}</div>}
-      {key==='format'&&<><div className="rd-tile-format-options">{[...new Set([...(p.requiredFormat?[p.requiredFormat]:[]),...p.formats])].map(value=><label key={value}><input type="checkbox" disabled={!!p.requiredFormat} checked={p.requiredFormat?value===p.requiredFormat:p.filters.formats.includes(value)} onChange={()=>toggle('formats',value)}/>{format(value)}</label>)}</div><fieldset><legend>Ширина, мм</legend><div className="rd-tile-range">{['От','До'].map((value,index)=><input key={value} type="number" min="0" placeholder={value} aria-label={value==='От'?'Минимальная ширина, мм':'Максимальная ширина, мм'} value={width[index]} onChange={e=>range('width',index,e.target.value)}/>)}</div>{widthError&&<p role="alert">{widthError}</p>}</fieldset></>}
-      {key==='design'&&<div>{p.designs.map(value=><label key={value}><input type="checkbox" checked={p.filters.designs.includes(value)} onChange={()=>toggle('designs',value)}/><span>{value}</span></label>)}{!p.designs.length&&<p>Дизайн не указан поставщиком.</p>}</div>}
-      {key==='brand'&&p.brands.map(b=><label key={b.id}><input type="checkbox" checked={p.filters.brands.includes(b.id)} onChange={()=>toggle('brands',b.id)}/><span>{b.name}</span></label>)}
-      {key in ceramicFacetLabels && (() => {
-       const facet = key as CeramicFacet;
-       return p.ceramicFacets?.[facet].map(value => (
-        <label key={value}><input type="checkbox" checked={p.filters[facet].includes(value)}
-          onChange={() => toggle(facet, value)} /><span>{facetText(facet, value)}</span></label>
-       ));
-      })()}
-      {key==='price'&&<fieldset><legend>Цена, ₽/м²</legend><div className="rd-tile-range">{['От','До'].map((value,index)=><input key={value} type="number" min="0" step="any" placeholder={value} aria-label={value==='От'?'Минимальная цена, ₽/м²':'Максимальная цена, ₽/м²'} value={price[index]} onChange={e=>range('price',index,e.target.value)}/>)}</div>{priceError&&<p role="alert">{priceError}</p>}</fieldset>}
-     </div>}
-    </div>)}
-   </div>
-   <div className="rd-tile-summary"><span role="status" aria-live="polite">{p.loading&&p.filters.page===1?'Загружаем материалы…':`${money(p.total)} материалов`}</span>{active&&<button type="button" onClick={reset}>Сбросить фильтры</button>}</div>
+  <div className={p.publicCatalog ? "room-catalog-layout" : "rd-tile-catalog-content"}>
+   {p.publicCatalog && <aside className="room-catalog-filters rd-tile-sidebar" aria-label="Фильтры каталога">
+    <div className="room-catalog-filter-head"><span>ФИЛЬТРЫ</span>
+     {active && <button type="button" onClick={reset}>Сбросить всё</button>}
+    </div>
+    <label className="room-catalog-available">
+     <input type="checkbox" role="switch" checked={p.filters.available} onChange={e=>p.update({available:e.target.checked})}/>
+     <span className="room-catalog-switch-track" aria-hidden="true"/><span>В наличии</span>
+    </label>
+    {rangeInputs('price')}
+    {rangeInputs('width')}
+    {sidebarFacets.map(key=><details className="room-catalog-types" key={key}>
+     <summary>{groups[key]}{label(key)!==groups[key]&&<span>{label(key)}</span>}</summary>
+     <div className="rd-tile-sidebar-options" role="group" aria-label={`Фильтр: ${groups[key]}`}>{facetOptions(key)}</div>
+    </details>)}
+   </aside>}
+   <div className={p.publicCatalog ? "room-catalog-results" : undefined}>
+   {p.publicCatalog ? <div className="room-catalog-toolbar">
+    <form onSubmit={event=>{event.preventDefault();p.update({query:p.search.trim()});}}>
+     <span aria-hidden="true">⌕</span>
+     <input type="search" aria-label="Поиск по каталогу" placeholder="Название, бренд или артикул"
+       value={p.search} onChange={event=>p.onSearch(event.target.value)}/>
+    </form>
+    <div>
+     <span role="status" aria-live="polite">{count}</span>
+     <CatalogSortMenu options={sortOptions} value={p.filters.sort} onChange={sort=>p.update({sort})}/>
+    </div>
+   </div> : <>
+    <div className="rd-tile-catalog-tools">
+     <label className="rd-tile-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Название, бренд или артикул" aria-label="Название, бренд или артикул" value={p.search} onChange={e=>p.onSearch(e.target.value)}/></label>
+     <label className="rd-tile-stock"><input type="checkbox" role="switch" checked={p.filters.available} onChange={e=>p.update({available:e.target.checked})}/><span aria-hidden="true"/>Только в наличии</label>
+     <select aria-label="Сортировка" value={p.filters.sort} onChange={e=>p.update({sort:e.target.value})}>
+      {sortOptions.filter(option=>option.value!==catalogAlphabeticalSort).map(({value,label})=><option key={value} value={value}>{label}</option>)}
+     </select>
+    </div>
+    <div className="rd-tile-filterbar" aria-label="Фильтры плитки">
+     {(Object.keys(pickerGroups) as Facet[]).map(key=><div key={key} className="rd-tile-facet" data-tile-facet={key}>
+      <button ref={node=>{buttons.current[key]=node;}} type="button" className="rd-tile-facet-button" data-active={label(key)!==groups[key]||key==='format'&&Boolean(p.filters.widthMin||p.filters.widthMax)} aria-expanded={open===key} aria-controls={id+'-'+key} aria-label={groups[key]+': '+label(key)} title={groups[key]+': '+label(key)} onClick={()=>setOpen(current=>current===key?null:key)}><span>{label(key)}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+      {open===key&&<div className="rd-tile-options" id={id+'-'+key} role="group" aria-label={'Фильтр: '+groups[key]}>{facetOptions(key)}</div>}
+     </div>)}
+    </div>
+    <div className="rd-tile-summary"><span role="status" aria-live="polite">{count}</span>{active&&<button type="button" onClick={reset}>Сбросить фильтры</button>}</div>
+   </>}
    {p.notice&&<p className="rd-tile-notice" role="status">{p.notice}</p>}{choiceError&&<p role="alert" className="rd-tile-notice">{choiceError}</p>}
    {p.error&&p.filters.page===1?<div className="rd-tile-empty" role="alert"><h2>Каталог не загрузился</h2><p>{p.error}</p><button type="button" onClick={p.retry}>Повторить</button></div>:<div className="rd-tile-cards" aria-busy={p.loading}>
     {p.loading&&p.filters.page===1?Array.from({length:8},(_,i)=><div className="rd-tile-skeleton" key={i}/>):p.products.map(product=>{
@@ -111,6 +178,7 @@ export default function TileCatalogView(p:Props){
    {!p.loading&&!p.error&&!p.products.length&&<div className="rd-tile-empty"><h2>Плитка с такими параметрами не найдена</h2><button type="button" onClick={reset}>Сбросить фильтры</button></div>}
    {p.products.length<p.total&&!(p.error&&p.filters.page===1)&&<button type="button" className="rd-tile-more" disabled={p.loading} onClick={p.more}>{p.loading?'Загружаем…':'Показать ещё'}</button>}
    {p.error&&p.filters.page>1&&<p role="alert">{p.error} <button type="button" onClick={p.retry}>Повторить</button></p>}
+   </div>
   </div>
  </section>;
 }
