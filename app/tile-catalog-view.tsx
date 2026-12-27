@@ -54,7 +54,7 @@ export default function TileCatalogView(p:Props){
  const active=Boolean(p.search||p.filters.available||p.filters.designs.length||p.filters.colors.length||p.filters.formats.length||p.filters.brands.length||p.filters.priceMin||p.filters.priceMax||p.filters.widthMin||p.filters.widthMax||ceramicFacetKeys.some(key=>p.filters[key].length)||priceError||widthError);
  const reset=()=>{setPrice(['','']);setWidth(['','']);setPriceError('');setWidthError('');p.reset();};
  const additionalFacets = p.publicCatalog ? ceramicFacetKeys.filter(key => p.ceramicFacets?.[key].length) : [];
- const sidebarFacets: Facet[] = ['brand','format','color','design',...additionalFacets];
+ const sidebarFacets: Facet[] = ['format','color','design',...additionalFacets];
  const label=(key:Facet)=>{
   if(key in ceramicFacetLabels){
    const facet = key as CeramicFacet;

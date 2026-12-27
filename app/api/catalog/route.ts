@@ -61,7 +61,7 @@ export async function GET(request: Request) {
   const publicBrowse = scope === "furniture" || (scope === "surfaces" && search.get("publicBrowse") === "1");
   const ceramicFilters = {
     tileTypes: search.getAll("tileTypes"), finishes: search.getAll("finishes"),
-    thicknesses: search.getAll("thicknesses"), slipRatings: search.getAll("slipRatings"),
+    thicknesses: search.getAll("thicknesses"),
   };
   const sort = search.get("sort") ?? (covering && !publicBrowse ? "price_asc" : "");
   const page = Math.max(1, Number(search.get("page")) || 1);
