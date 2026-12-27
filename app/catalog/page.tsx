@@ -11,7 +11,7 @@ import { isRoomId } from "@/public/in-my-room/project-store.mjs";
 import FurnitureCatalogPage from "../furniture-catalog-page";
 
 type CatalogPageProps = {
-  searchParams: Promise<{ type?: string | string[]; brand?: string | string[]; layoutPicker?: string | string[] }>;
+  searchParams: Promise<{ type?: string | string[]; brand?: string | string[]; designs?: string | string[]; layoutPicker?: string | string[] }>;
 };
 
 const catalogSections = {
@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
 }
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
-  const [{ type, brand, layoutPicker }, requestHeaders] = await Promise.all([searchParams, headers()]);
+  const [{ type, brand, designs, layoutPicker }, requestHeaders] = await Promise.all([searchParams, headers()]);
   const pickerId = typeof layoutPicker === "string" && isRoomId(layoutPicker) ? layoutPicker : undefined;
   const initialCategory = pickerId ? "all" : catalogSection(type);
   const collectionsLink = visibleEditorialCollections(catalogCollectionSiteMode(requestHeaders.get("host"))).length > 0
@@ -46,9 +46,11 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
     : undefined;
   if (initialCategory === "porcelain") {
     const initialBrandId = typeof brand === "string" && brand.trim() ? furnitureBrandId(brand) : undefined;
+    const initialDesigns = [...new Set((Array.isArray(designs) ? designs : designs ? [designs] : [])
+      .map(value => value.trim()).filter(Boolean))];
     const ceramicLogos = Object.fromEntries(Object.keys(ceramicBrandProfiles).map(slug => [slug, publicBrandLogo(slug)]));
-    return <FurnitureCatalogPage key={initialBrandId ?? initialCategory} initialCategory={initialCategory}
-      initialBrandId={initialBrandId} headerAction={collectionsLink} ceramicLogos={ceramicLogos} surfaceOnly surfaceDetails />;
+    return <FurnitureCatalogPage key={JSON.stringify([initialBrandId, initialDesigns])} initialCategory={initialCategory}
+      initialBrandId={initialBrandId} initialDesigns={initialDesigns} headerAction={collectionsLink} ceramicLogos={ceramicLogos} surfaceOnly surfaceDetails />;
   }
   const firstPage = initialCategory === "all" ? await readPublicFurnitureFirstPage() : undefined;
   const editorialBrand = { href: giovannettiHref, logo: giovannettiLogo, name: giovannettiName };

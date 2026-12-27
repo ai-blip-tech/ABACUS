@@ -125,6 +125,10 @@
 .brand-tabs .brand-official { margin-left: auto; font-size: 11px; }
 .brand-official span { margin-left: 4px; }
 .brand-catalog { padding: 29px 0 42px; }
+.brand-page--ceramic .brand-catalog { scroll-margin-top: 56px; }
+@media (max-width: 750px) {
+  .brand-page--ceramic .brand-catalog { scroll-margin-top: 112px; }
+}
 .brand-catalog-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 22px; }
 .brand-page h2 { font: 400 32px/1.15 var(--brand-serif); letter-spacing: -.02em; }
 .brand-catalog-heading p { color: var(--brand-muted); font-size: 11px; }

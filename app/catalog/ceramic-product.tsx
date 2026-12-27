@@ -6,7 +6,9 @@ import type { FurnitureCatalogProduct } from "@/lib/furniture-catalog";
 import { publicBrandHref, publicBrandSlug, publicProductHref, safeCatalogReturn } from "@/lib/public-catalog";
 import { ceramicProductDetails, loadCeramicBrandCatalog } from "@/lib/public-ceramic-catalog";
 import { publicCollectionProducts, publicProductCollection } from "@/lib/public-product-collection";
+import { tileDesigns } from "@/lib/tile-design";
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 import CatalogProductActions from "./catalog-product-actions";
 import CatalogProductShelf from "./catalog-product-shelf";
 import ProductFactoryPhotos from "./product-factory-photos";
@@ -14,7 +16,7 @@ import ProductPhotoSlider from "./product-photo-slider";
 import RecentlyViewedProducts from "./recently-viewed-products";
 
 const publicParameters = [
-  "Артикул производителя", "Дизайн", "Цвет", "Форма", "Страна производства", "Сопротивление скольжению",
+  "Цвет", "Форма", "Страна производства", "Сопротивление скольжению",
   "Кол-во плитки в упаковке, шт.", "м2 в упаковке", "Вес коробки (кг)",
 ];
 
@@ -26,14 +28,30 @@ export default async function CeramicProduct({ product, from }: { product: Furni
   const { dimensions, priceLabel, finish, parameter } = ceramicProductDetails(product);
   const brandHref = publicBrandHref(product.brand);
   const tiles = await loadCeramicBrandCatalog(publicBrandSlug(product.brand));
-  const collection = publicCollectionProducts(product, tiles);
+  const brandListingHref = `${brandHref}#brand-catalog`;
+  const collection = publicProductCollection(product);
+  const collectionListingHref = collection
+    ? `${brandHref}?${new URLSearchParams({ collection: collection.key })}#brand-catalog`
+    : undefined;
+  const related = publicCollectionProducts(product, tiles);
+  const designs = tileDesigns(product).filter(value => value !== "Неизвестное свойство");
   const designer = ceramicProductDesigner(product);
   const photos = ceramicProductPhotos(product);
-  const details = [
-    ["Бренд", product.brand], ["Коллекция", publicProductCollection(product)?.name],
+  const details: [label: string, value: ReactNode][] = [
+    ["Бренд", <Link className="public-product-spec-link" href={brandListingHref}>{product.brand}</Link>],
+    ["Коллекция", collection && collectionListingHref &&
+      <Link className="public-product-spec-link" href={collectionListingHref}>{collection.name}</Link>],
     ["Тип", product.subtype], ["Формат", dimensions], ["Поверхность", finish],
-    ...publicParameters.map(name => [name === "м2 в упаковке" ? "м² в упаковке" : name, parameter(name)]),
-  ].filter(([, value]) => value && value !== "Неизвестное свойство");
+    ["Артикул производителя", parameter("Артикул производителя")],
+    ["Дизайн", designs.length > 0 && designs.map((design, index) => (
+      <Fragment key={design}>
+        {index > 0 && ", "}
+        <Link className="public-product-spec-link" href={`/catalog?${new URLSearchParams({ type: "porcelain", designs: design })}`}>{design}</Link>
+      </Fragment>
+    ))],
+    ...publicParameters.map((name): [string, ReactNode] =>
+      [name === "м2 в упаковке" ? "м² в упаковке" : name, parameter(name)]),
+  ];
   const current = shelfItem(product);
 
   return (
@@ -60,7 +78,7 @@ export default async function CeramicProduct({ product, from }: { product: Furni
           )}
         </div>
         <article>
-          <small><Link className="public-product-brand-link" href={brandHref}>{product.brand}</Link></small>
+          <small><Link className="public-product-brand-link" href={brandListingHref}>{product.brand}</Link></small>
           <h1>{product.name}</h1>
           <p>Арт. <b>{product.article}</b></p>
           <strong>{priceLabel}</strong>
@@ -71,15 +89,15 @@ export default async function CeramicProduct({ product, from }: { product: Furni
             tryOnDisabled
           />
           <dl>
-            {details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            {details.filter(([, value]) => value && value !== "Неизвестное свойство").map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             {designer && <div><dt>Дизайнер коллекции</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
           </dl>
           {product.description && <div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
         </article>
       </section>
-      {collection && <CatalogProductShelf id="product-collection" title={`Другие товары коллекции ${collection.name}`}
-        products={collection.products.slice(0, 12).map(shelfItem)}
-        moreHref={collection.products.length > 12 ? `${brandHref}?${new URLSearchParams({ collection: collection.key })}` : undefined}
+      {related && <CatalogProductShelf id="product-collection" title={`Другие товары коллекции ${related.name}`}
+        products={related.products.slice(0, 12).map(shelfItem)}
+        moreHref={related.products.length > 12 ? collectionListingHref : undefined}
       />}
       <RecentlyViewedProducts current={current} />
     </main>
