@@ -56,9 +56,6 @@ export default async function CeramicProduct({ product, from }: { product: Furni
           <dl>
             {details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             {designer && <div><dt>Дизайнер коллекции</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
-            {product.url.startsWith("https://norrmobler.ru/") && (
-              <div><dt>Поставщик</dt><dd><a href={product.url} target="_blank" rel="noreferrer">NORR Ceramic ↗</a></dd></div>
-            )}
           </dl>
           {product.description && <div className="public-product-description"><h2>Описание</h2><p>{product.description}</p></div>}
         </article>
