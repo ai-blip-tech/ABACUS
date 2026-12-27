@@ -120,7 +120,7 @@ export const ceramicBrandProfiles: Record<string, PublicBrandProfile> = {
         "description": "Материалы производителя"
       }
     ],
-    "hero": { src: image("ascale"), alt: "Crystal Lux White в интерьере", caption: "Crystal Lux White" },
+    "hero": { src: image("ascale-hero"), alt: "Crystal Lux White в интерьере", caption: "Crystal Lux White" },
     "aboutImage": { src: image("ascale"), alt: "Crystal Lux White в интерьере", caption: "Коллекция Crystal Lux White" },
     "featuredSourceIds": [],
     "facts": [],
@@ -151,7 +151,7 @@ export const ceramicBrandProfiles: Record<string, PublicBrandProfile> = {
         "description": "Материалы производителя"
       }
     ],
-    "hero": { src: image("cifre"), alt: "Join в интерьере", caption: "Join" },
+    "hero": { src: image("cifre-hero"), alt: "Join в интерьере", caption: "Join" },
     "aboutImage": { src: image("cifre"), alt: "Join в интерьере", caption: "Коллекция Join" },
     "featuredSourceIds": [],
     "facts": [],
@@ -182,7 +182,7 @@ export const ceramicBrandProfiles: Record<string, PublicBrandProfile> = {
         "description": "Материалы производителя"
       }
     ],
-    "hero": { src: image("geotiles"), alt: "Messa в интерьере", caption: "Messa" },
+    "hero": { src: image("geotiles-hero"), alt: "Messa в интерьере", caption: "Messa" },
     "aboutImage": { src: image("geotiles"), alt: "Messa в интерьере", caption: "Коллекция Messa" },
     "featuredSourceIds": [],
     "facts": [],
@@ -244,7 +244,7 @@ export const ceramicBrandProfiles: Record<string, PublicBrandProfile> = {
         "description": "Материалы производителя"
       }
     ],
-    "hero": { src: image("nadis-design"), alt: "Valentina в интерьере", caption: "Valentina" },
+    "hero": { src: image("nadis-design-hero"), alt: "Valentina в интерьере", caption: "Valentina" },
     "aboutImage": { src: image("nadis-design"), alt: "Valentina в интерьере", caption: "Коллекция Valentina" },
     "featuredSourceIds": [],
     "facts": [],

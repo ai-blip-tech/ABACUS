@@ -1,6 +1,7 @@
 import ProductFavorite from "@/app/catalog/product-favorite";
 import SiteNavigation from "@/app/site-navigation";
 import { ceramicProductDesigner } from "@/lib/ceramic-brands";
+import { ceramicProductPhotos } from "@/lib/ceramic-factory-photos";
 import type { FurnitureCatalogProduct } from "@/lib/furniture-catalog";
 import { publicBrandHref, publicBrandSlug, publicProductHref, safeCatalogReturn } from "@/lib/public-catalog";
 import { ceramicProductDetails, loadCeramicBrandCatalog } from "@/lib/public-ceramic-catalog";
@@ -8,6 +9,7 @@ import { publicCollectionProducts, publicProductCollection } from "@/lib/public-
 import Link from "next/link";
 import CatalogProductActions from "./catalog-product-actions";
 import CatalogProductShelf from "./catalog-product-shelf";
+import ProductFactoryPhotos from "./product-factory-photos";
 import ProductPhotoSlider from "./product-photo-slider";
 import RecentlyViewedProducts from "./recently-viewed-products";
 
@@ -26,7 +28,7 @@ export default async function CeramicProduct({ product, from }: { product: Furni
   const tiles = await loadCeramicBrandCatalog(publicBrandSlug(product.brand));
   const collection = publicCollectionProducts(product, tiles);
   const designer = ceramicProductDesigner(product);
-  const photos = [...new Set([product.image, ...product.images].filter(Boolean))];
+  const photos = ceramicProductPhotos(product);
   const details = [
     ["Бренд", product.brand], ["Коллекция", publicProductCollection(product)?.name],
     ["Тип", product.subtype], ["Формат", dimensions], ["Поверхность", finish],
@@ -41,7 +43,22 @@ export default async function CeramicProduct({ product, from }: { product: Furni
         <Link href={safeCatalogReturn(from, product.brand)}>← Товары {product.brand}</Link>
       </nav>
       <section className="public-product-detail">
-        <div className="public-product-media"><ProductFavorite detail product={current} /><ProductPhotoSlider photos={photos} name={product.name} /></div>
+        <div className="public-product-media">
+          <ProductFavorite detail product={current} />
+          <ProductPhotoSlider photos={photos.primary} name={product.name} />
+          {photos.interiors.length > 0 && (
+            <section id="factory-photos" className="public-product-photos">
+              <h2>Фотографии от {product.brand}</h2>
+              <p>
+                {photos.collection
+                  ? <>Коллекция {photos.collection} в интерьере. Цвет и формат на отдельных фото могут отличаться от выбранного артикула.</>
+                  : "Фотографии плитки в интерьере."}
+                {photos.source && <> <a href={photos.source} target="_blank" rel="noreferrer">Источник фотографий ↗</a></>}
+              </p>
+              <ProductFactoryPhotos name={photos.collection ?? product.name} photos={photos.interiors} manufacturer={product.brand} />
+            </section>
+          )}
+        </div>
         <article>
           <small><Link className="public-product-brand-link" href={brandHref}>{product.brand}</Link></small>
           <h1>{product.name}</h1>
