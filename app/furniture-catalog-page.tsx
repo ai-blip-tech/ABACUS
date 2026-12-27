@@ -148,8 +148,10 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
 
   const toggleBrand=(id:string)=>{const selected=filters.brands.includes(id);update({brands:selected?filters.brands.filter(item=>item!==id):[...filters.brands,id],...(!selected&&id==="brand:gomoon"?{type:"technical_light",subtype:""}:{})});};
   const showAllFurniture=()=>{update({type:"all",brands:[],subtype:""});setExpandedCategory(null);};
-  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type,sort:defaultSort});setSearchInput("");};
-  const filterCount=Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
+  const reset=()=>{setFilters(current=>surfaceOnly?{...initialFilters,type:"porcelain",format:requiredFormat,sort:browseOnly?defaultSort:current.sort}:{...initialFilters,type:browseOnly?"all":initialFilters.type,sort:defaultSort});setSearchInput("");};
+  const tileFilterCount = filters.designs.length + filters.colors.length + filters.formats.length
+    + ceramicFacetKeys.reduce((count, key) => count + filters[key].length, 0);
+  const filterCount=tileFilterCount+Number(!!filters.format)+filters.brands.length+Number(Boolean(filters.query))+Number(Boolean(filters.subtype))+Number(Boolean(filters.color))+Number(Boolean(filters.recliner))+Number(Boolean(filters.sleeper))+Number(Boolean(filters.ottoman))+Number(filters.available)+Number(filters.model3d)+Number(Boolean(filters.sort))+Number(Boolean(filters.priceMin||filters.priceMax))+Number(Boolean(filters.widthMin||filters.widthMax));
   const selectedCategory=categories.find(item=>item.type===filters.type);
   const sortOptions = [
     { value: "", label: "Без сортировки" },
@@ -161,7 +163,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
   ];
 
   const tileCatalog = surfaceOnly && surfaceDetails && (
-    <TileCatalogView publicCatalog={publicCatalog} ceramicFacets={ceramicFacets} designs={tileDesignOptions}
+    <TileCatalogView sidebarOnly={publicCatalog} ceramicFacets={ceramicFacets} designs={tileDesignOptions}
       products={products} brands={browseOnly ? brands.filter(brand => brand.count > 0 || filters.brands.includes(brand.id)) : brands}
       colors={categoryColors[filters.type] || []} formats={tileFormats} filters={filters} search={searchInput}
       onSearch={setSearchInput} update={update} reset={reset} total={total} loading={loading} error={error}
@@ -220,11 +222,10 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
           : <button key={brand.id} type="button" className={filters.brands.includes(brand.id)?"active":""} disabled={brand.count===0&&!filters.brands.includes(brand.id)} aria-pressed={filters.brands.includes(brand.id)} onClick={()=>toggleBrand(brand.id)}>{logo}<span><b>{brand.name}</b><small>{brand.count.toLocaleString("ru-RU")} товаров</small></span></button>;
       })}
     </section>
-    {tileCatalog || <>
     {catalogNotice&&<p className="room-catalog-warning" role="status">{catalogNotice}</p>}
     {unavailableSources.length>0&&<p className="room-catalog-warning" role="status">Некоторые бренды временно недоступны. Показываем товары доступных партнёров.</p>}
     <div className="room-catalog-layout">
-      <aside className="room-catalog-filters" aria-label="Фильтры каталога">
+      {tileCatalog || <aside className="room-catalog-filters" aria-label="Фильтры каталога">
         <div className="room-catalog-filter-head"><span>ФИЛЬТРЫ</span>{filterCount>0&&<button type="button" onClick={reset}>Сбросить всё</button>}</div>
         <label className="room-catalog-available"><input type="checkbox" role="switch" checked={filters.available} onChange={event=>update({available:event.target.checked})}/><span className="room-catalog-switch-track" aria-hidden="true"/><span>В наличии</span></label>
         {planning3D&&<label className="room-catalog-available"><input type="checkbox" role="switch" checked={filters.model3d} onChange={e=>update({model3d:e.target.checked})}/><span className="room-catalog-switch-track" aria-hidden="true"/><span>Есть 3D-модель</span></label>}
@@ -261,12 +262,12 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         {surfaceDetails&&(tileFormats.length>0||!!requiredFormat)&&<label className="room-catalog-format">Формат, мм<select aria-label="Формат плитки" disabled={!!requiredFormat} value={filters.format} onChange={e=>update({format:e.target.value})}><option value="">Все форматы</option>{[...new Set([...(requiredFormat?[requiredFormat]:[]),...tileFormats])].map(f=><option key={f} value={f}>{f.replace('x',' × ')}</option>)}</select></label>}
         <fieldset><legend>Цена, руб.</legend><div className="room-catalog-range"><input inputMode="numeric" value={filters.priceMin} onChange={event=>update({priceMin:event.target.value.replace(/\D/g,"")})} placeholder="от" aria-label="Минимальная цена"/><input inputMode="numeric" value={filters.priceMax} onChange={event=>update({priceMax:event.target.value.replace(/\D/g,"")})} placeholder="до" aria-label="Максимальная цена"/></div></fieldset>
         <fieldset><legend>Ширина, мм</legend><div className="room-catalog-range"><input inputMode="numeric" value={filters.widthMin} onChange={event=>update({widthMin:event.target.value.replace(/\D/g,"")})} placeholder="от" aria-label="Минимальная ширина"/><input inputMode="numeric" value={filters.widthMax} onChange={event=>update({widthMax:event.target.value.replace(/\D/g,"")})} placeholder="до" aria-label="Максимальная ширина"/></div></fieldset>
-      </aside>
+      </aside>}
       <main className="room-catalog-results">
         <div className="room-catalog-toolbar">
           <form onSubmit={event=>{event.preventDefault();update({query:searchInput.trim()});}}><span>⌕</span><input value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder={layoutPickerId ? "Название товара или артикул" : "Название, бренд или артикул"} aria-label="Поиск по каталогу"/></form>
           <div>
-            <span>{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span>
+            <span role="status" aria-live="polite">{loading&&filters.page===1?"Загружаем…":`${total.toLocaleString("ru-RU")} товаров`}</span>
             {browseOnly ? <CatalogSortMenu options={sortOptions} value={filters.sort} onChange={sort => update({sort})} /> :
               <select value={filters.sort} onChange={event=>update({sort:event.target.value})} aria-label="Сортировка">
                 {sortOptions.map(({value,label}) => <option key={value} value={value}>{label}</option>)}
@@ -275,28 +276,55 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
         </div>
         {layoutPickError && <p className="room-catalog-warning" role="alert">{layoutPickError}</p>}
         {filters.query&&<p className="room-catalog-search-note" role="status">{surfaceDetails?"Поиск по покрытиям с учётом выбранных фильтров.":"Поиск по всему каталогу. Фильтры слева временно не применяются; сортировка сохраняется."}</p>}
-        {surfaceDetails&&filterCount>0&&<div className="room-catalog-active-filters">{filters.brands.map(id=><button key={id} onClick={()=>update({brands:filters.brands.filter(b=>b!==id)})}>{brands.find(b=>b.id===id)?.name||id} ×</button>)}{filters.format&&<button disabled={!!requiredFormat} onClick={()=>update({format:""})}>{filters.format.replace('x',' × ')} мм{!requiredFormat&&' ×'}</button>}{filters.color&&<button onClick={()=>update({color:""})}>{filters.color} ×</button>}{filters.available&&<button onClick={()=>update({available:false})}>В наличии ×</button>}{(filters.priceMin||filters.priceMax)&&<button onClick={()=>update({priceMin:"",priceMax:""})}>Цена {filters.priceMin||'0'}–{filters.priceMax||'∞'} ×</button>}{(filters.widthMin||filters.widthMax)&&<button onClick={()=>update({widthMin:"",widthMax:""})}>Ширина ×</button>}{filters.query&&<button onClick={()=>{setSearchInput("");update({query:""});}}>Поиск: {filters.query} ×</button>}</div>}
+        {surfaceDetails&&!publicCatalog&&filterCount>0&&<div className="room-catalog-active-filters">{filters.brands.map(id=><button key={id} onClick={()=>update({brands:filters.brands.filter(b=>b!==id)})}>{brands.find(b=>b.id===id)?.name||id} ×</button>)}{filters.format&&<button disabled={!!requiredFormat} onClick={()=>update({format:""})}>{filters.format.replace('x',' × ')} мм{!requiredFormat&&' ×'}</button>}{filters.color&&<button onClick={()=>update({color:""})}>{filters.color} ×</button>}{filters.available&&<button onClick={()=>update({available:false})}>В наличии ×</button>}{(filters.priceMin||filters.priceMax)&&<button onClick={()=>update({priceMin:"",priceMax:""})}>Цена {filters.priceMin||'0'}–{filters.priceMax||'∞'} ×</button>}{(filters.widthMin||filters.widthMax)&&<button onClick={()=>update({widthMin:"",widthMax:""})}>Ширина ×</button>}{filters.query&&<button onClick={()=>{setSearchInput("");update({query:""});}}>Поиск: {filters.query} ×</button>}</div>}
         {filterCount>0&&<div className="room-catalog-active-filters"><span>Выбрано фильтров: {filterCount}</span><button type="button" onClick={reset}>Сбросить фильтры</button></div>}
-        {error&&filters.page===1?<div className="room-catalog-error"><b>Каталог не загрузился</b><p>{error}</p><button type="button" onClick={()=>setRetry(value=>value+1)}>Повторить</button></div>:<div className="room-catalog-grid">{loading&&filters.page===1?Array.from({length:8},(_,index)=><div className="room-catalog-skeleton" key={index}/>):products.map(product=>{
-          const canOpenProduct = !!product.source && product.source !== "gomoon" && !!product.sourceId;
-          const catalogCard = <><span className="room-catalog-card-image">{product.image?<img src={product.image} alt={product.name}/>:<i>Нет фото</i>}{!isLightingBrand(product.source)&&<em>{product.available?"В наличии":"Под заказ"}</em>}{catalogDiscount(product)>0&&<span className="room-catalog-discount" aria-label={`Скидка ${Math.round(catalogDiscount(product)*100)}%`}>−{Math.round(catalogDiscount(product)*100)}%</span>}</span><small>{product.brand}</small><h3>{product.name}</h3><p>{product.source==="vibia"?`Базовый код ${product.article}`:product.article?`Арт. ${product.article}`:"Артикул не указан"}</p><p>{[product.widthMm,product.depthMm,product.heightMm].some(Boolean)?`${product.widthMm||"—"} × ${product.depthMm||"—"} × ${product.heightMm||"—"} мм`:"Габариты уточняются"}</p><span className="room-catalog-price">{catalogDiscount(product)>0&&<del aria-label="Старая цена">{new Intl.NumberFormat("ru-RU").format(product.oldPrice)} руб.</del>}<strong style={lightingPriceOnRequest(product.source,product.price)?{color:"#426d50"}:undefined}>{product.price>0?`${new Intl.NumberFormat("ru-RU").format(product.price)} руб.${product.priceUnit?'/'+product.priceUnit:''}`:isLightingBrand(product.source)?"По запросу":"Цена по запросу"}</strong>{product.priceNotice&&<small className="room-catalog-price-note">{product.priceNotice}</small>}</span></>;
+        {error&&filters.page===1?<div className="room-catalog-error"><b>Каталог не загрузился</b><p>{error}</p><button type="button" onClick={()=>setRetry(value=>value+1)}>Повторить</button></div>:<div className="room-catalog-grid" aria-busy={loading}>{loading&&filters.page===1?Array.from({length:8},(_,index)=><div className="room-catalog-skeleton" key={index}/>):products.map(product=>{
+          const productHref = product.source && product.source !== "gomoon" && product.sourceId
+            ? publicProductHref({source:product.source,sourceId:product.sourceId}) : undefined;
+          const canOpenProduct = Boolean(productHref);
+          const discount = catalogDiscount(product);
+          const discountPercent = Math.round(discount * 100);
+          const {widthMm, depthMm, heightMm} = product;
+          const dimensions = surfaceDetails
+            ? (widthMm && depthMm ? `${widthMm} × ${depthMm} мм` : "Формат не указан")
+              + (heightMm ? ` · Толщина ${heightMm.toLocaleString("ru-RU")} мм` : "")
+            : widthMm || depthMm || heightMm
+              ? `${widthMm || "—"} × ${depthMm || "—"} × ${heightMm || "—"} мм` : "Габариты уточняются";
+          const catalogCard = <>
+            <span className="room-catalog-card-image">
+              {product.image ? <img src={product.image} alt={product.name} loading={surfaceDetails ? "lazy" : undefined}/> : <i>Нет фото</i>}
+              {!isLightingBrand(product.source) && <em>{product.available ? "В наличии" : "Под заказ"}</em>}
+              {discount > 0 && <span className="room-catalog-discount" aria-label={`Скидка ${discountPercent}%`}>−{discountPercent}%</span>}
+            </span>
+            <small>{product.brand}</small>
+            <h3>{product.name}</h3>
+            <p>{product.source === "vibia" ? `Базовый код ${product.article}` : product.article ? `Арт. ${product.article}` : "Артикул не указан"}</p>
+            <p>{dimensions}</p>
+            <span className="room-catalog-price">
+              {discount > 0 && <del aria-label="Старая цена">{product.oldPrice.toLocaleString("ru-RU")} руб.</del>}
+              <strong style={lightingPriceOnRequest(product.source,product.price) ? {color:"#426d50"} : undefined}>
+                {product.price > 0 ? `${product.price.toLocaleString("ru-RU")} руб.${product.priceUnit ? "/" + product.priceUnit : ""}`
+                  : isLightingBrand(product.source) ? "По запросу" : "Цена по запросу"}
+              </strong>
+              {product.priceNotice && <small className="room-catalog-price-note">{product.priceNotice}</small>}
+            </span>
+          </>;
           return <article key={product.id} className={selectedIds.includes(product.id)?"room-catalog-card selected":"room-catalog-card"}>
-          {browseOnly && !layoutPickerId && product.source && product.source !== "gomoon" && product.sourceId &&
-            <ProductFavorite product={{ name: product.name, brand: product.brand, article: product.article, image: product.image,
-              href: publicProductHref({ source: product.source, sourceId: product.sourceId }) }} />}
+          {publicCatalog && productHref &&
+            <ProductFavorite product={{name:product.name, brand:product.brand, article:product.article, image:product.image, href:productHref}} />}
           {layoutPickerId ? <button className="room-catalog-card-body" type="button"
             disabled={!layoutPicker || !canOpenProduct || !!pickingProduct}
             onClick={event => { if (event.detail === 0) void pickForLayout(product); }}
             onDoubleClick={() => void pickForLayout(product)}>{catalogCard}</button>
-            : browseOnly&&product.source&&product.source!=="gomoon"&&product.sourceId?<Link className="room-catalog-card-body" href={publicProductHref({source:product.source,sourceId:product.sourceId})}>{catalogCard}</Link>:<button className="room-catalog-card-body" type="button" onClick={()=>setDetail(product)}><span className="room-catalog-card-image">{product.image?<img src={product.image} alt={product.name}/>:<i>Нет фото</i>}{!isLightingBrand(product.source)&&<em>{product.available?"В наличии":"Под заказ"}</em>}</span><small>{product.brand}</small>{planning3D&&<span className={`room-catalog-model-badge ${catalogModelPreviewStatus(product).ready?"has-model":""}`}>{catalogModelPreviewStatus(product).label}</span>}<h3>{product.name}</h3><p>{product.source==="vibia"?`Базовый код ${product.article}`:product.article?`Арт. ${product.article}`:"Артикул не указан"}</p><span className="room-catalog-price"><strong style={lightingPriceOnRequest(product.source,product.price)?{color:"#426d50"}:undefined}>{product.price>0?`${new Intl.NumberFormat("ru-RU").format(product.price)} руб.`:isLightingBrand(product.source)?"По запросу":"Цена по запросу"}</strong></span></button>}
+            : browseOnly&&productHref?<Link className="room-catalog-card-body" href={productHref} prefetch={surfaceDetails ? false : undefined}>{catalogCard}</Link>:<button className="room-catalog-card-body" type="button" onClick={()=>setDetail(product)}><span className="room-catalog-card-image">{product.image?<img src={product.image} alt={product.name}/>:<i>Нет фото</i>}{!isLightingBrand(product.source)&&<em>{product.available?"В наличии":"Под заказ"}</em>}</span><small>{product.brand}</small>{planning3D&&<span className={`room-catalog-model-badge ${catalogModelPreviewStatus(product).ready?"has-model":""}`}>{catalogModelPreviewStatus(product).label}</span>}<h3>{product.name}</h3><p>{product.source==="vibia"?`Базовый код ${product.article}`:product.article?`Арт. ${product.article}`:"Артикул не указан"}</p><span className="room-catalog-price"><strong style={lightingPriceOnRequest(product.source,product.price)?{color:"#426d50"}:undefined}>{product.price>0?`${new Intl.NumberFormat("ru-RU").format(product.price)} руб.`:isLightingBrand(product.source)?"По запросу":"Цена по запросу"}</strong></span></button>}
           {layoutPickerId ? <button className="room-catalog-choose" type="button"
             disabled={!layoutPicker || !canOpenProduct || !!pickingProduct}
             onClick={() => void pickForLayout(product)}>
               {pickingProduct === product.id ? "Загружаем…" : "Выбрать"}
             </button> : onSelect
             ? <button className="room-catalog-choose" type="button" onClick={()=>onSelect(product,filters.type)}>{selectedIds.includes(product.id)?"Уже выбран":actionLabel||"Выбрать"}</button>
-            : product.source && product.source !== "gomoon" && product.sourceId
-              ? <Link className="public-view-product" href={publicProductHref({source:product.source,sourceId:product.sourceId})}>Посмотреть товар</Link>
+            : productHref
+              ? <Link className="public-view-product" href={productHref} prefetch={surfaceDetails ? false : undefined}>Посмотреть товар</Link>
               : <button className="room-catalog-choose" type="button" onClick={() => setDetail(product)}>Посмотреть товар</button>}
         </article>})}</div>}
         {!loading&&!error&&!products.length&&<div className="room-catalog-empty"><b>{filters.type==='porcelain'?'Нет подходящей плитки':'По этим условиям товаров нет'}</b><p>{filters.type==='porcelain'?'Показываем только товары с проверенными текстурами. Непригодные изображения исключены. Попробуйте сбросить фильтры.':'Измените запрос или сбросьте фильтры.'}</p><button type="button" onClick={reset}>Сбросить фильтры</button></div>}
@@ -305,6 +333,5 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       </main>
     </div>
     {detail&&<aside className="room-catalog-detail" aria-label="Подробности товара"><button className="room-catalog-detail-close" type="button" onClick={()=>setDetail(null)} aria-label="Закрыть подробности">×</button><div className="room-catalog-detail-gallery">{(detail.images?.length?detail.images:[detail.image]).slice(0,4).map((image,index)=><img src={image} alt={`${detail.name}, изображение ${index+1}`} key={`${image}-${index}`}/>)}</div><small>{detail.brand}</small><h2>{detail.name}</h2><p>Арт. {detail.article||"не указан"}</p><dl><div><dt>Габариты</dt><dd>{detail.widthMm||"—"} × {detail.depthMm||"—"} × {detail.heightMm||"—"} мм</dd></div>{detail.material&&<div><dt>Материал</dt><dd>{detail.material}</dd></div>}{detail.color&&<div><dt>Цвет</dt><dd>{detail.color}</dd></div>}<div><dt>Наличие</dt><dd>{detail.available?"В наличии":"Под заказ"}</dd></div></dl>{detail.description&&<p className="room-catalog-description">{detail.description}</p>}<strong style={lightingPriceOnRequest(detail.source,detail.price)?{color:"#426d50"}:undefined}>{detail.price>0?`${new Intl.NumberFormat("ru-RU").format(detail.price)} руб.${detail.priceUnit?'/'+detail.priceUnit:''}`:isLightingBrand(detail.source)?"По запросу":"Цена по запросу"}</strong>{onSelect&&<button className="room-catalog-detail-choose" type="button" onClick={()=>onSelect(detail,filters.type)}>{actionLabel||"Выбрать для проекта"}</button>}{detail.url&&<a href={detail.url} target="_blank" rel="noreferrer">Открыть у партнёра ↗</a>}</aside>}
-    </>}
   </section>;
 }

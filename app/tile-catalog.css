@@ -24,15 +24,6 @@
   text-decoration: underline;
 }
 
-.rd-tile-catalog--public { background: inherit; }
-.rd-tile-catalog--public .rd-tile-card { position: relative; }
-
-.rd-tile-catalog--public a.rd-tile-choose {
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-}
-
 .rd-tile-sidebar-options {
   display: grid;
   gap: 8px;
