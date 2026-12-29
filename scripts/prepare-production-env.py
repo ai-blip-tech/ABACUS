@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64, gzip, json, os, re, subprocess, sys
+import base64, gzip, hashlib, json, os, re, subprocess, sys, tempfile
 
 path = Path(sys.argv[1])
 private_model = os.environ.get("ROOM_DESIGN_MEASURE_AI_MODEL", "").strip()
@@ -112,6 +112,25 @@ try:
 except (OSError, EOFError, ValueError):
     raise SystemExit("Missing or invalid private Wendelbo price data") from None
 print("WENDELBO_PRIVATE_PRICES=verified")
+cattelan_bundle = Path.home() / f".room-design-cattelan-prices-{sys.argv[4]}"
+cattelan_catalog = json.loads(subprocess.check_output([
+    "git", "show", f"{sys.argv[4]}:lib/cattelan-italia-products.json"
+]))
+cattelan_options = {
+    item["id"]: {option["id"] for option in item["options"]} for item in cattelan_catalog["products"]
+}
+try:
+    cattelan_prices = json.loads(gzip.decompress(base64.b64decode(cattelan_bundle.read_bytes(), validate=True)))
+    if not isinstance(cattelan_prices, dict) or set(cattelan_prices) != set(cattelan_options):
+        raise ValueError
+    for model, options in cattelan_prices.items():
+        if not isinstance(options, dict) or not options or set(options) != cattelan_options[model] or any(
+            type(cents) is not int or cents <= 0 or cents > 2**53 - 1 for cents in options.values()
+        ):
+            raise ValueError
+except (OSError, EOFError, ValueError):
+    raise SystemExit("Missing or invalid private Cattelan Italia price data") from None
+print("CATTELAN_PRIVATE_PRICES=verified")
 copenhagen_data = os.environ.get("ROOM_DESIGN_101_COPENHAGEN_PRICES", "").strip()
 try:
     copenhagen_prices = json.loads(gzip.decompress(base64.b64decode(copenhagen_data, validate=True)))
@@ -228,6 +247,19 @@ for filename in ("catalog.json", "prices.json"):
         raise SystemExit("Missing VANKOV server data")
 print("VANKOV_ASSET_PATH=verified")
 
+cattelan_price_dir = Path(sys.argv[2]) / "cattelan-italia"
+cattelan_price_dir.mkdir(mode=0o700, exist_ok=True)
+cattelan_price_bytes = json.dumps(cattelan_prices, separators=(",", ":"), sort_keys=True).encode()
+cattelan_price_version = hashlib.sha256(cattelan_price_bytes).hexdigest()
+cattelan_price_file = cattelan_price_dir / f"{cattelan_price_version}.json"
+with tempfile.NamedTemporaryFile(dir=cattelan_price_dir, delete=False) as temporary:
+    temporary_path = Path(temporary.name)
+    try:
+        temporary.write(cattelan_price_bytes)
+        temporary.close()
+        os.replace(temporary_path, cattelan_price_file)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 updates = {
     "ROOM_DESIGN_MEASURE_AI_MODEL": private_model,
     "ROOM_DESIGN_MEASURE_AI_SERVICE_TIER": private_tier,
@@ -244,6 +276,8 @@ updates = {
     "ROOM_DESIGN_GIOVANNETTI_PRICES": giovannetti_price_data,
     "ROOM_DESIGN_WENDELBO_CATALOG_ENABLED": "1",
     "ROOM_DESIGN_WENDELBO_PRICES": wendelbo_price_data,
+    "ROOM_DESIGN_CATTELAN_ENABLED": "1",
+    "ROOM_DESIGN_CATTELAN_PRICE_FILE": str(cattelan_price_file),
     "ROOM_DESIGN_101_COPENHAGEN_PRICES": copenhagen_data,
     "ROOM_DESIGN_CALIA_ITALIA_ENABLED": "1",
     "ROOM_DESIGN_CALIA_ITALIA_PRICES": calia_italia_price_data,

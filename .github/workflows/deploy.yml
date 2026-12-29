@@ -50,6 +50,27 @@ jobs:
             trap 'rm -f "$temporary"' EXIT
             printf '%s\n%s\n%s\n%s\n%s\n' "$ROOM_DESIGN_CALIA_ITALIA_PRICES" "$ROOM_DESIGN_CALIA_CONFIGURATOR_PRICES" "${ROOM_DESIGN_SALONI_PRICES:-}" "$ROOM_DESIGN_GIOVANNETTI_PRICES" "$ROOM_DESIGN_WENDELBO_PRICES" > "$temporary"
             mv -fT "$temporary" "$price_file"
+      - name: Stage private Cattelan Italia prices
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
+        env:
+          EXPECTED_RELEASE_SHA: ${{ github.sha }}
+          CATTELAN_PRICE_PART_1: ${{ secrets.ROOM_DESIGN_CATTELAN_PRICES_PART_1 }}
+          CATTELAN_PRICE_PART_2: ${{ secrets.ROOM_DESIGN_CATTELAN_PRICES_PART_2 }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: EXPECTED_RELEASE_SHA,CATTELAN_PRICE_PART_1,CATTELAN_PRICE_PART_2
+          script: |
+            set -eu
+            umask 077
+            test -n "$CATTELAN_PRICE_PART_1"
+            test -n "$CATTELAN_PRICE_PART_2"
+            bundle="$HOME/.room-design-cattelan-prices-$EXPECTED_RELEASE_SHA"
+            temporary="$(mktemp "$bundle.XXXXXX")"
+            trap 'rm -f "$temporary"' EXIT
+            printf '%s%s' "$CATTELAN_PRICE_PART_1" "$CATTELAN_PRICE_PART_2" > "$temporary"
+            mv -fT "$temporary" "$bundle"
       - name: Build candidate and deploy atomically
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -408,6 +429,7 @@ jobs:
             node scripts/public-catalog-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/wendelbo-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            node scripts/cattelan-italia-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/calia-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/saloni-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/vankov-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
@@ -469,6 +491,7 @@ jobs:
             node scripts/public-catalog-release-smoke.mjs https://roomdesign.com.ru
             node scripts/calia-italia-release-smoke.mjs https://roomdesign.com.ru
             node scripts/wendelbo-release-smoke.mjs https://roomdesign.com.ru
+            node scripts/cattelan-italia-release-smoke.mjs https://roomdesign.com.ru
             node scripts/calia-configurator-release-smoke.mjs https://roomdesign.com.ru https://configurator.norrmobler.ru
 
             mkdir -p "$HOME/room-design-server-backups"
@@ -502,4 +525,4 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           envs: EXPECTED_RELEASE_SHA
-          script: rm -f "$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA"
+          script: rm -f "$HOME/.room-design-configurator-prices-$EXPECTED_RELEASE_SHA" "$HOME/.room-design-cattelan-prices-$EXPECTED_RELEASE_SHA"
