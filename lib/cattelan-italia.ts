@@ -1,5 +1,5 @@
 import type { PublicBrandProfile } from "./public-brand-profiles";
-import { cattelanCatalog } from "./cattelan-italia-data";
+import { cattelanCatalog } from "./cattelan-italia-data.ts";
 
 export const cattelanSlug = "cattelan-italia";
 export const cattelanName = "Cattelan Italia";
