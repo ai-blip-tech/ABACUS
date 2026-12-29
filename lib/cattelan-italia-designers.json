@@ -22,7 +22,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Aldo Greco",
       "source": "https://www.cattelanitalia.com/en/products/1B1345C7-D241-4E8B-AB9F-4DD8256CF338",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Шкаф-витрина Saba."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Шкаф-витрина Saba.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/aldo-greco.webp",
+        "alt": "Альдо Греко",
+        "caption": "Альдо Греко. Фото Edilportale.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.edilportale.com/aldo-greco/"
+      }
     },
     {
       "slug": "alessio-bassan",
@@ -64,7 +74,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Angelo Tomaiuolo",
       "source": "https://www.cattelanitalia.com/en/products/D4C575BA-1886-451F-9F7C-FB796B49B2CD",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Chantal, Вешалка Oscar, Вешалка Valdo."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Chantal, Вешалка Oscar, Вешалка Valdo.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/angelo-tomaiuolo.webp",
+        "alt": "Анджело Томайуоло",
+        "caption": "Анджело Томайуоло. Фото Tonin Casa.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.tonincasa.it/public/20252307-company-profile-ita-ok.pdf#page=12"
+      }
     },
     {
       "slug": "archirivolto",
@@ -113,7 +133,17 @@
       "name": "Castello Lagravinese",
       "role": "Дизайн-студия",
       "source": "https://www.cattelanitalia.com/en/products/6B9E393A-3F1B-4E37-8C76-00E3B5C789A0",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Pascal."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Pascal.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/castello-lagravinese.webp",
+        "alt": "Команда Castello Lagravinese Studio",
+        "caption": "Команда Castello Lagravinese Studio. Фото Cantori.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.cantori.it/en/designers/castello-lagravinese-studio/?rt=141"
+      }
     },
     {
       "slug": "cs-lab",
@@ -143,7 +173,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Emanuele Zenere",
       "source": "https://www.cattelanitalia.com/en/products/2F015A6A-93C8-4875-A356-3A1B88307DF3",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Yo-Yo Brushed, Консоль Valentino, Консоль Valentinox."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Yo-Yo Brushed, Консоль Valentino, Консоль Valentinox.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/emanuele-zenere.webp",
+        "alt": "Эмануэле Дзенере",
+        "caption": "Эмануэле Дзенере. Фото Cassoni.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://cassoni.com/designer/emanuele-zenere/"
+      }
     },
     {
       "slug": "fabio-bortolami",
@@ -177,7 +217,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Giuseppe Viganò",
       "source": "https://www.cattelanitalia.com/en/products/B720DC42-CED8-4853-A405-B248688C6C4A",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Donovan."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Donovan.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/giuseppe-vigano.webp",
+        "alt": "Джузеппе Вигано",
+        "caption": "Джузеппе Вигано. Фото Arketipo.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://arketipo.com/en/designer/giuseppe-vigano/"
+      }
     },
     {
       "slug": "gregorio-facco",
@@ -185,7 +235,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Gregorio Facco",
       "source": "https://www.cattelanitalia.com/en/products/B4586826-B769-407D-8F68-961DBD3822E7",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Светильник Melody."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Светильник Melody.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/gregorio-facco.webp",
+        "alt": "Грегорио Факко",
+        "caption": "Грегорио Факко. Фото Gregorio Facco Studio.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.gregoriofacco.com/about-1"
+      }
     },
     {
       "slug": "leonardo-dainelli",
@@ -193,7 +253,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Leonardo Dainelli",
       "source": "https://www.cattelanitalia.com/en/products/874B670E-09FC-4B94-87D5-D25FBEAC78CF",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Sylvester."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Sylvester.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/leonardo-dainelli.webp",
+        "alt": "Леонардо Дайнелли и Марция Фортуцци",
+        "caption": "Леонардо Дайнелли и Марция Фортуцци. Фото Marie Claire Maison.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.marieclaire.it/casa/incontri/a36431528/dainelli-studio/"
+      }
     },
     {
       "slug": "lorenzo-remedi",
@@ -201,7 +271,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Lorenzo Remedi",
       "source": "https://www.cattelanitalia.com/en/products/B4678C22-FE4A-4F1C-9009-07302AB00491",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Буфет Vivaldi, Зеркало Ascot, Зеркало Ascot Magnum."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Буфет Vivaldi, Зеркало Ascot, Зеркало Ascot Magnum.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/lorenzo-remedi.webp",
+        "alt": "Лоренцо Ремеди",
+        "caption": "Лоренцо Ремеди. Фото Arketipo.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://arketipo.com/en/designer/lorenzo-remedi/"
+      }
     },
     {
       "slug": "luca-signoretti",
@@ -209,7 +289,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Luca Signoretti",
       "source": "https://www.cattelanitalia.com/en/products/8D19C7D2-D665-46B6-8079-53B59C304993",
-      "bio": "В работах Луки Синьоретти для Cattelan Italia есть несколько семейств стульев и кресел. В каталоге представлены Camilla, Miranda, Rachel, Rhonda и Scarlett, включая исполнения с разными основаниями."
+      "bio": "В работах Луки Синьоретти для Cattelan Italia есть несколько семейств стульев и кресел. В каталоге представлены Camilla, Miranda, Rachel, Rhonda и Scarlett, включая исполнения с разными основаниями.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/luca-signoretti.webp",
+        "alt": "Лука Синьоретти",
+        "caption": "Лука Синьоретти. Фото Cassoni.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://cassoni.com/designer/luca-signoretti/"
+      }
     },
     {
       "slug": "luigi-trenti",
@@ -217,7 +307,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Luigi Trenti",
       "source": "https://www.cattelanitalia.com/en/products/564119B9-25C0-4C6F-ACE4-4058E6E7787C",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Fifty."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Fifty.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/luigi-trenti.webp",
+        "alt": "Луиджи Тренти",
+        "caption": "Луиджи Тренти. Фото Florence Biennale.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.florencebiennale.org/-/luigi-trenti"
+      }
     },
     {
       "slug": "manzoni-e-tapinassi",
@@ -264,7 +364,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Marzia Fortuzzi",
       "source": "https://www.cattelanitalia.com/en/products/C2519494-A4B9-4E86-B1B9-A3766BFF615E",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Вешалка Bottone."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Вешалка Bottone.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/marzia-fortuzzi.webp",
+        "alt": "Марция Фортуцци и Леонардо Дайнелли",
+        "caption": "Марция Фортуцци и Леонардо Дайнелли. Фото Marie Claire Maison.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.marieclaire.it/casa/incontri/a36431528/dainelli-studio/"
+      }
     },
     {
       "slug": "maurizio-manzoni",
@@ -272,7 +382,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Maurizio Manzoni",
       "source": "https://www.cattelanitalia.com/en/products/756AD2EB-2364-46CD-882C-3D0A42386CE2",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Thomas."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Thomas.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/maurizio-manzoni.webp",
+        "alt": "Маурицио Манцони",
+        "caption": "Маурицио Манцони. Фото Roche Bobois.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.roche-bobois.com/en-BE/maurizio-manzoni.html"
+      }
     },
     {
       "slug": "nucleo",
@@ -294,7 +414,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Oriano Favaretto",
       "source": "https://www.cattelanitalia.com/en/products/3B50C4EB-C3BC-4AFA-80C4-CD71EB1D4229",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Dodo, Консоль Rapa Nui, Светильник Apollo."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Dodo, Консоль Rapa Nui, Светильник Apollo.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/oriano-favaretto.webp",
+        "alt": "Ориано Фаваретто",
+        "caption": "Ориано Фаваретто. Фото Masiero.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.masierogroup.com/designer/oriano-favaretto/"
+      }
     },
     {
       "slug": "paolo-cattelan",
@@ -328,7 +458,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Pierpaolo Zanchin",
       "source": "https://www.cattelanitalia.com/en/products/5E71615A-C666-4A19-9DA3-8F98098CD658",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Drop."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Drop.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/pierpaolo-zanchin.webp",
+        "alt": "Пьерпаоло Дзандзин и Лилиана Браньяньоло, Plurimo Design",
+        "caption": "Пьерпаоло Дзандзин и Лилиана Браньяньоло, Plurimo Design. Фото Mek Furniture.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.mekfurniture.am/en/designer?d=168"
+      }
     },
     {
       "slug": "piero-de-longhi",
@@ -375,7 +515,17 @@
       "role": "Предметный дизайнер",
       "originalName": "Raffaello Galiotto",
       "source": "https://www.cattelanitalia.com/en/products/4FE2144E-EC35-432E-96D8-49A2F59937C7",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Обеденный стол Plisset."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Обеденный стол Plisset.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/raffaello-galiotto.webp",
+        "alt": "Раффаэлло Гальотто",
+        "caption": "Раффаэлло Гальотто. Фото Raffaello Galiotto Design.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.galiottodesign.it/en/about/"
+      }
     },
     {
       "slug": "renato-guerra",
@@ -404,14 +554,34 @@
       "name": "Studio 28",
       "role": "Дизайн-студия",
       "source": "https://www.cattelanitalia.com/en/products/E5D3A09E-ABDF-4229-ABFE-365EB1F8ADB9",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Concerto, Аксессуар Open Wind, Кровать Simon."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Concerto, Аксессуар Open Wind, Кровать Simon.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/studio-28.webp",
+        "alt": "Джино Каролло, основатель Studio 28",
+        "caption": "Джино Каролло, основатель Studio 28. Фото Bontempi.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://www.bontempi.it/en/designer/studio-28-gino-carollo/"
+      }
     },
     {
       "slug": "studio-dainelli",
       "name": "Studio Dainelli",
       "role": "Дизайн-студия",
       "source": "https://www.cattelanitalia.com/en/products/531E3679-C228-4298-BE2F-AE80F993126D",
-      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж DNA."
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж DNA.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/studio-dainelli.webp",
+        "alt": "Леонардо и Марция Дайнелли, основатели Dainelli Studio",
+        "caption": "Леонардо и Марция Дайнелли, основатели Dainelli Studio. Фото ARTDOM.",
+        "monochrome": true
+      },
+      "more": {
+        "label": "Источник фотографии",
+        "href": "https://artdom-design.ru/artdom_community"
+      }
     },
     {
       "slug": "studio-diapason",
