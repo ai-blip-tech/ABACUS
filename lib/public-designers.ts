@@ -22,6 +22,9 @@ import { lumenProductsByDesigner } from "./lumen-center-source.ts";
 import { unitedAlabasterHasDesignWorks } from "./united-alabaster-source.ts";
 import { publicBrandSlug, publicProductHref } from "./public-catalog.ts";
 import { naturedesignCatalogEnabled, naturedesignEnabled, naturedesignWebsite } from "./naturedesign.ts";
+import { cattelanName, cattelanSlug } from "./cattelan-italia";
+import { loadCattelanCatalog } from "./cattelan-italia-source";
+import { cattelanDesigner, cattelanDesignerAt, cattelanDesignerCredits, cattelanDesignerProfile, cattelanDesigners } from "./cattelan-italia-designers";
 
 export type PublicDesignerCard = Omit<DesignerCardData, "image" | "originalName">
   & Partial<Pick<DesignerCardData, "originalName">>
@@ -163,7 +166,7 @@ const unitedAlabasterDesigners = {
   },
 } satisfies Record<string, Pick<PublicDesignerProfile, "name" | "originalName" | "role" | "bio" | "image" | "more">>;
 
-export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+function baseDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
   if (isLightingBrand(brand)) return lightingDesignerProfile(brand, slug);
   if (isCeramicBrand(brand)) return ceramicDesignerProfile(brand, slug);
   if (brand === caliaItaliaSlug) return caliaItaliaDesignerProfile(slug);
@@ -190,9 +193,37 @@ export function publicDesignerProfile(brand: string, slug: string): PublicDesign
   }
 }
 
+function existingCattelanProfile(href?: string) {
+  const route = href?.match(/^\/catalog\/brands\/([^/]+)\/designers\/([^/]+)$/);
+  return route ? baseDesignerProfile(route[1], route[2]) : undefined;
+}
+
+export function publicDesignerProfile(brand: string, slug: string): PublicDesignerProfile | undefined {
+  if (brand === cattelanSlug) {
+    const author = cattelanDesigner(slug);
+    return author && !existingCattelanProfile(author.existingHref) ? cattelanDesignerProfile(author) : undefined;
+  }
+  const profile = baseDesignerProfile(brand, slug);
+  if (!profile) return;
+  const author = cattelanDesignerAt(profile.href);
+  return author ? cattelanDesignerProfile(author, profile) : profile;
+}
+
+export function cattelanBrandDesigners() {
+  return cattelanDesigners().map(author => cattelanDesignerProfile(author, existingCattelanProfile(author.existingHref)))
+    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+}
+
+export function cattelanProductDesigners(id: string) {
+  return cattelanDesignerCredits(id).flatMap(slug => {
+    const author = cattelanDesigner(slug);
+    return author ? [cattelanDesignerProfile(author, existingCattelanProfile(author.existingHref))] : [];
+  });
+}
+
 export function publicDesignerCards(): PublicDesignerCard[] {
   const lumenCards = lumenCatalogEnabled() ? lumenDesignerCards() : [];
-  return [
+  const base = [
     ...lightingDesigners,
     ...lumenCards.map(card => {
       const factories = additionalFactories.get(card.href);
@@ -205,8 +236,12 @@ export function publicDesignerCards(): PublicDesignerCard[] {
     ...Object.values(ceramicDesigners),
     ...(naturedesignEnabled() ? [carolloProfile] : []),
     ...(naturedesignCatalogEnabled() ? [lucatelloProfile] : []),
-    ...Object.keys(unitedAlabasterDesigners).flatMap(slug => publicDesignerProfile("united-alabaster", slug) ?? []),
+    ...Object.keys(unitedAlabasterDesigners).flatMap(slug => baseDesignerProfile("united-alabaster", slug) ?? []),
   ];
+  const cattelan = cattelanBrandDesigners();
+  const combined = new Map(base.map(profile => [profile.href, profile]));
+  for (const profile of cattelan) combined.set(profile.href, profile);
+  return [...combined.values()];
 }
 
 export function publicCatalogDesigner(product: FurnitureCatalogProduct) {
@@ -227,10 +262,16 @@ export function publicCatalogDesigner(product: FurnitureCatalogProduct) {
 }
 
 export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: string) {
+  const cattelanWorks = profile.factories.some(factory => factory.name === cattelanName)
+    ? (await loadCattelanCatalog()).filter(product => cattelanDesignerCredits(product.sourceId).includes(slug))
+      .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }))
+    : [];
+  if (profile.factories.every(factory => factory.name === cattelanName)) return cattelanWorks;
   if (lightingDesigners.some(person => person.href === profile.href)) {
-    return (await loadLightingBrand())
+    const lightingWorks = (await loadLightingBrand())
       .filter(product => lightingCredits(product.id).some(credit => credit.href === profile.href))
       .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }));
+    return [...lightingWorks, ...cattelanWorks];
   }
   const brand = publicBrandSlug(profile.brand);
   if (isCeramicBrand(brand)) {
@@ -256,5 +297,5 @@ export async function publicDesignerWorks(profile: PublicDesignerProfile, slug: 
   const matching = products
     .filter(product => product.source !== "lumen-center" && publicCatalogDesigner(product)?.href === profile.href)
     .map(product => ({ href: publicProductHref(product), name: product.name, image: product.image }));
-  return [...works, ...new Map(matching.map(work => [work.href, work])).values()];
+  return [...works, ...new Map([...matching, ...cattelanWorks].map(work => [work.href, work])).values()];
 }

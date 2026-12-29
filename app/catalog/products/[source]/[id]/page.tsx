@@ -21,7 +21,7 @@ import {saloniPreview,saloniPublished,saloniSlug} from "@/lib/saloni-brand";
 import type {FurnitureCatalogProduct} from "@/lib/furniture-catalog";
 import {lumenProduct} from "@/lib/lumen-center-source";
 import {publicBrandProfile} from "@/lib/public-brand-profiles";
-import {publicCatalogDesigner,publicDesignerProfile} from "@/lib/public-designers";
+import {cattelanProductDesigners,publicCatalogDesigner,publicDesignerProfile} from "@/lib/public-designers";
 import {publicBrandHref,publicBrandSlug,publicProductHref,publicProductType,safeCatalogReturn} from "@/lib/public-catalog";
 import {publicCollectionProducts} from "@/lib/public-product-collection";
 import CatalogProductActions from "../../../catalog-product-actions";
@@ -110,6 +110,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
  const manufacturerPhotos = (matrixProduct?.item.photos ?? selection?.photos ?? local?.photos ?? manufacturer?.images ?? []).filter(image => !photos.includes(image));
  const brandProfile = publicBrandProfile(publicBrandSlug(product.brand));
  const designer = publicCatalogDesigner(card);
+ const cattelanDesigners = cattelan ? cattelanProductDesigners(card.sourceId) : [];
  const lightingSize = isLightingBrand(source) ? selection?.specs.find(spec => spec.name === "Размеры")?.value : undefined;
  const caliaDesigners = caliaItalia?.item.designers.flatMap(({slug,role})=>{
   const profile=publicDesignerProfile("calia-italia",slug);
@@ -159,7 +160,8 @@ export default async function ProductPage({params,searchParams}:PageProps){
   ["Серия",laudarte?.series],
   ["Код фабрики",variant?.code],
   ["Материалы",customConfiguration||configurable||matrixProduct?undefined:product.material],["Цвет",customConfiguration||local?undefined:product.color],
-  ...(matrixProduct?.variant?.specs.filter(({name})=>!caliaItalia || name!=="Код комплектации").map(({name,value})=>[name,value])??[]),
+  ...(matrixProduct?.variant?.specs.filter(({name})=>(!caliaItalia || name!=="Код комплектации")
+    && (!cattelanDesigners.length || name!=="Дизайнер")).map(({name,value})=>[name,value])??[]),
   ...(selection?.specs.map(({name,value})=>[name,value])??[]),
   ...(saloni ? product.parameters.map(({name,value})=>[name,value]) : []),
  ].filter(([,value]) => Boolean(value));
@@ -223,6 +225,7 @@ export default async function ProductPage({params,searchParams}:PageProps){
      {detailRows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
      {lightingCredits(card.id).map(credit => <div key={credit.href}><dt>{credit.role}</dt><dd><Link className="public-product-spec-link" href={credit.href}>{credit.name}</Link></dd></div>)}
      {designer && <div><dt>Дизайнер</dt><dd><Link className="public-product-spec-link" href={designer.href}>{designer.name}</Link></dd></div>}
+     {cattelanDesigners.map(person => <div key={person.href}><dt>{cattelanDesigners.length > 1 ? "Соавтор" : "Дизайнер"}</dt><dd><Link className="public-product-spec-link" href={person.href}>{person.name}</Link></dd></div>)}
      {caliaDesigners.map(person=><div key={person.href}><dt>{person.creditRole}</dt><dd><Link className="public-product-spec-link" href={person.href}>{person.name}</Link></dd></div>)}
      {!designer && naturedesign?.item.credit && <div><dt>Дизайнер</dt><dd>{naturedesign.item.credit}</dd></div>}
      {documentRows.map(({name,label,href,prominent})=>href && <div key={name+href}>

@@ -1,0 +1,1863 @@
+{
+  "designers": [
+    {
+      "slug": "a-quaggiotto",
+      "name": "А. Кваджотто",
+      "role": "Предметный дизайнер",
+      "originalName": "A. Quaggiotto",
+      "source": "https://www.cattelanitalia.com/en/products/AF84BC38-F89B-4FA2-B035-1529E57C35A8",
+      "bio": "А. Кваджотто вместе с Пио и Тито Тозо разработал подвесную вешалку AIR. Пять вращающихся крючков закреплены на стальном тросе, который крепится к потолку."
+    },
+    {
+      "slug": "alberto-danese",
+      "name": "Альберто Данезе",
+      "role": "Предметный дизайнер",
+      "originalName": "Alberto Danese",
+      "source": "https://www.cattelanitalia.com/en/products/BA4F2FBF-6F79-42A5-BF9C-BE29DA6EC231",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Буфет Boutique, Буфет Boutique Alta, Обеденный стол Duffy Keramik Drive."
+    },
+    {
+      "slug": "aldo-greco",
+      "name": "Альдо Греко",
+      "role": "Предметный дизайнер",
+      "originalName": "Aldo Greco",
+      "source": "https://www.cattelanitalia.com/en/products/1B1345C7-D241-4E8B-AB9F-4DD8256CF338",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Шкаф-витрина Saba."
+    },
+    {
+      "slug": "alessio-bassan",
+      "name": "Алессио Бассан",
+      "role": "Предметный дизайнер",
+      "originalName": "Alessio Bassan",
+      "source": "https://www.cattelanitalia.com/en/products/21A27B9E-F04A-4581-8C2C-CA6363EFADF7",
+      "bio": "Алессио Бассан родился в Тьене и открыл собственную студию в 1997 году. В каталоге Cattelan Italia он представлен буфетами Arizona и Chelsea, а также стеллажом Arsenal.",
+      "existingHref": "/catalog/brands/and-costa/designers/alessio-bassan",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/alessio-bassan.webp",
+        "alt": "Алессио Бассан",
+        "caption": "Алессио Бассан. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "andrea-lucatello",
+      "name": "Андреа Лукателло",
+      "role": "Предметный дизайнер",
+      "originalName": "Andrea Lucatello",
+      "source": "https://www.cattelanitalia.com/en/products/4C996028-0C9C-4B13-8368-5CB7030469F4",
+      "bio": "Для Cattelan Italia Лукателло спроектировал кровать Dylan и столы Skorpio. В Skorpio скрещённые опоры образуют металлическую конструкцию, которую особенно хорошо видно сквозь стеклянную столешницу.",
+      "more": {
+        "label": "Портфолио дизайнера",
+        "href": "https://www.andrealucatello.com/"
+      },
+      "existingHref": "/catalog/brands/naturedesign/designers/andrea-lucatello",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/andrea-lucatello.webp",
+        "alt": "Андреа Лукателло",
+        "caption": "Андреа Лукателло. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "angelo-tomaiuolo",
+      "name": "Анджело Томайуоло",
+      "role": "Предметный дизайнер",
+      "originalName": "Angelo Tomaiuolo",
+      "source": "https://www.cattelanitalia.com/en/products/D4C575BA-1886-451F-9F7C-FB796B49B2CD",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Chantal, Вешалка Oscar, Вешалка Valdo."
+    },
+    {
+      "slug": "archirivolto",
+      "name": "Archirivolto",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/B7DD427C-66A5-4201-80E5-3FD686266463",
+      "bio": "Марко Поччи и Клаудио Дондоли основали студию Archirivolto в 1983 году в Колле-ди-Валь-д’Эльса. Для Cattelan Italia они работали в том числе с обеденными стульями. В каталоге представлены модели Indy, Kelly и Dumbo.",
+      "more": {
+        "label": "О студии Archirivolto",
+        "href": "https://www.archirivolto.it/en/about-us/"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/archirivolto.webp",
+        "alt": "Основатели Archirivolto Марко Поччи и Клаудио Дондоли",
+        "caption": "Основатели Archirivolto Марко Поччи и Клаудио Дондоли. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "brogliatotraverso",
+      "name": "BrogliatoTraverso",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/B0903015-61AE-4C63-9C1D-8C75658781BC",
+      "bio": "Дизайн-студия Альберто Брольято и Федерико Траверсо. Для Cattelan Italia студия разрабатывала, в частности, столы Skyline, Soho и стеллаж Nautilus.",
+      "more": {
+        "label": "Сайт студии",
+        "href": "https://www.brogliatotraverso.com/"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/brogliatotraverso.webp",
+        "alt": "Альберто Брольято и Федерико Траверсо",
+        "caption": "Альберто Брольято и Федерико Траверсо. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "carlo-rocchetti",
+      "name": "Карло Роккетти",
+      "role": "Предметный дизайнер",
+      "originalName": "Carlo Rocchetti",
+      "source": "https://www.cattelanitalia.com/en/products/709F173D-9E01-40A0-B589-6BC62171E817",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Ковёр Madras."
+    },
+    {
+      "slug": "castello-lagravinese",
+      "name": "Castello Lagravinese",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/6B9E393A-3F1B-4E37-8C76-00E3B5C789A0",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Pascal."
+    },
+    {
+      "slug": "cs-lab",
+      "name": "CS LAB",
+      "role": "Дизайн-команда",
+      "source": "https://www.cattelanitalia.com/en/products/03E3AA6D-5822-456C-9B2A-E0F23BFFF505",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Dafne."
+    },
+    {
+      "slug": "ca-nova-design",
+      "name": "Cà Nova Design",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/A44B5DF4-4A94-4ED6-B0F0-BD4D193CBEBF",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Барный стул Alessio, Барный стул Cliff, Стул Alessia."
+    },
+    {
+      "slug": "elena-e-guido-cattelan",
+      "name": "Елена и Гвидо Кателлан",
+      "role": "Дизайнерский дуэт",
+      "originalName": "Elena e Guido Cattelan",
+      "source": "https://www.cattelanitalia.com/en/products/1CFAF664-B6CB-4BFC-93EB-966D054D65C7",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Margot."
+    },
+    {
+      "slug": "emanuele-zenere",
+      "name": "Эмануэле Дзенере",
+      "role": "Предметный дизайнер",
+      "originalName": "Emanuele Zenere",
+      "source": "https://www.cattelanitalia.com/en/products/2F015A6A-93C8-4875-A356-3A1B88307DF3",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Yo-Yo Brushed, Консоль Valentino, Консоль Valentinox."
+    },
+    {
+      "slug": "fabio-bortolami",
+      "name": "Фабио Бортолами",
+      "role": "Предметный дизайнер",
+      "originalName": "Fabio Bortolami",
+      "source": "https://www.cattelanitalia.com/en/products/235CCB78-5C7A-4850-82B8-C91283F2CBE8",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Pendola."
+    },
+    {
+      "slug": "giorgio-cattelan",
+      "name": "Джорджо Кателлан",
+      "role": "Сооснователь фабрики и дизайнер",
+      "originalName": "Giorgio Cattelan",
+      "source": "https://www.cattelanitalia.com/en/products/52E36AA6-BAA4-49E3-8384-6FC0701EA2A8",
+      "bio": "В 1979 году Джорджо и Сильвия Кателлан основали Cattelan Italia. С детства Джорджо помогал в семейной столярной мастерской. Среди его работ для фабрики — стеллаж Airport и столы Gordon и Eliot.",
+      "more": {
+        "label": "История фабрики",
+        "href": "https://www.cattelanitalia.com/en/identity"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/giorgio-cattelan.webp",
+        "alt": "Джорджо Кателлан",
+        "caption": "Джорджо Кателлан. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "giuseppe-vigano",
+      "name": "Джузеппе Вигано",
+      "role": "Предметный дизайнер",
+      "originalName": "Giuseppe Viganò",
+      "source": "https://www.cattelanitalia.com/en/products/B720DC42-CED8-4853-A405-B248688C6C4A",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Donovan."
+    },
+    {
+      "slug": "gregorio-facco",
+      "name": "Грегорио Факко",
+      "role": "Предметный дизайнер",
+      "originalName": "Gregorio Facco",
+      "source": "https://www.cattelanitalia.com/en/products/B4586826-B769-407D-8F68-961DBD3822E7",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Светильник Melody."
+    },
+    {
+      "slug": "leonardo-dainelli",
+      "name": "Леонардо Дайнелли",
+      "role": "Предметный дизайнер",
+      "originalName": "Leonardo Dainelli",
+      "source": "https://www.cattelanitalia.com/en/products/874B670E-09FC-4B94-87D5-D25FBEAC78CF",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стул Sylvester."
+    },
+    {
+      "slug": "lorenzo-remedi",
+      "name": "Лоренцо Ремеди",
+      "role": "Предметный дизайнер",
+      "originalName": "Lorenzo Remedi",
+      "source": "https://www.cattelanitalia.com/en/products/B4678C22-FE4A-4F1C-9009-07302AB00491",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Буфет Vivaldi, Зеркало Ascot, Зеркало Ascot Magnum."
+    },
+    {
+      "slug": "luca-signoretti",
+      "name": "Лука Синьоретти",
+      "role": "Предметный дизайнер",
+      "originalName": "Luca Signoretti",
+      "source": "https://www.cattelanitalia.com/en/products/8D19C7D2-D665-46B6-8079-53B59C304993",
+      "bio": "В работах Луки Синьоретти для Cattelan Italia есть несколько семейств стульев и кресел. В каталоге представлены Camilla, Miranda, Rachel, Rhonda и Scarlett, включая исполнения с разными основаниями."
+    },
+    {
+      "slug": "luigi-trenti",
+      "name": "Луиджи Тренти",
+      "role": "Предметный дизайнер",
+      "originalName": "Luigi Trenti",
+      "source": "https://www.cattelanitalia.com/en/products/564119B9-25C0-4C6F-ACE4-4058E6E7787C",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Fifty."
+    },
+    {
+      "slug": "manzoni-e-tapinassi",
+      "name": "Manzoni e Tapinassi",
+      "role": "Дизайнерский дуэт",
+      "source": "https://www.cattelanitalia.com/en/products/C0697698-4281-49EE-BBB2-5A6A318C6148",
+      "bio": "Маурицио Манцони и Роберто Тапинасси начали работать вместе в 2001 году. Для Cattelan Italia дуэт спроектировал кровать Amadeus и участвовал в создании семейства обеденных столов Giano.",
+      "more": {
+        "label": "Профиль дуэта",
+        "href": "https://arketipo.com/designer/manzoni-tapinassi/"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/manzoni-e-tapinassi.webp",
+        "alt": "Маурицио Манцони и Роберто Тапинасси",
+        "caption": "Маурицио Манцони и Роберто Тапинасси. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "margherita-fanti",
+      "name": "Маргерита Фанти",
+      "role": "Предметный дизайнер",
+      "originalName": "Margherita Fanti",
+      "source": "https://www.cattelanitalia.com/en/products/18BC1972-80B2-4E7C-8F3F-978D7867AAFC",
+      "bio": "Маргерита Фанти разработала для Cattelan Italia столы Papel и Papelito. Их основание образуют плавные изгибы металла, а столешницы выпускаются в разных материалах. В работе над Papel Marble участвовал также Паоло Кателлан.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/margherita-fanti.webp",
+        "alt": "Маргерита Фанти",
+        "caption": "Маргерита Фанти. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "marino-burba",
+      "name": "Марино Бурба",
+      "role": "Предметный дизайнер",
+      "originalName": "Marino Burba",
+      "source": "https://www.cattelanitalia.com/en/products/EEE6773A-2849-4A23-B08D-4EA7A464E781",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Mojito Wood."
+    },
+    {
+      "slug": "marzia-fortuzzi",
+      "name": "Марция Фортуцци",
+      "role": "Предметный дизайнер",
+      "originalName": "Marzia Fortuzzi",
+      "source": "https://www.cattelanitalia.com/en/products/C2519494-A4B9-4E86-B1B9-A3766BFF615E",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Вешалка Bottone."
+    },
+    {
+      "slug": "maurizio-manzoni",
+      "name": "Маурицио Манцони",
+      "role": "Предметный дизайнер",
+      "originalName": "Maurizio Manzoni",
+      "source": "https://www.cattelanitalia.com/en/products/756AD2EB-2364-46CD-882C-3D0A42386CE2",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Кровать Thomas."
+    },
+    {
+      "slug": "nucleo",
+      "name": "nucleo+",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/41043A77-8C28-4C75-B2E9-529EF54347C2",
+      "bio": "nucleo+ объединяет художников и проектировщиков, работающих в области мебели и моды во Фриули. Для Cattelan Italia группа разработала предметы семейства Butterfly, среди которых консоль и обеденные столы."
+    },
+    {
+      "slug": "ono-design",
+      "name": "Ono Design",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/856ABA00-7A27-46D9-B856-2CAB936C6DCC",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Fulham, Стеллаж Latitude."
+    },
+    {
+      "slug": "oriano-favaretto",
+      "name": "Ориано Фаваретто",
+      "role": "Предметный дизайнер",
+      "originalName": "Oriano Favaretto",
+      "source": "https://www.cattelanitalia.com/en/products/3B50C4EB-C3BC-4AFA-80C4-CD71EB1D4229",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Dodo, Консоль Rapa Nui, Светильник Apollo."
+    },
+    {
+      "slug": "paolo-cattelan",
+      "name": "Паоло Кателлан",
+      "role": "Дизайнер и руководитель фабрики",
+      "originalName": "Paolo Cattelan",
+      "source": "https://www.cattelanitalia.com/en/products/B4678C22-FE4A-4F1C-9009-07302AB00491",
+      "bio": "Паоло Кателлан возглавляет семейную фабрику с 2014 года. В его работах для Cattelan Italia есть и обеденные столы Tyron и Botero, и мебель для хранения, например буфет Absolut. Столы Stratos он разрабатывал вместе со Studio Kronos.",
+      "more": {
+        "label": "История фабрики",
+        "href": "https://www.cattelanitalia.com/en/identity"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/paolo-cattelan.webp",
+        "alt": "Паоло и Джорджо Кателлан",
+        "caption": "Паоло и Джорджо Кателлан. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "philip-jackson",
+      "name": "Филип Джексон",
+      "role": "Предметный дизайнер",
+      "originalName": "Philip Jackson",
+      "source": "https://www.cattelanitalia.com/en/products/2643C030-763B-4884-8A30-49D5CAA4B4D4",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Idem, Журнальный столик Scacco, Зеркало Glenn."
+    },
+    {
+      "slug": "pierpaolo-zanchin",
+      "name": "Пьерпаоло Дзандзин",
+      "role": "Предметный дизайнер",
+      "originalName": "Pierpaolo Zanchin",
+      "source": "https://www.cattelanitalia.com/en/products/5E71615A-C666-4A19-9DA3-8F98098CD658",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж Drop."
+    },
+    {
+      "slug": "piero-de-longhi",
+      "name": "Пьеро Де Лонги",
+      "role": "Предметный дизайнер",
+      "originalName": "Piero De Longhi",
+      "source": "https://www.cattelanitalia.com/en/products/97F9138A-EED6-4EA9-8081-45201E2DB6D3",
+      "bio": "Пьеро Де Лонги начинал с графического дизайна и в 1970-х обратился к промышленному дизайну. Для Cattelan Italia он создал настольный светильник Mamba и журнальные столики Helix и Peyote.",
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/piero-de-longhi.webp",
+        "alt": "Пьеро Де Лонги",
+        "caption": "Пьеро Де Лонги. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "pio-e-tito-toso",
+      "name": "Пио и Тито Тозо",
+      "role": "Дизайн-студия",
+      "originalName": "Pio e Tito Toso",
+      "source": "https://www.cattelanitalia.com/en/products/AF84BC38-F89B-4FA2-B035-1529E57C35A8",
+      "bio": "Братья Пио и Тито Тозо изучали архитектуру в Венеции и основали собственную студию. Для Cattelan Italia они разработали стол Maxim и подвесную вешалку AIR, последнюю — в соавторстве с А. Кваджотто.",
+      "more": {
+        "label": "Работы студии для Cattelan Italia",
+        "href": "https://www.pioetitotoso.com/cliente/cattelan-italia"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/pio-e-tito-toso.webp",
+        "alt": "Пио и Тито Тозо",
+        "caption": "Пио и Тито Тозо. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "r-industrial-design",
+      "name": "R. industrial design",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/DB047B2D-B665-42CF-A559-2D2819E13EDB",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Буфет Carnaby."
+    },
+    {
+      "slug": "raffaello-galiotto",
+      "name": "Раффаэлло Гальотто",
+      "role": "Предметный дизайнер",
+      "originalName": "Raffaello Galiotto",
+      "source": "https://www.cattelanitalia.com/en/products/4FE2144E-EC35-432E-96D8-49A2F59937C7",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Обеденный стол Plisset."
+    },
+    {
+      "slug": "renato-guerra",
+      "name": "Ренато Гуэрра",
+      "role": "Предметный дизайнер",
+      "originalName": "Renato Guerra",
+      "source": "https://www.cattelanitalia.com/en/products/D4D9FC6E-64A3-4EAB-95D9-BD95EB2D5F32",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Консоль Varenne, Обеденный стол Lancer, Обеденный стол Lancer Keramik."
+    },
+    {
+      "slug": "silver-studio",
+      "name": "Silver Studio",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/501E33D5-3794-4036-AA0A-7BD19E39A539",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Jerry, Журнальный столик PAT."
+    },
+    {
+      "slug": "stc-studio",
+      "name": "STC Studio",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/3C79C501-3FAB-403F-880B-1D865C608C11",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Ковёр Kimi, Ковёр Mapoon, Ковёр Marek."
+    },
+    {
+      "slug": "studio-28",
+      "name": "Studio 28",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/E5D3A09E-ABDF-4229-ABFE-365EB1F8ADB9",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Аксессуар Concerto, Аксессуар Open Wind, Кровать Simon."
+    },
+    {
+      "slug": "studio-dainelli",
+      "name": "Studio Dainelli",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/531E3679-C228-4298-BE2F-AE80F993126D",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Стеллаж DNA."
+    },
+    {
+      "slug": "studio-diapason",
+      "name": "Studio Diapason",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/B7346665-54F6-40D8-A0B4-992AD19548AF",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Консоль Diapason, Обеденный стол Diapason."
+    },
+    {
+      "slug": "studio-kronos",
+      "name": "Studio Kronos",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/EED78DCF-65A1-4BD3-8748-12D90B37FC5B",
+      "bio": "Studio Kronos проектирует для Cattelan Italia мебель, свет и аксессуары. В каталоге представлены стулья Magda, зеркала Hawaii и столики Billy. Над семейством обеденных столов Stratos студия работала вместе с Паоло Кателланом.",
+      "more": {
+        "label": "Архив Cattelan Italia",
+        "href": "https://www.cattelanitalia.com/en/identity"
+      }
+    },
+    {
+      "slug": "tosca-design",
+      "name": "Tosca Design",
+      "role": "Дизайн-студия",
+      "source": "https://www.cattelanitalia.com/en/products/1589E955-F05D-420C-9AF1-5EF70BCC6138",
+      "bio": "Студия Никола Тонина занимается предметным дизайном и интерьерами. В её работах для Cattelan Italia есть системы хранения, в частности комод и прикроватная тумба Julian, буфеты Amsterdam и Costes.",
+      "more": {
+        "label": "О студии Tosca Design",
+        "href": "https://www.toscadesign.it/en/about"
+      },
+      "image": {
+        "src": "/catalog-brand-photos/cattelan-italia/designers/tosca-design.webp",
+        "alt": "Никола Тонин, основатель Tosca Design",
+        "caption": "Никола Тонин, основатель Tosca Design. Фото Cattelan Italia.",
+        "monochrome": true
+      }
+    },
+    {
+      "slug": "yasuhiro-shito",
+      "name": "Ясухиро Сито",
+      "role": "Предметный дизайнер",
+      "originalName": "Yasuhiro Shito",
+      "source": "https://www.cattelanitalia.com/en/products/2D3E83AB-A4F8-4C45-9C54-7B3E8F6DC2E1",
+      "bio": "Работы для Cattelan Italia в каталоге Room Design — Журнальный столик Arena, Журнальный столик Arena Keramik Bond, Журнальный столик Arena Long."
+    }
+  ],
+  "credits": {
+    "brandy": [
+      "studio-kronos"
+    ],
+    "chantal": [
+      "angelo-tomaiuolo"
+    ],
+    "concerto": [
+      "studio-28"
+    ],
+    "jerry": [
+      "silver-studio"
+    ],
+    "mojito-wood": [
+      "marino-burba"
+    ],
+    "open-wind": [
+      "studio-28"
+    ],
+    "yannik": [
+      "andrea-lucatello"
+    ],
+    "alessio": [
+      "ca-nova-design"
+    ],
+    "arcadia-stool": [
+      "paolo-cattelan"
+    ],
+    "arcadia-couture-stool": [
+      "paolo-cattelan"
+    ],
+    "axel": [
+      "archirivolto"
+    ],
+    "axel-x": [
+      "archirivolto"
+    ],
+    "camilla-stool": [
+      "luca-signoretti"
+    ],
+    "cliff": [
+      "ca-nova-design"
+    ],
+    "greta-stool": [
+      "paolo-cattelan"
+    ],
+    "isabel-stool": [
+      "paolo-cattelan"
+    ],
+    "isabel-ml-stool": [
+      "paolo-cattelan"
+    ],
+    "magda-stool": [
+      "studio-kronos"
+    ],
+    "magda-couture-stool": [
+      "studio-kronos"
+    ],
+    "magda-ml-stool": [
+      "studio-kronos"
+    ],
+    "magda-ml-couture-stool": [
+      "studio-kronos"
+    ],
+    "miranda": [
+      "luca-signoretti"
+    ],
+    "norma-stool": [
+      "paolo-cattelan"
+    ],
+    "norma-couture-stool": [
+      "paolo-cattelan"
+    ],
+    "norma-ml-stool": [
+      "paolo-cattelan"
+    ],
+    "norma-ml-couture-stool": [
+      "paolo-cattelan"
+    ],
+    "pancho-stool": [
+      "paolo-cattelan"
+    ],
+    "pepe": [
+      "paolo-cattelan"
+    ],
+    "rachel": [
+      "luca-signoretti"
+    ],
+    "rhonda-stool": [
+      "luca-signoretti"
+    ],
+    "rihanna-ml-stool": [
+      "luca-signoretti"
+    ],
+    "rihanna-x-stool": [
+      "luca-signoretti"
+    ],
+    "sofia-stool": [
+      "paolo-cattelan"
+    ],
+    "toto": [
+      "paolo-cattelan"
+    ],
+    "toto-x": [
+      "paolo-cattelan"
+    ],
+    "victor": [
+      "alessio-bassan"
+    ],
+    "victor-x": [
+      "alessio-bassan"
+    ],
+    "wanda-stool": [
+      "paolo-cattelan"
+    ],
+    "absolut": [
+      "paolo-cattelan"
+    ],
+    "amsterdam": [
+      "tosca-design"
+    ],
+    "amsterdam-keramik": [
+      "tosca-design"
+    ],
+    "arizona": [
+      "alessio-bassan"
+    ],
+    "blues": [
+      "andrea-lucatello",
+      "giorgio-cattelan"
+    ],
+    "boutique": [
+      "alberto-danese"
+    ],
+    "boutique-alta": [
+      "alberto-danese"
+    ],
+    "carnaby": [
+      "r-industrial-design"
+    ],
+    "chelsea": [
+      "alessio-bassan"
+    ],
+    "costes": [
+      "tosca-design"
+    ],
+    "cremona": [
+      "tosca-design"
+    ],
+    "dynasty": [
+      "andrea-lucatello"
+    ],
+    "focus-crystalart": [
+      "paolo-cattelan"
+    ],
+    "kayak": [
+      "andrea-lucatello"
+    ],
+    "lavander": [
+      "paolo-cattelan"
+    ],
+    "metropol": [
+      "paolo-cattelan"
+    ],
+    "paramount": [
+      "andrea-lucatello"
+    ],
+    "savoy": [
+      "giorgio-cattelan"
+    ],
+    "spiga": [
+      "paolo-cattelan"
+    ],
+    "tiffany": [
+      "paolo-cattelan"
+    ],
+    "tudor": [
+      "paolo-cattelan"
+    ],
+    "vivaldi": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "bottone": [
+      "marzia-fortuzzi"
+    ],
+    "oscar": [
+      "angelo-tomaiuolo"
+    ],
+    "valdo": [
+      "angelo-tomaiuolo"
+    ],
+    "camilla-lounge": [
+      "luca-signoretti"
+    ],
+    "albert-keramik": [
+      "giorgio-cattelan"
+    ],
+    "albert-keramik-s": [
+      "giorgio-cattelan"
+    ],
+    "amerigo": [
+      "giorgio-cattelan"
+    ],
+    "arena": [
+      "yasuhiro-shito"
+    ],
+    "arena-keramik-bond": [
+      "yasuhiro-shito"
+    ],
+    "arena-long": [
+      "yasuhiro-shito"
+    ],
+    "atari": [
+      "giorgio-cattelan"
+    ],
+    "benny": [
+      "studio-kronos"
+    ],
+    "benny-keramik": [
+      "studio-kronos"
+    ],
+    "billy": [
+      "studio-kronos"
+    ],
+    "billy-keramik": [
+      "studio-kronos"
+    ],
+    "billy-wood": [
+      "studio-kronos"
+    ],
+    "biplane": [
+      "paolo-cattelan"
+    ],
+    "carre": [
+      "giorgio-cattelan"
+    ],
+    "dodo": [
+      "oriano-favaretto"
+    ],
+    "globe": [
+      "giorgio-cattelan"
+    ],
+    "helix": [
+      "piero-de-longhi"
+    ],
+    "idem": [
+      "philip-jackson"
+    ],
+    "kitano": [
+      "paolo-cattelan"
+    ],
+    "levante": [
+      "giorgio-cattelan"
+    ],
+    "lingotto": [
+      "paolo-cattelan"
+    ],
+    "pat": [
+      "silver-studio"
+    ],
+    "pancho": [
+      "paolo-cattelan"
+    ],
+    "penguin": [
+      "paolo-cattelan"
+    ],
+    "peyote": [
+      "piero-de-longhi"
+    ],
+    "peyote-keramik": [
+      "piero-de-longhi"
+    ],
+    "scacco": [
+      "philip-jackson"
+    ],
+    "spillo": [
+      "giorgio-cattelan"
+    ],
+    "step": [
+      "paolo-cattelan"
+    ],
+    "sting": [
+      "paolo-cattelan"
+    ],
+    "sting-brushed": [
+      "paolo-cattelan"
+    ],
+    "sting-xl": [
+      "paolo-cattelan"
+    ],
+    "sting-xl-wood": [
+      "paolo-cattelan"
+    ],
+    "yo-yo-brushed": [
+      "emanuele-zenere"
+    ],
+    "africa": [
+      "paolo-cattelan"
+    ],
+    "akumal": [
+      "paolo-cattelan"
+    ],
+    "ascot": [
+      "lorenzo-remedi"
+    ],
+    "ascot-magnum": [
+      "lorenzo-remedi"
+    ],
+    "cosmos": [
+      "lorenzo-remedi"
+    ],
+    "day": [
+      "studio-kronos"
+    ],
+    "diamond": [
+      "paolo-cattelan"
+    ],
+    "emerald": [
+      "paolo-cattelan"
+    ],
+    "excalibur": [
+      "paolo-cattelan"
+    ],
+    "glenn": [
+      "philip-jackson"
+    ],
+    "glenn-magnum": [
+      "philip-jackson"
+    ],
+    "hawaii": [
+      "studio-kronos"
+    ],
+    "hawaii-magnum": [
+      "studio-kronos"
+    ],
+    "hawaii-round": [
+      "studio-kronos"
+    ],
+    "moment": [
+      "brogliatotraverso"
+    ],
+    "photo": [
+      "giorgio-cattelan"
+    ],
+    "regal": [
+      "giorgio-cattelan"
+    ],
+    "risiko": [
+      "studio-kronos"
+    ],
+    "stripes": [
+      "paolo-cattelan"
+    ],
+    "taxedo": [
+      "paolo-cattelan"
+    ],
+    "taxedo-magnum": [
+      "paolo-cattelan"
+    ],
+    "times": [
+      "andrea-lucatello"
+    ],
+    "ulisse": [
+      "paolo-cattelan"
+    ],
+    "wish": [
+      "paolo-cattelan"
+    ],
+    "wish-magnum": [
+      "paolo-cattelan"
+    ],
+    "wish-s": [
+      "paolo-cattelan"
+    ],
+    "kimi": [
+      "stc-studio"
+    ],
+    "madras": [
+      "carlo-rocchetti"
+    ],
+    "mapoon": [
+      "stc-studio"
+    ],
+    "marek": [
+      "stc-studio"
+    ],
+    "mumbai": [
+      "stc-studio"
+    ],
+    "radja": [
+      "stc-studio"
+    ],
+    "ciro-7cdcfddd": [
+      "paolo-cattelan"
+    ],
+    "dyno-cca8fdb4": [
+      "paolo-cattelan"
+    ],
+    "julian-7ec0c7b6": [
+      "tosca-design"
+    ],
+    "atrium-keramik-console": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-wood-console": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "butterfly-console": [
+      "nucleo"
+    ],
+    "convivium": [
+      "giorgio-cattelan"
+    ],
+    "diapason-console": [
+      "studio-diapason"
+    ],
+    "etoile": [
+      "giorgio-cattelan"
+    ],
+    "rado-keramik": [
+      "paolo-cattelan"
+    ],
+    "rapa-nui": [
+      "oriano-favaretto"
+    ],
+    "skyline": [
+      "brogliatotraverso"
+    ],
+    "skyline-keramik-premium": [
+      "paolo-cattelan",
+      "brogliatotraverso"
+    ],
+    "tee": [
+      "paolo-cattelan"
+    ],
+    "terminal": [
+      "paolo-cattelan"
+    ],
+    "terminal-keramik-drive": [
+      "paolo-cattelan"
+    ],
+    "terminal-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "tour": [
+      "giorgio-cattelan"
+    ],
+    "trevi": [
+      "studio-kronos"
+    ],
+    "valentino-console": [
+      "emanuele-zenere"
+    ],
+    "valentinox-console": [
+      "emanuele-zenere"
+    ],
+    "varenne": [
+      "renato-guerra",
+      "giorgio-cattelan"
+    ],
+    "westin": [
+      "giorgio-cattelan"
+    ],
+    "westin-keramik-premium": [
+      "paolo-cattelan",
+      "giorgio-cattelan"
+    ],
+    "amadeus": [
+      "manzoni-e-tapinassi"
+    ],
+    "ayrton": [
+      "andrea-lucatello"
+    ],
+    "dylan": [
+      "andrea-lucatello"
+    ],
+    "lukas": [
+      "studio-kronos"
+    ],
+    "marlon": [
+      "archirivolto"
+    ],
+    "nelson": [
+      "andrea-lucatello"
+    ],
+    "pascal": [
+      "castello-lagravinese"
+    ],
+    "simon": [
+      "studio-28"
+    ],
+    "thomas": [
+      "maurizio-manzoni"
+    ],
+    "atrium-ker-wood-round": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-keramik": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-keramik-premium": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-keramik-round": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-wood": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "atrium-wood-round": [
+      "lorenzo-remedi",
+      "paolo-cattelan"
+    ],
+    "aviator-keramik-lift": [
+      "paolo-cattelan"
+    ],
+    "botero-argile": [
+      "paolo-cattelan"
+    ],
+    "botero-ker-wood-round": [
+      "paolo-cattelan"
+    ],
+    "botero-keramik": [
+      "paolo-cattelan"
+    ],
+    "botero-keramik-round": [
+      "paolo-cattelan"
+    ],
+    "botero-wood": [
+      "paolo-cattelan"
+    ],
+    "botero-wood-round": [
+      "paolo-cattelan"
+    ],
+    "boulevard-keramik": [
+      "archirivolto"
+    ],
+    "boulevard-keramik-drive": [
+      "archirivolto"
+    ],
+    "butterfly": [
+      "nucleo"
+    ],
+    "butterfly-keramik": [
+      "nucleo"
+    ],
+    "carioca": [
+      "andrea-lucatello"
+    ],
+    "cuba-keramik-bistrot": [
+      "paolo-cattelan"
+    ],
+    "diapason": [
+      "studio-diapason"
+    ],
+    "dragon-crystalart": [
+      "paolo-cattelan"
+    ],
+    "dragon-keramik": [
+      "paolo-cattelan"
+    ],
+    "dragon-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "dragon-wood": [
+      "paolo-cattelan"
+    ],
+    "duffy-keramik-drive": [
+      "alberto-danese"
+    ],
+    "eliot-crystalart": [
+      "paolo-cattelan",
+      "giorgio-cattelan"
+    ],
+    "eliot-crystalart-drive": [
+      "paolo-cattelan",
+      "giorgio-cattelan"
+    ],
+    "eliot-keramik": [
+      "giorgio-cattelan"
+    ],
+    "eliot-keramik-drive": [
+      "giorgio-cattelan"
+    ],
+    "eliot-keramik-round": [
+      "giorgio-cattelan"
+    ],
+    "eliot-wood": [
+      "giorgio-cattelan"
+    ],
+    "eliot-wood-drive": [
+      "giorgio-cattelan"
+    ],
+    "elvis": [
+      "alberto-danese"
+    ],
+    "elvis-keramik": [
+      "alberto-danese"
+    ],
+    "elvis-wood": [
+      "alberto-danese"
+    ],
+    "elvis-wood-drive": [
+      "alberto-danese"
+    ],
+    "giano": [
+      "manzoni-e-tapinassi"
+    ],
+    "giano-argile": [
+      "manzoni-e-tapinassi"
+    ],
+    "giano-crystalart": [
+      "manzoni-e-tapinassi"
+    ],
+    "giano-keramik": [
+      "manzoni-e-tapinassi"
+    ],
+    "giano-keramik-premium": [
+      "paolo-cattelan",
+      "manzoni-e-tapinassi"
+    ],
+    "giano-marble": [
+      "paolo-cattelan",
+      "manzoni-e-tapinassi"
+    ],
+    "gordon": [
+      "giorgio-cattelan"
+    ],
+    "gordon-crystalart": [
+      "paolo-cattelan",
+      "giorgio-cattelan"
+    ],
+    "gordon-deep-wood": [
+      "giorgio-cattelan"
+    ],
+    "gordon-keramik": [
+      "giorgio-cattelan"
+    ],
+    "hystrix": [
+      "giorgio-cattelan"
+    ],
+    "lancer": [
+      "renato-guerra"
+    ],
+    "lancer-keramik": [
+      "renato-guerra"
+    ],
+    "lancer-wood": [
+      "renato-guerra"
+    ],
+    "linus-keramik-drive": [
+      "alberto-danese"
+    ],
+    "mad-max-crystalart": [
+      "paolo-cattelan"
+    ],
+    "mad-max-keramik": [
+      "paolo-cattelan"
+    ],
+    "mad-max-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "mad-max-wood": [
+      "paolo-cattelan"
+    ],
+    "marathon": [
+      "andrea-lucatello"
+    ],
+    "maxim": [
+      "pio-e-tito-toso"
+    ],
+    "maxim-argile": [
+      "pio-e-tito-toso"
+    ],
+    "napoleon-keramik": [
+      "paolo-cattelan"
+    ],
+    "napoleon-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "napoleon-wood": [
+      "paolo-cattelan"
+    ],
+    "nido-keramik-bistrot": [
+      "brogliatotraverso"
+    ],
+    "papel-3-5-glass": [
+      "margherita-fanti"
+    ],
+    "papel-glass": [
+      "margherita-fanti"
+    ],
+    "papel-keramik": [
+      "margherita-fanti"
+    ],
+    "papel-keramik-premium": [
+      "margherita-fanti"
+    ],
+    "papel-marble": [
+      "paolo-cattelan",
+      "margherita-fanti"
+    ],
+    "papel-wood": [
+      "margherita-fanti"
+    ],
+    "papelito-glass": [
+      "margherita-fanti"
+    ],
+    "papelito-keramik": [
+      "margherita-fanti"
+    ],
+    "papelito-wood": [
+      "margherita-fanti"
+    ],
+    "planer": [
+      "paolo-cattelan"
+    ],
+    "planer-crystalart": [
+      "paolo-cattelan"
+    ],
+    "planer-ker-wood-round": [
+      "paolo-cattelan"
+    ],
+    "planer-keramik": [
+      "paolo-cattelan"
+    ],
+    "planer-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "planer-keramik-round": [
+      "paolo-cattelan"
+    ],
+    "planer-round": [
+      "paolo-cattelan"
+    ],
+    "planer-wood": [
+      "paolo-cattelan"
+    ],
+    "plisset": [
+      "raffaello-galiotto"
+    ],
+    "premier-crystalart": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "premier-crystalart-drive": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "premier-keramik": [
+      "andrea-lucatello"
+    ],
+    "premier-keramik-drive": [
+      "andrea-lucatello",
+      "giorgio-cattelan"
+    ],
+    "premier-wood": [
+      "andrea-lucatello"
+    ],
+    "premier-wood-drive": [
+      "andrea-lucatello",
+      "giorgio-cattelan"
+    ],
+    "rado-ker-wood-round": [
+      "paolo-cattelan"
+    ],
+    "rado-keramik-round": [
+      "paolo-cattelan"
+    ],
+    "rado-keramik-round-outdoor": [
+      "paolo-cattelan"
+    ],
+    "rado-wood-round": [
+      "paolo-cattelan"
+    ],
+    "ribot-keramik-bistrot": [
+      "giorgio-cattelan"
+    ],
+    "ritz-lounge": [
+      "yasuhiro-shito"
+    ],
+    "roll-keramik": [
+      "paolo-cattelan"
+    ],
+    "saturno-keramik-bistrot": [
+      "giorgio-cattelan"
+    ],
+    "scott-keramik": [
+      "studio-28"
+    ],
+    "scott-keramik-premium": [
+      "paolo-cattelan",
+      "studio-28"
+    ],
+    "scott-wood": [
+      "paolo-cattelan",
+      "studio-28"
+    ],
+    "senator": [
+      "paolo-cattelan"
+    ],
+    "senator-ker-wood-round": [
+      "paolo-cattelan"
+    ],
+    "senator-keramik": [
+      "paolo-cattelan"
+    ],
+    "senator-round": [
+      "paolo-cattelan"
+    ],
+    "senator-wood": [
+      "paolo-cattelan"
+    ],
+    "sigma": [
+      "philip-jackson"
+    ],
+    "skorpio": [
+      "andrea-lucatello"
+    ],
+    "skorpio-crystalart": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-ker-wood-round": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-keramik": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-keramik-premium": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-keramik-round": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-marble": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-marble-round": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skorpio-round": [
+      "andrea-lucatello"
+    ],
+    "skorpio-wood": [
+      "paolo-cattelan",
+      "andrea-lucatello"
+    ],
+    "skyline-keramik": [
+      "brogliatotraverso"
+    ],
+    "skyline-wood": [
+      "brogliatotraverso"
+    ],
+    "soho-ker-wood": [
+      "paolo-cattelan",
+      "brogliatotraverso"
+    ],
+    "soho-keramik": [
+      "brogliatotraverso"
+    ],
+    "spyder": [
+      "philip-jackson"
+    ],
+    "spyder-keramik": [
+      "philip-jackson"
+    ],
+    "spyder-wood": [
+      "philip-jackson"
+    ],
+    "stratos-crystalart": [
+      "paolo-cattelan",
+      "studio-kronos"
+    ],
+    "stratos-keramik": [
+      "paolo-cattelan",
+      "studio-kronos"
+    ],
+    "stratos-keramik-premium": [
+      "paolo-cattelan",
+      "studio-kronos"
+    ],
+    "stratos-wood": [
+      "paolo-cattelan",
+      "studio-kronos"
+    ],
+    "tyron-crystalart": [
+      "paolo-cattelan"
+    ],
+    "tyron-crystalart-drive": [
+      "paolo-cattelan"
+    ],
+    "tyron-keramik": [
+      "paolo-cattelan"
+    ],
+    "tyron-keramik-drive": [
+      "paolo-cattelan"
+    ],
+    "tyron-keramik-premium": [
+      "paolo-cattelan"
+    ],
+    "tyron-marble": [
+      "paolo-cattelan"
+    ],
+    "tyron-wood": [
+      "paolo-cattelan"
+    ],
+    "valentino": [
+      "emanuele-zenere"
+    ],
+    "valentinox": [
+      "emanuele-zenere"
+    ],
+    "yoda": [
+      "paolo-cattelan"
+    ],
+    "yoda-argile": [
+      "paolo-cattelan"
+    ],
+    "yoda-keramik": [
+      "paolo-cattelan"
+    ],
+    "yoda-wood": [
+      "paolo-cattelan"
+    ],
+    "cocoon-keramik": [
+      "paolo-cattelan"
+    ],
+    "cocoon-leather": [
+      "paolo-cattelan"
+    ],
+    "cocoon-trousse-keramik": [
+      "paolo-cattelan"
+    ],
+    "cocoon-trousse-leather": [
+      "paolo-cattelan"
+    ],
+    "malibu": [
+      "paolo-cattelan"
+    ],
+    "nasdaq": [
+      "paolo-cattelan"
+    ],
+    "nasdaq-keramik": [
+      "paolo-cattelan"
+    ],
+    "qwerty": [
+      "andrea-lucatello"
+    ],
+    "run-keramik": [
+      "paolo-cattelan"
+    ],
+    "run-leather": [
+      "paolo-cattelan"
+    ],
+    "runner-keramik": [
+      "paolo-cattelan"
+    ],
+    "runner-leather": [
+      "paolo-cattelan"
+    ],
+    "storm": [
+      "andrea-lucatello"
+    ],
+    "vega": [
+      "giorgio-cattelan"
+    ],
+    "lazy-susan": [
+      "stc-studio"
+    ],
+    "air": [
+      "pio-e-tito-toso",
+      "a-quaggiotto"
+    ],
+    "biagio": [
+      "paolo-cattelan"
+    ],
+    "ciro": [
+      "paolo-cattelan"
+    ],
+    "dante": [
+      "andrea-lucatello"
+    ],
+    "dyno": [
+      "paolo-cattelan"
+    ],
+    "julian": [
+      "tosca-design"
+    ],
+    "nigel": [
+      "studio-28"
+    ],
+    "falco": [
+      "emanuele-zenere"
+    ],
+    "lap": [
+      "giorgio-cattelan"
+    ],
+    "yago": [
+      "studio-kronos"
+    ],
+    "bob-pouf": [
+      "paolo-cattelan"
+    ],
+    "kubo-pouf": [
+      "studio-kronos"
+    ],
+    "apollo": [
+      "oriano-favaretto"
+    ],
+    "baban": [
+      "andrea-lucatello"
+    ],
+    "biarritz": [
+      "oriano-favaretto"
+    ],
+    "bloom": [
+      "studio-kronos"
+    ],
+    "circuit": [
+      "stc-studio"
+    ],
+    "cloud": [
+      "oriano-favaretto"
+    ],
+    "cloudine": [
+      "oriano-favaretto"
+    ],
+    "cody": [
+      "stc-studio"
+    ],
+    "coimbra": [
+      "oriano-favaretto"
+    ],
+    "heaven": [
+      "giorgio-cattelan"
+    ],
+    "karibu": [
+      "oriano-favaretto"
+    ],
+    "katana": [
+      "giorgio-cattelan"
+    ],
+    "katana-magnum": [
+      "giorgio-cattelan"
+    ],
+    "lampo": [
+      "paolo-cattelan"
+    ],
+    "magellano": [
+      "giorgio-cattelan"
+    ],
+    "magellano-magnum": [
+      "giorgio-cattelan"
+    ],
+    "mamba": [
+      "piero-de-longhi"
+    ],
+    "melody": [
+      "gregorio-facco"
+    ],
+    "nahun": [
+      "studio-kronos"
+    ],
+    "phoenix": [
+      "stc-studio"
+    ],
+    "planeta": [
+      "studio-kronos"
+    ],
+    "regata": [
+      "studio-kronos"
+    ],
+    "sablier": [
+      "oriano-favaretto"
+    ],
+    "stilo": [
+      "studio-kronos"
+    ],
+    "sunset": [
+      "oriano-favaretto"
+    ],
+    "thriller": [
+      "andrea-lucatello"
+    ],
+    "tramonto": [
+      "oriano-favaretto"
+    ],
+    "twin": [
+      "stc-studio"
+    ],
+    "airport": [
+      "giorgio-cattelan"
+    ],
+    "arsenal": [
+      "alessio-bassan"
+    ],
+    "dna": [
+      "studio-dainelli"
+    ],
+    "drop": [
+      "pierpaolo-zanchin"
+    ],
+    "fifty": [
+      "luigi-trenti"
+    ],
+    "freeway": [
+      "giorgio-cattelan"
+    ],
+    "fulham": [
+      "ono-design"
+    ],
+    "harbour": [
+      "paolo-cattelan"
+    ],
+    "joker": [
+      "giorgio-cattelan"
+    ],
+    "latitude": [
+      "ono-design"
+    ],
+    "nautilus": [
+      "brogliatotraverso"
+    ],
+    "pendola": [
+      "fabio-bortolami"
+    ],
+    "spinnaker": [
+      "tosca-design"
+    ],
+    "tokyo": [
+      "andrea-lucatello"
+    ],
+    "wally": [
+      "philip-jackson"
+    ],
+    "agatha-flex": [
+      "paolo-cattelan"
+    ],
+    "alessia": [
+      "ca-nova-design"
+    ],
+    "anna": [
+      "studio-kronos"
+    ],
+    "arcadia": [
+      "paolo-cattelan"
+    ],
+    "arcadia-couture": [
+      "paolo-cattelan"
+    ],
+    "belinda": [
+      "paolo-cattelan"
+    ],
+    "belinda-ml": [
+      "paolo-cattelan"
+    ],
+    "betty": [
+      "yasuhiro-shito"
+    ],
+    "beverly": [
+      "paolo-cattelan"
+    ],
+    "bombe": [
+      "paolo-cattelan"
+    ],
+    "bombe-x": [
+      "paolo-cattelan"
+    ],
+    "camilla": [
+      "luca-signoretti"
+    ],
+    "camilla-ml": [
+      "luca-signoretti"
+    ],
+    "chris": [
+      "paolo-cattelan"
+    ],
+    "chris-ml": [
+      "paolo-cattelan"
+    ],
+    "chrishell": [
+      "paolo-cattelan"
+    ],
+    "chrishell-ml": [
+      "paolo-cattelan"
+    ],
+    "dafne": [
+      "cs-lab"
+    ],
+    "donovan": [
+      "giuseppe-vigano"
+    ],
+    "dumbo": [
+      "archirivolto"
+    ],
+    "ginger": [
+      "archirivolto"
+    ],
+    "greta": [
+      "paolo-cattelan"
+    ],
+    "holly": [
+      "luca-signoretti"
+    ],
+    "indy": [
+      "archirivolto"
+    ],
+    "isabel": [
+      "paolo-cattelan"
+    ],
+    "isabel-ml": [
+      "paolo-cattelan"
+    ],
+    "italia": [
+      "paolo-cattelan"
+    ],
+    "italia-couture": [
+      "paolo-cattelan"
+    ],
+    "kay": [
+      "paolo-cattelan"
+    ],
+    "kaori": [
+      "paolo-cattelan"
+    ],
+    "kay-couture": [
+      "paolo-cattelan"
+    ],
+    "kelly": [
+      "archirivolto"
+    ],
+    "lara": [
+      "giorgio-cattelan"
+    ],
+    "magda": [
+      "studio-kronos"
+    ],
+    "magda-couture": [
+      "studio-kronos"
+    ],
+    "magda-ml": [
+      "studio-kronos"
+    ],
+    "magda-ml-couture": [
+      "studio-kronos"
+    ],
+    "margot": [
+      "elena-e-guido-cattelan"
+    ],
+    "mariel-ml": [
+      "paolo-cattelan"
+    ],
+    "maya-flex-ml": [
+      "paolo-cattelan"
+    ],
+    "miranda-lounge": [
+      "luca-signoretti"
+    ],
+    "miranda-ml": [
+      "luca-signoretti"
+    ],
+    "miranda-wood": [
+      "luca-signoretti"
+    ],
+    "musa": [
+      "paolo-cattelan"
+    ],
+    "nancy": [
+      "luca-signoretti"
+    ],
+    "nancy-ml": [
+      "luca-signoretti"
+    ],
+    "nina": [
+      "paolo-cattelan"
+    ],
+    "norma": [
+      "paolo-cattelan"
+    ],
+    "norma-couture": [
+      "paolo-cattelan"
+    ],
+    "norma-ml": [
+      "paolo-cattelan"
+    ],
+    "norma-ml-couture": [
+      "paolo-cattelan"
+    ],
+    "penelope": [
+      "paolo-cattelan"
+    ],
+    "pinko-pouf": [
+      "paolo-cattelan"
+    ],
+    "piuma": [
+      "studio-kronos"
+    ],
+    "piuma-edition": [
+      "studio-kronos"
+    ],
+    "rachel-cantilever": [
+      "luca-signoretti"
+    ],
+    "rachel-ml": [
+      "luca-signoretti"
+    ],
+    "rachel-turn": [
+      "luca-signoretti"
+    ],
+    "rachel-wood": [
+      "luca-signoretti"
+    ],
+    "rhonda": [
+      "luca-signoretti"
+    ],
+    "rhonda-cantilever": [
+      "luca-signoretti"
+    ],
+    "rhonda-lounge": [
+      "luca-signoretti"
+    ],
+    "rhonda-turn": [
+      "luca-signoretti"
+    ],
+    "rhonda-wood": [
+      "luca-signoretti"
+    ],
+    "rihanna-ml": [
+      "luca-signoretti"
+    ],
+    "rihanna-x": [
+      "luca-signoretti"
+    ],
+    "rita": [
+      "archirivolto"
+    ],
+    "scarlett-cantilever": [
+      "luca-signoretti"
+    ],
+    "scarlett-ml": [
+      "luca-signoretti"
+    ],
+    "scarlett-turn": [
+      "luca-signoretti"
+    ],
+    "scarlett-wood": [
+      "luca-signoretti"
+    ],
+    "sofia": [
+      "paolo-cattelan"
+    ],
+    "sylvester": [
+      "leonardo-dainelli"
+    ],
+    "tina": [
+      "archirivolto"
+    ],
+    "tyler": [
+      "paolo-cattelan"
+    ],
+    "tyler-wheels": [
+      "paolo-cattelan"
+    ],
+    "wanda": [
+      "paolo-cattelan"
+    ],
+    "zuleika": [
+      "archirivolto"
+    ],
+    "aston-tv": [
+      "stc-studio"
+    ],
+    "award": [
+      "paolo-cattelan"
+    ],
+    "costes-tv": [
+      "tosca-design"
+    ],
+    "seneca": [
+      "paolo-cattelan"
+    ],
+    "atelier": [
+      "alberto-danese"
+    ],
+    "saba": [
+      "aldo-greco"
+    ]
+  }
+}

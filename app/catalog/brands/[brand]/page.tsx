@@ -23,6 +23,8 @@ import { furnitureConfiguratorFactories } from "@/lib/planning-plan/furniture-co
 import BrandFilters from "./brand-filters";
 import BrandGallery from "./brand-gallery";
 import BrandProductList from "./brand-product-list";
+import { cattelanBrandDesigners } from "@/lib/public-designers";
+import { cattelanSlug } from "@/lib/cattelan-italia";
 import "./brand-page.css";
 
 type PageProps = {
@@ -151,7 +153,9 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   if (brand === "calia-italia" && isNorrConfiguratorHost(host)) notFound();
   const catalog = await getBrandCatalog(brand, search);
   if (!catalog) notFound();
-  const { name, base, profile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
+  const { name, base, profile: brandProfile, hero, types, query, type, sort, stock, collection, collectionName, about, total, filteredCount, chunk, listUrl, startUrl, aboutUrl } = catalog;
+  const profile = brand === cattelanSlug && brandProfile
+    ? { ...brandProfile, designers: cattelanBrandDesigners() } : brandProfile;
   const logo = publicBrandLogo(brand);
   const ceramicBrand = isCeramicBrand(brand);
   const brandsHref = ceramicBrand ? "/catalog/brands?category=porcelain" : "/catalog/brands";
@@ -207,6 +211,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           {catalogPending ? <a href="#brand-catalog" aria-current="page">О фабрике</a> : <>
             <Link href={listUrl} scroll={false} aria-current={about ? undefined : "page"}>Товары</Link>
             <Link href={aboutUrl} scroll={false} aria-current={about ? "page" : undefined}>О фабрике</Link>
+            {brand === cattelanSlug && !!profile?.designers?.length && <Link href={`${aboutUrl}#brand-designers`}>Дизайнеры</Link>}
           </>}
           {ceramicBrand ? <ConfiguratorLink className="brand-configurator" /> :
             configuratorHref && <ConfiguratorLink className="brand-configurator" href={configuratorHref}>Конфигуратор фабрики</ConfiguratorLink>}
