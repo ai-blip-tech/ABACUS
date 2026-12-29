@@ -325,6 +325,10 @@
   object-fit: cover;
 }
 
+.brand-editorial-image[data-full-frame] img {
+  object-fit: contain;
+}
+
 .brand-editorial-copy {
   display: flex;
   flex-direction: column;

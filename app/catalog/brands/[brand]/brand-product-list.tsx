@@ -22,7 +22,7 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
     return (
       <article className="brand-product-card brand-editorial-card" id={`product-${encodeURIComponent(product.id)}`}>
         <ProductFavorite product={product} />
-        <Link className="brand-editorial-image" data-portrait={editorial.image.endsWith("/editorial-portrait.webp") || undefined} href={href} prefetch={false}>
+        <Link className="brand-editorial-image" data-full-frame={editorial.fullFrame} data-portrait={editorial.image.endsWith("/editorial-portrait.webp") || undefined} href={href} prefetch={false}>
           <img
             src={editorial.image}
             style={editorial.positionY === undefined ? undefined : { objectPosition: `50% ${editorial.positionY}%` }}
@@ -32,7 +32,10 @@ function BrandProductCard({ product, listUrl }: { product: BrandCard; listUrl: s
             onError={() => setUnusableImage(editorial.image)}
             onLoad={event => {
               const { naturalWidth, naturalHeight } = event.currentTarget;
-              if (naturalWidth < 1000 || naturalHeight < 600) setUnusableImage(editorial.image);
+              const usableSize = editorial.fullFrame
+                ? Math.max(naturalWidth, naturalHeight) >= 1000 && Math.min(naturalWidth, naturalHeight) >= 600
+                : naturalWidth >= 1000 && naturalHeight >= 600;
+              if (!usableSize) setUnusableImage(editorial.image);
             }}
           />
         </Link>

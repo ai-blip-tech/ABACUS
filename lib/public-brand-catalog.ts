@@ -62,7 +62,7 @@ export type BrandCard = {
   article: string;
   price: string;
   priceOnRequest?: boolean;
-  editorial?: { image: string; positionY?: number; heading: string; byline: string; description: string };
+  editorial?: { image: string; positionY?: number; fullFrame?: boolean; heading: string; byline: string; description: string };
 };
 export type BrandChunk = {
   products: BrandCard[];
@@ -274,6 +274,7 @@ export async function getBrandCatalog(brand: string, search: BrandSearch) {
         editorial: {
           image: editorialImage,
           positionY,
+          fullFrame: product.source === cattelanSlug || undefined,
           heading: moria ? "Мрамор. Чистая форма." : card.name,
           byline: [name, moria ? "MORIA" : card.type].filter(Boolean).join(" · "),
           description: excerpt || [card.type, card.dimensions].filter(Boolean).join(" · "),

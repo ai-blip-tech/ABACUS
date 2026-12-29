@@ -72,11 +72,12 @@ export function brandEditorialFeed(products: FurnitureCatalogProduct[], preserve
   const moria = preserveSort ? -1 : feed.findIndex(({ product }) => product.brand === "FUGA" && product.article === "FUG00051");
   const last = feed.length - 1;
   const ceramic = Boolean(products[0] && isCeramicBrand(publicBrandSlug(products[0].brand)));
+  const keepEditorialSlots = ceramic || products[0]?.source === "cattelan-italia";
   const firstSlot = ceramic ? brandFeedPageSize - 1 : Math.min(brandFeedPageSize - 1, last);
   if (firstSlot < 0) return feed;
   for (let slot = firstSlot; slot <= last; slot += brandFeedPageSize) {
     // Keep an explicit sort intact. The featured item can move within the default selection.
-    if (ceramic && preserveSort) {
+    if (keepEditorialSlots && preserveSort) {
       const entry = feed[slot];
       if (entry.image && !shown.has(entry.image)) {
         entry.editorialImage = entry.image;
