@@ -5,33 +5,11 @@ import { getCabinetEuroRate } from "./cabinet-euro-rate.ts";
 import { rublesWithCurrencyMarkup } from "./catalog-currency.ts";
 import { cattelanEnabled, cattelanName, cattelanSlug } from "./cattelan-italia.ts";
 import type { FurnitureCatalogProduct } from "./furniture-catalog.ts";
-import data from "./cattelan-italia-products.json" with { type: "json" };
+import { cattelanCatalog, type CattelanItem } from "./cattelan-italia-data.ts";
 
-type Option = {
-  id: string;
-  article: string;
-  size: string;
-  dimensions: (number | null)[];
-  finish: string;
-  unit?: string;
-};
-type Item = {
-  id: string;
-  name: string;
-  label: string;
-  type: string;
-  subtype: string;
-  collection: string;
-  official: string;
-  main: string[];
-  photos: string[];
-  description: string;
-  designer?: string;
-  technical?: string;
-  options: Option[];
-};
+type Option = CattelanItem["options"][number];
 type PriceList = Record<string, Record<string, number>>;
-const catalog: Item[] = data.products;
+const catalog = cattelanCatalog.products;
 const indexed = new Map(catalog.map(item => [item.id, item]));
 const multiplier = 0.60 * 1.4 * 1.76;
 let prices: Promise<PriceList> | undefined;
@@ -46,14 +24,14 @@ function readPrices(): Promise<PriceList> {
   }).catch(() => { prices = undefined; return {}; });
 }
 
-function pricedVariants(item: Item, prices: PriceList) {
+function pricedVariants(item: CattelanItem, prices: PriceList) {
   return item.options.filter(option => {
     const amount = prices[item.id]?.[option.id];
     return Number.isSafeInteger(amount) && amount > 0;
   });
 }
 
-function makeProduct(item: Item, variant: Option, variants: Option[], cents: number, rate: number): FurnitureCatalogProduct {
+function makeProduct(item: CattelanItem, variant: Option, variants: Option[], cents: number, rate: number): FurnitureCatalogProduct {
   const [widthMm, depthMm, heightMm] = variant.dimensions;
   return {
     id: `${cattelanSlug}:${item.id}`, source: cattelanSlug, sourceId: item.id, brandId: cattelanSlug,

@@ -1,5 +1,5 @@
 import type { PublicBrandProfile } from "./public-brand-profiles";
-import data from "./cattelan-italia-products.json" with { type: "json" };
+import { cattelanCatalog } from "./cattelan-italia-data";
 
 export const cattelanSlug = "cattelan-italia";
 export const cattelanName = "Cattelan Italia";
@@ -15,6 +15,7 @@ export function isCattelanCatalogImage(path: string) {
 
 export function cattelanProfile(): PublicBrandProfile | undefined {
   if (!cattelanEnabled()) return undefined;
+  const { brand } = cattelanCatalog;
   return {
     displayName: cattelanName,
     manufacturer: "Мебельная фабрика",
@@ -23,15 +24,15 @@ export function cattelanProfile(): PublicBrandProfile | undefined {
     officialUrl: cattelanWebsite,
     origin: ["Италия", "Карре, провинция Виченца", "С 1979 года"],
     intro: "Столы, стулья, мягкая мебель, свет и зеркала Cattelan Italia. В каталоге собраны модели и исполнения с подтверждёнными ценами.",
-    hero: { src: data.brand.hero, alt: data.brand.heroAlt, caption: data.brand.heroAlt + " · Cattelan Italia" },
-    featuredSourceIds: data.brand.featured,
+    hero: { src: brand.hero, alt: brand.heroAlt, caption: brand.heroAlt + " · Cattelan Italia" },
+    featuredSourceIds: brand.featured,
     aboutHeadline: "Итальянская мебель из Карре",
     aboutText: [
       "Джорджо и Сильвия Кателлан основали фабрику в 1979 году. Штаб-квартира и шоурум Cattelan Italia находятся в Карре, в провинции Виченца.",
       "В коллекциях фабрики один дизайн часто выпускается в нескольких самостоятельных исполнениях. Например, у столов Atrium встречаются версии со столешницами из керамики и дерева. У каждого исполнения свой набор размеров и отделок.",
       "Ассортимент включает также посадочную мебель, системы хранения, зеркала и светильники. В карточках доступны фотографии фабрики, размеры и исполнения из её прайсов.",
     ],
-    aboutImage: { src: data.brand.history, alt: "Семейная история Cattelan Italia", caption: "Из архива Cattelan Italia" },
+    aboutImage: { src: brand.history, alt: "Семейная история Cattelan Italia", caption: "Из архива Cattelan Italia" },
     facts: [{ value: "1979", label: "год основания" }, { value: "Карре", label: "штаб-квартира и шоурум" }],
     gallery: [],
     metadata: {
