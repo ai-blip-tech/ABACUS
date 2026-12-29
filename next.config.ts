@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
     cpus: 1,
   },
   turbopack: {},
-  webpack(config, {isServer, webpack}) {
+  webpack(config, {dev, isServer, webpack}) {
+    // Production candidates build in a fresh directory on the small application host.
+    if (!dev && process.env.ROOM_DESIGN_LOW_MEMORY_BUILD === "1") {
+      config.parallelism = 1;
+      config.cache = false;
+    }
     // Webpack resolves node: before the browser exclusions in pptxgenjs.
     if (!isServer) config.plugins.push(new webpack.IgnorePlugin({
       resourceRegExp: /^node:(fs|https)$/,
