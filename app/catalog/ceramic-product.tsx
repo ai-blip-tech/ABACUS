@@ -86,7 +86,7 @@ export default async function CeramicProduct({ product, from }: { product: Furni
           <CatalogProductActions
             product={{ name: product.name, brand: product.brand, article: product.article, dimensions, finish, construction: "", price: priceLabel }}
             catalog={{ source: product.source, id: product.sourceId, image: product.image }}
-            tryOnDisabled
+            porcelainConfigurator
           />
           <dl>
             {details.filter(([, value]) => value && value !== "Неизвестное свойство").map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

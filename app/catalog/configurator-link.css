@@ -1,0 +1,18 @@
+@import "../../public/room-design-gradient.css";
+
+a.catalog-configurator-link.rd-gradient-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  text-align: center;
+  text-decoration: none;
+  font: 600 13px/1.3 var(--font-manrope), Arial, sans-serif;
+}
+a.catalog-configurator-link.rd-gradient-button,
+a.catalog-configurator-link.rd-gradient-button:is(:hover, :focus-visible, :active) { color: #fff; }
+a.catalog-configurator-link:focus-visible { outline: 2px solid #7935a3; outline-offset: 3px; }

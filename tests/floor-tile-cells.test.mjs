@@ -10,3 +10,12 @@ test('individual cells have exact stock dimensions and exclude joints and holes'
 test('cell identities follow a translated and rotated grid',()=>{const {plan,region}=fixture();const a=tileCells(plan,region).find(c=>c.key==='0:0');region.origin=[100,100];region.angle=90;const b=tileCells(plan,region).find(c=>c.key==='0:0');assert.ok(b);assert.equal(b.polygon[0][0],100);assert.equal(b.polygon[0][1],100);assert.notDeepEqual(a.polygon,b.polygon);});
 test('replacement touches only one tile, retains physical size and survives validation',()=>{const {plan,region,green}=fixture();region.tileCells={'0:0':{rotation:180}};const next=replaceCell(region,'0:0',green);assert.equal(region.tileCells['0:0'].product,undefined);assert.equal(next.tileCells['0:0'].rotation,180);assert.equal(Object.keys(next.tileCells).length,1);validateExtraRegions([next]);assert.deepEqual(validateFloorRegions([next])[0].tileCells,next.tileCells);assert.throws(()=>replaceCell(region,'0:0',{...green,widthMm:600}),/того же размера/);assert.throws(()=>validateExtraRegions([{...next,tileCells:{'0:0':{rotation:NaN}}}]),/поворот/);assert.throws(()=>validateExtraRegions([{...next,tileCells:{'0:0':{product:{...green,tile:undefined}}}}]),/формат/);});
 test('specification buys three gray tiles and one replacement instead of four gray tiles',()=>{const {plan,region,green}=fixture();plan.floorRegions=[replaceCell(region,'0:0',green)];const report=floorMaterialSpecification(plan);const gray=report.materials.find(m=>m.product.id==='gray'),replacement=report.materials.find(m=>m.product.id==='green');assert.equal(gray.quantity.count,3);assert.equal(replacement.quantity.count,1);assert.equal(report.knownCost,500);assert.ok(Math.abs(report.materials.reduce((n,m)=>n+m.area,0)-2002*2002/1e6)<1e-6);});
+
+test('a reversed rectangular replacement fits the original grid and survives validation',()=>{
+ const {region,green}=fixture();
+ region.tile.heightMm=500;
+ const replacement={...green,widthMm:500,tile:{...green.tile,widthMm:500}};
+ const changed=replaceCell(region,'0:0',replacement);
+ assert.doesNotThrow(()=>validateExtraRegions([changed]));
+ assert.throws(()=>replaceCell(region,'0:0',green),/того же размера/);
+});

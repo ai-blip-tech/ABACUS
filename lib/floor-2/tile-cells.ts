@@ -2,7 +2,7 @@ import clipping from 'polygon-clipping';
 import type {MeasureDoc,Point} from '../measured-plan/measure-model';
 import {floorPlacement} from '../measured-plan/measure-floor-finishes.ts';
 import {multiArea} from '../planning-plan/usable-area.ts';
-import {geometry,regionProduct,type Floor2Region,type CoverProduct} from './model.ts';
+import {geometry,regionProduct,sameTileSize,type Floor2Region,type CoverProduct} from './model.ts';
 
 export type TileCell={key:string;row:number;col:number;x:number;y:number;width:number;height:number;polygon:Point[];visible:clipping.MultiPolygon};
 /** Stable row/column identities follow the grid when its phase or angle changes. */
@@ -18,7 +18,8 @@ export function tileCells(plan:MeasureDoc,r:Floor2Region):TileCell[]{
  }return result;
 }
 export function replaceCell(r:Floor2Region,key:string,p:CoverProduct):Floor2Region{
- const base=regionProduct(r);if(!base||p.category!=='tile'||Math.abs(p.widthMm-base.widthMm)>.1||Math.abs(p.heightMm-base.heightMm)>.1)throw Error('Для замены одной плиты выберите плитку того же размера: '+base?.widthMm+' × '+base?.heightMm+' мм.');
+ const base=regionProduct(r);
+ if(!base||p.category!=='tile'||!sameTileSize(base,p))throw Error('Для замены одной плиты выберите плитку того же размера: '+base?.widthMm+' × '+base?.heightMm+' мм.');
  return {...r,tileCells:{...r.tileCells,[key]:{...r.tileCells?.[key],product:structuredClone(p)}}};
 }
 
@@ -29,7 +30,9 @@ export function specificationPlan(plan:MeasureDoc):MeasureDoc{
  const expanded:Floor2Region[]=[];
  for(const r of regions){const cells=tileCells(plan,r).filter(cell=>r.tileCells?.[cell.key]?.product);if(!cells.length){expanded.push({...r});continue;}
   let base=geometry(plan,r).polygons;
-  for(const cell of cells){const p=r.tileCells![cell.key].product!;base=clipping.difference(base,cell.visible);cell.visible.forEach((poly,i)=>expanded.push({...r,id:r.id+'-cell-'+cell.row+'-'+cell.col+'-'+i,product:p,tile:{...p.tile!,jointMm:r.tile?.jointMm??2,grout:r.tile?.grout||'#c8c2b6'},polygon:poly[0] as Point[],holes:poly.slice(1) as Point[][],tileCells:undefined}));}
+  for(const cell of cells){const p=r.tileCells![cell.key].product!;
+    const placement = p.widthMm===cell.width ? {} : {origin:cell.polygon[1],angle:(floorPlacement(r).angle+90)%360};
+    base=clipping.difference(base,cell.visible);cell.visible.forEach((poly,i)=>expanded.push({...r,...placement,id:r.id+'-cell-'+cell.row+'-'+cell.col+'-'+i,product:p,tile:{...p.tile!,jointMm:r.tile?.jointMm??2,grout:r.tile?.grout||'#c8c2b6'},polygon:poly[0] as Point[],holes:poly.slice(1) as Point[][],tileCells:undefined}));}
   base.forEach((poly,i)=>expanded.push({...r,id:r.id+'-base-'+i,polygon:poly[0] as Point[],holes:poly.slice(1) as Point[][],tileCells:undefined}));
  }
  return {...plan,floorRegions:expanded};

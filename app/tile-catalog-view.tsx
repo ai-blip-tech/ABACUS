@@ -1,6 +1,7 @@
 'use client';
 import { ceramicFacetKeys, ceramicFacetLabels, type CeramicFacet, type CeramicFacetValues } from "@/lib/public-ceramic-facets";
 import Link from 'next/link';
+import ConfiguratorLink from './catalog/configurator-link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import type {CatalogProduct,Filters} from './furniture-catalog-page';
 import './tile-catalog.css';
@@ -105,7 +106,9 @@ export default function TileCatalogView(p:Props){
  };
  const count = p.loading&&p.filters.page===1 ? 'Загружаем материалы…' : `${money(p.total)} материалов`;
  const choose=async(product:CatalogProduct)=>{if(choosing)return;setChoosing(product.id);setChoiceError('');try{await p.onSelect?.(product,'porcelain');}catch(e){setChoiceError((e as Error).message);}finally{setChoosing('');}};
- if (p.sidebarOnly) return <aside className="room-catalog-filters rd-tile-sidebar" aria-label="Фильтры каталога">
+ if (p.sidebarOnly) return <div className="rd-tile-filter-column">
+   <ConfiguratorLink />
+   <aside className="room-catalog-filters rd-tile-sidebar" aria-label="Фильтры каталога">
     <div className="room-catalog-filter-head"><span>ФИЛЬТРЫ</span>
      {active && <button type="button" onClick={reset}>Сбросить всё</button>}
     </div>
@@ -119,7 +122,7 @@ export default function TileCatalogView(p:Props){
      <summary>{groups[key]}{label(key)!==groups[key]&&<span>{label(key)}</span>}</summary>
      <div className="rd-tile-sidebar-options" role="group" aria-label={`Фильтр: ${groups[key]}`}>{facetOptions(key)}</div>
     </details>)}
- </aside>;
+ </aside></div>;
  return <section className="rd-tile-catalog" ref={root} aria-label="Каталог плитки и керамогранита">
   <header className="rd-tile-catalog-header">
    {!p.onClose && <Link className="rd-tile-brands-back" href="/catalog/brands?category=porcelain">← Бренды керамогранита</Link>}

@@ -484,3 +484,6 @@ async function writeSpecification(pptx:PptxGenJS){
  if(!(file instanceof Blob))throw Error('Не удалось создать файл PowerPoint.');
  return file;
 }
+
+// Shared Room Design slides keep the on-screen preview and the editable PPTX in sync.
+export { CabinetSlide, ESCAPADE, brandImage, fittedImage, placeProduct, writeSpecification };

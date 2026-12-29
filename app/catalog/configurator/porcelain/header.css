@@ -1,0 +1,77 @@
+@font-face {
+  font-family: PC-Cormorant;
+  src: url("../../../../room-design-planner/public/cabinets/cormorant.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: PC-Manrope;
+  src: url("../../../../room-design-planner/public/cabinets/manrope.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+}
+.pc-masthead.rd-cabinet-header {
+  --cabinet-ink: #30251f;
+  --cabinet-muted: #756c63;
+  --cabinet-rule: #e1dbd1;
+  --cabinet-paper: #fffdf9;
+  --cabinet-green: #28583e;
+  --cabinet-serif: PC-Cormorant, Georgia, serif;
+  color: var(--cabinet-ink);
+  font:
+    14px/1.4 PC-Manrope,
+    Arial,
+    sans-serif;
+  position: relative;
+  z-index: 22;
+}
+.pc-masthead .rd-cabinet-bar {
+  flex-wrap: wrap;
+}
+.pc-masthead .rd-cabinet-actions {
+  flex-wrap: wrap;
+}
+.pc-masthead .rd-cabinet-wordmark {
+  text-decoration: none;
+  letter-spacing: normal;
+}
+
+.pc-masthead .rd-cabinet-actions :is(.pc-return, .site-account-login),
+.pc-masthead .rd-cabinet-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--cabinet-paper);
+  border: 1px solid var(--cabinet-rule);
+  color: var(--cabinet-ink);
+  font:
+    500 12px PC-Manrope,
+    sans-serif;
+  border-radius: 24px;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+.pc-masthead .rd-cabinet-actions > button:last-of-type {
+  background: var(--cabinet-green);
+  border-color: var(--cabinet-green);
+  color: white;
+}
+.pc-masthead .rd-cabinet-actions > button[title] {
+  font: 18px Arial;
+  padding: 5px 8px;
+  min-width: 36px;
+}
+@media (max-width: 760px) {
+  .pc-masthead .rd-cabinet-bar {
+    gap: 6px;
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+  .pc-masthead .rd-cabinet-actions {
+    gap: 6px;
+  }
+  .pc-masthead .rd-cabinet-actions .pc-return {
+    padding: 6px 9px;
+  }
+}

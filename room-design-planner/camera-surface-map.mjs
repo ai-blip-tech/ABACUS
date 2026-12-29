@@ -28,7 +28,7 @@ export async function captureSurfaceMap(renderer, scene, camera, registry) {
     for (let parent=object; parent; parent=parent.parent) {
       const data=parent.userData || {};
       if (data.floorRegionId) return {kind:'floor', ownerId:data.floorRegionId};
-      if (data.roomDesignFinishWallId) return {kind:'wall', ownerId:data.roomDesignFinishWallId};
+      if (data.roomDesignFinishWallId) return {kind:'wall', ownerId:data.roomDesignFinishWallId,tileProductId:object.userData?.tileProductId};
       if (owners.has(parent)) return {kind:'scene-node', ownerId:owners.get(parent)};
     }
     return {kind:'scene-surface', ownerId:object.uuid};
@@ -39,7 +39,7 @@ export async function captureSurfaceMap(renderer, scene, camera, registry) {
       if (!object.isMesh || !object.material) return;
       const original=object.material, owner=ownerOf(object);
       const replace=material => {
-        const key=JSON.stringify([owner.ownerId,material.map?.source?.uuid,material.color?.getHexString(),material.opacity,material.roughness,material.metalness]);
+        const key=JSON.stringify([owner.ownerId,owner.tileProductId,material.map?.source?.uuid,material.color?.getHexString(),material.opacity,material.roughness,material.metalness]);
         let group=groups.get(key);
         if (!group) {
           const index=groups.size+1, colour=(index*0x9e3779)&0xffffff;
@@ -92,7 +92,7 @@ export async function captureSurfaceMap(renderer, scene, camera, registry) {
         samples.push({id:g.id,name:g.name,maskHex:g.maskHex,image:canvas.toDataURL('image/png')});
       } catch { /* The screenshot still authoritatively describes inaccessible maps. */ }
     }
-    return {id:g.id,kind:g.kind,ownerId:g.ownerId,name:g.name,maskHex:g.maskHex,baseColour:g.colour,
+    return {id:g.id,kind:g.kind,ownerId:g.ownerId,tileProductId:g.tileProductId,name:g.name,maskHex:g.maskHex,baseColour:g.colour,
       screenBounds:g.bounds.map((v,i)=>Number((v/(i%2?height:width)).toFixed(4))),
       coverage:Number((g.pixels/(width*height)).toFixed(4)),hasSample:samples.some(s=>s.id===g.id)};
   });

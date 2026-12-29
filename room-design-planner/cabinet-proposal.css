@@ -39,18 +39,6 @@ body { margin: 0; }
 
 .proposal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.proposal-print {
-  padding: 9px 16px;
-  border: 1px solid #92142d;
-  border-radius: 24px;
-  background: #fffdf9;
-  color: #92142d;
-  font: inherit;
-  cursor: pointer;
-}
-
-.proposal-print:hover { background: #f5e9eb; }
-
 .proposal-status {
   margin: 24px auto;
   padding: 0 16px;

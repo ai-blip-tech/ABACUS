@@ -1,3 +1,4 @@
+import ConfiguratorLink from "../../configurator-link";
 import { publicPageMetadata, shortDescription } from "@/lib/public-seo";
 import { isLightingBrand } from "@/lib/lighting-source";
 import SiteNavigation from "@/app/site-navigation";
@@ -207,7 +208,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
             <Link href={listUrl} scroll={false} aria-current={about ? undefined : "page"}>Товары</Link>
             <Link href={aboutUrl} scroll={false} aria-current={about ? "page" : undefined}>О фабрике</Link>
           </>}
-          {configuratorHref && <Link className="brand-configurator" href={configuratorHref}>Конфигуратор фабрики</Link>}
+          {ceramicBrand ? <ConfiguratorLink className="brand-configurator" /> :
+            configuratorHref && <ConfiguratorLink className="brand-configurator" href={configuratorHref}>Конфигуратор фабрики</ConfiguratorLink>}
           {profile && <a className="brand-official" href={profile.officialUrl} target="_blank" rel="noreferrer">Сайт производителя <span aria-hidden="true">↗</span></a>}
         </nav>
         {about ? <BrandAbout profile={profile} name={name} count={total} /> : (

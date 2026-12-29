@@ -1,5 +1,6 @@
 .rd-cabinet-editor .rd-cabinet-context .rd-in-my-room-trigger,
 .brands-directory-categories .rd-in-my-room-trigger[aria-current="page"],
+.rd-wall-panel .rd-wall-areas button.rd-gradient-button,
 .rd-gradient-button,
 .placement-point-menu[data-awaiting-mode] .point-action,
 .room-modes button[aria-selected="true"] {

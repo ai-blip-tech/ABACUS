@@ -1,3 +1,4 @@
+import ConfiguratorLink from "../configurator-link";
 import { noIndex, publicPageMetadata } from "@/lib/public-seo";
 import { SiteAccountControl } from "@/app/site-account";
 import type { Metadata } from "next";
@@ -31,6 +32,7 @@ export default async function FurnitureConfigurators() {
         {saloniConfiguratorEnabled() && <li><Link href={saloniFurnitureFactory.href}>{isNorrConfiguratorHost(host) ? 'MEGA' : 'Saloni'}</Link></li>}
         {furnitureConfiguratorFactories.map(factory => <li key={factory.value}><Link href={factory.href}>{factory.label}</Link></li>)}
       </ul>
+      {!isNorrConfiguratorHost(host) && <ConfiguratorLink />}
     </section>
   </main>;
 }

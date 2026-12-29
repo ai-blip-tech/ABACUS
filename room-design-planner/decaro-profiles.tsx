@@ -1,3 +1,4 @@
+import {levelEndpoint,profileSnapColor,translateProfile} from "../lib/porcelain-profile-line";
 import {MouldingDraw} from './moulding-draw.tsx';
 import {profileMeshPositions} from './decaro-geometry.mjs';
 import {inheritedMouldingMesh} from './orac-moulding-math.mjs';
@@ -20,6 +21,7 @@ const boundsMm = (wall: any, side: number) => (workBounds(wall, side) || [0, 0, 
 export const findDecaroProfile = (wall: any, side: number, x: number, y: number) => [...(wall.metadata?.roomDesignProfiles || [])].reverse().find((p: any) => p.side === side && profileHit(p, x * 1000, y * 1000, holesMm(wall)))?.id;
 export function changeDecaroProfile(wall: any, s: any, action: string, data: any) {
     const all = wall.metadata?.roomDesignProfiles || [];
+    const {action: _action, ...fields} = data;
     if (action === 'profile-select')
         return { id: data.id };
     if (action === 'profile-settings') {
@@ -33,7 +35,7 @@ export function changeDecaroProfile(wall: any, s: any, action: string, data: any
         useScene.getState().updateNode(wall.id, { metadata: { ...wall.metadata, roomDesignProfiles: all.filter((p: any) => p.id !== s.profileId) } } as any);
         return { id: undefined };
     }
-    const old = all.find((p: any) => p.id === s.profileId), record = action === 'profile-place' ? { ...data, ...getDecaroContext(), schemaVersion:1, units:'mm', id: crypto.randomUUID(), wallId: wall.id, side: s.side, roomId: getWallWork()?.surface.roomId || null } : old ? { ...old, ...data, id: old.id, side: old.side } : null;
+    const old = all.find((p: any) => p.id === s.profileId), record = action === 'profile-place' ? { ...fields, ...getDecaroContext(), schemaVersion:1, units:'mm', id: crypto.randomUUID(), wallId: wall.id, side: s.side, roomId: getWallWork()?.surface.roomId || null } : old ? { ...old, ...fields, id: old.id, side: old.side } : null;
     if (!record)
         return { error: 'Сначала выберите профиль' };
     if (action === 'profile-place' && ['D009.2A', 'D009.3A'].includes(record.variant?.model)) {
@@ -78,20 +80,27 @@ function ProfileMesh({ wall, record, selected, active }: {
         group.current.matrixWorldNeedsUpdate = true;
         group.current.visible = !root.userData.wallHidden;
     } });
-    useEffect(() => { const move = (e: PointerEvent) => { const d = drag.current; if (!d)
+    useEffect(() => { const move = (e: PointerEvent) => { const d = drag.current; if (!d || d.pointer !== e.pointerId)
         return; e.preventDefault(); e.stopImmediatePropagation(); const hit = localPoint({ x: e.clientX, y: e.clientY }, wall, record.side, camera, gl); if (!hit)
-        return; const snap = snapProfilePoint(hit, wall, record.side, boundsMm(wall, record.side), holesMm(wall)), points = d.index === -1 ? d.points.map((p: number[]) => p.map((v, i) => v + snap.point[i] - d.anchor[i])) : d.points.map((p: number[], i: number) => record.shape==='frame'?p.map((v,axis)=>v===d.points[d.index][axis]?snap.point[axis]:v):record.shape==='horizontal'?[i===d.index?snap.point[0]:p[0],snap.point[1]]:record.shape==='vertical'?[snap.point[0],i===d.index?snap.point[1]:p[1]]:i===d.index?snap.point:p); const next = { ...record, points }; try {
+        return; const bounds=boundsMm(wall, record.side);
+        const snap=snapProfilePoint(hit,wall,record.side,bounds,holesMm(wall));
+        let level=false;
+        if(record.shape==='line' && d.index>=0){
+          const anchor=d.points[1-d.index];
+          level=levelEndpoint(anchor,hit).level;
+          if(level)snap.point[1]=anchor[1];
+        }
+        const points = d.index === -1 ? translateProfile(d.points,d.anchor,hit,bounds) : d.points.map((p: number[], i: number) => record.shape==='frame'?p.map((v,axis)=>v===d.points[d.index][axis]?snap.point[axis]:v):record.shape==='horizontal'?[i===d.index?snap.point[0]:p[0],snap.point[1]]:record.shape==='vertical'?[snap.point[0],i===d.index?snap.point[1]:p[1]]:i===d.index?snap.point:p); const next = { ...record, points }; try {
         validateProfile(next, boundsMm(wall, record.side));
         d.next = next;
-        setDraft({ ...next, _snapGuides: snap.guides, _dragIndex: d.index });
+        setDraft({ ...next, _level:level || (d.index===-1 && record.shape==="line" && points[0][1]===points[1][1]), _snapGuides: snap.guides, _dragIndex: d.index });
         invalidate();
     }
-    catch { } }; const up = () => { const d = drag.current; if (!d)
-        return; drag.current = null; setDraft(null); useViewer.setState({ inputDragging: false }); if (d.next)
-        command('profile-update', d.next); }; const cancel = () => { drag.current = null; setDraft(null); useViewer.setState({ inputDragging: false }); }; window.addEventListener('pointermove', move, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', cancel, true); window.addEventListener('roomdesign:cancel-item-gesture', cancel); return () => { cancel(); window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', cancel, true); window.removeEventListener('roomdesign:cancel-item-gesture', cancel); }; }, [wall, record, camera, gl, invalidate]);
-    const handlePoints=p.shape==='frame'?p.points.slice(0,-1):p.points,center = handlePoints.reduce((s: number[], v: number[]) => s.map((n, i) => n + v[i] / handlePoints.length), [0, 0]), metal = p.sitePaint?.mode === 'custom' ? p.sitePaint.hex : p.sitePaint?.mode === 'wall' ? '#ffffff' : p.variant.hex, level = finishLevel(wall, p), width = p.variant.visibleMm[p.face] / 1000;
+    catch { } }; const up = (e:PointerEvent) => { const d = drag.current; if (!d || d.pointer!==e.pointerId)
+        return; drag.current = null; setDraft(null); useViewer.setState({ inputDragging: false }); if (d.next) command('profile-update', {points:d.next.points}); }; const cancel = () => { if(!drag.current)return; drag.current = null; setDraft(null); useViewer.setState({ inputDragging: false }); }; window.addEventListener('pointermove', move, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', cancel, true); window.addEventListener('roomdesign:cancel-item-gesture', cancel); return () => { cancel(); window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', cancel, true); window.removeEventListener('roomdesign:cancel-item-gesture', cancel); }; }, [wall, record, camera, gl, invalidate]);
+    const handlePoints=p.shape==='frame'?p.points.slice(0,-1):p.points,center = handlePoints.reduce((s: number[], v: number[]) => s.map((n, i) => n + v[i] / handlePoints.length), [0, 0]), metal = p._level ? profileSnapColor : p.sitePaint?.mode === 'custom' ? p.sitePaint.hex : p.sitePaint?.mode === 'wall' ? '#ffffff' : p.variant.hex, level = finishLevel(wall, p), width = p.variant.visibleMm[p.face] / 1000;
     return <group ref={group} matrixAutoUpdate={false} userData={{ roomDesignFinishWallId: wall.id }}>{segments.map((s: any) => { const x = (s.start[0] + s.end[0]) / 2000, y = (s.start[1] + s.end[1]) / 2000, angle = Math.atan2(s.end[1] - s.start[1], s.end[0] - s.start[0]); return <group key={s.id} position={[x, y, p.side * (wall.thickness / 2 + level + .0004)]} rotation={[0, 0, angle]}><mesh raycast={() => null}><planeGeometry args={[s.lengthMm / 1000, width]}/><meshBasicMaterial color="#131416" side={DoubleSide}/></mesh>{p.led?.enabled && <mesh position={[0, 0, p.side * .0005]} raycast={() => null}><planeGeometry args={[s.lengthMm / 1000, width * .65]}/><meshStandardMaterial color={p.led.diffuser === 'black' ? '#333333' : '#eeeeee'} emissive={p.led.hex || '#fff0d0'} emissiveIntensity={(p.led.brightness ?? 70) / 100 * 2} side={DoubleSide}/></mesh>}</group>; })}<mesh geometry={geometry} raycast={() => null} receiveShadow><meshStandardMaterial color={metal} vertexColors={p.sitePaint?.mode==='wall'} metalness={p.sitePaint?.mode && p.sitePaint.mode !== 'factory' ? .08 : .8} roughness={p.sitePaint?.mode && p.sitePaint.mode !== 'factory' ? .65 : .32} side={DoubleSide}/></mesh>{selected && active && [...handlePoints, center].map((v: number[], i: number) => <Html key={i} position={[v[0] / 1000, v[1] / 1000, p.side * (wall.thickness / 2 + level + .025)]} center zIndexRange={[90, 80]}><button className={'rd-decaro-handle ' + (i === handlePoints.length ? 'is-move' : '')} style={p._snapGuides?.[0] && p._snapGuides?.[1] && (i === p._dragIndex || p._dragIndex === -1) ? { borderColor: '#26985e', color: '#26985e' } : undefined} aria-label={i === handlePoints.length ? 'Переместить профиль' : 'Конец профиля ' + (i + 1)} onPointerDown={e => { e.preventDefault(); e.stopPropagation(); const hit = localPoint({ x: e.clientX, y: e.clientY }, wall, p.side, camera, gl); if (!hit)
-        return; drag.current = { index: i === handlePoints.length ? -1 : i, anchor: hit, points: p.points.map((x: number[]) => [...x]) }; useViewer.setState({ inputDragging: true }); }}>{i === handlePoints.length ? '✥' : ''}</button></Html>)}</group>;
+        return; e.currentTarget.setPointerCapture(e.pointerId); drag.current = { pointer:e.pointerId,index: i === handlePoints.length ? -1 : i, anchor: hit, points: p.points.map((x: number[]) => [...x]) }; useViewer.setState({ inputDragging: true }); }}>{i === handlePoints.length ? '✥' : ''}</button></Html>)}</group>;
 }
 export function DecaroScene({selection,active}:{selection:any;active:boolean}){const nodes=useScene(s=>s.nodes),[drawing,setDrawing]=useState(false);useEffect(()=>{const status=(e:any)=>setDrawing(!!e.detail);window.addEventListener('roomdesign:profile-draw-status',status);return()=>window.removeEventListener('roomdesign:profile-draw-status',status);},[]);useEffect(()=>{if(!active)emit('profile-stop-draw',null);},[active]);return <><MouldingDraw kind="profile"/>{Object.values(nodes).filter((w:any)=>w.type==='wall'&&w.visible!==false).flatMap((wall:any)=>(wall.metadata?.roomDesignProfiles||[]).map((p:any)=><ProfileMesh key={p.id} wall={wall} record={p} active={active&&!drawing} selected={selection?.wallId===wall.id&&selection?.profileId===p.id}/>))}</>;}
 export function DecaroPanel({ selection }: {

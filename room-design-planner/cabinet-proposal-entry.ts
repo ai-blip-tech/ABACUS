@@ -11,7 +11,6 @@ import './cabinet-proposal.css';
 const status=document.querySelector<HTMLParagraphElement>('.proposal-status')!;
 const slides=document.querySelector<HTMLDivElement>('.proposal-slides')!;
 const download=document.querySelector<HTMLAnchorElement>('.proposal-download')!;
-const print=document.querySelector<HTMLButtonElement>('.proposal-print')!;
 const opener=window.opener as Window|null;
 const origin=location.origin;
 const language=readFurnitureLanguage();
@@ -27,8 +26,6 @@ const heading=document.querySelector('h1')!;
 heading.textContent=t(heading.textContent!);
 status.textContent=t(status.textContent!);
 download.textContent=t(download.textContent!);
-print.textContent=t(print.textContent!);
-print.onclick=()=>window.print();
 slides.setAttribute('aria-label',t(slides.getAttribute('aria-label')!));
 
 function showError(message:string){
@@ -63,7 +60,6 @@ if(!opener){
       download.href=url;
       const prefix=roomDesign?roomDesignProposalBrand.prefix:'NORR_Mobler';
       download.download=prefix+'_'+t('Спецификация мебели').replaceAll(' ','_')+'.pptx';
-      print.hidden=!roomDesign;
       download.hidden=false;
       status.remove();
       window.addEventListener('pagehide',event=>{if(!event.persisted)URL.revokeObjectURL(url);});

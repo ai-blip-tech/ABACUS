@@ -106,3 +106,26 @@
   color: #6b6059;
   font-size: 13px;
 }
+
+.room-catalog-browse .room-catalog-filters { border-radius: 16px; }
+.rd-tile-filter-column {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-height: calc(100dvh - 120px);
+}
+.rd-tile-filter-column > .catalog-configurator-link { flex: none; }
+.room-catalog-page .rd-tile-filter-column .rd-tile-sidebar {
+  position: static;
+  align-self: stretch;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .rd-tile-filter-column { position: static; max-height: none; margin-bottom: 14px; }
+}

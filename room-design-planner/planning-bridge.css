@@ -1,3 +1,4 @@
+@import "../public/room-design-gradient.css";
 html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}.linked-room-planner{height:100%;width:100%;display:flex;flex-direction:column;background:#f7f4ee}.linked-room-planner>div:last-child{min-height:0;flex:1}.linked-room-planner-assumptions{font:11px Arial;color:#857363;padding:8px 18px;background:#faf5e9;border-bottom:1px solid #e7dbc7;z-index:30;flex-shrink:0}.linked-room-planner-assumptions summary{cursor:pointer}.linked-room-planner-assumptions[open]{max-height:150px;overflow:auto}.linked-room-planner-assumptions p{margin:5px 0}.linked-room-planner-wait{padding:30px;color:#842b39;font:14px Arial}
 
 /* The embedded view uses the Room Design toolbar, without Pascal's shell. */
@@ -77,3 +78,55 @@ html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}.linked-room-pla
 .rd-tile-decor-tools{display:flex;gap:6px;margin-bottom:8px}.rd-wall-panel .rd-tile-decor-tools button{flex:1;padding:7px 8px;font-size:11px;cursor:pointer;border-radius:18px;border:1px solid #ded5cd;background:#fff}.rd-wall-panel .rd-tile-decor-tools button[aria-pressed=true]{background:#94162f;color:#fff}.rd-tile-decor-hint{display:block;font-size:11px;margin:0 0 8px;color:#756b64}
 
 .rd-editor-viewport{position:relative;width:100%;height:100%;min-height:0;flex:1}.linked-room-planner.rd-wall-docked{--wall-inspector-width:320px;position:relative;display:block}.rd-wall-docked>.rd-editor-viewport{position:absolute;inset:0 var(--wall-inspector-width) 0 0;width:auto;height:100%}.rd-wall-docked .rd-wall-panel.rd-wall-panel-refined{position:absolute;inset:0 0 0 auto;width:var(--wall-inspector-width);max-width:none;height:100%;max-height:none;min-height:0;border:0;border-left:1px solid #ded7cd;border-radius:0;box-shadow:none;padding:18px;overflow:auto;background:#fffdfa;box-sizing:border-box}.rd-wall-docked .rd-wall-panel-refined.is-moulding-drawing>header,.rd-wall-docked .rd-wall-panel-refined.is-moulding-drawing>nav{display:flex}.rd-wall-docked .rd-wall-panel-refined.is-moulding-drawing .rd-orac-panel>*{display:revert}.rd-wall-docked .rd-wall-panel-refined h2{font-size:24px}.rd-wall-docked .rd-wall-panel-refined header small{font-size:9px}.rd-wall-docked .rd-wall-panel-refined nav button{font-size:10px}.rd-wall-docked .rd-wall-panel-refined .rd-wall-fill-modes button{font-size:11px}.rd-wall-docked .rd-wall-panel-refined .rd-orac-products b{font-size:12px}.rd-wall-docked .rd-wall-panel-refined .rd-orac-products small{font-size:9px}.rd-wall-docked .rd-wall-panel-refined .rd-tile-fields label{font-size:11px}.rd-wall-docked .rd-wall-panel-refined .rd-tile-fields select{height:32px}.rd-wall-docked .rd-wall-panel-refined .rd-wall-open-catalog{font-size:12px}.rd-wall-docked .rd-wall-reopen{display:none}@media(max-width:1000px){.linked-room-planner.rd-wall-docked{--wall-inspector-width:290px}}@media(max-width:680px){.linked-room-planner.rd-wall-docked{--wall-inspector-width:240px}.rd-wall-docked .rd-wall-panel.rd-wall-panel-refined{padding:10px}}
+
+.rd-porcelain-walls { --wall-accent:#28583e; --wall-tint:#eef4ef }
+.rd-porcelain-walls .rd-walk-hud { left:12px; bottom:12px; z-index:81 }
+.rd-porcelain-walls .rd-walk-hud p { display:none }
+.rd-porcelain-walls .rd-wall-panel header small,
+.rd-porcelain-walls .rd-walk-hud button,
+.rd-porcelain-walls .rd-wall-open-catalog { color:var(--wall-accent) }
+.rd-porcelain-walls .rd-wall-panel button:not(:where(.rd-gradient-button)):is(.active,[aria-pressed=true],:hover),
+.rd-porcelain-walls .rd-wall-panel .rd-decaro-primary,
+.rd-porcelain-walls .rd-walk-hud button:is(:hover,:active),
+.rd-porcelain-walls :is(.rd-wall-region-status,.rd-wall-region-cursor) { background:var(--wall-accent)!important; border-color:var(--wall-accent)!important; color:white!important }
+.rd-porcelain-walls .rd-orac-products button.active { background:var(--wall-tint)!important; border-color:var(--wall-accent)!important; color:var(--wall-accent)!important }
+.rd-porcelain-walls .rd-wall-handle { border-color:var(--wall-accent) }
+.rd-porcelain-walls :focus-visible { outline-color:var(--wall-accent) }
+.rd-porcelain-walls .rd-editor-viewport { overflow:hidden }
+.rd-porcelain-walls .rd-decaro-panel a, .rd-porcelain-walls .rd-decaro-length { color:var(--wall-accent) }
+.rd-porcelain-walls .rd-decaro-panel .rd-decaro-colors button.active { box-shadow:0 0 0 2px var(--wall-accent) }
+.rd-porcelain-walls .rd-decaro-handle { color:var(--wall-accent); border-color:var(--wall-accent) }
+
+.rd-wall-areas { display:grid; gap:10px; }
+.rd-area-heading,.rd-wall-areas li,.rd-area-material {display:flex;align-items:center;gap:8px}
+.rd-area-heading {justify-content:space-between}
+.rd-wall-areas ul {list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rd-wall-areas li>button:first-child {flex:1;display:flex;align-items:center;gap:8px}
+.rd-wall-areas li>button[aria-pressed=true] {background:#e4efe8;border-color:#28583e;color:#28583e}
+.rd-wall-areas li :is(img,i) {width:22px;height:22px;object-fit:cover;border-radius:4px}
+.rd-area-count {font-size:13px;color:#28583e;font-weight:600;font-variant-numeric:tabular-nums}
+.rd-area-material img {width:52px;height:60px;object-fit:cover;border-radius:6px}
+.rd-area-material div,.rd-wall-areas .pc-tile-choices button {display:grid;gap:3px;text-align:left}
+.rd-wall-areas .pc-tile-choices {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rd-wall-areas .pc-tile-choices img {width:100%;height:52px;object-fit:cover;border-radius:4px}
+.rd-wall-areas .pc-tile-choices button {min-width:0;border-radius:8px;padding:6px;overflow-wrap:anywhere}
+.rd-porcelain-walls .rd-wall-areas button.rd-wall-open-catalog:not(:where(.rd-gradient-button)) {background:#28583e;color:white;border-color:#28583e}
+
+.rd-phone-view .rd-wall-docked>.rd-editor-viewport{inset:0;width:100%;height:100%}
+.rd-phone-view .rd-wall-panel,.rd-phone-view .rd-walk-hud,.rd-phone-view .rd-wall-reopen{display:none!important}
+
+.rd-porcelain-walls.rd-wall-docked .rd-wall-panel.rd-wall-panel-refined{top:var(--photo-sidebar-height,0px);bottom:0;height:auto}
+.rd-gallery-open .rd-porcelain-walls.rd-wall-docked :is(.rd-wall-panel,.rd-wall-reopen){display:none}
+@media(max-width:680px){.linked-room-planner.rd-porcelain-walls.rd-wall-docked{--wall-inspector-width:min(240px,46vw)}}
+
+.rd-area-dimensions {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #28583e;
+  color: white;
+  font: 600 12px/1.5 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}

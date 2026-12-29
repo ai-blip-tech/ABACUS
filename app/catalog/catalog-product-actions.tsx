@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import ConfiguratorLink from "./configurator-link";
 import { useState } from "react";
 import type { CabinetOrderProduct } from "@/lib/cabinet-order";
 import { catalogTryOnHref } from "@/lib/catalog-try-on";
 import { CabinetOrder } from "@/room-design-planner/cabinet-order";
 
-export default function CatalogProductActions({ product, catalog, tryOnDisabled = false, room }: {
+export default function CatalogProductActions({ product, catalog, porcelainConfigurator = false, room }: {
   product: CabinetOrderProduct;
-  tryOnDisabled?: boolean;
+  porcelainConfigurator?: boolean;
   room?: string;
   catalog: { source: string; id: string; variant?: string; finishes?: string; image: string };
 }) {
@@ -17,8 +18,8 @@ export default function CatalogProductActions({ product, catalog, tryOnDisabled 
   return (
     <div className="public-product-actions">
       <button type="button" className="public-catalog-add" onClick={() => setOrdering(true)}>Заказать</button>
-      {tryOnDisabled
-        ? <button type="button" className="public-view-product" disabled>Примерить в интерьере · скоро</button>
+      {porcelainConfigurator
+        ? <ConfiguratorLink>Перейти в конфигуратор</ConfiguratorLink>
         : <Link className="public-view-product" href={catalogTryOnHref({ ...catalog, room })} target="_blank" rel="noopener" prefetch={false}>
           Примерить в интерьере
         </Link>}

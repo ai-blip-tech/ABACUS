@@ -1,3 +1,4 @@
+import { tileFormatKey } from "@/lib/tile-format";
 import { lightingCard, isLightingBrand } from "@/lib/lighting-source";
 import {tileDesigns,matchesTileDesign,prioritizeRecent} from '@/lib/tile-design';
 import {floorTileFromProduct} from "@/lib/floor-tile-product";
@@ -44,8 +45,9 @@ export async function GET(request: Request) {
   const covering=search.get("covering")==="1";
   const designs=covering?search.getAll("designs").filter(Boolean):[];
   const colors=covering?search.getAll("colors").map(normalize).filter(Boolean):[];
-  const formats=new Set(covering?search.getAll("formats").filter(Boolean):[]);
-  if(covering&&search.get("format"))formats.add(search.get("format")!);
+  const formats=new Set(covering?search.getAll("formats").filter(Boolean).map(tileFormatKey):[]);
+  if(covering&&search.get("format"))formats.add(tileFormatKey(search.get("format")!));
+  const lockedFormat = covering && search.get("lockOrientation") === "1" ? search.get("format") : null;
   if(covering&&search.get("minPrice")&&search.get("maxPrice")&&minPrice>maxPrice)return Response.json({error:"Минимальная цена не должна превышать максимальную."},{status:400});
   const recliner=search.get("recliner")||"";
   const sleeper=search.get("sleeper")||"";
@@ -106,7 +108,7 @@ export async function GET(request: Request) {
     const allTypes = scope === "furniture" && type === "all";
     const navigation = furnitureCatalogNavigation(scope === "furniture" && !query ? mergeFugaCatalogCards(products) : products,{type:scope === "furniture" ? undefined : type,brands:selectedSources,query,publicFurniture:scope === "furniture"});
     // Facets describe the full available assortment, independent of pagination or active filters.
-    const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>`${p.widthMm}x${p.depthMm}`))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
+    const tileFormats=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')&&p.widthMm&&p.depthMm).map(p=>tileFormatKey(`${p.widthMm}x${p.depthMm}`)))].sort((a,b)=>Number(a.split('x')[0])-Number(b.split('x')[0])||Number(a.split('x')[1])-Number(b.split('x')[1])):[];
     const tileDesignOptions=covering?[...new Set(products.filter(p=>matchesCatalogType(p,'porcelain',p._trail||'')).flatMap(tileDesigns))].sort((a,b)=>a.localeCompare(b,'ru')):[];
     const ceramicFacets = publicCeramic ? collectCeramicFacets(products.map(ceramicFacetValues)) : undefined;
     if (publicCeramic) {
@@ -133,7 +135,10 @@ export async function GET(request: Request) {
       if (colors.length?!colors.some(value=>matchesCatalogColor(product,value)):!matchesCatalogColor(product,color)) return false;
       if(!matchesTileDesign(product,designs))return false;
       if (publicCeramic && !matchesCeramicFacets(ceramicFilters, product)) return false;
-      if(formats.size&&!formats.has(`${product.widthMm}x${product.depthMm}`))return false;
+      if (formats.size) {
+        const format = `${product.widthMm}x${product.depthMm}`;
+        if (lockedFormat ? format !== lockedFormat : !formats.has(tileFormatKey(format))) return false;
+      }
       if ((type==="sofa"||type==="armchair")&&(!matchesCatalogFeature(product,"recliner",recliner)||!matchesCatalogFeature(product,"sleeper",sleeper))) return false;
       if (type==="sofa"&&!matchesCatalogFeature(product,"ottoman",ottoman)) return false;
       if (material && !normalize(`${product.material} ${product.parameters.filter((item) => /материал|ткань/i.test(item.name)).map((item) => item.value).join(" ")}`).includes(material)) return false;

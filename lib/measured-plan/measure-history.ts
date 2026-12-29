@@ -2,9 +2,14 @@ import type {MeasureDoc} from './measure-model';
 import {syncCeilingOpenings} from './measure-editing.ts';
 export type HistoryState={present:MeasureDoc|null,past:MeasureDoc[],future:MeasureDoc[],transaction:MeasureDoc|null};
 export const initialHistory:HistoryState={present:null,past:[],future:[],transaction:null};
-export type HistoryAction={type:'set',value:MeasureDoc|null|((doc:MeasureDoc|null)=>MeasureDoc|null)}|{type:'begin'|'end'|'cancel'|'undo'|'redo'};
+export type HistoryAction={type:'confirmRoomHeight',height:number}|{type:'set',value:MeasureDoc|null|((doc:MeasureDoc|null)=>MeasureDoc|null)}|{type:'begin'|'end'|'cancel'|'undo'|'redo'};
 const append=(list:MeasureDoc[],doc:MeasureDoc)=>[...list,doc].slice(-40);
 export function historyReducer(state:HistoryState,action:HistoryAction):HistoryState{
+ // Height completes the closing wall or template, so undo restores the previous plan in one step.
+ if(action.type==='confirmRoomHeight'){
+  if(!state.present||state.transaction)return state;
+  return {...state,present:syncCeilingOpenings({...state.present,height:action.height,heightMode:'uniform'})};
+ }
  if(action.type==='set'){
   const next=syncCeilingOpenings(typeof action.value==='function'?action.value(state.present):action.value);
   if(next===state.present)return state;

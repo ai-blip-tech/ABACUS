@@ -1,5 +1,6 @@
 "use client";
 
+import { tileFormatKey } from "@/lib/tile-format";
 import ProductFavorite from "@/app/catalog/product-favorite";
 import { bmHomeLogo } from "@/lib/bm-home";
 import { lightingBlock, isLightingBrand, lightingPriceOnRequest } from "@/lib/lighting-brands";
@@ -41,7 +42,8 @@ const alphabeticalPublicCategories = [...publicFurnitureCategories].sort(compare
 const initialFilters: Filters = {tileTypes:[],finishes:[],thicknesses:[],designs:[],colors:[],formats:[],type:"sofa",format:"",brands:[],query:"",subtype:"",color:"",recliner:"",sleeper:"",ottoman:"",available:false,model3d:false,sort:"",priceMin:"",priceMax:"",widthMin:"",widthMax:"",page:1};
 const brandLogos:Record<string,string> = {...Object.fromEntries(Object.values(lightingBlock).map(({label,logo})=>["brand:"+label.toLowerCase(),logo])),"brand:flos":"/catalog-brand-photos/flos/logo.svg","brand:artemide":"/catalog-brand-photos/artemide/logo.svg","brand:vibia":"/catalog-brand-photos/vibia/logo.svg","brand:calia italia":caliaItaliaLogo.src,"brand:wendelbo":"/catalog-brand-photos/wendelbo/logo.webp","brand:giovannetti collezioni":giovannettiLogo,"brand:naturedesign":naturedesignLogo.src,"brand:united alabaster":unitedAlabasterLogo.src,"brand:laudarte":laudarteLogo.src,"brand:fuga":"/catalog-brands/fuga.png","brand:leve home":"/catalog-brands/leve-home.png","brand:norr møbler":"/catalog-brands/norr-mobler.png","brand:bm home":bmHomeLogo,"brand:seyvaa paris":"/catalog-brands/seyvaa.svg","brand:mobliberica":"/catalog-brands/mobliberica.webp","brand:lumen center":"/catalog-brands/lumen-center.png"};
 
-export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",initialBrandId,initialDesigns=[],requiredFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage,editorialBrand,ceramicLogos,layoutPickerId}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;initialBrandId?:string;initialDesigns?:string[];requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage;editorialBrand?:{href:string;name:string;logo:string};ceramicLogos?:Record<string,string|undefined>;layoutPickerId?:string}) {
+export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[],onClose,onSelect,initialCategory="sofa",initialBrandId,initialDesigns=[],requiredFormat:lockedFormat="",actionLabel,surfaceDetails=false,surfaceOnly=false,planning3D=false,prefer3D=false,onCustomCabinet,headerAction,initialPage,editorialBrand,ceramicLogos,layoutPickerId}:{projectName?:string;roomName?:string;selectedIds?:string[];onClose?:()=>void;onSelect?:(product:CatalogProduct,category:string)=>void;initialCategory?:string;initialBrandId?:string;initialDesigns?:string[];requiredFormat?:string;actionLabel?:string;surfaceDetails?:boolean;surfaceOnly?:boolean;planning3D?:boolean;prefer3D?:boolean;onCustomCabinet?:(kind:"dresser"|"tv_stand")=>void;headerAction?:ReactNode;initialPage?:PublicFurnitureFirstPage;editorialBrand?:{href:string;name:string;logo:string};ceramicLogos?:Record<string,string|undefined>;layoutPickerId?:string}) {
+  const requiredFormat = tileFormatKey(lockedFormat);
   const browseOnly = !onClose;
   const publicCatalog = browseOnly && !layoutPickerId;
   const [layoutPicker, setLayoutPicker] = useState<ReturnType<typeof readLayoutPicker>>();
@@ -115,7 +117,7 @@ export default function FurnitureCatalogPage({projectName,roomName,selectedIds=[
       if(browseOnly)params.set("publicBrowse","1");
     }
     else if(browseOnly)params.set("scope","furniture");
-    if(surfaceDetails){params.set("covering","1");if(filters.format)params.set("format",filters.format);}
+    if(surfaceDetails){params.set("covering","1");if(filters.format)params.set("format",lockedFormat || filters.format);if(lockedFormat)params.set("lockOrientation","1");}
     if(recentIds)params.set("recent",recentIds);
     for(const value of filters.designs)params.append("designs",value);
     for(const value of filters.colors)params.append("colors",value);

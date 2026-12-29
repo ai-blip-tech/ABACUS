@@ -104,7 +104,7 @@
 .brand-hero-image p span { margin-right: 12px; color: var(--brand-muted); }
 .brand-tabs { display: flex; align-items: center; gap: 30px; border-block: 1px solid var(--brand-line); }
 .brand-tabs a { position: relative; padding: 18px 0; color: var(--brand-muted); font-size: 13px; }
-.brand-tabs a:hover,
+.brand-tabs a:not(:where(.rd-gradient-button)):hover,
 .brand-tabs a[aria-current] { color: var(--brand-accent); }
 .brand-tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--brand-accent); }
 .brand-tabs .brand-configurator {
@@ -116,11 +116,10 @@
   padding: 0 12px;
   border: 1px solid var(--brand-accent);
   border-radius: 999px;
-  color: var(--brand-accent);
   text-align: center;
   line-height: 1.2;
 }
-.brand-tabs .brand-configurator:hover { background: var(--brand-accent); color: white; }
+.brand-page--ceramic .brand-tabs .brand-configurator { width: auto; }
 .brand-tabs .brand-configurator:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
 .brand-tabs .brand-official { margin-left: auto; font-size: 11px; }
 .brand-official span { margin-left: 4px; }

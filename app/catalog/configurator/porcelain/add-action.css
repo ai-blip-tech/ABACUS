@@ -1,0 +1,27 @@
+.pc-planner .pc-inline-panel .pc-panel button.pc-add-action,
+.rd-porcelain-walls .rd-wall-panel .rd-wall-areas button.pc-add-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  align-self: center;
+  width: 150px;
+  max-width: 100%;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid #bdcec3;
+  border-radius: 17px;
+  background: white;
+  color: #28583e;
+  font: 600 12px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pc-planner .pc-inline-panel .pc-panel button.pc-add-action[aria-pressed=true],
+.rd-porcelain-walls .rd-wall-panel .rd-wall-areas button.pc-add-action[aria-pressed=true] {
+  color: white;
+  background: #28583e;
+}
+.pc-area-actions, .rd-porcelain-walls .rd-area-heading { flex-wrap: wrap; }
