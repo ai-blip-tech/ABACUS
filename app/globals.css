@@ -337,3 +337,7 @@ body{background:var(--paper);color:#1e1e1e;font-family:-apple-system,BlinkMacSys
 /* White supplier marks on the light catalog background. */
 img[src="/catalog-brand-photos/a-n-d/00-logo-white.png"],
 img[src="/catalog-brand-photos/and-costa/01-logo.webp"] { filter: brightness(0); }
+
+img[src="/catalog-brand-photos/cattelan-italia/logo.webp"] {
+  filter: brightness(0);
+}

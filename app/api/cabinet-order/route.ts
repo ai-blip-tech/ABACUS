@@ -12,6 +12,7 @@ import { laudarteProduct, laudarteRetailQuote, loadLaudarteCatalogProduct } from
 import { caliaItaliaPreviewEnabled } from "@/lib/calia-italia";
 import { loadCaliaItaliaSelection } from "@/lib/calia-italia-source";
 import { loadGiovannettiSelection } from "@/lib/giovannetti-source";
+import { loadCattelanSelection } from "@/lib/cattelan-italia-source";
 import { loadWendelboSelection } from "@/lib/wendelbo-source";
 import { loadNaturedesignSelection } from "@/lib/naturedesign-source";
 import { loadSaloniSelection } from "@/lib/saloni-source";
@@ -96,12 +97,12 @@ export async function POST(request: Request) {
   if ((isModelRequest || email) && !emailPattern.test(email)) {
     return Response.json({ error: "Проверьте адрес электронной почты." }, { status: 400 });
   }
-  let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection | typeof loadGiovannettiSelection | typeof loadWendelboSelection>> = null;
+  let matrixProduct: Awaited<ReturnType<typeof loadNaturedesignSelection | typeof loadCaliaItaliaSelection | typeof loadGiovannettiSelection | typeof loadWendelboSelection | typeof loadCattelanSelection>> = null;
   let saloni: Awaited<ReturnType<typeof loadSaloniSelection>> = null;
   let catalogProduct: FurnitureCatalogProduct | null = null;
   let ceramic: ReturnType<typeof ceramicProductDetails> | undefined;
   if (isModelRequest || catalogSource || catalogId) {
-    if ((!isLightingBrand(catalogSource) && catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "giovannetti" && catalogSource !== "wendelbo" && catalogSource !== "saloni") || !catalogId) {
+    if ((!isLightingBrand(catalogSource) && catalogSource !== "norrmobler" && catalogSource !== "leve-home" && catalogSource !== "lumen-center" && catalogSource !== "laudarte" && catalogSource !== "united-alabaster" && catalogSource !== "naturedesign" && catalogSource !== "calia-italia" && catalogSource !== "giovannetti" && catalogSource !== "wendelbo" && catalogSource !== "cattelan-italia" && catalogSource !== "saloni") || !catalogId) {
       return Response.json({ error: "Выберите товар из каталога." }, { status: 400 });
     }
     try {
@@ -120,12 +121,13 @@ export async function POST(request: Request) {
         catalogProduct = await loadLaudarteCatalogProduct(catalogId);
       } else if (catalogSource === "united-alabaster") {
         catalogProduct = await loadUnitedAlabasterCatalogProduct(catalogId);
-      } else if (catalogSource === "naturedesign" || catalogSource === "calia-italia" || catalogSource === "giovannetti" || catalogSource === "wendelbo") {
+      } else if (catalogSource === "naturedesign" || catalogSource === "calia-italia" || catalogSource === "giovannetti" || catalogSource === "wendelbo" || catalogSource === "cattelan-italia") {
         const loadSelection = {
           naturedesign: loadNaturedesignSelection,
           "calia-italia": loadCaliaItaliaSelection,
           giovannetti: loadGiovannettiSelection,
           wendelbo: loadWendelboSelection,
+          "cattelan-italia": loadCattelanSelection,
         }[catalogSource];
         matrixProduct = await loadSelection(catalogId, catalogVariant || undefined);
         if (!matrixProduct && catalogVariant) return Response.json({ error: "Эта комплектация недоступна. Выберите вариант снова." }, { status: 400 });

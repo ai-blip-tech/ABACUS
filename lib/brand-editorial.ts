@@ -2,10 +2,13 @@ import type { FurnitureCatalogProduct } from "./furniture-catalog";
 import ceramicPhotos from "./ceramic-editorial-photos.json" with { type: "json" };
 import { isCeramicBrand } from "./ceramic-brands.ts";
 import { publicBrandSlug } from "./public-catalog.ts";
+import cattelan from "./cattelan-italia-products.json" with { type: "json" };
 import approvedPhotos from "./brand-editorial-photos.json" with { type: "json" };
 
 type EditorialPhoto = { image: string; positionY?: number };
 const photos: Readonly<Record<string, string | EditorialPhoto>> = approvedPhotos;
+const cattelanProducts: readonly { id: string; editorial?: string }[] = cattelan.products;
+const cattelanPhotos = new Map(cattelanProducts.map(item => [item.id, item.editorial]));
 const verifiedCeramicPhotos: Readonly<Record<string, string>> = ceramicPhotos;
 export const brandFeedPageSize = 9;
 const approvedPhotosOnly = new Set(["LEVE HOME", "BM HOME", "SEYVAA PARIS", "WENDELBO"]);
@@ -15,6 +18,10 @@ function brandEditorialPhoto(product: FurnitureCatalogProduct): EditorialPhoto |
   if (isCeramicBrand(publicBrandSlug(product.brand))) {
     const photo = verifiedCeramicPhotos[productKey];
     return photo && product.images.includes(photo) ? { image: photo } : undefined;
+  }
+  if (product.source === "cattelan-italia") {
+    const image = cattelanPhotos.get(product.sourceId);
+    return image ? { image } : undefined;
   }
   const approved = photos[productKey];
   if (approved) return typeof approved === "string" ? { image: approved } : approved;

@@ -7,6 +7,7 @@ import { isNorrConfiguratorHost } from "./configurator-account";
 import { saloniModelName } from "./saloni-mega-model-names";
 import { saloniSlug } from "./saloni-brand";
 import { loadCaliaItaliaCatalog, loadCaliaItaliaSelection } from "./calia-italia-source";
+import { loadCattelanCatalog, loadCattelanSelection } from "./cattelan-italia-source";
 import { loadWendelboCatalog, loadWendelboSelection } from "./wendelbo-source";
 import { loadGiovannettiCatalog, loadGiovannettiSelection } from "./giovannetti-source";
 import { loadNaturedesignCatalog, loadNaturedesignSelection } from "./naturedesign-source";
@@ -30,6 +31,17 @@ export async function loadPublicProductDetail(source:string,id:string,variantId?
   const {item,variant,product}=caliaItalia;
   return {...product,caliaItalia,naturedesign:undefined,variant:undefined,laudarte:undefined,unitedAlabaster:undefined,local:undefined,selection:undefined,
    catalog:await loadCaliaItaliaCatalog(),card:product,alias:false,customFinish:false,variants:catalogMatrixVariants(product,item.variants,variant.id)};
+ }
+ if (source === "cattelan-italia") {
+  const cattelan = await loadCattelanSelection(id, variantId);
+  if (!cattelan) return null;
+  const { product, variant, variants } = cattelan;
+  return {
+   ...product, cattelan, naturedesign: undefined, caliaItalia: undefined, variant: undefined,
+   laudarte: undefined, unitedAlabaster: undefined, local: undefined, selection: undefined,
+   catalog: await loadCattelanCatalog(), card: product, alias: false, customFinish: false,
+   variants: catalogMatrixVariants(product, variants, variant.id),
+  };
  }
  if (source === "wendelbo") {
   const wendelbo = await loadWendelboSelection(decodeURIComponent(id), variantId);
@@ -123,6 +135,7 @@ export async function catalogDetailPrice(
  product: CatalogDetail, onRequest: boolean, options: { variant?: string; fabric?: string } = {},
 ) {
  const {source,variant,selection,unitedAlabaster,laudarte,local}=product;
+ if (source === "cattelan-italia") return { retailQuote: null, configuredPrice: onRequest ? 0 : product.price };
  if (!onRequest) {
   const selectedVariant = options.variant ?? (selection && selection.sku !== local?.variants[0]?.sku ? selection.sku : variant?.id);
   const published = await previewCatalogSelectionPrice(product, { variant: selectedVariant, fabric: options.fabric });

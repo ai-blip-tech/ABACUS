@@ -5,6 +5,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { loadCattelanCatalog } from "./cattelan-italia-source.ts";
 import { loadWendelboCatalog } from "./wendelbo-source.ts";
 import { loadGiovannettiCatalog } from "./giovannetti-source.ts";
 import { loadCaliaItaliaCatalog } from "./calia-italia-source.ts";
@@ -68,6 +69,7 @@ export function catalogResponseProduct(product: StudioCatalogProduct) {
     naturedesign: "naturedesign_price_list",
     giovannetti: "giovannetti_price_list",
     wendelbo: "wendelbo_price_list",
+    "cattelan-italia": "cattelan_italia_price_list",
     "calia-italia": "calia_italia_price_list",
     saloni: "saloni_manufacturer_catalog",
     "united-alabaster": "united_alabaster_price_list",
@@ -136,8 +138,8 @@ async function readSnapshot() {
       && Array.isArray(saved.products)
       && saved.products.every(product => product && typeof product.id === "string" && typeof product.image === "string")
       && feedSources.every(source => saved.products.some(product => product.source === source))) {
-      const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo"),
-        ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog()];
+      const products = [...saved.products.map(normalizeCarpetProduct).filter(product => product.source !== "calia-italia" && product.source !== "saloni" && product.source !== "giovannetti" && product.source !== "wendelbo" && product.source !== "cattelan-italia"),
+        ...await loadCaliaItaliaCatalog(), ...await loadSaloniCatalog(), ...await loadGiovannettiCatalog(), ...await loadWendelboCatalog(), ...await loadCattelanCatalog()];
       state.snapshot = { ...saved, products, firstPage: firstPageFor(products, []) };
     }
   } catch {

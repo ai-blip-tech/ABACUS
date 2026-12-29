@@ -16,6 +16,7 @@ import naturedesignLogo from "@/assets/brands/naturedesign/logo.webp";
 import naturedesignClover from "@/assets/brands/naturedesign/clover.webp";
 import naturedesignFontana from "@/assets/brands/naturedesign/fontana.webp";
 import { giovannettiLogo, giovannettiProfile, giovannettiSlug } from "./giovannetti";
+import { cattelanLogo, cattelanProfile, cattelanSlug } from "./cattelan-italia";
 import { wendelboLogo, wendelboProfile, wendelboSlug } from "./wendelbo";
 import type { PublicDesignerCard } from "./public-designers";
 import { caliaItaliaLogoSrc, caliaItaliaProfile } from "./calia-italia-profile";
@@ -101,6 +102,7 @@ const publicBrandLogos: Record<string, string> = {
   [saloniSlug]: saloniLogo,
   [giovannettiSlug]: giovannettiLogo,
   [wendelboSlug]: wendelboLogo,
+  [cattelanSlug]: cattelanLogo,
 };
 
 const fugaAssets = "/catalog-brand-photos/fuga";
@@ -506,6 +508,7 @@ export function publicBrandLogo(slug: string) {
 }
 
 export function publicBrandProfile(slug: string): PublicBrandProfile | undefined {
+  if (slug === cattelanSlug) return cattelanProfile();
   if (slug === wendelboSlug) return wendelboProfile();
   if (slug === saloniSlug) {
     if (saloniPublished()) return saloniProfile;

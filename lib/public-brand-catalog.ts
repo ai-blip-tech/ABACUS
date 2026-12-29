@@ -4,6 +4,8 @@ import { isLightingBrand, lightingModel, loadLightingBrand } from "./lighting-so
 import { cache } from "react";
 import { caliaItaliaSlug } from "./calia-italia";
 import { caliaItaliaProduct, loadCaliaItaliaCatalog } from "./calia-italia-source";
+import { loadCattelanCatalog } from "./cattelan-italia-source";
+import { cattelanEnabled, cattelanSlug } from "./cattelan-italia";
 import { loadWendelboCatalog, loadWendelboSelection, wendelboArticleVariant } from "./wendelbo-source";
 import { wendelboEnabled } from "./wendelbo";
 import { loadGiovannettiCatalog } from "./giovannetti-source";
@@ -72,6 +74,7 @@ const localFactoryCatalogs = new Map([
   ["naturedesign", loadNaturedesignCatalog],
   ["giovannetti", loadGiovannettiCatalog],
   ["wendelbo", loadWendelboCatalog],
+  [cattelanSlug, loadCattelanCatalog],
   ["lumen-center", loadLumenCenterCatalog],
   ["laudarte", loadLaudarteCatalog],
   ["united-alabaster", loadUnitedAlabasterCatalog],
@@ -187,7 +190,7 @@ function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: st
     name: product.name,
     image: choice?.image ?? product.image,
     available: product.available,
-    hideStock: product.source === "wendelbo" || product.source === "giovannetti" || isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
+    hideStock: product.source === cattelanSlug || product.source === "wendelbo" || product.source === "giovannetti" || isLightingBrand(product.source) || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug || undefined,
     type: surface ? product.subtype : isLightingBrand(product.source) || product.source === "lumen-center" || product.source === "laudarte" || product.source === "united-alabaster" || product.source === "naturedesign" || product.source === caliaItaliaSlug || product.source === saloniSlug ? product.subtype : publicProductType(product)?.name || "",
     dimensions: surface?.dimensions ?? (dimensions.some(Boolean) ? `${dimensions.map(value => value || "—").join(" × ")} мм` : ""),
     article: product.source === "vibia" ? "" : choice?.article ?? product.article,
@@ -198,7 +201,7 @@ function brandCard(product: FurnitureCatalogProduct, ceramic: boolean, query: st
 
 export async function getBrandCatalog(brand: string, search: BrandSearch) {
   const profile = publicBrandProfile(brand);
-  if ((brand === saloniSlug && !profile) || (brand === "wendelbo" && !wendelboEnabled())) return null;
+  if ((brand === cattelanSlug && !cattelanEnabled()) || (brand === saloniSlug && !profile) || (brand === "wendelbo" && !wendelboEnabled())) return null;
   const items = profile?.catalogPending ? [] : await brandData(brand);
   const name = brand === saloniSlug ? profile?.displayName : items[0]?.brand ?? profile?.displayName;
   if (!name) return null;

@@ -17,6 +17,8 @@ const latinBrandSlugs:Record<string,string>={
   "mobliberica":"mobliberica",
   "giovannetti collezioni":"giovannetti",
   "вендельбо":"wendelbo",
+  "кателан":"cattelan-italia",
+  "кателлан":"cattelan-italia",
 };
 
 export const normalizeCatalogText=(value:string)=>value.toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/[^a-zа-я0-9ø]+/g," ").trim();
