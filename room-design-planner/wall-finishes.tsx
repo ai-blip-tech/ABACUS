@@ -5,6 +5,7 @@ import {tileRegionEdges,snapRegionBounds} from './tile-region-snap.mjs';
 import {retainCellIds} from './wall-pattern-phase.mjs';
 import {tileShape,pointInTile} from '../lib/tile-shape.mjs';
 import {retainShiftedDecor,patternRecipe} from './wall-pattern-phase.mjs';
+import TileTray from '../app/catalog/configurator/porcelain/tile-tray';
 import {tileProduct} from './tile-products.mjs';
 import type {CoverProduct} from '../lib/floor-2/model';
 import {PorcelainWallMenu,WallProfileLine} from './porcelain-wall-menu';
@@ -248,11 +249,19 @@ export function WallFinishPanel({active,docked=false,samples=[],onTileSample}:{a
  const [selection,setSelection]=useState<any>(null),[category,setCategory]=useState(porcelain?'Плитка и керамогранит':'Краска'),[hexInput,setHexInput]=useState('');
  const {items:favorites,error:favoriteError,remove:removeFavorite}=useFinishFavorites('color');
  useEffect(()=>{const fail=(e:any)=>{setWorkflowError(e.detail||'');if(e.detail)setCollapsed(false);},picked=()=>setCollapsed(false),collapse=()=>{setWorkflowError('');setCollapsed(true);};window.addEventListener('roomdesign:wall-tile-error',fail);window.addEventListener('roomdesign:wall-finish-picked',picked);window.addEventListener('roomdesign:wall-panel-collapse',collapse);const cb=(e:any)=>{setSelection(e.detail);if(!e.detail)setCollapsed(false);};window.addEventListener('roomdesign:wall-finish-selection',cb);return()=>{window.removeEventListener('roomdesign:wall-tile-error',fail);window.removeEventListener('roomdesign:wall-finish-selection',cb);window.removeEventListener('roomdesign:wall-finish-picked',picked);window.removeEventListener('roomdesign:wall-panel-collapse',collapse);};},[]);
+ const selectedArea=selection?.areas?.find((area:{id:string})=>area.id===selection.areaId);
+ const currentTile=selectedArea?.productId && selection.tileAction!=='replace'
+   ? samples.find(p=>p.tile && (p.tile.id===selectedArea.productId || p.partner+':'+p.tile.id===selectedArea.productId))
+   : undefined;
+
  useEffect(()=>{if(selection?.tileId)setCategory('Плитка и керамогранит');},[selection?.tileId]);
  useEffect(()=>{if(!porcelain&&selection?.profileId)setCategory('Разделительные профили');},[selection?.profileId]);
  useEffect(()=>{if(selection?.mouldingId)setCategory('Молдинги и плинтусы');},[selection?.mouldingId]);
  useEffect(()=>{if(active&&selection)emit('wall-finish-command',{action:'tile-mode',enabled:category==='Плитка и керамогранит'});},[category,active,selection?.wallId]);
- if(!active)return null;if(!selection)return docked?<aside className="rd-wall-panel rd-wall-panel-refined" aria-label="Отделка стены"><header><div><small>ОТДЕЛКА СТЕНЫ</small><h2>Выберите стену</h2></div></header><p>Нажмите на стену или её номер на мини-плане.</p></aside>:null;
+ const tray = porcelain && docked && <TileTray items={samples} placement="wall" current={currentTile} apply={selectedArea ? p=>{
+   if(p.tile) emit('wall-tile-product',{...p,...p.tile,image:new URL(p.tile.image,location.origin).href});
+ } : undefined}/>;
+ if(!active)return null;if(!selection)return docked?<aside className="rd-wall-panel rd-wall-panel-refined" aria-label="Отделка стены"><header><div><small>ОТДЕЛКА СТЕНЫ</small><h2>Выберите стену</h2></div></header><p>Нажмите на стену или её номер на мини-плане.</p>{tray}</aside>:null;
  const send=(d:any)=>emit('wall-finish-command',d),chosen=selection.finish;
  const applyFinish=(command:any)=>{setCollapsed(true);send({action:'finish-apply',mode:fillMode,targetPatchId:chosen?.id,command});};
  const applyColor=(color:any)=>{if(!/^#[0-9a-f]{6}$/i.test(color?.hex||''))return;rememberFinish({kind:'color',hex:color.hex,code:color.code,system:color.system});setHexInput(color.hex);applyFinish({hex:color.hex,code:color.code,system:color.system});};const applyHex=(value:string)=>applyColor({hex:value,code:value.toUpperCase(),system:'hex'});
@@ -268,7 +277,8 @@ export function WallFinishPanel({active,docked=false,samples=[],onTileSample}:{a
    <input aria-label="Код HEX" placeholder="#D8D3C9" value={hexInput} onChange={e=>setHexInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')applyHex(hexInput);}}/>
    {favoriteError&&<p role="alert">{favoriteError}</p>}
    <div className="rd-wall-swatches" aria-label="Избранные цвета">{favorites.map(c=><button key={c.code} title={c.code} aria-label={c.code} aria-pressed={chosen?.hex?.toLowerCase()===c.hex?.toLowerCase()&&chosen?.code===c.code} onClick={()=>applyColor(c)}><i style={{background:c.hex}}/></button>)}</div>
-  </>:category==='Плитка и керамогранит'?<>{porcelain&&<PorcelainWallMenu samples={samples} onTileSample={onTileSample} selection={selection} send={send}/>}<WallTileMenu selection={selection} fillMode={fillMode} porcelain={porcelain}/>{porcelain&&<WallProfileLine selection={selection} send={send}/>}</>:category==='Обои'?<WallpaperMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Стеновые панели'?<WallPanelMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Молдинги и плинтусы'?<MouldingPanel selection={selection}/>:<p className="rd-wall-coming">{category} — подключение каталога на следующем этапе.</p>}
+  </>:category==='Плитка и керамогранит'?<>{porcelain&&<PorcelainWallMenu onTileSample={onTileSample} selection={selection} send={send}/>}<WallTileMenu selection={selection} fillMode={fillMode} porcelain={porcelain}/>{porcelain&&<WallProfileLine selection={selection} send={send}/>}</>:category==='Обои'?<WallpaperMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Стеновые панели'?<WallPanelMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Молдинги и плинтусы'?<MouldingPanel selection={selection}/>:<p className="rd-wall-coming">{category} — подключение каталога на следующем этапе.</p>}
   {selection.patchId&&category==='Краска'&&<button className="rd-wall-remove" onClick={()=>send({action:'remove'})}>Убрать окрашивание участка</button>}
+  {tray}
  </aside>;
 }

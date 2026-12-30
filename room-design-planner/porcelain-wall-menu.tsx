@@ -7,7 +7,7 @@ import { registerTileProduct, tileProduct } from './tile-products.mjs';
 import { normalizeWallProduct, visibleWallTile } from '../lib/wall-elevations/model.mjs';
 import { areaColors } from './porcelain-wall-areas';
 
-export function PorcelainWallMenu({ samples, onTileSample, selection, send }: { samples: CoverProduct[]; onTileSample?: (p:CoverProduct)=>void; selection: any; send: (data: any) => void }) {
+export function PorcelainWallMenu({ onTileSample, selection, send }: { onTileSample?: (p:CoverProduct)=>void; selection: any; send: (data: any) => void }) {
   const areas = selection.areas || [];
   const current = areas.find((r: any) => r.id === selection.areaId);
   const product = current?.productId && tileProduct(current.productId);
@@ -31,11 +31,11 @@ export function PorcelainWallMenu({ samples, onTileSample, selection, send }: { 
     {current ? <>
       {product && <div className="rd-area-material"><img src={product.image} alt=""/><div><small>{product.brand}</small><b>{product.name}</b><small>{product.widthMm} × {product.heightMm} мм</small><span className="rd-area-count">Листов на участке: {sheetCount}</span></div></div>}
       <button className={product ? "rd-wall-open-catalog active" : "rd-wall-open-catalog rd-gradient-button"} onClick={catalog}>{product?'Заменить плитку':'Выбрать плитку из каталога'}</button>
-      {!product && <TileChoices samples={samples} key={current.id} onChoose={p => {
+      <TileChoices key={current.id} onChoose={p => {
         const registered = registerTileProduct({...p,...p.tile,catalogImported:true});
         send({action:'area-material',productId:registered.id});
         onTileSample?.(p);
-      }}/>}
+      }}/>
     </> : <p>{areas.length?'Выберите участок.':'Добавьте участок, чтобы выбрать плитку.'}</p>}
   </section>;
 }

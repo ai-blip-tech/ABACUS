@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { productFromTile, type CoverProduct } from "@/lib/floor-2/model";
 
-export default function TileChoices({ samples, onChoose }: { samples: CoverProduct[]; onChoose: (product: CoverProduct) => void }) {
+export default function TileChoices({ samples = [], onChoose }: { samples?: CoverProduct[]; onChoose: (product: CoverProduct) => void }) {
   const [query, search] = useState("");
   const [items, set] = useState<CoverProduct[]>();
   const [error, fail] = useState(false);
@@ -63,21 +63,27 @@ export default function TileChoices({ samples, onChoose }: { samples: CoverProdu
       ) : !choices ? (
         <p>Загружаем образцы…</p>
       ) : !choices.length ? (
-        <p>{term ? "Образцы не найдены" : "Здесь появится плитка, выбранная для этой планировки."}</p>
+        term ? <p>Образцы не найдены</p> : null
       ) : (
-        <div className="pc-tile-choices">
-          {choices.map((p) => (
-            <button key={JSON.stringify([p.partner, p.variantId, p.widthMm, p.heightMm])} onClick={() => onChoose(p)} title={p.brand + " · " + p.name}>
-              <img src={p.image} alt="" loading="lazy" />
-              <small>{p.brand}</small>
-              <b>{p.name}</b>
-              <small>
-                {p.widthMm} × {p.heightMm} мм
-              </small>
-            </button>
-          ))}
-        </div>
+        <TileSampleGrid items={choices} onChoose={onChoose} />
       )}
     </>
+  );
+}
+
+function TileSampleGrid({items, onChoose}: {items: CoverProduct[]; onChoose: (p: CoverProduct) => void}) {
+  return (
+    <div className="pc-tile-choices">
+      {items.map((p) => (
+        <button key={JSON.stringify([p.partner, p.variantId, p.widthMm, p.heightMm])} type="button" onClick={() => onChoose(p)} title={p.brand + " · " + p.name}>
+          <img src={p.image} alt="" loading="lazy" />
+          <small>{p.brand}</small>
+          <b>{p.name}</b>
+          <small>
+            {p.widthMm} × {p.heightMm} мм
+          </small>
+        </button>
+      ))}
+    </div>
   );
 }

@@ -134,12 +134,16 @@ export default function Porcelain() {
     future = useRef<Draft[]>([]);
   useEffect(() => {
     if (!rooms || !storageKey) return;
-    setSamples([]);
+    const planFinishes: Record<string, PlannerWallFinish> = {};
+    for (const wall of layout?.plan.walls ?? []) {
+      if (wall.plannerFinish) planFinishes[wall.id] = wall.plannerFinish;
+    }
+    setSamples(usedTiles(rooms, wallSamples(planFinishes)));
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const { samples: history = [], ...saved }: Draft & { samples?: CoverProduct[] } = JSON.parse(stored);
-        setSamples(usedTiles(saved.rooms, [...history, ...wallSamples(saved.finishes)]));
+        setSamples(usedTiles(saved.rooms, [...history, ...wallSamples({...planFinishes, ...saved.finishes})]));
         const shape = (list: Room[]) =>
           JSON.stringify(list.map((r) => r.surfaces.map((s) => [s.id, s.outline, s.holes])));
         if (shape(saved.rooms) === shape(rooms)) {
@@ -174,7 +178,7 @@ export default function Porcelain() {
     }
     set(initial(rooms));
     key(storageKey);
-  }, [rooms, storageKey]);
+  }, [rooms, storageKey, layout?.plan.walls]);
   function save(d: Draft) {
     try {
       localStorage.setItem(storage, JSON.stringify({ ...d, samples }));

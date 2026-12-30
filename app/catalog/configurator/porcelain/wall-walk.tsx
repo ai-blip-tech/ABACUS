@@ -68,6 +68,11 @@ export default function WallWalk({
     try { return readVisitorAppearance(JSON.parse(localStorage.getItem("rd:porcelain:visitor") || "null")); }
     catch { return defaultVisitor; }
   });
+  function applyWallTile(p: CoverProduct) {
+    if (!p.tile) return;
+    planner.current?.wallTile({...p, ...p.tile, image:new URL(p.tile.image, location.origin).href});
+    rememberTile(p);
+  }
   function changeAppearance(value: VisitorAppearance) {
     setAppearance(value);
     try { localStorage.setItem("rd:porcelain:visitor", JSON.stringify(value)); } catch { /* Storage may be disabled. */ }
@@ -516,7 +521,7 @@ export default function WallWalk({
           </div>
           <aside ref={sidebar}
             className={"pc-photo-sidebar" + (panel !== "tools" ? " is-open" : "")}
-            aria-label="Камера, фотографии и персонаж"
+            aria-label="Инструменты раскладки стен"
           >
             {panel !== "tools" ? <>
               <div className="pc-album-header">
@@ -578,13 +583,7 @@ export default function WallWalk({
             requiredFormat={catalog}
             onClose={() => openCatalog(null)}
             onTry={(p) => {
-              if (!p.tile) return;
-              rememberTile(p);
-              planner.current?.wallTile({
-                ...p,
-                ...p.tile,
-                image: new URL(p.tile.image, location.origin).href,
-              });
+              applyWallTile(p);
               openCatalog(null);
             }}
           />
