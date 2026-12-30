@@ -11,7 +11,7 @@ import { layoutNoticeDuration, useLayoutNotice } from "./use-layout-notice";
 import { SaveLayoutButton } from "./named-layout-controls";
 import { writeLayout, type LayoutDraft as Draft } from "./layout-library";
 import Planner from "./planner";
-import TileTray, { usedTiles, tileKey } from "./tile-tray";
+import TileTray, { usedTiles, tileKey, wallSamples } from "./tile-tray";
 import TileChoices from "./tile-choices";
 import { Floor2Catalog } from "@/app/planning-floor-2/floor-catalog";
 import { floorTextureUrl } from "@/app/measured-plan/editor/floor-tile-card";
@@ -125,6 +125,9 @@ export default function Porcelain() {
     [cell, pick] = useState(""),
     [catalog, open] = useState(false);
   const [samples, setSamples] = useState<CoverProduct[]>([]);
+  function rememberTile(product: CoverProduct) {
+    setSamples(old => old.some(item => tileKey(item) === tileKey(product)) ? old : [...old, product]);
+  }
   const [profileWidth, setProfileWidth] = useState(8);
   const [profileColor, setProfileColor] = useState("#545454");
   const past = useRef<Draft[]>([]),
@@ -136,7 +139,7 @@ export default function Porcelain() {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const { samples: history = [], ...saved }: Draft & { samples?: CoverProduct[] } = JSON.parse(stored);
-        setSamples(usedTiles(saved.rooms, history));
+        setSamples(usedTiles(saved.rooms, [...history, ...wallSamples(saved.finishes)]));
         const shape = (list: Room[]) =>
           JSON.stringify(list.map((r) => r.surfaces.map((s) => [s.id, s.outline, s.holes])));
         if (shape(saved.rooms) === shape(rooms)) {
@@ -320,7 +323,7 @@ export default function Porcelain() {
     }
     try {
       change(cell ? replaceCell(selected, cell, product) : assignProduct(selected, product));
-      setSamples((old) => (old.some((item) => tileKey(item) === tileKey(product)) ? old : [...old, product]));
+      rememberTile(product);
 
       open(false);
       resetTools();
@@ -482,7 +485,7 @@ export default function Porcelain() {
   async function saveNamed(name:string, scene?:PlannerScene) {
     if (!layout) throw Error("Откройте планировку.");
     const draft = scene ? {...state, finishes:wallFinishes(scene)} : state;
-    await writeLayout({id:layout.plan.source.hash, name, plan:{...layout.plan,name}, layout:{...draft,samples}});
+    await writeLayout({id:layout.plan.source.hash, name, plan:{...layout.plan,name}, layout:{...draft,samples:usedTiles(draft.rooms, [...samples, ...wallSamples(draft.finishes)])}});
     if (scene) set(draft);
     setLayout(previous => previous && previous.name !== name ? {...previous,name} : previous);
   }
@@ -670,7 +673,7 @@ export default function Porcelain() {
             >
               {tile ? "Заменить плитку" : "Выбрать плитку из каталога"}
             </button>
-            {!tile && <TileChoices onChoose={applyTile} />}
+            {!tile && <TileChoices samples={samples} onChoose={applyTile} />}
             {tile && (
               <>
                 <h3>Раскладка</h3>
@@ -830,7 +833,7 @@ export default function Porcelain() {
       const finishes = wallFinishes(scene);
       set(prev => prev && { ...prev, finishes });
     };
-    return <WallWalk saveNamed={saveNamed} plan={walk} name={layout.name} onChange={saveWalls} print={printProposal} close={() => setWalk(undefined)} />;
+    return <WallWalk samples={samples} rememberTile={rememberTile} saveNamed={saveNamed} plan={walk} name={layout.name} onChange={saveWalls} print={printProposal} close={() => setWalk(undefined)} />;
   }
   return (
     <Planner

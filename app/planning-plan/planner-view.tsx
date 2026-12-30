@@ -6,10 +6,11 @@ import type {FurnitureItem} from '@/lib/planning-plan/furniture';
 import type {MeasureDoc} from '@/lib/measured-plan/measure-model';
 import type {WallWalkPose,wallWorkContext} from '@/lib/wall-decoration/surfaces';
 import {plannerDraftKey,readPlannerDraft,writePlannerDraft,type PlannerSnapshot} from '@/lib/planning-plan/planner-draft';
+import type {CoverProduct} from "@/lib/floor-2/model";
 export type PlannerViewControl={history:(direction:"undo"|"redo")=>void;raisePhone:()=>Promise<void>;rememberFurnitureView:()=>Promise<void>;addFurniture:(item:FurnitureItem)=>Promise<{warning?:string}>;clearSelection:()=>void;configureCabinet:(kind:"dresser"|"tv_stand")=>void;wallTile:(product:any)=>void;wallZoom:(action:'in'|'out'|'fit')=>void;floor:(plan:MeasureDoc)=>void;floorEditing:(active:boolean)=>void;focus:()=>void;snapshot:()=>Promise<PlannerSnapshot>;capture:()=>Promise<any>};
 import type { VisitorAppearance } from "@/lib/planning-plan/visitor-appearance";
 export const plannerEntry = '/room-design-planner/view';
-export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;porcelain?:boolean;galleryOpen?:boolean;appearance?:VisitorAppearance;photoSidebarHeight?:number;phone?:'raising'|'camera'|null;thirdPerson?:boolean;onEnterWalk?:()=>void;onHistoryChange?:(state:{canUndo:boolean;canRedo:boolean})=>void;onSceneChange?:(scene:PlannerSnapshot["scene"])=>void;projectId:string;projectName:string;disabled?:boolean;mode:'3d'|'eye';floorEditing?:boolean;wallWork?:ReturnType<typeof wallWorkContext>|null;onWallNavigate?:(direction:number)=>void;onWalkPose?:(pose:WallWalkPose)=>void;onWallTileCatalog?:(target?:{tileId:string;widthMm:number;heightMm:number})=>void;onFloorSelect?:(id:string)=>void;onFloorSync?:(regions:NonNullable<MeasureDoc["floorRegions"]>)=>void;onDirty:()=>void}>(({plan,porcelain,galleryOpen,appearance,photoSidebarHeight,phone,thirdPerson,onEnterWalk,onHistoryChange,onSceneChange,projectId,projectName,onDirty,disabled,mode,onFloorSelect,floorEditing,onFloorSync,onWallTileCatalog,wallWork,onWallNavigate,onWalkPose},control)=>{
+export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;porcelain?:boolean;tileSamples?:CoverProduct[];onTileSample?:(p:CoverProduct)=>void;galleryOpen?:boolean;appearance?:VisitorAppearance;photoSidebarHeight?:number;phone?:'raising'|'camera'|null;thirdPerson?:boolean;onEnterWalk?:()=>void;onHistoryChange?:(state:{canUndo:boolean;canRedo:boolean})=>void;onSceneChange?:(scene:PlannerSnapshot["scene"])=>void;projectId:string;projectName:string;disabled?:boolean;mode:'3d'|'eye';floorEditing?:boolean;wallWork?:ReturnType<typeof wallWorkContext>|null;onWallNavigate?:(direction:number)=>void;onWalkPose?:(pose:WallWalkPose)=>void;onWallTileCatalog?:(target?:{tileId:string;widthMm:number;heightMm:number})=>void;onFloorSelect?:(id:string)=>void;onFloorSync?:(regions:NonNullable<MeasureDoc["floorRegions"]>)=>void;onDirty:()=>void}>(({plan,porcelain,tileSamples,onTileSample,galleryOpen,appearance,photoSidebarHeight,phone,thirdPerson,onEnterWalk,onHistoryChange,onSceneChange,projectId,projectName,onDirty,disabled,mode,onFloorSelect,floorEditing,onFloorSync,onWallTileCatalog,wallWork,onWallNavigate,onWalkPose},control)=>{
  const frame=useRef<HTMLIFrameElement>(null),[session,setSession]=useState(()=>crypto.randomUUID()),[ready,setReady]=useState(false),[editingTextures,setEditingTextures]=useState(false),[error,setError]=useState(''),pending=useRef(new Map<string,{resolve:(s:any)=>void;reject:(e:Error)=>void;timer:ReturnType<typeof setTimeout>}>());
  const origin = plannerEntry?.startsWith('http:') ? new URL(plannerEntry).origin : typeof window !== 'undefined' ? window.location.origin : '';
  const [frameSession,setFrameSession]=useState('');
@@ -94,6 +95,7 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;porcelai
    if(data.error)job.reject(Error(data.error));
    else job.resolve(data);
   }
+  if(porcelain && data.type==='pascal:tile-sample' && data.product?.category==='tile' && data.product.tile) onTileSample?.(data.product);
   if(data.type==='pascal:changed'){
    onDirty();
    onSceneChange?.(data.scene);
@@ -117,7 +119,7 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;porcelai
    if(ready)setError(message);
    else failStartup(message);
   }
- };window.addEventListener('message',receive);return()=>{window.removeEventListener('message',receive);};},[session,plan,projectId,projectName,cacheKey,onDirty,onHistoryChange,onSceneChange,onEnterWalk,mode,onFloorSelect,onFloorSync,onWallTileCatalog,onWallNavigate,onWalkPose,wallWork,wallWorkspace,origin,ready,failStartup,saveDraft]);
+ };window.addEventListener('message',receive);return()=>{window.removeEventListener('message',receive);};},[session,plan,projectId,projectName,cacheKey,porcelain,onTileSample,onDirty,onHistoryChange,onSceneChange,onEnterWalk,mode,onFloorSelect,onFloorSync,onWallTileCatalog,onWallNavigate,onWalkPose,wallWork,wallWorkspace,origin,ready,failStartup,saveDraft]);
  // Mount after registering the listener so a cached module cannot send ready too early.
  useEffect(()=>{setFrameSession(session);},[session]);
  useEffect(()=>{
@@ -129,6 +131,7 @@ export const PlannerView=forwardRef<PlannerViewControl,{plan:MeasureDoc;porcelai
   return()=>window.clearTimeout(timer);
  },[phase,ready,session,startupError,wallWorkspace,failStartup]);
  useEffect(()=>{if(ready)frame.current?.contentWindow?.postMessage({type:'roomdesign:floor-editing',session,active:floorEditing===true},origin);},[ready,floorEditing,session,origin]);
+ useEffect(()=>{if(ready&&porcelain&&tileSamples)frame.current?.contentWindow?.postMessage({type:'roomdesign:tile-samples',session,samples:tileSamples},origin);},[ready,porcelain,tileSamples,session,origin]);
  useEffect(()=>{if(ready&&porcelain&&appearance)frame.current?.contentWindow?.postMessage({type:'roomdesign:visitor-appearance',session,appearance},origin);},[ready,appearance,porcelain,session,origin]);
  useEffect(()=>{if(ready&&porcelain)frame.current?.contentWindow?.postMessage({type:'roomdesign:photo-sidebar-size',session,height:photoSidebarHeight},origin);},[ready,photoSidebarHeight,porcelain,session,origin]);
  useEffect(()=>{if(ready&&porcelain)frame.current?.contentWindow?.postMessage({type:'roomdesign:phone-mode',session,phone,galleryOpen},origin);},[ready,phone,galleryOpen,porcelain,session,origin]);

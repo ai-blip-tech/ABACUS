@@ -30,7 +30,10 @@ import Header from "./header";
 import "@/app/planning-plan/planner-view.css";
 import "@/app/planning-walls/walls.css";
 
+import type { CoverProduct } from "@/lib/floor-2/model";
+
 export default function WallWalk({
+  samples, rememberTile,
   plan,
   name,
   onChange,
@@ -38,6 +41,8 @@ export default function WallWalk({
   print,
   close,
 }: {
+  samples: CoverProduct[];
+  rememberTile: (p: CoverProduct) => void;
   plan: MeasureDoc;
   name: string;
   onChange: (scene: PlannerScene) => void;
@@ -428,6 +433,8 @@ export default function WallWalk({
               <PlannerView
                 onEnterWalk={() => select("")}
                 porcelain
+                tileSamples={samples}
+                onTileSample={rememberTile}
                 galleryOpen={panel !== "tools"}
                 appearance={appearance}
                 photoSidebarHeight={photoSidebarHeight}
@@ -572,6 +579,7 @@ export default function WallWalk({
             onClose={() => openCatalog(null)}
             onTry={(p) => {
               if (!p.tile) return;
+              rememberTile(p);
               planner.current?.wallTile({
                 ...p,
                 ...p.tile,

@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { productFromTile, type CoverProduct } from "@/lib/floor-2/model";
 
-export default function TileChoices({ onChoose }: { onChoose: (product: CoverProduct) => void }) {
+export default function TileChoices({ samples, onChoose }: { samples: CoverProduct[]; onChoose: (product: CoverProduct) => void }) {
   const [query, search] = useState("");
   const [items, set] = useState<CoverProduct[]>();
   const [error, fail] = useState(false);
+  const term = query.trim();
+  const choices = term ? items : samples;
   useEffect(() => {
+    if (!term) return;
     const controller = new AbortController();
     const params = new URLSearchParams({
       type: "porcelain",
@@ -13,7 +16,8 @@ export default function TileChoices({ onChoose }: { onChoose: (product: CoverPro
       limit: "12",
       scope: "surfaces",
       covering: "1",
-      q: query.trim(),
+      searchBy: "product",
+      q: term,
     });
     const timer = setTimeout(
       async () => {
@@ -35,36 +39,35 @@ export default function TileChoices({ onChoose }: { onChoose: (product: CoverPro
           if (!controller.signal.aborted) fail(true);
         }
       },
-      query ? 250 : 0,
+      250,
     );
     return () => {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [query]);
+  }, [term]);
   return (
     <>
       <input
         type="search"
         aria-label="Поиск керамогранита"
-        placeholder="Бренд, название или артикул"
+        placeholder="Название или артикул"
         value={query}
         onChange={(e) => {
-          set(undefined);
-          fail(false);
+          if (e.target.value.trim() !== term) { set(undefined); fail(false); }
           search(e.target.value);
         }}
       />
-      {error ? (
+      {term && error ? (
         <p role="alert">Не удалось загрузить образцы</p>
-      ) : !items ? (
+      ) : !choices ? (
         <p>Загружаем образцы…</p>
-      ) : !items.length ? (
-        <p>Образцы не найдены</p>
+      ) : !choices.length ? (
+        <p>{term ? "Образцы не найдены" : "Здесь появится плитка, выбранная для этой планировки."}</p>
       ) : (
         <div className="pc-tile-choices">
-          {items.map((p) => (
-            <button key={p.variantId} onClick={() => onChoose(p)} title={p.brand + " · " + p.name}>
+          {choices.map((p) => (
+            <button key={JSON.stringify([p.partner, p.variantId, p.widthMm, p.heightMm])} onClick={() => onChoose(p)} title={p.brand + " · " + p.name}>
               <img src={p.image} alt="" loading="lazy" />
               <small>{p.brand}</small>
               <b>{p.name}</b>

@@ -1,9 +1,26 @@
 import { useRef } from "react";
 import ProductFavorite from "@/app/catalog/product-favorite";
 import { regionProduct, type CoverProduct } from "@/lib/floor-2/model";
+import type { PlannerWallFinish } from "@/lib/planning-plan/wall-finishes";
 import type { Room } from "./surfaces";
 
 export const tileKey = (p: CoverProduct) => JSON.stringify([p.partner, p.variantId, p.widthMm, p.heightMm]);
+
+export function wallSamples(finishes?: Record<string, PlannerWallFinish>) {
+  const result: CoverProduct[] = [];
+  for (const finish of Object.values(finishes ?? {})) {
+    const assigned = new Set([
+      ...Object.values(finish.roomDesignTileRegions ?? {}),
+      ...(Array.isArray(finish.roomDesignTiles) ? finish.roomDesignTiles : []),
+    ].map(piece => piece?.productId));
+    if (Array.isArray(finish.roomDesignTileProducts)) {
+      for (const p of finish.roomDesignTileProducts) {
+        if (assigned.has(p.id) && p.category === "tile" && p.tile && p.variantId) result.push(p);
+      }
+    }
+  }
+  return result;
+}
 
 export function usedTiles(rooms: Room[], history: CoverProduct[]) {
   const tiles = new Map<string, CoverProduct>();

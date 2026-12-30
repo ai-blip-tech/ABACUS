@@ -6,6 +6,7 @@ import {retainCellIds} from './wall-pattern-phase.mjs';
 import {tileShape,pointInTile} from '../lib/tile-shape.mjs';
 import {retainShiftedDecor,patternRecipe} from './wall-pattern-phase.mjs';
 import {tileProduct} from './tile-products.mjs';
+import type {CoverProduct} from '../lib/floor-2/model';
 import {PorcelainWallMenu,WallProfileLine} from './porcelain-wall-menu';
 import {areaColors,wallAreas,editWallArea} from './porcelain-wall-areas';
 import {angleForLayout,activeLayoutTile,orientTileLayouts,tileLayoutGroups} from './tile-orientation.mjs';
@@ -241,7 +242,7 @@ return <><DecaroScene selection={selected} active={active}/><TileRegionDraw/><Ti
  return <React.Fragment key={wall.id}>{ordered.map((p:any,index:number)=><React.Fragment key={p.id}><Surface wall={wall} patch={p} masks={ordered.slice(index+1).filter((q:any)=>q.side===p.side&&(q.hex||q.surface)).map((q:any)=>q.bounds)} selected={p.selected} onHandle={(e,i)=>{if(selected){const root=sceneRegistry.nodes.get(wall.id);if(i===4){if(!root||!p.surface)return;const ray=new Raycaster(),rect=gl.domElement.getBoundingClientRect();ray.setFromCamera(new Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);ray.ray.applyMatrix4(new Matrix4().copy(root.matrixWorld).invert());const hit=ray.ray.intersectPlane(new Plane(new Vector3(0,0,1),-selected.side*wall.thickness/2),new Vector3());if(!hit)return;resize.current={pointerId:e.pointerId,s:structuredClone(selected),i,surface:structuredClone(p.surface),anchor:[hit.x,hit.y],history:[...useScene.temporal.getState().pastStates]};}else{const groupId=(wall.metadata?.roomDesignTiles||[]).find((t:any)=>t.id===selected.tileId)?.grid?.groupId;resize.current={pointerId:e.pointerId,s:structuredClone(selected),i,snapEdges:selected.tileRegion?tileRegionEdges((wall.metadata?.roomDesignTiles||[]).filter((t:any)=>!groupId||t.grid?.groupId!==groupId),selected.side):[],history:[...useScene.temporal.getState().pastStates]};}useViewer.setState({inputDragging:true});}}}/></React.Fragment>)}</React.Fragment>;
  })}</>;
 }
-export function WallFinishPanel({active,docked=false}:{active:boolean;docked?:boolean}){
+export function WallFinishPanel({active,docked=false,samples=[],onTileSample}:{active:boolean;docked?:boolean;samples?:CoverProduct[];onTileSample?:(p:CoverProduct)=>void}){
  const [workflowError,setWorkflowError]=useState('');
  const [collapsed,setCollapsed]=useState(false),[fillMode,setFillMode]=useState<'wall'|'region'>(porcelain ? 'region' : 'wall');
  const [selection,setSelection]=useState<any>(null),[category,setCategory]=useState(porcelain?'Плитка и керамогранит':'Краска'),[hexInput,setHexInput]=useState('');
@@ -267,7 +268,7 @@ export function WallFinishPanel({active,docked=false}:{active:boolean;docked?:bo
    <input aria-label="Код HEX" placeholder="#D8D3C9" value={hexInput} onChange={e=>setHexInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')applyHex(hexInput);}}/>
    {favoriteError&&<p role="alert">{favoriteError}</p>}
    <div className="rd-wall-swatches" aria-label="Избранные цвета">{favorites.map(c=><button key={c.code} title={c.code} aria-label={c.code} aria-pressed={chosen?.hex?.toLowerCase()===c.hex?.toLowerCase()&&chosen?.code===c.code} onClick={()=>applyColor(c)}><i style={{background:c.hex}}/></button>)}</div>
-  </>:category==='Плитка и керамогранит'?<>{porcelain&&<PorcelainWallMenu selection={selection} send={send}/>}<WallTileMenu selection={selection} fillMode={fillMode} porcelain={porcelain}/>{porcelain&&<WallProfileLine selection={selection} send={send}/>}</>:category==='Обои'?<WallpaperMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Стеновые панели'?<WallPanelMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Молдинги и плинтусы'?<MouldingPanel selection={selection}/>:<p className="rd-wall-coming">{category} — подключение каталога на следующем этапе.</p>}
+  </>:category==='Плитка и керамогранит'?<>{porcelain&&<PorcelainWallMenu samples={samples} onTileSample={onTileSample} selection={selection} send={send}/>}<WallTileMenu selection={selection} fillMode={fillMode} porcelain={porcelain}/>{porcelain&&<WallProfileLine selection={selection} send={send}/>}</>:category==='Обои'?<WallpaperMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Стеновые панели'?<WallPanelMenu selection={selection} onApply={(d:any)=>applyFinish({surface:d.surface})}/>:category==='Молдинги и плинтусы'?<MouldingPanel selection={selection}/>:<p className="rd-wall-coming">{category} — подключение каталога на следующем этапе.</p>}
   {selection.patchId&&category==='Краска'&&<button className="rd-wall-remove" onClick={()=>send({action:'remove'})}>Убрать окрашивание участка</button>}
  </aside>;
 }
