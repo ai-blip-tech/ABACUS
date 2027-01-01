@@ -17,6 +17,10 @@ export function passwordResetLink(request: Request, token: string) {
   const url = new URL(request.url);
   const productionHosts = ["roomdesign.com.ru", "www.roomdesign.com.ru", "roomdesign.norrmobler.ru"];
   let origin = "https://roomdesign.com.ru";
+  if (process.env.ROOM_DESIGN_REGIONAL_ACCOUNT_AUTHORITY === "1" &&
+      url.origin === process.env.ROOM_DESIGN_REGIONAL_ACCOUNT_SITE) {
+    return `${url.origin}/reset-password#token=${token}`;
+  }
   if (productionHosts.includes(url.hostname) || isNorrConfiguratorHost(url.hostname)) origin = `https://${url.hostname}`;
   if (process.env.NODE_ENV === "development" && ["localhost", "127.0.0.1", "[::1]", "norr.localhost"].includes(url.hostname)) {
     origin = url.origin;

@@ -1,5 +1,7 @@
 "use client";
 
+import { accountRequest } from "@/app/regional-account-request";
+
 import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 
@@ -47,7 +49,7 @@ export default function PasswordRecoveryForm({ mode }: { mode: "request" | "rese
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/auth/${resetting ? "reset-password" : "forgot-password"}`, {
+      const response = await accountRequest(`/api/auth/${resetting ? "reset-password" : "forgot-password"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(resetting ? { token, password, confirmation } : { email: fields.get("email") }),

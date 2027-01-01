@@ -1,5 +1,8 @@
 import { database, objectStorage } from "./server-runtime.ts";
 import { ensureBillingStore } from "./billing.ts";
+import { regionalAccountRegistration } from "./regional-account-store.ts";
+import { inspectRegionalToken, regionalSessionPrefix, revokeRegionalToken } from "./regional-account-client.ts";
+import { isProtectedLegacyAdmin, regionalCutoverApplies } from "./regional-cutover.ts";
 
 const ROOM_DESIGN_TENANT_ID = "tenant_roomdesign";
 const ROOM_DESIGN_TENANT_SLUG = "roomdesign";
@@ -187,8 +190,21 @@ export async function currentUser(request: Request): Promise<AppUser | null> {
   const requestTenant = await tenantForRequest(request);
   const token = cookieValue(request);
   if (!token) return null;
+  if (token.startsWith(regionalSessionPrefix)) {
+    if (requestTenant.slug !== ROOM_DESIGN_TENANT_SLUG) return null;
+    const regional = await inspectRegionalToken(token.slice(regionalSessionPrefix.length));
+    if (!regional) return null;
+    const registered = await d1().prepare(
+      "SELECT 1 FROM tenant_memberships WHERE user_id = ? AND tenant_id = ?",
+    ).bind(regional.id, requestTenant.id).first();
+    return registered ? userRecord({
+      id: regional.id, role: "user", tenantRole: "member",
+      email: "", firstName: "", lastName: "", phone: "", companyRole: "",
+    }, requestTenant) : null;
+  }
   const row = await d1().prepare("SELECT users.id, users.email, users.global_role AS role, users.first_name AS firstName, users.last_name AS lastName, users.phone, users.company_role AS companyRole, NULL AS tenantRole, sessions.tenant_id AS sessionTenantId FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ? AND sessions.expires_at > ?").bind(await sha256(token), new Date().toISOString()).first<AuthIdentityRow>();
   if (!row) return null;
+  if (regionalCutoverApplies(request) && (row.role !== "admin" || !isProtectedLegacyAdmin(row.email))) return null;
   if (row.role === "admin" && row.sessionTenantId) {
     const workspaceTenant = await d1().prepare("SELECT id, slug, name FROM tenants WHERE id = ? AND status = 'active'").bind(row.sessionTenantId).first<TenantContext>();
     if (workspaceTenant) return userRecord(row, workspaceTenant);
@@ -199,7 +215,8 @@ export async function currentUser(request: Request): Promise<AppUser | null> {
   return userRecord({ ...row, tenantRole: membership.tenantRole }, membership);
 }
 
-export async function register(request: Request, email: string, password: string, profile: RegistrationProfile) {
+export async function register(request: Request, email: string, password: string, profile: RegistrationProfile,
+  regionalRegistration?: Parameters<typeof regionalAccountRegistration>[1]) {
   const tenant = await tenantForRequest(request);
   const normalized = normalizeEmail(email);
   const firstName = profile.firstName.trim().slice(0, 80);
@@ -217,6 +234,7 @@ export async function register(request: Request, email: string, password: string
     d1().prepare("INSERT INTO users (id, email, password_hash, password_salt, password_algorithm, password_iterations, global_role, first_name, last_name, phone, company_role, created_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(user.id, user.email, secured.hash, secured.salt, secured.algorithm, secured.iterations, user.role, user.firstName, user.lastName, user.phone, user.companyRole, now, now),
     d1().prepare("INSERT INTO tenant_memberships (tenant_id, user_id, role, created_at) VALUES (?, ?, ?, ?)").bind(tenant.id, user.id, user.tenantRole, now),
     d1().prepare("INSERT INTO auth_identities (id, user_id, provider, provider_user_id, provider_email, created_at, updated_at) VALUES (?, ?, 'password', ?, ?, ?, ?)").bind(crypto.randomUUID(), user.id, user.id, user.email, now, now),
+    ...(regionalRegistration ? [regionalAccountRegistration(user.id, regionalRegistration, now)] : []),
   ]);
   return user;
 }
@@ -344,6 +362,10 @@ export async function createSession(user: AppUser, verifiedHash?: string) {
 
 export async function deleteSession(request: Request) {
   const token = cookieValue(request);
+  if (token.startsWith(regionalSessionPrefix)) {
+    await revokeRegionalToken(token.slice(regionalSessionPrefix.length));
+    return;
+  }
   if (token) await d1().prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
 }
 

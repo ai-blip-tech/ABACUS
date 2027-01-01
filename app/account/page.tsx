@@ -1,4 +1,6 @@
 "use client";
+
+import { accountRequest } from "@/app/regional-account-request";
 /* eslint-disable @typescript-eslint/no-explicit-any, react-hooks/set-state-in-effect, @next/next/no-html-link-for-pages, @next/next/no-img-element */
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -44,7 +46,7 @@ export default function AccountPage() {
 
   const load = async () => {
     const names = ["profile", "tokens", "plan", "token-history", "generations", "payments"];
-    const responses = await Promise.all(names.map((name) => fetch(`/api/account/${name}`)));
+    const responses = await Promise.all(names.map((name) => accountRequest(`/api/account/${name}`)));
     if (responses.some((response) => response.status === 401)) throw new Error("Войдите в Room Design, чтобы открыть личный кабинет.");
     if (responses.some((response) => !response.ok)) throw new Error("Не удалось загрузить данные кабинета.");
     setData(Object.assign({}, ...await Promise.all(responses.map((response) => response.json()))));
@@ -77,7 +79,7 @@ export default function AccountPage() {
 
   const homeHref = configuratorHref ?? "/";
   const logout = async () => {
-    const response = await fetch("/api/auth/logout", { method: "POST" });
+    const response = await accountRequest("/api/auth/logout", { method: "POST" });
     if (!response.ok) {
       setError("Не удалось выйти. Попробуйте ещё раз.");
       return;
@@ -94,7 +96,7 @@ export default function AccountPage() {
   const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setError(""); setNotice("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/account/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ firstName: form.get("firstName"), lastName: form.get("lastName"), phone: form.get("phone"), companyRole: form.get("companyRole") }) });
+    const response = await accountRequest("/api/account/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ firstName: form.get("firstName"), lastName: form.get("lastName"), phone: form.get("phone"), companyRole: form.get("companyRole") }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) return setError(result.error || "Не удалось сохранить профиль.");
     await load(); setNotice("Изменения сохранены.");
@@ -106,7 +108,7 @@ export default function AccountPage() {
     const newPassword = String(form.get("newPassword") || "");
     const confirmPassword = String(form.get("confirmPassword") || "");
     if (newPassword !== confirmPassword) return setError("Новые пароли не совпадают.");
-    const response = await fetch("/api/account/password", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword, newPassword }) });
+    const response = await accountRequest("/api/account/password", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword, newPassword }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) return setError(result.error || "Не удалось изменить пароль.");
     event.currentTarget.reset(); setNotice("Пароль изменён.");

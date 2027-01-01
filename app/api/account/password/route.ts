@@ -1,6 +1,10 @@
+import { regionalBrowserSession } from "@/lib/regional-cutover";
 import { changePassword, currentUser } from "@/lib/auth";
 
 export async function PATCH(request: Request) {
+  if (regionalBrowserSession(request)) {
+    return Response.json({ error: "Сохраните данные через региональный сервис Room Design." }, { status: 403 });
+  }
   const user = await currentUser(request);
   if (!user) return Response.json({ error: "Войдите в аккаунт." }, { status: 401 });
   try {

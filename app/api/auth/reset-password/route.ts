@@ -1,3 +1,4 @@
+import { regionalCutoverApplies } from "@/lib/regional-cutover";
 import { after } from "next/server";
 import { clearSessionCookie, resetPassword } from "@/lib/auth";
 import { passwordMailSettings, sendPasswordMail } from "@/lib/password-recovery-mail";
@@ -6,6 +7,9 @@ const headers = { "Cache-Control": "no-store" };
 const invalidLink = "Ссылка недействительна, устарела или уже использована.";
 
 export async function POST(request: Request) {
+  if (regionalCutoverApplies(request)) {
+    return Response.json({ error: "Воспользуйтесь новой формой Room Design." }, { status: 403 });
+  }
   const body = request.headers.get("content-type")?.startsWith("application/json")
     ? await request.json().catch(() => null)
     : null;

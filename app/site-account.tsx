@@ -1,5 +1,7 @@
 "use client";
 
+import { accountRequest } from "@/app/regional-account-request";
+
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -28,7 +30,7 @@ export function SiteAccountControl({
       request.current?.abort();
       const controller = new AbortController();
       request.current = controller;
-      void fetch("/api/auth/me", { cache: "no-store", signal: controller.signal })
+      void accountRequest("/api/auth/me", { cache: "no-store", signal: controller.signal })
         .then(async (response) => response.ok ? response.json() : { user: null })
         .then((payload: { user?: SignedInUser | null }) => {
           if (!controller.signal.aborted) setUser(payload.user ?? null);

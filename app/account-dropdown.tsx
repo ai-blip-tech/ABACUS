@@ -1,5 +1,7 @@
 "use client";
 
+import { accountRequest } from "@/app/regional-account-request";
+
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 
 import { useAccountPlacement } from "./account-placement";
@@ -102,7 +104,7 @@ export default function AccountDropdown({
   };
 
   const logout = async () => {
-    const response = await fetch("/api/auth/logout", { method: "POST" });
+    const response = await accountRequest("/api/auth/logout", { method: "POST" });
     if (!response.ok) return;
     if (onSignedOut) onSignedOut();
     else window.location.replace("/");

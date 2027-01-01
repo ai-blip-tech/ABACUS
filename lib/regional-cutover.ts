@@ -1,0 +1,20 @@
+const legacyTenantHosts = new Set([
+  "norr-club.testaimoblernorr.chatgpt.site", "roomdesign.norrmobler.ru",
+  ...(process.env.NODE_ENV === "production" ? [] : ["norr.localhost"]),
+]);
+
+export function regionalCutoverApplies(request: Request) {
+  if (!process.env.ROOM_DESIGN_REGIONAL_ACCOUNT_SITE || process.env.ROOM_DESIGN_REGIONAL_ENFORCE !== "1") {
+    return false;
+  }
+  return !legacyTenantHosts.has(new URL(request.url).hostname);
+}
+
+export function isProtectedLegacyAdmin(email: string) {
+  const protectedEmail = process.env.ROOM_DESIGN_REGIONAL_LEGACY_ADMIN?.trim().toLowerCase();
+  return !!protectedEmail && email.trim().toLowerCase() === protectedEmail;
+}
+
+export function regionalBrowserSession(request: Request) {
+  return /(?:^|;\s*)room_session=region_[A-Za-z0-9_-]{43}(?:;|$)/.test(request.headers.get("cookie") || "");
+}
