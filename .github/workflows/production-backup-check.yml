@@ -25,71 +25,12 @@ jobs:
             ip -4 -o addr show | grep -q '185\.11\.135\.246/' 
             df -B1 --output=source,size,used,avail,pcent,target "$HOME/ABACUS"
             df --output=source,itotal,iused,iavail,ipcent,target "$HOME/ABACUS"
-            python3 - <<'PY'
-            from pathlib import Path
-            from collections import defaultdict
-            import os
-            import re
-            import subprocess
-
-            home = Path.home()
-            live = home / 'ABACUS'
-            def sizes(path):
-                result = subprocess.run(
-                    ['du', '-x', '-B1', '--max-depth=1', '--', str(path)],
-                    text=True, capture_output=True, timeout=55,
-                )
-                rows = {}
-                for line in result.stdout.splitlines():
-                    size, name = line.split('\t', 1)
-                    rows[Path(name)] = int(size)
-                if result.returncode:
-                    print(f'MEASUREMENT_PARTIAL {path.name}')
-                return rows
-            def publish(prefix, rows, full=False):
-                for path, size in sorted(rows.items(), key=lambda item: item[1], reverse=True):
-                    if full or size >= 16 * 1024**2:
-                        print(f'{prefix} {size} {path.name}')
-            home_rows = sizes(home)
-            publish('HOME_BYTES', home_rows)
-            publish('LIVE_BYTES', sizes(live))
-            for path in [live/'.next', live/'data', live/'data/storage', home/'.pm2', home/'roomdesign-assets']:
-                if path.exists():
-                    print('DETAIL', str(path.relative_to(home)))
-                    publish('DETAIL_BYTES', sizes(path))
-            totals = defaultdict(int)
-            root = home/'room-design-backups'
-            if root.is_dir():
-                candidates = sizes(root)
-                reports = []
-                for path, size in candidates.items():
-                    if path == root:
-                        continue
-                    report = path/'REPORT.txt'
-                    if not re.fullmatch(r'(?:predeploy|preflight|manual)[A-Za-z0-9_.-]*', path.name):
-                        totals['OTHER'] += size
-                        print(f'BACKUP_OTHER {size}')
-                        continue
-                    status = 'NO_REPORT'
-                    if report.is_file() and report.stat().st_size <= 65536:
-                        match = re.search(r'^status=(PASSED|FAILED)$', report.read_text(errors='replace'), re.M)
-                        status = match[1] if match else 'UNKNOWN_REPORT'
-                    package = path/'room-design-production.tar.gz'
-                    builds = path/'running-next-build.tar.gz'
-                    checksum = path/'room-design-production.tar.gz.sha256'
-                    archive_size = package.stat().st_size if package.is_file() else 0
-                    build_size = builds.stat().st_size if builds.is_file() else 0
-                    totals[status] += size
-                    reports.append((report.stat().st_mtime if report.is_file() else path.stat().st_mtime,
-                                    path.name, status, size, archive_size, build_size, checksum.is_file()))
-                reports.sort(reverse=True)
-                for _, name, status, size, archive_size, build_size, checksum in reports:
-                    print(f'BACKUP {name} {status} total={size} data_archive={archive_size} build_archive={build_size} checksum_file={int(checksum)}')
-                passed = [row for row in reports if row[2]=='PASSED']
-                print(f'BACKUP_SUMMARY verified_count={len(passed)} verified_bytes={totals["PASSED"]} '
-                      f'latest_five_bytes={sum(row[3] for row in passed[:5])} '
-                      f'older_verified_bytes={sum(row[3] for row in passed[5:])} '
-                      f'other_backup_bytes={sum(size for status,size in totals.items() if status!="PASSED")}')
-            publish('SYSTEM_BYTES', {path: value for path, value in sizes(Path('/var')).items()
-                    if path == Path('/var') or path.name in {'log', 'lib', 'cache', 'backups', 'tmp'}})
-            PY
+            for path in "$HOME/room-design-backups/predeploy-53168612898-1" "$HOME/ABACUS-release-a766e9e1258e93a3c235876832b346816e5db098-20270101165828"; do
+              if test -d "$path"; then
+                printf 'BREAKDOWN %s\n' "$(basename "$path")"
+                du -ax -B1 --max-depth=1 -- "$path" | sort -nr | head -14
+              fi
+            done
+            cd "$HOME/ABACUS"
+            printf 'LIVE_SHA=%s\n' "$(git rev-parse HEAD)"
+            curl -sS --max-time 10 --output /dev/null --write-out 'PUBLIC_HEALTH=%{http_code}\n' https://roomdesign.com.ru/api/health
