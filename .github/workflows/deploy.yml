@@ -491,6 +491,11 @@ jobs:
             curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/api/health >/dev/null
             curl --fail --silent --show-error http://127.0.0.1:3000/ >/dev/null
             curl --fail --silent --show-error http://127.0.0.1:3000/account >/dev/null
+            auth_route_probe='{"email":"regional-host-check@example.invalid","password":"synthetic-route-check"}'
+            test "$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' --data "$auth_route_probe" https://roomdesign.norrmobler.ru/api/auth/login)" = "401"
+            if test -e "$data_dir/.regional-legacy-disabled"; then
+              test "$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' --data "$auth_route_probe" https://roomdesign.com.ru/api/auth/login)" = "403"
+            fi
             curl --fail --silent --show-error http://127.0.0.1:3000/measured-plan >/dev/null
             curl --fail --silent --show-error http://127.0.0.1:3000/partition-plan >/dev/null
             curl --fail --silent --show-error http://127.0.0.1:3000/planning-plan >/dev/null

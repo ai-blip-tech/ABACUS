@@ -6,10 +6,18 @@ const legacyTenantHosts = new Set([
   ...(process.env.NODE_ENV === "production" ? [] : ["norr.localhost"]),
 ]);
 
+function requestHostname(request: Request) {
+  // Next.js may build request.url with the loopback listener address.
+  // Nginx forwards the virtual host as Host on both production sites.
+  const host = request.headers.get("host");
+  return host ? host.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "") :
+    new URL(request.url).hostname;
+}
+
 export function regionalAuthApplies(request: Request) {
   return process.env.ROOM_DESIGN_REGIONAL_ACCOUNT_AUTHORITY !== "1" &&
     !!process.env.ROOM_DESIGN_REGIONAL_ACCOUNT_SITE &&
-    !legacyTenantHosts.has(new URL(request.url).hostname);
+    !legacyTenantHosts.has(requestHostname(request));
 }
 
 export function regionalCutoverApplies(request: Request) {
