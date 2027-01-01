@@ -39,14 +39,9 @@ test("registry contains exactly thirty-four unique versioned templates", () => {
 test("foundation exposes all reviewable records and the approved featured mix", () => {
   assert.equal(previewTemplates.length, 34);
   assert.deepEqual(featuredTemplates.map((template) => template.slug), ["planogram-3d", "design-battle", "light-scenarios", "moodboard-to-room", "furniture-casting", "material-preview", "roast-my-room", "kitchen-cad-to-photo"]);
-  assert.match(templatesHomeSource, /\["planogram-3d", "design-battle", "light-scenarios", "moodboard-to-room", "kitchen-cad-to-photo"\]/);
-  assert.match(templatesHomeSource, /featured\.filter\(\(_, index\) => index % 2 === 0\)/);
-  assert.match(templatesHomeSource, /featured\.filter\(\(_, index\) => index % 2 === 1\)/);
-  assert.match(templatesHomeSource, /matchMedia\("\(max-width: 760px\)"\)/);
-  assert.match(templatesHomeCssSource, /\.home-featured-column\{[^}]*flex-direction:column[^}]*gap:12px/);
 });
 
-test("homepage and catalog share video-capable template previews", () => {
+test("template catalog displays video-capable previews", () => {
   const battle = templateRegistry.find((template) => template.slug === "design-battle");
   assert.equal(battle?.preview.type, "video");
   assert.equal(battle?.preview.videoSrc, "/media/templates/design-battle-preview.mp4");
@@ -54,15 +49,12 @@ test("homepage and catalog share video-capable template previews", () => {
   const lightScenarios = templateRegistry.find((template) => template.slug === "light-scenarios");
   assert.equal(lightScenarios?.preview.type, "video");
   assert.equal(lightScenarios?.preview.videoSrc, "/media/templates/light-scenarios-preview.mp4");
-  assert.match(templatesHomeSource, /TemplatePreviewMedia/);
   assert.match(templateCardSource, /TemplatePreviewMedia/);
   assert.match(templatePreviewMediaSource, /prefers-reduced-motion: reduce/);
   assert.match(templatePreviewMediaSource, /IntersectionObserver/);
   assert.match(templatePreviewMediaSource, /muted/);
   assert.match(templatePreviewMediaSource, /playsInline/);
   assert.match(templatePreviewMediaSource, /poster=\{preview\.src\}/);
-  assert.match(templatesHomeCssSource, /\.home-template-media-preview/);
-  assert.doesNotMatch(templatesHomeSource, /VIDEO PREVIEW|VIDEO ASSET SLOT/);
   assert.doesNotMatch(templateCardSource, /status-|template-status-label|template-fixture-label|ВИДЕО СКОРО|Посмотреть preview/);
   assert.match(templatesCssSource, /\.template-catalog-preview\{[^}]*filter:none/);
 });
@@ -98,7 +90,8 @@ test("homepage uses the magazine and retains functional project actions", () => 
   assert.match(templatesHomeSource, /className="home-primary-cta" onClick=\{onStartProject\}/);
   assert.doesNotMatch(templatesHomeSource, /Смотреть шаблоны/);
   assert.doesNotMatch(templatesHomeSource, /Начать создавать|ROOM DESIGN \/ 2026|EDITORIAL AI INTERIORS/);
-  assert.match(templatesHomeSource, /<i aria-hidden="true" \/> ШАБЛОНЫ/);
+  assert.doesNotMatch(templatesHomeSource, /home-featured-grid|home-template-card|TemplatePreviewMedia|ШАБЛОНЫ/);
+  assert.match(templatesHomeSource, /Люди за предметами/);
   assert.doesNotMatch(templatesHomeSource, /home-audience-switch/);
   assert.doesNotMatch(templatesHomeSource, /01 \/ ROOM|02 \/ TRANSFORM|03 \/ RESULT|SCROLL TO TRANSFORM/);
   assert.match(templatesHomeSource, /<HomeFooter \/>/);
@@ -146,7 +139,6 @@ test("planogram 3D has a real floor-plan generation flow with immutable architec
   assert.equal(template.preview.src, "/media/templates/planogram-3d-cover.png");
   assert.deepEqual(template.badges, ["НОВИНКА"]);
   assert.match(templateCardSource, /template-new-badge/);
-  assert.match(templatesHomeSource, /template-new-badge/);
   assert.match(templatesCssSource, /\.template-new-badge/);
   assert.equal(template.title, "Планограмма 3D");
   assert.equal(template.status, "internal");
@@ -218,14 +210,13 @@ test("moodboard template supports room transfer and a sixteen-reference editoria
   assert.match(templatesCssSource, /\.editorial-result-stage\.is-moodboard-stage/);
 });
 
-test("moodboard uses its approved video as a catalog and homepage cover, not inside the workspace", () => {
+test("moodboard uses its approved video as a catalog cover, not inside the workspace", () => {
   const template = templateRegistry.find((item) => item.slug === "moodboard-to-room");
   assert.equal(template?.preview.type, "video");
   assert.equal(template?.preview.videoSrc, "/media/templates/moodboard-to-room-hero.mp4");
   assert.equal(template?.preview.src, "/media/templates/moodboard-to-room-hero-poster.png");
   assert.doesNotMatch(detailSource, /TemplatePreviewMedia|preview\.videoSrc/);
   assert.match(templateCardSource, /TemplatePreviewMedia/);
-  assert.match(templatesHomeSource, /TemplatePreviewMedia/);
 });
 
 test("kitchen CAD preview enforces required materials and Geometry Lock", () => {
