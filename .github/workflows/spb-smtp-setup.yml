@@ -1,0 +1,20 @@
+name: Petersburg SMTP setup
+on:
+  push:
+    branches: [codex/spb-smtp-setup]
+permissions:
+  contents: read
+jobs:
+  public-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the public deployment key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -eu
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$key"
+          ssh-keygen -y -f "$key"
