@@ -97,6 +97,10 @@ export function AuthModal({
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload.user) throw new Error(payload.error || "Не удалось продолжить.");
+      if (registering && regional && !norrProduct) {
+        window.location.assign("/account");
+        return;
+      }
       onSignedIn(payload.user);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Не удалось продолжить.");

@@ -23,17 +23,17 @@ test("one account dropdown is used by project and Studio headers", () => {
   assert.match(homeSource, /<AccountDropdown user=\{user\}\/>/);
   assert.match(homeSource, /<AccountDropdown user=\{user\} studio=\{!unifiedStudioPreview\}\/>/);
   assert.doesNotMatch(homeSource, /className="avatar"[^>]+window\.location\.assign\("\/account"\)/);
-  for (const label of ["Личный кабинет", "Мои проекты", "Избранные товары", "История рендеров", "Платежи", "Настройки", "Безопасность", "Выйти"]) {
+  for (const label of ["Личный кабинет", "Войти в другой аккаунт", "Выйти"]) {
     assert.ok(dropdownSource.includes(label), `missing dropdown item: ${label}`);
   }
-  for (const removed of ["Шаблоны", "Тариф и токены", "Купить токены", "История токенов"]) assert.doesNotMatch(dropdownSource, new RegExp(removed));
+  for (const removed of ["Шаблоны", "Тариф и токены", "Купить токены", "История токенов", "Мои проекты", "Избранные товары", "История рендеров", "Платежи", "Настройки", "Безопасность"]) assert.doesNotMatch(dropdownSource, new RegExp(removed));
   assert.match(dropdownSource, /pointerdown/);
   assert.match(dropdownSource, /event\.key === "Escape"/);
   assert.match(dropdownSource, /setOpen\(\(value\) => !value\)/);
   assert.match(dropdownCss, /z-index:150/);
-  assert.match(dropdownCss, /width:min\(356px/);
+  assert.match(dropdownCss, /width:min\(248px/);
   assert.doesNotMatch(dropdownSource, /padStart\(2, "0"\)|<span>09<\/span>/);
-  assert.match(dropdownCss, /height:48px;min-height:48px/);
+  assert.match(dropdownCss, /height:44px;min-height:44px/);
 });
 
 test("both save actions persist the project instead of downloading plan JSON", () => {

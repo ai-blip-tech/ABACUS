@@ -7,32 +7,12 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, 
 
 import { useAccountPlacement } from "./account-placement";
 
-type AccountSection = "profile" | "plan" | "purchase" | "tokens" | "renders" | "payments" | "settings" | "security";
-type AccountLink = { label: string; href: string; newTab?: boolean; anchor?: AccountSection; feature?: "purchase" | "payments" };
-
 type BrowserAccount = { id: string; firstName: string; lastName: string; position: 0 | 1 };
 type AccountUser = {
   email: string;
   firstName: string;
   lastName: string;
   role: "user" | "admin";
-  features?: { purchase?: boolean; payments?: boolean };
-};
-
-const accountLinks: AccountLink[] = [
-  { label: "Личный кабинет", href: "/account#profile", anchor: "profile" },
-  { label: "Мои проекты", href: "/#кабинет" },
-  { label: "Избранные товары", href: "/favorites", newTab: true },
-  { label: "История рендеров", href: "/account#renders", anchor: "renders" },
-  { label: "Платежи", href: "/account#payments", anchor: "payments", feature: "payments" },
-  { label: "Настройки", href: "/account#settings", anchor: "settings" },
-  { label: "Безопасность", href: "/account#security", anchor: "security" },
-];
-
-const sectionFromLocation = (): AccountSection => {
-  if (typeof window === "undefined") return "profile";
-  const hash = window.location.hash.slice(1) as AccountSection;
-  return accountLinks.some((item) => item.anchor === hash) ? hash : "profile";
 };
 
 export default function AccountDropdown({
@@ -51,6 +31,7 @@ export default function AccountDropdown({
   const [accountGroup, setAccountGroup] = useState<{ eligible: boolean; active: string; accounts: BrowserAccount[] }>();
   const [adding, setAdding] = useState(false);
   const [switchError, setSwitchError] = useState(false);
+  const switchingAccount = useRef(false);
   const addDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (user.role !== "user" || !regionalAccountAvailable()) return;
@@ -63,7 +44,6 @@ export default function AccountDropdown({
   useEffect(() => {
     if (adding && !addDialog.current?.open) addDialog.current?.showModal();
   }, [adding]);
-  const [active, setActive] = useState<AccountSection>("profile");
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -76,27 +56,19 @@ export default function AccountDropdown({
   const currentSlot = accountGroup?.accounts.find(account => account.id === accountGroup.active);
   const otherSlot = accountGroup?.accounts.find(account => account.id !== accountGroup.active);
   async function switchToOther() {
-    if (!otherSlot) return;
+    if (!otherSlot || switchingAccount.current) return;
+    switchingAccount.current = true;
     setSwitchError(false);
     try {
       const response = await switchRegionalAccount(otherSlot.id);
       if (!response.ok) throw new Error();
       location.reload();
-    } catch { setSwitchError(true); setOpen(true); }
+    } catch {
+      switchingAccount.current = false;
+      setSwitchError(true);
+      setOpen(true);
+    }
   }
-  const visibleLinks = accountLinks.filter((item) => !item.feature || user.features?.[item.feature] !== false);
-
-  useEffect(() => {
-    const syncLocation = () => setActive(sectionFromLocation());
-    syncLocation();
-    window.addEventListener("hashchange", syncLocation);
-    window.addEventListener("popstate", syncLocation);
-    return () => {
-      window.removeEventListener("hashchange", syncLocation);
-      window.removeEventListener("popstate", syncLocation);
-    };
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     if (focusFirstOnOpen.current) requestAnimationFrame(() => firstLinkRef.current?.focus());
@@ -166,25 +138,15 @@ export default function AccountDropdown({
         onSignedIn={() => location.reload()} />
     </dialog>}
     {open && <section id="account-profile-menu" className="account-dropdown-card" aria-label={t("Навигация по аккаунту")}>
-      <div className="account-dropdown-user">
-        <span aria-hidden="true">{initials}</span>
-        <div><b title={displayName}>{displayName}</b><small title={user.email}>{user.email}</small></div>
-      </div>
-      <div className="account-dropdown-divider"/>
-      <nav aria-label={t("Разделы аккаунта")}>{visibleLinks.map((item, index) => <a
-        key={item.href}
-        ref={index === 0 ? firstLinkRef : undefined}
-        href={item.href}
-        target={item.newTab ? "_blank" : linkTarget}
-        rel={item.newTab ? "noopener" : undefined}
-        aria-current={item.anchor && active === item.anchor ? "page" : undefined}
-        onClick={() => { if (item.anchor) setActive(item.anchor); setOpen(false); }}
-      ><b>{t(item.label)}</b></a>)}</nav>
+      <nav aria-label={t("Разделы аккаунта")}>
+        <a ref={firstLinkRef} href="/account#profile" target={linkTarget} onClick={() => setOpen(false)}>
+          <b>{t("Личный кабинет")}</b>
+        </a>
+      </nav>
       {user.role === "admin" && <><div className="account-dropdown-divider account-dropdown-admin-divider"/><a className="account-dropdown-admin" href="/admin" target={linkTarget} onClick={() => setOpen(false)}>{t("Админ-панель")}</a></>}
-      <div className="account-dropdown-divider account-dropdown-logout-divider"/>
       {switchError && <p role="alert">Не удалось переключить аккаунт.</p>}
-      {accountGroup?.eligible && !otherSlot && <button type="button" className="account-dropdown-add"
-        onClick={() => { setOpen(false); setAdding(true); }}>Войти в другой аккаунт</button>}
+      {accountGroup?.eligible && <button type="button" className="account-dropdown-add"
+        onClick={() => { setOpen(false); if (otherSlot) void switchToOther(); else setAdding(true); }}>{t("Войти в другой аккаунт")}</button>}
       <button className="account-dropdown-logout" type="button" onClick={() => void logout()}><b>{t("Выйти")}</b></button>
     </section>}
   </div>;

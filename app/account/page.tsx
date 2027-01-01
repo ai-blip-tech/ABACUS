@@ -131,10 +131,9 @@ export default function AccountPage() {
 
   if (!norr && data.plan?.code === "private") return <PrivateDashboard
     firstName={data.profile.first_name}
+    phone={data.profile.phone}
     messages={<>{error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}</>}
-    profile={<><SettingsSection profile={data.profile} onSubmit={saveProfile}/><section className="rd-private-panel"><dl>
-      <dt>Электронная почта</dt><dd>{data.profile.email}</dd><dt>Дата регистрации</dt><dd>{when(data.profile.created_at)}</dd>
-    </dl></section></>}
+    profile={<SettingsSection profile={data.profile} onSubmit={saveProfile} privateAccount />}
     history={<TokenHistory rows={data.transactions || []} title="История" detailed />}
     security={<SecuritySection identities={data.identities || []} onSubmit={changePassword} passwordCodeSent={passwordCodeSent}/>}
     balance={Number(data.account?.balance || 0)} />;
@@ -189,9 +188,68 @@ function ProfileSection({data}:{data:Data}) { return <>
 
 function PlanSection({data,onPurchase}:{data:Data;onPurchase:()=>void}) { return <AccountSection number="04" title="Тариф и токены" aside="ТЕКУЩИЕ УСЛОВИЯ"><div className="account-plan-hero"><div><small>Текущий тариф</small><strong>{data.plan?.name || "Free"}</strong><p>{data.plan?.description || "Базовый доступ к возможностям Room Design."}</p></div><dl><div><dt>Включено</dt><dd>{nf.format(data.plan?.included_tokens || 0)} токенов</dd></div><div><dt>Баланс</dt><dd>{nf.format(data.account?.balance || 0)} токенов</dd></div><div><dt>Расчёт операции</dt><dd>{nf.format(data.generationQuote?.tokenCost || 0)} токенов</dd></div></dl></div>{!data.generationQuote?.chargingEnabled && <div className="account-info-line">Стоимость AI-операции рассчитывается и сохраняется в истории. В текущем режиме токены не списываются.</div>}<button className="account-primary" type="button" onClick={onPurchase}>Посмотреть варианты пополнения</button></AccountSection>; }
 function PurchaseSection({packages}:{packages:any[]}) { return <AccountSection number="04" title="Купить токены" aside="ПОПОЛНИТЕ БАЛАНС"><div className="account-disabled"><span>Пополнение временно недоступно</span><p>Мы откроем покупку токенов после подключения платёжного сервиса. Никакие тестовые платежи с этой страницы не создаются.</p></div>{packages.length > 0 && <div className="account-packages" aria-label="Будущие варианты пополнения">{packages.map((item)=><article key={item.id}><small>{item.name}</small><strong>{nf.format(item.token_amount)} токенов</strong><span>{(item.price/100).toLocaleString("ru-RU")} ₽</span></article>)}</div>}</AccountSection>; }
-function TokenHistory({rows,title="История токенов",detailed=false}:{rows:any[];title?:string;detailed?:boolean}) { return <AccountSection number="04" title={title} aside="ДВИЖЕНИЕ БАЛАНСА">{rows.length ? <div className="account-table-wrap"><table><thead><tr><th>Операция</th><th>Дата</th><th>Статус</th><th>Токены</th>{detailed && <th>Остаток</th>}</tr></thead><tbody>{rows.map((item)=><tr key={item.id}><td data-label="Операция">{operationName(item.type)}{item.description && <small>{item.description}</small>}</td><td data-label="Дата">{when(item.created_at,true)}</td><td data-label="Статус"><span className="account-status">{item.type === "generation" && Number(item.amount) === 0 ? "Расчёт" : "Проведено"}</span></td><td data-label="Токены" className="is-number">{Number(item.amount) > 0 ? "+" : ""}{nf.format(Number(item.amount || 0))}</td>{detailed && <td>{nf.format(Number(item.balance_after ?? 0))}</td>}</tr>)}</tbody></table></div> : <Empty>История операций пока пуста.</Empty>}</AccountSection>; }
+function TokenHistory({ rows, title = "История токенов", detailed = false }: {
+  rows: any[]; title?: string; detailed?: boolean;
+}) {
+  return <AccountSection number="04" title={title} aside="ДВИЖЕНИЕ БАЛАНСА">
+    {rows.length ? <div className="account-table-wrap">
+      <table>
+        <thead><tr>
+          <th scope="col">{detailed ? "Дата и время" : "Операция"}</th>
+          <th scope="col">{detailed ? "Операция" : "Дата"}</th>
+          {detailed ? <>
+            <th scope="col">Начислено</th>
+            <th scope="col">Списано</th>
+            <th scope="col">Остаток</th>
+          </> : <><th scope="col">Статус</th><th scope="col">Токены</th></>}
+        </tr></thead>
+        <tbody>{rows.map(item => {
+          const amount = Number(item.amount || 0);
+          const description = String(item.description || "").trim();
+          const welcomeCredit = item.type === "subscription_credit" && (
+            String(item.idempotency_key || "").startsWith("regional-registration:") ||
+            /^(стартовое начисление|стартовые токены)$/i.test(description)
+          );
+          const operation = welcomeCredit ? "Стартовое начисление" : operationName(item.type);
+          const operationDetails = description && !welcomeCredit && description !== operation ? description : null;
+
+          return <tr key={item.id}>
+            {detailed ? <>
+              <td data-label="Дата и время">{when(item.created_at, true)}</td>
+              <th scope="row" className="rd-private-operation">
+                {operation}{operationDetails && <small>{operationDetails}</small>}
+              </th>
+              <td data-label="Начислено">{amount > 0 ? `+${nf.format(amount)}` : "—"}</td>
+              <td data-label="Списано">{amount < 0 ? nf.format(amount) : "—"}</td>
+              <td data-label="Остаток">{nf.format(Number(item.balance_after ?? 0))}</td>
+            </> : <>
+              <td data-label="Операция">{operation}{operationDetails && <small>{operationDetails}</small>}</td>
+              <td data-label="Дата">{when(item.created_at, true)}</td>
+              <td data-label="Статус"><span className="account-status">{item.type === "generation" && amount === 0 ? "Расчёт" : "Проведено"}</span></td>
+              <td data-label="Токены" className="is-number">{amount > 0 ? "+" : ""}{nf.format(amount)}</td>
+            </>}
+          </tr>;
+        })}</tbody>
+      </table>
+    </div> : <Empty>История операций пока пуста.</Empty>}
+  </AccountSection>;
+}
 function RenderHistory({rows}:{rows:any[]}) { return <AccountSection number="04" title="История рендеров" aside="СОХРАНЁННЫЕ ВИЗУАЛИЗАЦИИ">{rows.length ? <div className="account-render-grid">{rows.map((item)=><article key={item.id}>{item.image_deleted_at ? <div className="account-render-deleted">Изображение удалено по политике хранения</div> : <a href={`/api/account/generations/${item.id}`}><img src={`/api/account/generations/${item.id}`} alt={`Результат визуализации ${operationName(item.operation)}`}/><span>Открыть изображение</span></a>}<div><small>{operationName(item.operation)}</small><strong>{when(item.created_at,true)}</strong><p>{nf.format(Number(item.token_cost || 0))} токенов · расчёт</p></div></article>)}</div> : <Empty>Сохранённых рендеров пока нет.</Empty>}</AccountSection>; }
 function PaymentHistory({rows}:{rows:any[]}) { const visible = rows.filter((item) => item.provider !== "mock"); return <AccountSection number="04" title="Платежи" aside="ИСТОРИЯ ОПЕРАЦИЙ">{visible.length ? <div className="account-table-wrap"><table><thead><tr><th>Дата</th><th>Сумма</th><th>Статус</th><th>Токены</th></tr></thead><tbody>{visible.map((item)=><tr key={item.id}><td data-label="Дата">{when(item.created_at,true)}</td><td data-label="Сумма">{(item.amount/100).toLocaleString("ru-RU")} {item.currency}</td><td data-label="Статус"><span className="account-status">{item.status === "paid" ? "Оплачен" : "Обрабатывается"}</span></td><td data-label="Токены" className="is-number">{nf.format(Number(item.token_amount || 0))}</td></tr>)}</tbody></table></div> : <Empty>Платежей пока нет.</Empty>}</AccountSection>; }
-function SettingsSection({profile,onSubmit}:{profile:any;onSubmit:(event:FormEvent<HTMLFormElement>)=>void}) { return <AccountSection number="04" title="Настройки аккаунта" aside="ЛИЧНЫЕ ДАННЫЕ"><form className="account-form" onSubmit={onSubmit}><label>Имя<input name="firstName" defaultValue={profile.first_name || ""}/></label><label>Фамилия<input name="lastName" defaultValue={profile.last_name || ""}/></label><label>Телефон<input name="phone" defaultValue={profile.phone || ""}/></label><label>Компания / должность<input name="companyRole" defaultValue={profile.company_role || ""}/></label><div className="account-form-actions"><button className="account-primary" type="submit">Сохранить изменения</button></div></form></AccountSection>; }
+function SettingsSection({profile, onSubmit, privateAccount = false}: {
+  profile: any; onSubmit: (event: FormEvent<HTMLFormElement>) => void; privateAccount?: boolean;
+}) {
+  return <AccountSection number="04" title={privateAccount ? "Настройки профиля" : "Настройки аккаунта"} aside="ЛИЧНЫЕ ДАННЫЕ">
+    <form className="account-form" onSubmit={onSubmit}>
+      <label>Имя<input name="firstName" defaultValue={profile.first_name || ""} autoComplete="given-name"/></label>
+      <label>Фамилия<input name="lastName" defaultValue={profile.last_name || ""} autoComplete="family-name"/></label>
+      {privateAccount && <label>Электронная почта<input type="email" value={profile.email || ""} readOnly/></label>}
+      <label>Телефон<input name="phone" type="tel" defaultValue={profile.phone || ""} autoComplete="tel"/></label>
+      <label>Компания / должность<input name="companyRole" defaultValue={profile.company_role || ""}/></label>
+      {privateAccount && <label>Дата регистрации<input value={when(profile.created_at)} readOnly/></label>}
+      <div className="account-form-actions"><button className="account-primary" type="submit">Сохранить изменения</button></div>
+    </form>
+  </AccountSection>;
+}
 function SecuritySection({identities,onSubmit,passwordCodeSent=false}:{identities:any[];onSubmit:(event:FormEvent<HTMLFormElement>)=>void;passwordCodeSent?:boolean}) { const hasPassword = identities.some((item) => item.provider === "password"); return <><AccountSection number="04" title="Способы входа" aside="ЗАЩИТА АККАУНТА"><div className="account-identities">{identities.map((item)=><article key={item.provider}><span>{item.provider === "google" ? "Google" : item.provider === "yandex" ? "Яндекс ID" : "Email + пароль"}</span><small>Подключено {when(item.created_at)}</small></article>)}</div></AccountSection>{hasPassword && <AccountSection number="05" title="Изменить пароль" aside="БЕЗОПАСНОСТЬ"><form className="account-form account-password-form" onSubmit={onSubmit}><label>Текущий пароль<input name="currentPassword" type="password" autoComplete="current-password" required/></label><label>Новый пароль<input name="newPassword" type="password" autoComplete="new-password" minLength={12} required/></label><label>Повторите новый пароль<input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} required/></label>{passwordCodeSent && <label>Код из письма<input name="code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" required/></label>}<div className="account-form-actions"><button className="account-primary" type="submit">{passwordCodeSent ? "Подтвердить смену пароля" : "Изменить пароль"}</button></div></form></AccountSection>}</>; }
 function AccountLoading({ homeHref }: { homeHref: string }) { return <main className="account-loading" aria-busy="true"><aside><a className="room-design-wordmark" href={homeHref} aria-label="ROOM DESIGN">ROOM DESIGN</a></aside><div><i/><i/><i/><i/></div><span className="sr-only">Загружаем личный кабинет</span></main>; }

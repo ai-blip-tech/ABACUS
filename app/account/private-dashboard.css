@@ -1,46 +1,175 @@
 @import "../../public/room-design-gradient.css";
 
+.rd-private-shell { background: #fff; color: #211e1d; }
+
 .rd-private-dashboard {
-  background: #fff;
-  color: #211c19;
-  width: min(92%, 1280px);
-  margin: 0 auto;
-  padding: clamp(30px, 5vw, 64px) 0 70px;
+  --private-line: #e7e4e1;
+  --private-muted: #716c69;
+  --private-wine: #890f27;
+  width: min(89%, 1350px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 4vw, 48px) 64px;
+  font-size: 14px;
+  line-height: 1.45;
 }
-.rd-private-dashboard h1 { font-size: clamp(34px, 5.4vw, 66px); font-weight: 500; margin: 0 0 26px; }
-.rd-private-dashboard nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.rd-private-dashboard nav a {
-  padding: 10px 16px;
-  border: 1px solid #e3dedb;
-  border-radius: 999px;
-  text-decoration: none;
+
+.rd-private-dashboard :is(h1, h2, h3) {
+  margin: 0;
   color: inherit;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.035em;
 }
-.rd-private-dashboard nav a[aria-current="page"] { color: white; background: #8c102a; border-color: #8c102a; }
-.rd-private-dashboard nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.rd-private-panel, .rd-private-dashboard .account-section {
-  border: 1px solid #e3dedb;
+
+.rd-private-dashboard h1 { font-size: clamp(36px, 5vw, 60px); overflow-wrap: anywhere; }
+.rd-private-dashboard :is(h2, .account-section h2, .favorite-page h2) { font-size: clamp(24px, 3vw, 34px); }
+.rd-private-dashboard h3 { font-size: 20px; }
+.rd-private-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 16px; border-bottom: 1px solid var(--private-line); }
+
+.rd-private-tabs a,
+.rd-private-dashboard :is(.account-primary, .rd-private-checkout) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.rd-private-tabs a:hover { background: #f5f3f2; }
+.rd-private-tabs a[aria-current="page"],
+.rd-private-dashboard .account-primary { color: #fff; background: var(--private-wine); }
+
+.rd-private-tabs a[aria-current="page"]:hover,
+.rd-private-dashboard .account-primary:not(:disabled):is(:hover, :focus-visible) {
+  background: #710d22;
+}
+
+.rd-private-dashboard :is(a, button, input):focus-visible { outline: 2px solid var(--private-wine); outline-offset: 3px; }
+
+.rd-private-panel,
+.rd-private-dashboard .account-section {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--private-line);
+  border-radius: 18px;
   background: #fff;
-  padding: clamp(18px, 3.5vw, 32px);
-  margin-bottom: 16px;
 }
-.rd-private-dashboard .account-section header { display: block; border: 0; padding: 0; }
+
+.rd-private-panel p { margin: 9px 0 0; color: var(--private-muted); }
+.rd-private-panel .account-primary { margin-top: 18px; }
+.rd-private-tariff > small { display: block; margin-bottom: 8px; color: var(--private-muted); }
+.rd-private-tariff ul,
+.rd-private-company-benefits ul { margin: 14px 0 0; padding-inline-start: 20px; list-style: disc; }
+.rd-private-tariff li + li,
+.rd-private-company-benefits li + li { margin-top: 5px; }
+.rd-private-company { border-color: var(--private-wine); background: #fff9fa; scroll-margin-top: 76px; }
+.rd-private-company h2 { color: var(--private-wine); scroll-margin-top: 76px; }
+.rd-private-company .rd-private-company-form { margin-top: 20px; }
+.rd-private-company .rd-private-company-form input { border-color: #b76d7d; }
+.rd-private-company-actions .account-primary { margin-top: 0; }
+.rd-private-company-actions .account-primary:disabled { opacity: .55; cursor: not-allowed; }
+.rd-private-company-cancel {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--private-wine);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rd-private-company-actions .rd-private-company-cancel { margin-inline-start: 12px; }
+.rd-private-company-benefits { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e7d3d8; }
+
+.rd-private-dashboard .account-section > header {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+
 .rd-private-dashboard .account-section header > :is(span, small) { display: none; }
-.rd-private-dashboard .account-section-body { padding: 16px 0 0; }
-.rd-private-dashboard .account-section :is(h2, label, input, button), .rd-private-dashboard .favorite-page :is(h1, h2) { font-family: inherit; }
-.rd-private-dashboard .favorite-page { width: 100%; padding: 0; font-family: inherit; }
-.rd-private-dashboard .account-form label { color: #211c19; }
-.rd-private-dashboard .account-form input { background: #fff; }
-.rd-private-dashboard .account-primary { background: #8c102a; border-color: #8c102a; color:#fff; }
-.rd-private-dashboard .account-primary:hover { background: #660b21; border-color: #660b21; }
-.rd-private-balance { font-size: clamp(25px, 5vw, 42px); }
+.rd-private-dashboard .account-section-body { padding: 20px 0 0; }
+
+.rd-private-dashboard .account-form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+.rd-private-dashboard .account-form label {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.rd-private-dashboard .account-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #ddd9d7;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.rd-private-dashboard .account-form input[readonly] { color: var(--private-muted); background: #faf9f9; }
+.rd-private-dashboard .account-identities article { padding: 12px 16px; border-color: var(--private-line); border-radius: 8px; color: inherit; }
+.rd-private-dashboard .favorite-page { width: 100%; padding: 0; }
+.rd-private-dashboard .favorite-page :is(h1, h2, button, a, p, small) { font-family: inherit; }
+.rd-private-dashboard .favorite-page .favorite-embedded-title { margin: 24px 0 16px; }
+
+.rd-private-dashboard .account-table-wrap { margin-top: 12px; overflow-x: auto; }
+.rd-private-dashboard table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rd-private-dashboard table :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--private-line); text-align: start; vertical-align: top; }
+.rd-private-dashboard table th { color: inherit; font: inherit; font-weight: 600; text-transform: none; letter-spacing: normal; }
+.rd-private-dashboard table td a { color: var(--private-wine); text-underline-offset: 3px; }
+
+.rd-private-panel .rd-private-balance { color: inherit; font-size: 18px; }
+.rd-private-balance strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.rd-private-operation small { display: block; margin-top: 5px; color: var(--private-muted); font-size: 13px; }
+.rd-private-token-form { display: grid; gap: 14px; justify-items: start; margin-top: 14px; }
+.rd-private-token-quantity { display: grid; gap: 6px; }
+.rd-private-token-quantity input {
+  width: 140px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #ddd9d7;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+.rd-private-token-tiers { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-private-token-tiers button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--private-line);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rd-private-token-tiers button[aria-pressed="true"] { border-color: var(--private-wine); color: var(--private-wine); }
+.rd-private-token-quote { width: min(100%, 620px); }
+.rd-private-token-quote dl { margin: 0; font-variant-numeric: tabular-nums; }
+.rd-private-token-quote dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.rd-private-token-quote dd { margin: 0; }
+.rd-private-token-quote .rd-private-token-total { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--private-line); font-weight: 600; }
+.rd-private-token-form .rd-private-checkout { color: #fff; cursor: pointer; }
+.rd-private-token-form .rd-private-checkout:disabled { opacity: .55; cursor: not-allowed; }
+.rd-private-panel .rd-private-payment-error { margin: 0; color: var(--private-wine); }
 .rd-private-slider {
   display: grid;
   place-items: center start;
   position: relative;
-  max-width: 620px;
+  width: min(100%, 620px);
   min-height: 32px;
-  margin: 10px 0 20px;
   isolation: isolate;
 }
 .rd-private-slider::before, .rd-private-slider > span {
@@ -55,3 +184,13 @@
 .rd-private-slider input { width: 100%; margin: 0; appearance: none; background: transparent; cursor: pointer; }
 .rd-private-slider input::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; border-radius: 50%; border: 2px solid #8c102a; background: #fff; }
 .rd-private-slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8c102a; background: #fff; }
+
+@media (max-width: 720px) {
+  .rd-private-dashboard .account-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-private-dashboard table th { display: table-cell; }
+}
+
+@media (max-width: 440px) {
+  .rd-private-dashboard .account-form { grid-template-columns: minmax(0, 1fr); }
+  .rd-private-dashboard .account-table-wrap table { min-width: 420px; }
+}

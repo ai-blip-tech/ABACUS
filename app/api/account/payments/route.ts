@@ -1,7 +1,7 @@
 import { currentUser, ensureStore } from "@/lib/auth";
 import { regionalBrowserSession } from "@/lib/regional-cutover";
 import { createTokenPayment } from "@/lib/payments";
-import { getGlobalSettings } from "@/lib/billing";
+import { quotePrivateTokens } from "@/lib/private-token-quote";
 import { database } from "@/lib/server-runtime";
 
 export async function GET(request: Request) {
@@ -10,11 +10,9 @@ export async function GET(request: Request) {
   await ensureStore();
   const quantity = new URL(request.url).searchParams.get("quoteTokens");
   if (quantity !== null) {
-    const tokens = Number(quantity);
-    if (!Number.isInteger(tokens) || tokens < 30 || tokens > 1000)
-      return Response.json({ error: "Укажите допустимое количество токенов." }, { status: 400 });
-    const settings = await getGlobalSettings();
-    return Response.json({ rubles: Math.ceil(tokens * 100 / settings.token_exchange_rate) / 100 },
+    const quote = quotePrivateTokens(Number(quantity));
+    if (!quote) return Response.json({ error: "Укажите допустимое количество токенов." }, { status: 400 });
+    return Response.json({ ...quote, rubles: quote.totalKopecks / 100 },
       { headers: { "Cache-Control": "private, no-store" } });
   }
   const [payments, packages] = await database.batch([

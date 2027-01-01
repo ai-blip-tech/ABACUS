@@ -13,21 +13,18 @@ const hero = await readFile(new URL("../public/images/room-design/room-design-pr
 test("profile menu keeps dynamic identity, approved order and existing permissions", () => {
   assert.match(dropdown, /const fullName = \[user\.firstName, user\.lastName\]/);
   assert.match(dropdown, /const initials = fullName/);
-  for (const label of ["Личный кабинет", "Мои проекты", "Избранные товары", "История рендеров", "Платежи", "Настройки", "Безопасность", "Выйти"]) {
+  for (const label of ["Личный кабинет", "Войти в другой аккаунт", "Выйти"]) {
     assert.ok(dropdown.includes(label), `missing item: ${label}`);
   }
-  for (const removed of ["Шаблоны", "Тариф и токены", "Купить токены", "История токенов"]) assert.doesNotMatch(dropdown, new RegExp(removed));
-  assert.ok(dropdown.indexOf("Личный кабинет") < dropdown.indexOf("Мои проекты"));
-  assert.ok(dropdown.indexOf("Мои проекты") < dropdown.indexOf("Избранные товары"));
-  assert.match(dropdown, /href: "\/#кабинет"/);
-  assert.match(dropdown, /href: "\/favorites"/);
-  assert.match(dropdown, /user\.features\?\.\[item\.feature\] !== false/);
+  for (const removed of ["Шаблоны", "Тариф и токены", "Купить токены", "История токенов", "Мои проекты", "Избранные товары", "История рендеров", "Платежи", "Настройки", "Безопасность"]) assert.doesNotMatch(dropdown, new RegExp(removed));
+  assert.match(dropdown, /href="\/account#profile"/);
+  assert.ok(dropdown.indexOf("Личный кабинет") < dropdown.lastIndexOf("Войти в другой аккаунт"));
+  assert.ok(dropdown.lastIndexOf("Войти в другой аккаунт") < dropdown.lastIndexOf("Выйти"));
   assert.match(dropdown, /user\.role === "admin"/);
   assert.doesNotMatch(dropdown, /tenant|userId|provider/i);
   assert.doesNotMatch(dropdown, /padStart\(2, "0"\)|<span>09<\/span>/);
-  assert.match(dropdownCss, /width:min\(356px,calc\(100vw - 32px\)\)/);
-  assert.match(dropdownCss, /height:48px;min-height:48px/);
-  assert.match(dropdownCss, /width:min\(360px,calc\(100vw - 24px\)\)/);
+  assert.match(dropdownCss, /width:min\(248px,calc\(100vw - 24px\)\)/);
+  assert.match(dropdownCss, /height:44px;min-height:44px/);
 });
 
 test("profile menu follows accessible popover behavior without an incomplete ARIA menu model", () => {

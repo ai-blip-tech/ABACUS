@@ -236,7 +236,7 @@ export default function FavoriteList({ pickerId, embedded = false }: { pickerId?
   const Title = embedded ? "h2" : "h1";
   return <>
     {picker && <a className="favorite-picker-back" href={picker.returnTo}>{picker.mode === "layout" ? "← К планировке" : "← В In My Room"}</a>}
-    <Title tabIndex={-1} ref={mainTitle}>Избранное<sup>{counts.all}</sup></Title>
+    <Title tabIndex={-1} ref={mainTitle}>Избранное{!embedded && counts.all > 0 && <sup>{counts.all}</sup>}</Title>
     {pickerId && <p className="favorite-picker-hint">{picker
       ? "Дважды нажмите на товар или нажмите «Выбрать», чтобы добавить его."
       : picker === null ? "Откройте «Избранное» из In My Room, чтобы выбрать товар." : "Открываем избранное…"}</p>}

@@ -1,6 +1,6 @@
 "use client";
 
-import { accountRequest } from "@/app/regional-account-request";
+import { accountRequest, regionalAccountAvailable } from "@/app/regional-account-request";
 
 import type { CatalogProduct } from "@/lib/furniture-catalog-product";
 
@@ -910,7 +910,7 @@ export default function RoomDesignApp({initialView="home",initialProjectId="",fe
   if (view === "home") return <>
     <AccountEntryPresent />
     <TemplatesHome accountControl={user ? <AccountDropdown user={user}/> : <button className="home-login" type="button" onClick={() => openAuth("login")}>Войти</button>} onStartProject={continueToProject} featuredDesigners={featuredDesigners}/>
-    {authOpen && <AuthModal mode={authMode} onMode={setAuthMode} onClose={()=>setAuthOpen(false)} onSignedIn={(nextUser)=>{setUser(nextUser);setAuthOpen(false);navigate("account");}}/>}
+    {authOpen && <AuthModal mode={authMode} onMode={setAuthMode} onClose={()=>setAuthOpen(false)} onSignedIn={(nextUser)=>{if(nextUser.role==="user"&&regionalAccountAvailable()){window.location.assign("/account");return;}setUser(nextUser);setAuthOpen(false);navigate("account");}}/>}
   </>;
   if (view === "account") return <>
     <AccountDashboardWithProfile user={user} onUserUpdated={setUser} onHome={()=>navigate("home")} onCreate={()=>{resetProjectWorkspace(true);navigate("newProject","");}} onOpenProject={(project)=>{resetProjectWorkspace(false);setProjectName(project.name);navigate(unifiedStudioPreview?"projectMenu":"studio",project.id)}} onOpenGeneration={async(generation)=>{try{const image=await blobAsDataUrl(`/api/account/generations/${generation.id}`);resetProjectWorkspace(true);setInteriorImage(image);setGeneratedImage(image);setInteriorName("Сохранённая генерация");setGenerated(true);setRatioFromImage(image);setHistoryVersions([{id:generation.id,name:"Сохранённая генерация",image,generated:true}]);setActiveHistoryId(generation.id);navigate("studio","");}catch{setGenerationError("Не удалось открыть сохранённую генерацию.");}}}/>
