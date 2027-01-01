@@ -1,0 +1,44 @@
+name: Regional registration read-only preflight
+on:
+  push:
+    branches: [codex/regional-registration-readonly]
+permissions:
+  contents: read
+jobs:
+  production-account-count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read aggregate counts from the deployed account database
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          command_timeout: 2m
+          script: |
+            set -eu
+            cd "$HOME/ABACUS"
+            test -s data/room-design.sqlite
+            curl --silent --fail --max-time 5 http://127.0.0.1:3000/api/health >/dev/null
+            python3 - <<'PY'
+            from datetime import datetime, timezone
+            from pathlib import Path
+            import sqlite3
+
+            path = Path("data/room-design.sqlite").resolve()
+            with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=3) as database:
+                database.execute("PRAGMA query_only=ON")
+                total = database.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+                roomdesign = database.execute(
+                    "SELECT COUNT(DISTINCT user_id) FROM tenant_memberships WHERE tenant_id=?",
+                    ("tenant_roomdesign",)
+                ).fetchone()[0]
+                matches = database.execute(
+                    "SELECT COUNT(*) FROM users WHERE global_role=? AND lower(email) LIKE ?",
+                    ("admin", "testaimoblernorr@%")
+                ).fetchone()[0]
+                print(f"REGIONAL_PREFLIGHT_TOTAL={total}")
+                print(f"REGIONAL_PREFLIGHT_ROOMDESIGN_MEMBERS={roomdesign}")
+                print(f"REGIONAL_PREFLIGHT_ADMIN_MATCHES={matches}")
+                print(f"REGIONAL_PREFLIGHT_CHECKED_AT={datetime.now(timezone.utc).isoformat(timespec='seconds')}")
+            PY
