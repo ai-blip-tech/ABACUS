@@ -1,0 +1,92 @@
+name: Build and attest the Saint Petersburg accounts service
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    if: github.repository == 'ai-blip-tech/ABACUS' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.workflow_ref == 'ai-blip-tech/ABACUS/.github/workflows/spb-release.yml@refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      archive-id: ${{ steps.archive.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.23.2'
+      - name: Build only the accounts authority routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -m)" = x86_64
+          work="$(mktemp -d "$RUNNER_TEMP/spb-app.XXXXXX")"
+          routes=(app/api/regional-account app/api/account/profile app/api/auth/forgot-password app/api/auth/reset-password)
+          if test -d app/api/auth/yandex; then routes+=(app/api/auth/yandex); fi
+          git archive "$GITHUB_SHA" package.json package-lock.json lib "${routes[@]}" | tar -xf - -C "$work"
+          cd "$work"
+          printf '%s\n' '{"compilerOptions":{"target":"ES2022","lib":["dom","dom.iterable","esnext"],"module":"esnext","moduleResolution":"bundler","allowImportingTsExtensions":true,"resolveJsonModule":true,"strict":true,"skipLibCheck":true,"noEmit":true,"paths":{"@/*":["./*"]}},"include":["app/**/*.ts",".next/types/**/*.ts","next-env.d.ts"]}' > tsconfig.json
+          export NEXT_TELEMETRY_DISABLED=1
+          npm ci
+          npm run build
+          npm prune --omit=dev
+          rm -rf -- .next/cache node_modules/.bin
+          test -s .next/BUILD_ID && test -s node_modules/next/dist/bin/next
+          test -z "$(find .next node_modules -type l -print -quit)"
+          printf '%s\n' "$GITHUB_SHA" > ROOM_DESIGN_RELEASE_SHA
+          jq -n --arg sha "$GITHUB_SHA" --argjson run "$GITHUB_RUN_NUMBER" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
+            '{schema:1,sha:$sha,target:"roomdesign-spb-linux-x64",run:$run,attempt:$attempt}' > release.json
+          mkdir "$RUNNER_TEMP/spb-unsigned"
+          tar -czf "$RUNNER_TEMP/spb-unsigned/release.tar.gz" .next node_modules package.json ROOM_DESIGN_RELEASE_SHA release.json
+      - id: archive
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: spb-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/spb-unsigned/release.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          artifact-ids: ${{ needs.build.outputs.archive-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/spb-signed
+      - name: Verify the release manifest matches the build run
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/spb-signed"
+          tar -xOzf release.tar.gz -- release.json | jq -se \
+            --arg sha "$GITHUB_SHA" --argjson run "$GITHUB_RUN_NUMBER" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
+            '. == [{schema:1,sha:$sha,target:"roomdesign-spb-linux-x64",run:$run,attempt:$attempt}]' >/dev/null
+          jq -n --arg sha "$GITHUB_SHA" '{sha:$sha}' > request.json
+      - id: attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/spb-signed/release.tar.gz
+      - name: Include the verification bundle
+        env:
+          BUNDLE_PATH: ${{ steps.attestation.outputs.bundle-path }}
+        run: cp -- "$BUNDLE_PATH" "$RUNNER_TEMP/spb-signed/attestation.jsonl"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: spb-verified-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/spb-signed/
+          compression-level: 0
+          if-no-files-found: error
