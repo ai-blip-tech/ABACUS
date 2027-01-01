@@ -37,13 +37,43 @@ jobs:
           npm run build
           npm prune --omit=dev
           rm -rf -- .next/cache node_modules/.bin
-          test -s .next/BUILD_ID && test -s node_modules/next/dist/bin/next
-          test -z "$(find .next node_modules -type l -print -quit)"
+          test -s .next/BUILD_ID || { echo 'Missing Next.js BUILD_ID'; exit 1; }
+          test -s node_modules/next/dist/bin/next || { echo 'Missing Next.js runtime entry point'; exit 1; }
+
+          # Resolve only regular-file links confined to the archived runtime trees.
+          # The resulting archive never contains symbolic links or hard links.
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          trees = tuple(Path(name).resolve() for name in (".next", "node_modules"))
+          for tree in trees:
+              for path in tree.rglob("*"):
+                  if not path.is_symlink():
+                      continue
+                  target = path.resolve(strict=True)
+                  if not target.is_file() or not any(target.is_relative_to(root) for root in trees):
+                      raise SystemExit(f"Invalid runtime link: {path.relative_to(tree)}")
+          PYTHON
+
+          # Verify the production runtime after removing development dependencies.
+          smoke_dir="$(mktemp -d "$RUNNER_TEMP/spb-smoke.XXXXXX")"
+          ROOM_DESIGN_DATA_DIR="$smoke_dir" \
+            ROOM_DESIGN_REGIONAL_ACCOUNT_AUTHORITY=1 \
+            ROOM_DESIGN_REGIONAL_ACCOUNT_SITE=https://roomdesign.com.ru \
+            ROOM_DESIGN_REGIONAL_ACCOUNT_PUBLIC_ORIGIN=https://accounts.roomdesign.com.ru \
+            node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 4391 > "$smoke_dir/server.log" 2>&1 &
+          smoke_pid=$!
+          trap 'kill "$smoke_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 --max-time 3 \
+            http://127.0.0.1:4391/api/regional-account/reset-form -o /dev/null
+          test "$(curl -sS --max-time 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:4391/api/account/profile)" = 401
+          kill "$smoke_pid"
+          wait "$smoke_pid" || :
+          trap - EXIT
           printf '%s\n' "$GITHUB_SHA" > ROOM_DESIGN_RELEASE_SHA
           jq -n --arg sha "$GITHUB_SHA" --argjson run "$GITHUB_RUN_NUMBER" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
             '{schema:1,sha:$sha,target:"roomdesign-spb-linux-x64",run:$run,attempt:$attempt}' > release.json
           mkdir "$RUNNER_TEMP/spb-unsigned"
-          tar -czf "$RUNNER_TEMP/spb-unsigned/release.tar.gz" .next node_modules package.json ROOM_DESIGN_RELEASE_SHA release.json
+          tar --dereference --hard-dereference -czf "$RUNNER_TEMP/spb-unsigned/release.tar.gz" .next node_modules package.json ROOM_DESIGN_RELEASE_SHA release.json
       - id: archive
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
