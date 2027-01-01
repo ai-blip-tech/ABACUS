@@ -3,18 +3,24 @@ on:
   push:
     branches: [codex/spb-smtp-setup]
 permissions:
-  contents: read
+  id-token: write
 jobs:
-  public-key:
+  provision:
     runs-on: ubuntu-latest
     steps:
-      - name: Get the public deployment key
+      - name: Send credential directly to the Petersburg HTTPS receiver
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SMTP_PASSWORD: ${{ secrets.ROOM_DESIGN_SMTP_PASSWORD }}
         run: |
           set -eu
-          umask 077
-          key=$(mktemp)
-          trap 'rm -f "$key"' EXIT
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$key"
-          ssh-keygen -y -f "$key"
+          test -n "$SMTP_PASSWORD"
+          audience=https://accounts.roomdesign.com.ru/__regional-smtp-once
+          assertion=$(curl --silent --show-error --fail --max-time 15 \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            --get --data-urlencode "audience=$audience" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er '.value')
+          code=$(printf '%s' "$SMTP_PASSWORD" | curl --silent --show-error --max-time 30 \
+            --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer $assertion" \
+            -H 'Content-Type: application/octet-stream' --data-binary @- "$audience")
+          printf 'Petersburg receiver HTTP status: %s\n' "$code"
+          test "$code" = 204
