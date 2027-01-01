@@ -31,6 +31,12 @@ export async function ensureRegionalAccountStore() {
       token_hash TEXT PRIMARY KEY,
       session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE
     )`),
+    database.prepare(`CREATE TABLE IF NOT EXISTS regional_browser_slots (
+      group_hash TEXT NOT NULL,
+      position INTEGER NOT NULL CHECK (position IN (0,1)),
+      session_id TEXT NOT NULL UNIQUE REFERENCES sessions(id) ON DELETE CASCADE,
+      PRIMARY KEY (group_hash, position)
+    )`),
     database.prepare(`CREATE TABLE IF NOT EXISTS regional_access_limits (
       key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL
     )`),

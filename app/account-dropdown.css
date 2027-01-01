@@ -19,3 +19,24 @@
 @media(max-width:900px){.account-trigger-copy{display:none}.account-dropdown-card{right:0}}
 @media(max-width:767px){.account-dropdown-card{position:fixed;top:68px;right:12px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px)}.account-dropdown-card nav a,.account-dropdown-logout{height:48px;min-height:48px}}
 @media(prefers-reduced-motion:reduce){.account-dropdown-card{animation:none}.account-trigger,.account-trigger-chevron,.account-dropdown-card nav a,.account-dropdown-card nav a::before,.account-dropdown-admin,.account-dropdown-logout{transition:none}}
+
+.account-dropdown-card nav a[href^="/account"]:is(:hover, :focus-visible) > b,
+.account-dropdown-logout:is(:hover, :focus-visible) > b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-dropdown [data-account-slot="0"]{background:#8c102a;color:#fff}
+.account-dropdown [data-account-slot="1"]{background:#526748;color:#fff}
+.account-secondary-avatar {
+  order:-1; width:34px;height:34px; flex:0 0 34px; margin-inline-end:-9px;
+  place-self:center; z-index:0; border:1px solid #fff; border-radius:50%;
+  opacity:.62; cursor:pointer;font:600 11px/1 var(--rd-ui,Manrope,sans-serif);
+}
+.account-secondary-avatar:hover,.account-secondary-avatar:focus-visible{opacity:1}
+.account-trigger{z-index:1}
+.account-dropdown-add {
+  min-height:44px; padding:0 18px; border:0; background:transparent;
+  color:inherit; text-align:start; cursor:pointer;font:500 13px/1.2 var(--rd-ui,Manrope,sans-serif);
+}
+.account-dropdown-add:hover,.account-dropdown-add:focus-visible{text-decoration:underline;text-underline-offset:3px}

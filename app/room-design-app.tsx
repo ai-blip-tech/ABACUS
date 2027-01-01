@@ -27,7 +27,7 @@ import PlanningStagePreview from "./planning-plan/stage-preview";
 import MaterialsConceptStageThumbnail from "./materials-concept/stage-thumbnail";
 import {rotationFromDrag} from "@/lib/planogram-interaction";
 import type { ItUiAction, ItUiTarget, RoomDesignContext } from "@/lib/it/types";
-import type { DesignerCardData } from "@/lib/lumen-center-designers";
+import type { PublicDesignerCard } from "@/lib/public-designers";
 import dynamic from "next/dynamic";
 const TemplatesHome=dynamic(()=>import("./templates-home"));
 import { normalizePlanReferenceImages } from "@/lib/plan-render";
@@ -133,7 +133,7 @@ const applyProposalEdits = (items: PlanItem[], edits: FurnitureEdit[]) => edits.
 const DEFAULT_PROJECT_PROMPT = "Создайте тёплую скандинавскую гостиную с натуральным дубом, нейтральным текстилем и мягким освещением.";
 const DEFAULT_PRESERVED_PARTS = ["Архитектуру", "Окна", "Пол", "Потолок"];
 
-export default function RoomDesignApp({initialView="home",initialProjectId="",featuredDesigners=[],openLogin=false}:{initialView?:AppView;initialProjectId?:string;featuredDesigners?:DesignerCardData[];openLogin?:boolean}) {
+export default function RoomDesignApp({initialView="home",initialProjectId="",featuredDesigners=[],openLogin=false}:{initialView?:AppView;initialProjectId?:string;featuredDesigners?:PublicDesignerCard[];openLogin?:boolean}) {
   const [view, setView] = useState<AppView>(initialView);
   const [user, setUser] = useState<SignedInUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);

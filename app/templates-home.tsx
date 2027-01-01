@@ -1,55 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
-import { categoryLabels, featuredTemplates, templateRegistry } from "@/lib/templates/registry";
-import type { TemplateCategory, TemplateDefinition } from "@/lib/templates/types";
-import type { DesignerCardData } from "@/lib/lumen-center-designers";
+import type { PublicDesignerCard } from "@/lib/public-designers";
 import DesignerCard from "./designer-card";
 import HomeMagazine from "./home-magazine";
 import { homeDescription } from "@/lib/public-seo";
 import HomeFooter from "./home-footer";
 import SiteNavigation from "./site-navigation";
-import TemplatePreviewMedia from "./template-preview-media";
 import "./designers/designers.css";
-
-const homeSections: Array<{ category: TemplateCategory; title: string }> = [
-  { category: "home", title: "Для дома" },
-  { category: "make_yours", title: "Сделай своим" },
-  { category: "control", title: "Правки и контроль" },
-  { category: "visualization", title: "Камеры, материалы и визуализация" },
-  { category: "experiments", title: "Эксперименты" },
-  { category: "delivery", title: "Post-production и клиентская выдача" },
-];
-
-function TemplateTriptych({ template, compact = false }: { template: TemplateDefinition; compact?: boolean }) {
-  const showMediaPreview = template.preview.type === "video" || template.preview.type === "image";
-  return (
-    <div className={`home-template-triptych${compact ? " is-compact" : ""}${showMediaPreview ? " has-media-preview" : ""}`} aria-label={`Превью шаблона «${template.title}»`}>
-      {template.badges.includes("НОВИНКА") && <span className="template-new-badge">Новинка</span>}
-      {showMediaPreview ? <TemplatePreviewMedia className="home-template-media-preview" preview={template.preview} sizes="(max-width: 760px) 100vw, 50vw" /> : ["Исходник", "Трансформация", "Результат"].map((label, index) => (
-          <div className={`home-template-stage stage-${index + 1}`} key={label}>
-            <span>{label}</span>{index === 1 && <i aria-hidden="true">→</i>}
-          </div>
-        ))}
-    </div>
-  );
-}
-
-function EditorialCard({ template, compact = false, prominent = false }: { template: TemplateDefinition; compact?: boolean; prominent?: boolean }) {
-  return (
-    <Link className={`home-template-card${compact ? " is-compact" : ""}${prominent ? " is-prominent" : ""}`} href={`/templates/${template.slug}`}>
-      <TemplateTriptych template={template} compact={compact} />
-      <div className="home-template-card-copy">
-        <div><small>{template.id} / {categoryLabels[template.category]}</small><span>{template.inputSummary}</span></div>
-        <h3>{template.title}</h3>
-        {!compact && <p>{template.hook}</p>}
-        <b>{template.ctaLabel || "Открыть шаблон"} <span>→</span></b>
-      </div>
-    </Link>
-  );
-}
 
 function ProjectEnvironment({ onStartProject }: { onStartProject: () => void }) {
   return (
@@ -70,27 +30,8 @@ function ProjectEnvironment({ onStartProject }: { onStartProject: () => void }) 
 export default function TemplatesHome({ accountControl, onStartProject, featuredDesigners }: {
   accountControl: ReactNode;
   onStartProject: () => void;
-  featuredDesigners: DesignerCardData[];
+  featuredDesigners: PublicDesignerCard[];
 }) {
-  const [stackFeatured, setStackFeatured] = useState(false);
-
-  useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 760px)");
-    const updateLayout = () => setStackFeatured(mobile.matches);
-    updateLayout();
-    mobile.addEventListener("change", updateLayout);
-    return () => mobile.removeEventListener("change", updateLayout);
-  }, []);
-
-  const homepagePriority = ["planogram-3d", "design-battle", "light-scenarios", "moodboard-to-room", "kitchen-cad-to-photo"];
-  const matchedFeatured = [...featuredTemplates].sort((left, right) => {
-    const leftPriority = homepagePriority.indexOf(left.slug);
-    const rightPriority = homepagePriority.indexOf(right.slug);
-    return (leftPriority < 0 ? Number.MAX_SAFE_INTEGER : leftPriority) - (rightPriority < 0 ? Number.MAX_SAFE_INTEGER : rightPriority);
-  });
-  const featured = [...matchedFeatured, ...templateRegistry].filter((template, index, all) => all.findIndex((item) => item.slug === template.slug) === index).slice(0, 6);
-  const featuredColumns = stackFeatured ? [featured] : [featured.filter((_, index) => index % 2 === 0), featured.filter((_, index) => index % 2 === 1)];
-
   return (
     <main className="templates-home">
       <div className="home-masthead">
@@ -121,32 +62,6 @@ export default function TemplatesHome({ accountControl, onStartProject, featured
           </div>
         </section>
       )}
-
-      <section className="home-template-entry" id="templates" aria-labelledby="home-templates-title">
-        <div className="home-template-entry-head">
-          <div><p className="templates-section-kicker"><i aria-hidden="true" /> ШАБЛОНЫ</p><h2 id="home-templates-title">Выберите, что изменить</h2></div>
-          <Link href="/templates">Все шаблоны <span>→</span></Link>
-        </div>
-        <div className={`home-featured-grid${stackFeatured ? " is-stacked" : ""}`}>
-          {featuredColumns.map((column, columnIndex) => (
-            <div className="home-featured-column" key={stackFeatured ? "stacked" : `column-${columnIndex}`}>
-              {column.map((template) => {
-                const index = featured.findIndex((item) => item.slug === template.slug);
-                return <EditorialCard key={template.slug} template={template} compact={index > 2} prominent={index === 0} />;
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {homeSections.map((section, sectionIndex) => {
-        const items = templateRegistry.filter((template) => template.category === section.category).slice(0, 4);
-        if (!items.length) return null;
-        return <section className={`home-editorial-section rhythm-${sectionIndex % 4}`} key={section.category}>
-          <header><p className="templates-section-kicker"><i aria-hidden="true" /> {section.title.toUpperCase()}</p><h2>{section.title}</h2><Link href={`/templates?category=${section.category}`}>Смотреть раздел <span>→</span></Link></header>
-          <div className="home-editorial-grid">{items.map((template, index) => <EditorialCard key={template.slug} template={template} compact={sectionIndex === 3 || index > 1} />)}</div>
-        </section>;
-      })}
 
       <HomeFooter />
     </main>

@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
 import { after } from "next/server";
 import { changePassword, createSession, currentUser, deleteSession, ensureStore, normalizeEmail,
@@ -8,6 +8,7 @@ import { passwordMailSettings, regionalRecoveryOrigin, sendPasswordMail } from "
 import { regionalBrowserOriginAllowed } from "@/lib/regional-account-origins";
 import { allowRegionalAttempt, ensureRegionalAccountStore, exchangeRegionalSiteTicket, issueRegionalSiteTicket,
   regionalSiteIdentity, regionalTokenPattern, revokeRegionalSiteSession } from "@/lib/regional-account-store";
+import { addRegionalBrowserAccount, regionalBrowserAccounts, regionalGroupCookieName, switchRegionalBrowserAccount } from "@/lib/regional-browser-accounts";
 import { POST as requestRecovery } from "../../auth/forgot-password/route";
 import { POST as resetPassword } from "../../auth/reset-password/route";
 import { GET as readProfile } from "../../account/profile/route";
@@ -87,8 +88,9 @@ async function handle(request: Request, { params }: RouteContext) {
   const { operation } = await params;
   const internal = ["exchange", "inspect", "revoke"].includes(operation);
   const headers = new Headers({ "Cache-Control": "private, no-store", Vary: "Origin" });
-  const reply = (body: unknown, status = 200, token?: string) => {
-    if (token !== undefined) headers.set("Set-Cookie", personalCookie(request, token));
+  const reply = (body: unknown, status = 200, token?: string, group?: string) => {
+    if (token !== undefined) headers.append("Set-Cookie", personalCookie(request, token));
+    if (group !== undefined) headers.append("Set-Cookie", `${regionalGroupCookieName}=${group}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${group ? age : 0}`);
     return Response.json(body, { status, headers });
   };
   if (internal) {
@@ -111,7 +113,7 @@ async function handle(request: Request, { params }: RouteContext) {
     }
   }
   const method = operation === "profile" ? ["GET", "PATCH"] : ["POST"];
-  if (!method.includes(request.method)) return reply({ error: "Метод недоступен." }, 405);
+  if (!(operation === "accounts" ? ["GET"] : method).includes(request.method)) return reply({ error: "Метод недоступен." }, 405);
   try {
     const body = request.method === "GET" ? {} : await boundedJson(request);
     await ensureStore();
@@ -132,6 +134,41 @@ async function handle(request: Request, { params }: RouteContext) {
     }
 
     const personal = toPersonalRequest(request, configuration.browserOrigin, request.method === "GET" ? undefined : body);
+    const personalToken = personal.headers.get("cookie")?.replace(/^room_session=/, "") || "";
+    const rawGroup = request.headers.get("cookie")?.split(";").map(part => part.trim())
+      .find(part => part.startsWith(regionalGroupCookieName + "="))?.slice(regionalGroupCookieName.length + 1) || "";
+    const group = regionalTokenPattern.test(rawGroup) ? rawGroup : "";
+    if (operation === "accounts") {
+      const user = await currentUser(personal);
+      if (!user || user.role !== "user") return reply({ error: "Войдите в аккаунт." }, 401);
+      const account = await database.prepare("SELECT kind FROM regional_accounts WHERE user_id=?").bind(user.id).first<{kind:string}>();
+      const accounts = regionalBrowserAccounts(personalToken, group);
+      return reply({ eligible: account?.kind === "private", active: user.id, accounts });
+    }
+    if (operation === "switch-account") {
+      const user = await currentUser(personal);
+      if (!user || user.role !== "user") return reply({ error: "Войдите в аккаунт." }, 401);
+      const token = switchRegionalBrowserAccount(personalToken, group, field(body, "id", 36));
+      const ticket = token && issueRegionalSiteTicket(token);
+      return ticket ? reply({ ticket }, 200, token) : reply({ error: "Войдите в другой аккаунт ещё раз." }, 403);
+    }
+    if (operation === "add-account") {
+      const user = await currentUser(personal);
+      if (!user || user.role !== "user") return reply({ error: "Войдите в аккаунт." }, 401);
+      const email = normalizeEmail(field(body, "email", 254));
+      const address = request.headers.get("x-real-ip") || "";
+      if (!allowRegionalAttempt("add-account", isIP(address) ? address : "unknown", email))
+        return reply({ error: "Повторите попытку позже." }, 429);
+      const { user: other, verifiedHash } = await verifyPasswordLogin(personal, email, field(body, "password", 1024));
+      const token = await createSession(other, verifiedHash);
+      const updatedGroup = addRegionalBrowserAccount(personalToken, group, token);
+      if (!updatedGroup) {
+        await database.prepare("DELETE FROM sessions WHERE token_hash=?").bind(createHash("sha256").update(token).digest("base64url")).run();
+        return reply({ error: "Можно добавить один другой личный аккаунт." }, 403);
+      }
+      const ticket = issueRegionalSiteTicket(token);
+      return ticket ? reply({ ticket }, 200, token, updatedGroup) : reply({ error: "Не удалось открыть сеанс." }, 503);
+    }
     if (operation === "register" || operation === "login") {
       const email = normalizeEmail(field(body, "email", 254));
       const password = field(body, "password", 1024);
@@ -141,27 +178,25 @@ async function handle(request: Request, { params }: RouteContext) {
       }
       let session: string;
       if (operation === "register") {
+        if (body.kind === "company") return reply({ error: "Регистрация компаний скоро откроется." }, 403);
         const mailSettings = passwordMailSettings();
         if (!mailSettings) return reply({ error: "Регистрация временно недоступна. Попробуйте позже." }, 503);
         if (body.privacyAcknowledged !== true || body.offerAccepted !== true) {
           return reply({ error: "Подтвердите политику конфиденциальности и публичную оферту." }, 400);
         }
-        if (body.kind !== "private" && body.kind !== "company") return reply({ error: "Выберите тариф." }, 400);
+        if (body.kind !== "private") return reply({ error: "Выберите тариф." }, 400);
         const phone = field(body, "phone", 50);
-        if (body.kind === "company" && !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))) {
-          return reply({ error: "Укажите телефон." }, 400);
-        }
         const lastName = field(body, "lastName", 80);
         if (!lastName.trim()) return reply({ error: "Укажите фамилию." }, 400);
         const user = await register(personal, email, password, {
           firstName: field(body, "firstName", 80), lastName, phone,
         }, {
-          kind: body.kind, companyName: field(body, "companyName", 160).trim(),
+          kind: "private", companyName: "",
           privacyVersion: configuration.privacyVersion, offerVersion: configuration.offerVersion,
           marketingConsent: body.marketingConsent === true,
         });
         session = await createSession(user);
-        const plan = body.kind === "private" ? "Частное лицо" : "Компания";
+        const plan = "Частное лицо";
         after(async () => {
           try {
             await sendPasswordMail(mailSettings, user.email, "Регистрация в Room Design", [
@@ -182,7 +217,7 @@ async function handle(request: Request, { params }: RouteContext) {
         session = await createSession(user, verifiedHash);
       }
       const ticket = issueRegionalSiteTicket(session);
-      return ticket ? reply({ ticket }, 200, session) : reply({ error: "Не удалось открыть сеанс." }, 503);
+      return ticket ? reply({ ticket }, 200, session, "") : reply({ error: "Не удалось открыть сеанс." }, 503);
     }
 
     if (operation === "forgot-password" || operation === "reset-password") {
@@ -190,13 +225,64 @@ async function handle(request: Request, { params }: RouteContext) {
       return reply(await response.json(), response.status, operation === "reset-password" && response.ok ? "" : undefined);
     }
     if (operation === "logout") {
+      const token = switchRegionalBrowserAccount(personalToken, group, "", true);
+      if (token) {
+        const ticket = issueRegionalSiteTicket(token);
+        return ticket ? reply({ ticket }, 200, token) : reply({ error: "Не удалось переключить аккаунт." }, 503);
+      }
       await deleteSession(personal);
-      return reply({ ok: true }, 200, "");
+      return reply({ ok: true }, 200, "", "");
     }
     if (operation !== "profile" && operation !== "password") return reply({ error: "Операция недоступна." }, 404);
     const user = await currentUser(personal);
     if (!user) return reply({ error: "Войдите в аккаунт." }, 401);
     if (operation === "password") {
+      const kind = await database.prepare("SELECT kind FROM regional_accounts WHERE user_id = ?").bind(user.id).first<{kind:string}>();
+      if (kind?.kind === "private") {
+        const session = personal.headers.get("cookie") || "";
+        const sessionHash = digest(session).toString("hex");
+        const mode = field(body, "mode", 12);
+        const time = Date.now();
+        await database.prepare(`CREATE TABLE IF NOT EXISTS regional_password_change_codes (
+          session_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          code_hash TEXT NOT NULL, expires_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0)`).run();
+        await database.prepare("DELETE FROM regional_password_change_codes WHERE expires_at <= ?").bind(time).run();
+        const codeDigest = (code: string) => createHmac("sha256", configuration.apiSecret).update(sessionHash + code).digest("hex");
+        if (mode === "request") {
+          const mail = passwordMailSettings();
+          if (!mail) return reply({ error: "Отправка писем временно недоступна." }, 503);
+          if (!allowRegionalAttempt("password-change", request.headers.get("x-real-ip") || "unknown", user.email))
+            return reply({ error: "Повторите запрос позже." }, 429);
+          try {
+            await verifyPasswordLogin(personal, user.email, field(body, "currentPassword", 1024));
+          } catch { return reply({ error: "Текущий пароль указан неверно." }, 400); }
+          const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+          const hashed = codeDigest(code);
+          await database.prepare(`INSERT INTO regional_password_change_codes(session_hash,user_id,code_hash,expires_at)
+            VALUES (?,?,?,?) ON CONFLICT(session_hash) DO UPDATE SET code_hash=excluded.code_hash, expires_at=excluded.expires_at, attempts=0`)
+            .bind(sessionHash,user.id,hashed,time+600_000).run();
+          try {
+            await sendPasswordMail(mail, user.email, "Код смены пароля Room Design",
+              `Ваш код: ${code}\n\nКод действует 10 минут. Если вы не меняете пароль, проигнорируйте это письмо.`);
+          } catch {
+            await database.prepare("DELETE FROM regional_password_change_codes WHERE session_hash=? AND code_hash=?").bind(sessionHash,hashed).run();
+            return reply({ error: "Не удалось отправить код. Попробуйте ещё раз." }, 503);
+          }
+          return reply({ codeSent: true });
+        }
+        if (mode !== "confirm") return reply({ error: "Запросите код подтверждения." }, 400);
+        const code = field(body, "code", 6);
+        if (!/^\d{6}$/.test(code)) return reply({ error: "Введите шестизначный код." }, 400);
+        const confirmed = database.transaction(db => {
+          const found = db.prepare(`UPDATE regional_password_change_codes SET attempts=attempts+1
+            WHERE session_hash=? AND user_id=? AND expires_at>? AND attempts<5 RETURNING code_hash`)
+            .get(sessionHash,user.id,time) as {code_hash:string}|undefined;
+          if (!found || !timingSafeEqual(Buffer.from(found.code_hash), Buffer.from(codeDigest(code)))) return false;
+          db.prepare("DELETE FROM regional_password_change_codes WHERE session_hash=?").run(sessionHash);
+          return true;
+        });
+        if (!confirmed) return reply({ error: "Код неверен или истёк." }, 400);
+      }
       await changePassword(user, field(body, "currentPassword", 1024), field(body, "newPassword", 1024));
       await database.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id).run();
       return reply({ ok: true }, 200, "");

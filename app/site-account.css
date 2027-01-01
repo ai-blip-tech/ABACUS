@@ -1,3 +1,5 @@
+@import "../public/room-design-gradient.css";
+
 .site-account {
   display: inline-flex;
   flex-wrap: wrap;
@@ -97,3 +99,25 @@
     grid-column: 1 / -1;
   }
 }
+
+.auth-card .auth-yandex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75em;
+  min-height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+}
+.auth-yandex svg {
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: #8c102a;
+  transition: background-color .18s;
+}
+.auth-yandex:is(:hover, :focus-visible) svg { background: #660b21; }
+
+.auth-card .auth-submit.rd-gradient-button{color:#fff;text-align:center}

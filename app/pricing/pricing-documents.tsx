@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { accountInter } from "@/app/account/inter";
 
 function renderInline(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/u).map((part, index) =>
@@ -9,7 +10,7 @@ function renderInline(text: string) {
 
 function LegalDocument({ source, titleId }: { source: string; titleId: string }) {
   return (
-    <article className="rd-pricing-document" aria-labelledby={titleId}>
+    <article className={`rd-pricing-document ${accountInter.className}`} aria-labelledby={titleId}>
       {source.trim().split(/\n[ \t]*\n/u).map((block, index) => {
         if (block.startsWith("### ")) return <h4 key={index}>{renderInline(block.slice(4))}</h4>;
         if (block.startsWith("## ")) return <h3 key={index}>{renderInline(block.slice(3))}</h3>;

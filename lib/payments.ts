@@ -47,6 +47,7 @@ export async function createTokenPayment(input: { userId: string; idempotencyKey
     quote = await quoteTokenPurchase(Number(input.rubles || 0));
   }
   const id = crypto.randomUUID();
+  if (quote.tokenAmount < 30) throw new Error("Минимум 30 токенов за покупку.");
   const providerName = process.env.PAYMENT_PROVIDER || "mock";
   const provider = paymentProvider(providerName);
   const now = new Date().toISOString();

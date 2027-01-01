@@ -216,7 +216,7 @@ export async function currentUser(request: Request): Promise<AppUser | null> {
 }
 
 export async function register(request: Request, email: string, password: string, profile: RegistrationProfile,
-  regionalRegistration?: Parameters<typeof regionalAccountRegistration>[1]) {
+  regionalRegistration?: Parameters<typeof regionalAccountRegistration>[1] & { yandexSubject?: string }) {
   const tenant = await tenantForRequest(request);
   const normalized = normalizeEmail(email);
   const firstName = profile.firstName.trim().slice(0, 80);
@@ -233,7 +233,11 @@ export async function register(request: Request, email: string, password: string
   await d1().batch([
     d1().prepare("INSERT INTO users (id, email, password_hash, password_salt, password_algorithm, password_iterations, global_role, first_name, last_name, phone, company_role, created_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(user.id, user.email, secured.hash, secured.salt, secured.algorithm, secured.iterations, user.role, user.firstName, user.lastName, user.phone, user.companyRole, now, now),
     d1().prepare("INSERT INTO tenant_memberships (tenant_id, user_id, role, created_at) VALUES (?, ?, ?, ?)").bind(tenant.id, user.id, user.tenantRole, now),
-    d1().prepare("INSERT INTO auth_identities (id, user_id, provider, provider_user_id, provider_email, created_at, updated_at) VALUES (?, ?, 'password', ?, ?, ?, ?)").bind(crypto.randomUUID(), user.id, user.id, user.email, now, now),
+    regionalRegistration?.yandexSubject
+      ? d1().prepare("INSERT INTO auth_identities (id, user_id, provider, provider_user_id, created_at, updated_at) VALUES (?, ?, 'yandex', ?, ?, ?)")
+        .bind(crypto.randomUUID(), user.id, regionalRegistration.yandexSubject, now, now)
+      : d1().prepare("INSERT INTO auth_identities (id, user_id, provider, provider_user_id, provider_email, created_at, updated_at) VALUES (?, ?, 'password', ?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), user.id, user.id, user.email, now, now),
     ...(regionalRegistration ? [regionalAccountRegistration(user.id, regionalRegistration, now)] : []),
   ]);
   return user;
@@ -341,7 +345,7 @@ export async function changePassword(user: AppUser, currentPassword: string, new
   if (!update.meta.changes) throw new Error("Пароль уже изменился. Войдите снова.");
 }
 
-export async function createSession(user: AppUser, verifiedHash?: string) {
+export async function createSession(user: Pick<AppUser, "id" | "tenantId">, verifiedHash?: string) {
   await ensureStore();
   const token = randomValue();
   const now = new Date();

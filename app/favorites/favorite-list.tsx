@@ -64,7 +64,7 @@ function DocumentIcon() {
   </svg>;
 }
 
-export default function FavoriteList({ pickerId }: { pickerId?: string }) {
+export default function FavoriteList({ pickerId, embedded = false }: { pickerId?: string; embedded?: boolean }) {
   const products = useCatalogFavorites();
   const renders = useFavoriteRenders(!pickerId);
   const renderCount = renders.entries?.length ?? 0;
@@ -233,9 +233,10 @@ export default function FavoriteList({ pickerId }: { pickerId?: string }) {
     } finally { setBusy(false); }
   }
 
+  const Title = embedded ? "h2" : "h1";
   return <>
     {picker && <a className="favorite-picker-back" href={picker.returnTo}>{picker.mode === "layout" ? "← К планировке" : "← В In My Room"}</a>}
-    <h1 tabIndex={-1} ref={mainTitle}>Избранное<sup>{counts.all}</sup></h1>
+    <Title tabIndex={-1} ref={mainTitle}>Избранное<sup>{counts.all}</sup></Title>
     {pickerId && <p className="favorite-picker-hint">{picker
       ? "Дважды нажмите на товар или нажмите «Выбрать», чтобы добавить его."
       : picker === null ? "Откройте «Избранное» из In My Room, чтобы выбрать товар." : "Открываем избранное…"}</p>}

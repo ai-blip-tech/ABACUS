@@ -19,7 +19,7 @@ const subscribeToHash = (listener: () => void) => {
 const getToken = () => new URLSearchParams(window.location.hash.slice(1)).get("token") || "";
 const serverToken = () => "";
 
-export default function PasswordRecoveryForm({ mode }: { mode: "request" | "reset" }) {
+export default function PasswordRecoveryForm({ mode, onBack }: { mode: "request" | "reset"; onBack?: () => void }) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -69,8 +69,9 @@ export default function PasswordRecoveryForm({ mode }: { mode: "request" | "rese
     }
   }
 
+  const Wrapper = onBack ? "div" : "main";
   return (
-    <main className="password-recovery-screen">
+    <Wrapper className={onBack ? undefined : "password-recovery-screen"}>
       <section className="auth-card auth-card-compact password-recovery-card" aria-labelledby="password-recovery-title">
         <span>ROOM DESIGN</span>
         <h1 id="password-recovery-title">{title}</h1>
@@ -96,8 +97,8 @@ export default function PasswordRecoveryForm({ mode }: { mode: "request" | "rese
           </form>
         )}
         {resetting && !done && <Link className="auth-switch" href={returnTo ? `/forgot-password?returnTo=${encodeURIComponent(returnTo)}` : "/forgot-password"}>Запросить новую ссылку</Link>}
-        <Link className="auth-switch" href={loginHref}>{returnTo ? "← В конфигуратор" : done && resetting ? "Войти с новым паролем" : "Вернуться ко входу"}</Link>
+        {onBack ? <button type="button" className="auth-switch" onClick={onBack}>Вернуться ко входу</button> : <Link className="auth-switch" href={loginHref}>{returnTo ? "← В конфигуратор" : done && resetting ? "Войти с новым паролем" : "Вернуться ко входу"}</Link>}
       </section>
-    </main>
+    </Wrapper>
   );
 }

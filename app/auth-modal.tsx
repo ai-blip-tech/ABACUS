@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PasswordRecoveryForm from "./password-recovery-form";
 import { accountRequest, regionalAccountAvailable } from "./regional-account-request";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
@@ -19,7 +20,7 @@ export type SignedInUser = {
 
 export function AuthModal({
   mode, onMode, onClose, onSignedIn, context = "default", required = false,
-  nativeDialog = false, linkTarget, recoveryHref = "/forgot-password", t = (text) => text,
+  nativeDialog = false, addAccount = false, linkTarget, recoveryHref = "/forgot-password", t = (text) => text,
 }: {
   mode: AuthMode;
   onMode: (mode: AuthMode) => void;
@@ -28,11 +29,14 @@ export function AuthModal({
   context?: "default" | "norr-product";
   required?: boolean;
   nativeDialog?: boolean;
+  addAccount?: boolean;
   linkTarget?: "_top";
   recoveryHref?: string;
   t?: (text: string) => string;
 }) {
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
   const [regional, setRegional] = useState(false);
+  const [yandexEnabled, setYandexEnabled] = useState(false);
   const [kind, setKind] = useState("private");
   useEffect(() => setRegional(regionalAccountAvailable()), []);
   const [email, setEmail] = useState("");
@@ -43,9 +47,36 @@ export function AuthModal({
   const titleId = useId();
   const registering = mode === "register";
   const norrProduct = context === "norr-product";
+  const companyComingSoon = registering && regional && kind === "company";
+  useEffect(() => {
+    if (!regional || norrProduct || window.location.origin !== "https://roomdesign.com.ru") return;
+    const controller = new AbortController();
+    void fetch("https://accounts.roomdesign.com.ru/api/auth/yandex/status", {
+      cache: "no-store", signal: controller.signal,
+    }).then(response => response.ok ? response.json() : null).then(result => {
+      if (!controller.signal.aborted) setYandexEnabled(result?.enabled === true);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, [regional, norrProduct]);
+
+  function startYandex() {
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/auth/yandex/start";
+    form.target = "_top";
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "kind";
+    input.value = "private";
+    form.append(input);
+    document.body.append(form);
+    form.submit();
+    form.remove();
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (companyComingSoon) return;
     setBusy(true);
     setError("");
     try {
@@ -58,7 +89,7 @@ export function AuthModal({
           marketingConsent: fields.has("marketingConsent"),
         }),
       } : { email, password };
-      const response = await accountRequest(`/api/auth/${mode}`, {
+      const response = await accountRequest(`/api/auth/${addAccount ? "add-account" : mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -78,7 +109,7 @@ export function AuthModal({
     onMode(registering ? "login" : "register");
   }
 
-  const title = registering ? norrProduct ? "ПРОЙДИТЕ БЫСТРУЮ РЕГИСТРАЦИЮ" : "Создайте аккаунт" : "Войдите в аккаунт";
+  const title = addAccount ? "Войти в другой аккаунт" : registering ? norrProduct ? "ПРОЙДИТЕ БЫСТРУЮ РЕГИСТРАЦИЮ" : "Создайте аккаунт" : "Войдите в аккаунт";
   const description = registering
     ? norrProduct ? "Чтобы загрузить фото интерьера и примерить выбранный товар." : "Зарегистрируйтесь, чтобы сохранять проекты и генерации."
     : "Введите email и пароль, чтобы продолжить работу.";
@@ -88,34 +119,38 @@ export function AuthModal({
       className="auth-overlay"
       role={nativeDialog ? undefined : "dialog"}
       aria-modal={nativeDialog ? undefined : true}
-      aria-labelledby={nativeDialog ? undefined : titleId}
+      aria-labelledby={nativeDialog || recoveryOpen ? undefined : titleId}
     >
-      <form className={norrProduct ? "auth-card auth-card-compact auth-card-norr" : "auth-card auth-card-compact"} onSubmit={submit}>
+      {recoveryOpen ? <PasswordRecoveryForm mode="request" onBack={() => setRecoveryOpen(false)} /> : <form className={norrProduct ? "auth-card auth-card-compact auth-card-norr" : "auth-card auth-card-compact"} onSubmit={submit}>
         {!required && <button className="auth-close" type="button" aria-label={t("Закрыть")} onClick={onClose}>×</button>}
         <span>{norrProduct ? "ROOM DESIGN × NORR MØBLER" : "ROOM DESIGN"}</span>
         <h2 id={titleId}>{t(title)}</h2>
         <p>{t(description)}</p>
-        {registering && <label>{t("Имя")}<input aria-label={t("Имя обязательно")} value={firstName} onChange={(event) => setFirstName(event.target.value)} required autoComplete="given-name" autoFocus /></label>}
-        <label>Email<input aria-label={t("Email логин")} type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" autoFocus={!registering} /></label>
-        <label>{t("Пароль")}<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} autoComplete={registering ? "new-password" : "current-password"} /></label>
         {registering && regional && <fieldset>
           <legend>{t("Тариф")}</legend>
           <label><input type="radio" name="kind" value="private" checked={kind === "private"} onChange={() => setKind("private")} />{t("Частное лицо")}</label>
           <label><input type="radio" name="kind" value="company" checked={kind === "company"} onChange={() => setKind("company")} />{t("Компания")}</label>
+        </fieldset>}
+        {companyComingSoon ? <p role="status">{t("Регистрация компаний скоро откроется.")}</p> : <>
+        {registering && <label>{t("Имя")}<input aria-label={t("Имя обязательно")} value={firstName} onChange={(event) => setFirstName(event.target.value)} required autoComplete="given-name" autoFocus /></label>}
+        <label>Email<input aria-label={t("Email логин")} type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" autoFocus={!registering} /></label>
+        <label>{t("Пароль")}<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} autoComplete={registering ? "new-password" : "current-password"} /></label>
+        {registering && regional && <fieldset aria-label={t("Данные для регистрации")}>
           <label>{t("Фамилия")}<input name="lastName" autoComplete="family-name" maxLength={80} required /></label>
-          {kind === "company" && <>
-            <label>{t("Телефон")}<input type="tel" name="phone" autoComplete="tel" maxLength={50} required /></label>
-            <label>{t("Название компании")}<input name="companyName" autoComplete="organization" maxLength={160} /></label>
-          </>}
           <label><input type="checkbox" name="privacyAcknowledged" required /><Link href="/pricing?document=privacy#privacy" target="_blank">{t("Принимаю политику конфиденциальности")}</Link></label>
           <label><input type="checkbox" name="offerAccepted" required /><Link href="/pricing?document=offer#offer" target="_blank">{t("Принимаю публичную оферту")}</Link></label>
           <label><input type="checkbox" name="marketingConsent" />{t("Согласен получать информационно-рекламную рассылку Room Design")}</label>
         </fieldset>}
         {error && <p className="auth-error" role="alert">{t(error)}</p>}
-        <button className="auth-submit" disabled={busy}>{t(busy ? "Подождите…" : registering ? "Зарегистрироваться" : "Войти")}</button>
-        {!registering && <Link className="auth-switch auth-recovery-link" href={recoveryHref} target={linkTarget}>{t("Забыл пароль")}</Link>}
-        <button className="auth-switch" type="button" disabled={busy} onClick={switchMode}>{t(registering ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться")}</button>
-      </form>
+        <button className={regional ? "auth-submit rd-gradient-button" : "auth-submit"} disabled={busy}>{t(busy ? "Подождите…" : registering ? "Создать аккаунт" : "Войти")}</button>
+        </>}
+        {!addAccount && yandexEnabled && kind === "private" && <button className="auth-yandex" type="button" onClick={startYandex} disabled={busy}>
+          <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.7406 33.9778H29.0888V9.04445H22.7591C16.3928 9.04445 13.0537 12.303 13.0537 17.1176C13.0537 21.2731 15.2186 23.6164 19.0531 26.1609L21.3831 27.6987L18.3926 25.1907L12.4666 33.9778H17.1817L23.5113 24.5317L21.3097 23.0672C18.6494 21.2731 17.3468 19.8818 17.3468 16.8613C17.3468 14.2069 19.2182 12.4128 22.7775 12.4128H24.7222V33.9778H24.7406Z" /></svg>
+          <span>Войти с Яндекс ID</span>
+        </button>}
+        {!addAccount && !registering && (norrProduct || linkTarget ? <Link className="auth-switch auth-recovery-link" href={recoveryHref} target={linkTarget}>{t("Забыл пароль")}</Link> : <button type="button" className="auth-switch auth-recovery-link" onClick={() => setRecoveryOpen(true)}>{t("Забыл пароль")}</button>)}
+        {!addAccount && <button className="auth-switch" type="button" disabled={busy} onClick={switchMode}>{t(registering ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться")}</button>}
+      </form>}
     </div>
   );
 }

@@ -1,0 +1,57 @@
+@import "../../public/room-design-gradient.css";
+
+.rd-private-dashboard {
+  background: #fff;
+  color: #211c19;
+  width: min(92%, 1280px);
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 64px) 0 70px;
+}
+.rd-private-dashboard h1 { font-size: clamp(34px, 5.4vw, 66px); font-weight: 500; margin: 0 0 26px; }
+.rd-private-dashboard nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.rd-private-dashboard nav a {
+  padding: 10px 16px;
+  border: 1px solid #e3dedb;
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+}
+.rd-private-dashboard nav a[aria-current="page"] { color: white; background: #8c102a; border-color: #8c102a; }
+.rd-private-dashboard nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rd-private-panel, .rd-private-dashboard .account-section {
+  border: 1px solid #e3dedb;
+  background: #fff;
+  padding: clamp(18px, 3.5vw, 32px);
+  margin-bottom: 16px;
+}
+.rd-private-dashboard .account-section header { display: block; border: 0; padding: 0; }
+.rd-private-dashboard .account-section header > :is(span, small) { display: none; }
+.rd-private-dashboard .account-section-body { padding: 16px 0 0; }
+.rd-private-dashboard .account-section :is(h2, label, input, button), .rd-private-dashboard .favorite-page :is(h1, h2) { font-family: inherit; }
+.rd-private-dashboard .favorite-page { width: 100%; padding: 0; font-family: inherit; }
+.rd-private-dashboard .account-form label { color: #211c19; }
+.rd-private-dashboard .account-form input { background: #fff; }
+.rd-private-dashboard .account-primary { background: #8c102a; border-color: #8c102a; color:#fff; }
+.rd-private-dashboard .account-primary:hover { background: #660b21; border-color: #660b21; }
+.rd-private-balance { font-size: clamp(25px, 5vw, 42px); }
+.rd-private-slider {
+  display: grid;
+  place-items: center start;
+  position: relative;
+  max-width: 620px;
+  min-height: 32px;
+  margin: 10px 0 20px;
+  isolation: isolate;
+}
+.rd-private-slider::before, .rd-private-slider > span {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  height: 7px;
+  border-radius: 999px;
+}
+.rd-private-slider::before { width: 100%; background: #e6e1df; z-index: -2; }
+.rd-private-slider > span { width: var(--progress); z-index: -1; }
+.rd-private-slider input { width: 100%; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.rd-private-slider input::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; border-radius: 50%; border: 2px solid #8c102a; background: #fff; }
+.rd-private-slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8c102a; background: #fff; }
