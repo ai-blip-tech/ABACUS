@@ -1,5 +1,6 @@
 const legacyTenantHosts = new Set([
   "norr-club.testaimoblernorr.chatgpt.site", "roomdesign.norrmobler.ru",
+  "configurator.norrmobler.ru", "configurator.normobler.ru",
   ...(process.env.NODE_ENV === "production" ? [] : ["norr.localhost"]),
 ]);
 

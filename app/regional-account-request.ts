@@ -1,6 +1,8 @@
+import { regionalBrowserOriginAllowed } from "@/lib/regional-account-origins";
+
 export function regionalAccountAvailable() {
   return typeof window !== "undefined" &&
-    window.location.origin === process.env.NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_SITE &&
+    regionalBrowserOriginAllowed(window.location.origin, process.env.NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_SITE) &&
     !!process.env.NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_ORIGIN;
 }
 

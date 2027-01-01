@@ -1,8 +1,11 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
+import { after } from "next/server";
 import { changePassword, createSession, currentUser, deleteSession, ensureStore, normalizeEmail,
   register, updateProfile, verifyPasswordLogin } from "@/lib/auth";
 import { database } from "@/lib/server-runtime";
+import { passwordMailSettings, regionalRecoveryOrigin, sendPasswordMail } from "@/lib/password-recovery-mail";
+import { regionalBrowserOriginAllowed } from "@/lib/regional-account-origins";
 import { allowRegionalAttempt, ensureRegionalAccountStore, exchangeRegionalSiteTicket, issueRegionalSiteTicket,
   regionalSiteIdentity, regionalTokenPattern, revokeRegionalSiteSession } from "@/lib/regional-account-store";
 import { POST as requestRecovery } from "../../auth/forgot-password/route";
@@ -94,8 +97,12 @@ async function handle(request: Request, { params }: RouteContext) {
       return reply({ error: "Доступ закрыт." }, 403);
     }
   } else {
-    if (request.headers.get("origin") !== configuration.browserOrigin) return reply({ error: "Доступ закрыт." }, 403);
-    headers.set("Access-Control-Allow-Origin", configuration.browserOrigin);
+    const origin = request.headers.get("origin");
+    const regionalReset = operation === "reset-password" && origin === regionalRecoveryOrigin();
+    if (!origin || (!regionalReset && !regionalBrowserOriginAllowed(origin, configuration.browserOrigin))) {
+      return reply({ error: "Доступ закрыт." }, 403);
+    }
+    headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Credentials", "true");
     if (request.method === "OPTIONS") {
       headers.set("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
@@ -134,6 +141,8 @@ async function handle(request: Request, { params }: RouteContext) {
       }
       let session: string;
       if (operation === "register") {
+        const mailSettings = passwordMailSettings();
+        if (!mailSettings) return reply({ error: "Регистрация временно недоступна. Попробуйте позже." }, 503);
         if (body.privacyAcknowledged !== true || body.offerAccepted !== true) {
           return reply({ error: "Подтвердите политику конфиденциальности и публичную оферту." }, 400);
         }
@@ -152,6 +161,19 @@ async function handle(request: Request, { params }: RouteContext) {
           marketingConsent: body.marketingConsent === true,
         });
         session = await createSession(user);
+        const plan = body.kind === "private" ? "Частное лицо" : "Компания";
+        after(async () => {
+          try {
+            await sendPasswordMail(mailSettings, user.email, "Регистрация в Room Design", [
+              "Ваш аккаунт Room Design создан.",
+              `Выбранный тариф — «${plan}».`,
+              `Войти в аккаунт: ${configuration.browserOrigin}/?auth=login`,
+              "Если вы не регистрировались, напишите нам: info@roomdesign.com.ru.",
+            ].join("\n\n"));
+          } catch {
+            console.error("[regional-account] Registration email delivery failed");
+          }
+        });
       } else {
         const { user, verifiedHash } = await verifyPasswordLogin(personal, email, password);
         if (!await database.prepare("SELECT 1 FROM regional_accounts WHERE user_id = ?").bind(user.id).first()) {
