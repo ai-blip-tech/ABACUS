@@ -1,4 +1,4 @@
-import { regionalBrowserSession } from "@/lib/regional-cutover";
+import { isProtectedLegacyAdmin, regionalAuthApplies, regionalBrowserSession } from "@/lib/regional-cutover";
 import { currentUser, ensureStore, updateProfile } from "@/lib/auth";
 import { database } from "@/lib/server-runtime";
 
@@ -20,6 +20,9 @@ export async function PATCH(request: Request) {
   }
   const user = await currentUser(request);
   if (!user) return Response.json({ error: "Войдите в аккаунт." }, { status: 401 });
+  if (regionalAuthApplies(request) && (user.role !== "admin" || !isProtectedLegacyAdmin(user.email))) {
+    return Response.json({ error: "Откройте профиль через новый аккаунт Room Design." }, { status: 403 });
+  }
   try {
     const body = await request.json() as { firstName?: string; lastName?: string; phone?: string; companyRole?: string };
     const updated = await updateProfile(user, {

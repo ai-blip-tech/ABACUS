@@ -1,8 +1,8 @@
-import { regionalCutoverApplies } from "@/lib/regional-cutover";
+import { regionalAuthApplies } from "@/lib/regional-cutover";
 import { createSession, register, sessionCookie } from "@/lib/auth";
 
 export async function POST(request: Request) {
-  if (regionalCutoverApplies(request)) {
+  if (regionalAuthApplies(request)) {
     return Response.json({ error: "Воспользуйтесь новой формой Room Design." }, { status: 403 });
   }
   try {

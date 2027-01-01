@@ -1,6 +1,8 @@
+import { regionalAuthApplies } from "@/lib/regional-cutover";
 import { clearGoogleStateCookie, finishGoogleLogin } from "@/lib/google-auth";
 
 export async function GET(request: Request) {
+  if (regionalAuthApplies(request)) return new Response(null, { status: 403 });
   const url = new URL(request.url);
   try {
     const result = await finishGoogleLogin(request, url.searchParams.get("code") || "", url.searchParams.get("state") || "");

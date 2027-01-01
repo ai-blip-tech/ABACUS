@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: "BACKUP_ROOM_DESIGN_PRODUCTION, INSTALL_ROOM_DESIGN_POPPLER, PREFLIGHT_ROOM_DESIGN_MEASURED_PLAN, or PREFLIGHT_ROOM_DESIGN_PLANNER"
+        description: "BACKUP_ROOM_DESIGN_PRODUCTION, INSTALL_ROOM_DESIGN_POPPLER, PREFLIGHT_ROOM_DESIGN_MEASURED_PLAN, or PREFLIGHT_ROOM_DESIGN_PLANNER, or ENABLE_ROOM_DESIGN_REGIONAL_CUTOVER"
         required: true
+        type: string
+
+      regional_user_id:
+        description: "Verified regional production test user ID, for cutover only"
+        required: false
         type: string
 
       candidate_sha:
@@ -27,6 +32,100 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  regional-disable-legacy:
+    name: Verify regional storage separation and disable legacy Room Design access
+    if: ${{ inputs.confirmation == 'ENABLE_ROOM_DESIGN_REGIONAL_CUTOVER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production-backup
+    steps:
+      - uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
+        env:
+          EXPECTED_PRODUCTION_SHA: ${{ inputs.expected_production_sha }}
+          VERIFIED_REGIONAL_USER_ID: ${{ inputs.regional_user_id }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          command_timeout: 3m
+          envs: EXPECTED_PRODUCTION_SHA,VERIFIED_REGIONAL_USER_ID
+          script: |
+            set -eu
+            umask 077
+            cd "$HOME/ABACUS"
+            test "$(git rev-parse HEAD)" = "$EXPECTED_PRODUCTION_SHA"
+            curl -fsS --max-time 10 https://roomdesign.com.ru/api/health >/dev/null
+            curl -fsS --max-time 10 https://accounts.roomdesign.com.ru/reset-password >/dev/null
+            python3 - "$VERIFIED_REGIONAL_USER_ID" <<'PY_VERIFY'
+            import re, sqlite3, sys
+            from pathlib import Path
+            from urllib.error import HTTPError
+            from urllib.request import Request, urlopen
+            import json
+            import secrets
+
+            identity = sys.argv[1]
+            if not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", identity):
+                raise SystemExit("Invalid verified regional test identifier")
+            env = {}
+            for line in Path(".env").read_text().splitlines():
+                if "=" in line and line.startswith("ROOM_DESIGN_REGIONAL_"):
+                    key, _, value = line.partition("=")
+                    env[key] = value
+            if env.get("ROOM_DESIGN_REGIONAL_ACCOUNT_SITE") != "https://roomdesign.com.ru":
+                raise SystemExit("Regional production settings are missing")
+            database = Path("data/room-design.sqlite").resolve().as_uri() + "?mode=ro"
+            with sqlite3.connect(database, uri=True) as db:
+                person = db.execute(
+                    "SELECT email, first_name, last_name, phone, company_role, password_hash, password_salt, password_algorithm FROM users WHERE id = ?",
+                    (identity,),
+                ).fetchone()
+                if not person or person[0] != identity + "@regional-account.invalid" or any(person[1:7]) or person[7] != "regional":
+                    raise SystemExit("Amsterdam profile storage separation failed")
+                administrators = db.execute(
+                    "SELECT email FROM users WHERE global_role = 'admin' AND lower(email) LIKE ?",
+                    ("testaimoblernorr@%",),
+                ).fetchall()
+                if administrators != [(env.get("ROOM_DESIGN_REGIONAL_LEGACY_ADMIN"),)]:
+                    raise SystemExit("Could not verify the protected administrator")
+                legacy_accounts = db.execute(
+                    """SELECT count(*) FROM users JOIN tenant_memberships ON users.id = tenant_memberships.user_id
+                       WHERE tenant_memberships.tenant_id = 'tenant_roomdesign' AND users.password_algorithm <> 'regional'"""
+                ).fetchone()[0]
+
+            marker = Path(env["ROOM_DESIGN_REGIONAL_ENFORCE_FILE"])
+            if marker.resolve() != Path("data/.regional-legacy-disabled").resolve():
+                raise SystemExit("Unexpected cutover path")
+            def login_code(email):
+                request = Request(
+                    "https://roomdesign.com.ru/api/auth/login",
+                    data=json.dumps({"email": email, "password": secrets.token_urlsafe(32)}).encode(),
+                    headers={"Content-Type": "application/json"},
+                )
+                try:
+                    with urlopen(request, timeout=10) as response:
+                        return response.status
+                except HTTPError as error:
+                    return error.code
+
+            already_active = marker.exists()
+            if not already_active and login_code("regional-cutover-probe@example.invalid") != 401:
+                raise SystemExit("Unexpected pre-cutover login behavior")
+            marker.touch(mode=0o600, exist_ok=True)
+            try:
+                if login_code("regional-cutover-probe@example.invalid") != 403:
+                    raise SystemExit("Legacy sign-in was not blocked")
+                if login_code(administrators[0][0]) != 401:
+                    raise SystemExit("Protected administrator no longer reaches password verification")
+            except BaseException:
+                if not already_active:
+                    marker.unlink(missing_ok=True)
+                raise
+            print("AMSTERDAM_PROFILE_WITHOUT_PERSONAL_FIELDS=verified")
+            print("PROTECTED_ADMIN_PASSWORD_ROUTE=verified")
+            print(f"ROOM_DESIGN_LEGACY_ACCOUNT_ACCESS_BLOCKED={legacy_accounts}")
+            PY_VERIFY
+
   planner-preflight:
     name: Build Room Design Planner and test its converter on Linux
     if: ${{ inputs.confirmation == 'PREFLIGHT_ROOM_DESIGN_PLANNER' }}

@@ -1,4 +1,4 @@
-import { regionalCutoverApplies } from "@/lib/regional-cutover";
+import { regionalAuthApplies } from "@/lib/regional-cutover";
 import { isIP } from "node:net";
 import { after } from "next/server";
 import { discardPasswordReset, issuePasswordReset, normalizeEmail, passwordResetLifetimeMinutes } from "@/lib/auth";
@@ -8,7 +8,7 @@ const headers = { "Cache-Control": "no-store" };
 const emailPattern = /^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/u;
 
 export async function POST(request: Request) {
-  if (regionalCutoverApplies(request)) {
+  if (regionalAuthApplies(request)) {
     return Response.json({ error: "Воспользуйтесь новой формой Room Design." }, { status: 403 });
   }
   const body = request.headers.get("content-type")?.startsWith("application/json")

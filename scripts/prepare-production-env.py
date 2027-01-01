@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64, gzip, hashlib, json, os, re, subprocess, sys, tempfile
+import base64, gzip, hashlib, json, os, re, sqlite3, subprocess, sys, tempfile
 
 path = Path(sys.argv[1])
 private_model = os.environ.get("ROOM_DESIGN_MEASURE_AI_MODEL", "").strip()
@@ -298,6 +298,29 @@ updates = {
     "ONO_V2_ENABLED": "true",
     "ROOM_DWG_CONVERTER": sys.argv[3],
 }
+regional_secret = os.environ.get("ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET", "").strip()
+if not re.fullmatch(r"[0-9a-f]{64}", regional_secret):
+    raise SystemExit("Missing regional account service configuration")
+data_root = Path(sys.argv[2])
+database_uri = (data_root / "room-design.sqlite").as_uri() + "?mode=ro"
+with sqlite3.connect(database_uri, uri=True) as connection:
+    protected_admins = connection.execute(
+        "SELECT email FROM users WHERE global_role = 'admin' AND lower(email) LIKE ?",
+        ("testaimoblernorr@%",),
+    ).fetchall()
+if len(protected_admins) != 1 or not re.fullmatch(r"[^\s@=]+@[^\s@=]+", protected_admins[0][0]):
+    raise SystemExit("Could not identify the protected Room Design administrator")
+updates.update({
+    "ROOM_DESIGN_REGIONAL_ACCOUNT_SITE": "https://roomdesign.com.ru",
+    "ROOM_DESIGN_REGIONAL_ACCOUNT_ORIGIN": "https://accounts.roomdesign.com.ru",
+    "ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET": regional_secret,
+    "ROOM_DESIGN_REGIONAL_LEGACY_ADMIN": protected_admins[0][0],
+    "ROOM_DESIGN_REGIONAL_ENFORCE_FILE": str(data_root / ".regional-legacy-disabled"),
+    "NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_SITE": "https://roomdesign.com.ru",
+    "NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_ORIGIN": "https://accounts.roomdesign.com.ru",
+})
+print("REGIONAL_ADMIN_GUARD=verified")
+
 output = []
 seen = set()
 for line in lines:

@@ -68,9 +68,11 @@ export async function provisionRegionalIdentity(identity: RegionalSiteIdentity, 
     db.prepare(`INSERT OR IGNORE INTO plans (id, code, name, included_tokens, billing_period, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?)`)
       .run(planId, identity.kind, privateAccount ? "Частное лицо" : "Компания", privateAccount ? 30 : 0, privateAccount ? null : "month", now, now);
+    const configuredPlan = db.prepare("SELECT id FROM plans WHERE code = ?").get(identity.kind);
+    if (!configuredPlan || typeof configuredPlan.id !== "string") throw new Error("Regional account plan is unavailable.");
     db.prepare(`INSERT INTO subscriptions (id, user_id, plan_id, status, started_at, current_period_start, created_at, updated_at)
       SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM subscriptions WHERE user_id = ?)`)
-      .run(crypto.randomUUID(), identity.id, planId, privateAccount ? "active" : "pending", now, now, now, now, identity.id);
+      .run(crypto.randomUUID(), identity.id, configuredPlan.id, privateAccount ? "active" : "pending", now, now, now, now, identity.id);
     if (privateAccount) {
       const creditId = `regional-registration:${identity.id}`;
       db.prepare(`INSERT OR IGNORE INTO token_accounts (id, user_id, balance, created_at, updated_at)
