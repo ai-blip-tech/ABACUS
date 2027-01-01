@@ -1,0 +1,18 @@
+name: Prepare an attested Room Design SPB build
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: roomdesign-spb-build
+  cancel-in-progress: false
+
+jobs:
+  build-spb:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    # Replace the placeholder with the reviewed commit containing the reusable workflow.
+    uses: ai-blip-tech/ABACUS/.github/workflows/spb-release-builder.yml@11d1c93413a6ec617eaf46e6686935be5c617507
