@@ -23,6 +23,28 @@ jobs:
           persist-credentials: false
       - id: planner
         uses: ./.github/actions/build-room-design-planner
+      - name: Build Next.js release on the CI runner
+        id: next_package
+        env:
+          NEXT_PUBLIC_ONO_V2_ENABLED: "true"
+          NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_SITE: https://roomdesign.com.ru
+          NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_ORIGIN: https://accounts.roomdesign.com.ru
+          ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/roomdesign-next-build-data
+          NODE_OPTIONS: --max-old-space-size=6000
+        run: |
+          npm run build
+          printf '%s\n' "$GITHUB_SHA" > .next/ROOM_DESIGN_RELEASE_SHA
+          tar -C .next --exclude='./cache' --exclude='./diagnostics' --exclude='./room-design-planner-tools' -czf "$RUNNER_TEMP/roomdesign-next-build.tar.gz" .
+          echo "digest=$(sha256sum "$RUNNER_TEMP/roomdesign-next-build.tar.gz" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Upload verified Next.js build
+        id: next_upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: roomdesign-next-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/roomdesign-next-build.tar.gz
+          retention-days: 2
+          if-no-files-found: error
+          compression-level: 0
       - name: Stage private catalogue and configurator prices
         id: stage_configurator_prices
         uses: appleboy/ssh-action@v1.2.0
@@ -91,11 +113,13 @@ jobs:
           ROOM_DESIGN_VANKOV_BUNDLE_URL: ${{ secrets.ROOM_DESIGN_VANKOV_BUNDLE_URL }}
           ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL }}
           ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET: ${{ secrets.ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET }}
+          ROOM_DESIGN_NEXT_ARTIFACT: ${{ steps.next_upload.outputs.artifact-id }}
+          ROOM_DESIGN_NEXT_DIGEST: ${{ steps.next_package.outputs.digest }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES,ROOM_DESIGN_VANKOV_BUNDLE_KEY,ROOM_DESIGN_VANKOV_BUNDLE_URL,ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY,ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL,ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET
+          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES,ROOM_DESIGN_VANKOV_BUNDLE_KEY,ROOM_DESIGN_VANKOV_BUNDLE_URL,ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY,ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL,ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET,ROOM_DESIGN_NEXT_ARTIFACT,ROOM_DESIGN_NEXT_DIGEST
           command_timeout: 18m
           script: |
             set -eu
@@ -382,7 +406,7 @@ jobs:
             echo "RESOURCE_SNAPSHOT_BEFORE_BUILD"
             free -h || true
             df -h . || true
-            ROOM_DESIGN_LOW_MEMORY_BUILD=1 RAYON_NUM_THREADS=1 MALLOC_ARENA_MAX=2 NODE_OPTIONS=--max-old-space-size=1152 ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-build-data" timeout --signal=TERM --kill-after=30s 12m npm run build -- --webpack
+            sh scripts/install-room-design-next-build.sh "$release_sha"
             sh scripts/install-room-design-planner-build.sh "$release_sha"
             unset PLANNER_BUILD_TOKEN
             if [ -d .planner-archive-candidate ]; then
@@ -414,7 +438,7 @@ jobs:
             fi
 
             candidate_port=3901
-            ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-smoke-data" PORT="$candidate_port" ./node_modules/.bin/next start >candidate.log 2>&1 &
+            ROOM_DESIGN_REGIONAL_ACCOUNT_SITE="" ROOM_DESIGN_DATA_DIR="$(pwd)/isolated-smoke-data" PORT="$candidate_port" ./node_modules/.bin/next start >candidate.log 2>&1 &
             candidate_pid=$!
             curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused "http://127.0.0.1:${candidate_port}/api/health" >/dev/null
             curl --fail --silent --show-error "http://127.0.0.1:${candidate_port}/" >/dev/null
