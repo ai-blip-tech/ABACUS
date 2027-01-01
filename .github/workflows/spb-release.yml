@@ -15,4 +15,4 @@ jobs:
       id-token: write
       attestations: write
     # Replace the placeholder with the reviewed commit containing the reusable workflow.
-    uses: ai-blip-tech/ABACUS/.github/workflows/spb-release-builder.yml@11d1c93413a6ec617eaf46e6686935be5c617507
+    uses: ai-blip-tech/ABACUS/.github/workflows/spb-release-builder.yml@2a552d352b01d1267fa5e5278b2e774377fb1aa7
