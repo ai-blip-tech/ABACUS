@@ -24,7 +24,7 @@ jobs:
             test -d "$HOME/ABACUS"
             ip -4 -o addr show | grep -q '185\.11\.135\.246/' 
             df -B1 --output=source,size,used,avail,pcent,target "$HOME/ABACUS"
-            df -i --output=source,itotal,iused,iavail,ipcent,target "$HOME/ABACUS"
+            df --output=source,itotal,iused,iavail,ipcent,target "$HOME/ABACUS"
             python3 - <<'PY'
             from pathlib import Path
             from collections import defaultdict
@@ -53,8 +53,6 @@ jobs:
             home_rows = sizes(home)
             publish('HOME_BYTES', home_rows)
             publish('LIVE_BYTES', sizes(live))
-            publish('SYSTEM_BYTES', {path: value for path, value in sizes(Path('/var')).items()
-                    if path == Path('/var') or path.name in {'log', 'lib', 'cache', 'backups', 'tmp'}})
             for path in [live/'.next', live/'data', live/'data/storage', home/'.pm2', home/'roomdesign-assets']:
                 if path.exists():
                     print('DETAIL', str(path.relative_to(home)))
@@ -92,4 +90,6 @@ jobs:
                       f'latest_five_bytes={sum(row[3] for row in passed[:5])} '
                       f'older_verified_bytes={sum(row[3] for row in passed[5:])} '
                       f'other_backup_bytes={sum(size for status,size in totals.items() if status!="PASSED")}')
+            publish('SYSTEM_BYTES', {path: value for path, value in sizes(Path('/var')).items()
+                    if path == Path('/var') or path.name in {'log', 'lib', 'cache', 'backups', 'tmp'}})
             PY
