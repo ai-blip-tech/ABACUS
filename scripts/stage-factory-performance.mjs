@@ -6,6 +6,11 @@ const scenarios = [
   { name: "Calia Italia", query: "calia=1&type=sofa&model=fox-trot-relax", root: "/calia-configurator/" },
   { name: "Saloni", query: "saloni=1&type=sofa&model=cubic", root: "/saloni-configurator/" },
 ];
+const mediaSamples = [
+  "/catalog-brand-photos/calia-italia/aplomb-2-0/main-01.webp",
+  "/brands/saloni/cubic.webp",
+  "/saloni-configurator/swatches/23986.webp",
+];
 const origins = { local: "http://127.0.0.1:3901", s3: "http://127.0.0.1:3902" };
 const loading = '.rd-calia-loading[role="status"]';
 const geometry = /\.(3ds|glb)$/;
@@ -60,8 +65,11 @@ async function run(browser, scenario, mode, repeat) {
       if (await collection.count()) await collection.click();
     }
     const choice = scenario.name === "Calia Italia"
-      ? page.getByRole("button", { name: "Fox Trot", exact: true }).first()
+      ? modelList.locator("button").filter({ hasText: /^Art Nouveau$/ }).first()
       : modelList.locator('button[aria-pressed="false"]:visible').first();
+    if (scenario.name === "Calia Italia" && !await choice.isVisible()) {
+      await page.locator(".rd-calia-chair-models details").filter({ has: choice }).locator("summary").click();
+    }
     const chosenModel = await choice.innerText({ timeout });
     const changed = modelResponse(page, scenario, first.geometry);
     const modelStart = performance.now();
@@ -92,6 +100,14 @@ async function run(browser, scenario, mode, repeat) {
       modelMs, textureMs: roundMs(textureStart), chosenModel, material };
   } finally {
     await context.close();
+  }
+}
+
+for (const [mode, origin] of Object.entries(origins)) {
+  for (const path of mediaSamples) {
+    const response = await fetch(origin + path, { method: "HEAD", signal: AbortSignal.timeout(20_000) });
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("x-room-design-asset-source"), mode === "s3" ? "s3-petersburg-stage" : "stage-local", path);
   }
 }
 
