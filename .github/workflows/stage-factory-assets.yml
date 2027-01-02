@@ -55,8 +55,10 @@ jobs:
         run: |
           npm ci
           npx --yes pnpm@11.25.0 --dir room-design-planner install --frozen-lockfile
-          node --max-old-space-size=4096 scripts/build-room-design-planner.mjs
           npm run build
+          node --max-old-space-size=4096 scripts/build-room-design-planner.mjs
+          test -s .next/static/room-design-planner/calia-configurator.html
+          test -s .next/static/room-design-planner/saloni-configurator.html
           npx playwright install --with-deps chromium
       - name: Compare staging configurations
         env:
@@ -65,6 +67,7 @@ jobs:
           ROOM_DESIGN_STAGE_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_S3_SECRET_ACCESS_KEY }}
         run: |
           set -euo pipefail
+          trap 'code=$?; if [ "$code" -ne 0 ]; then tail -30 "$RUNNER_TEMP"/factory-{local,s3}.log; fi' EXIT
           ROOM_DESIGN_STAGE_FACTORY_SOURCE=local npx next start -H 127.0.0.1 -p 3901 >"$RUNNER_TEMP/factory-local.log" 2>&1 &
           ROOM_DESIGN_STAGE_FACTORY_SOURCE=s3 npx next start -H 127.0.0.1 -p 3902 >"$RUNNER_TEMP/factory-s3.log" 2>&1 &
           for port in 3901 3902; do
