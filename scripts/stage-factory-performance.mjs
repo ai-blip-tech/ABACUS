@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import sharp from "sharp";
+
+const scenarios = [
+  { name: "Calia Italia", query: "calia=1&type=sofa&model=fox-trot-relax", root: "/calia-configurator/" },
+  { name: "Saloni", query: "saloni=1&type=sofa&model=cubic", root: "/saloni-configurator/" },
+];
+const origins = { local: "http://127.0.0.1:3901", s3: "http://127.0.0.1:3902" };
+const loading = '.rd-calia-loading[role="status"]';
+const geometry = /\.(3ds|glb)$/;
+const timeout = 40_000;
+const roundMs = start => Math.round(performance.now() - start);
+const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+async function ready(page) {
+  await page.locator("canvas").first().waitFor({ timeout });
+  await page.locator(loading).first().waitFor({ state: "hidden", timeout });
+  assert.equal(await page.locator('.rd-calia-loading[role="alert"]').count(), 0, "3D load failed");
+  await page.evaluate(frames);
+}
+
+async function modelResponse(page, scenario, exclude = "") {
+  const response = await page.waitForResponse(response => {
+    const { pathname } = new URL(response.url());
+    return response.ok() && pathname.startsWith(scenario.root) && geometry.test(pathname) && pathname !== exclude;
+  }, { timeout });
+  await response.finished();
+  return response;
+}
+
+async function open(page, scenario, mode) {
+  const expected = modelResponse(page, scenario);
+  const start = performance.now();
+  await Promise.all([page.goto(origins[mode] + "/room-design-planner/view?" + scenario.query,
+    { waitUntil: "domcontentloaded", timeout }), expected]);
+  const response = await expected;
+  await ready(page);
+  assert.equal(response.headers()["x-room-design-asset-source"], mode === "s3" ? "s3-petersburg-stage" : "stage-local");
+  return { ms: roundMs(start), geometry: new URL(response.url()).pathname };
+}
+
+async function canvasPixels(page) {
+  const png = await page.locator("canvas").first().screenshot({ timeout });
+  return sharp(png).resize(96, 64).removeAlpha().raw().toBuffer();
+}
+
+async function run(browser, scenario, mode, repeat) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 850 }, locale: "ru-RU" });
+  const page = await context.newPage();
+  try {
+    const first = await open(page, scenario, mode);
+    await page.goto("about:blank");
+    const warm = await open(page, scenario, mode);
+
+    await page.getByRole("button", { name: "Модели", exact: true }).click();
+    const modelList = page.locator(".rd-table-model-list");
+    if (!(await modelList.locator('button[aria-pressed="false"]:visible').count())) {
+      const collection = page.locator(".rd-cabinet-panel details:not([open]) summary:visible").first();
+      if (await collection.count()) await collection.click();
+    }
+    const choice = scenario.name === "Calia Italia"
+      ? page.getByRole("button", { name: "Fox Trot", exact: true }).first()
+      : modelList.locator('button[aria-pressed="false"]:visible').first();
+    const chosenModel = await choice.innerText({ timeout });
+    const changed = modelResponse(page, scenario, first.geometry);
+    const modelStart = performance.now();
+    await Promise.all([choice.click({ timeout }), changed]);
+    await ready(page);
+    const modelMs = roundMs(modelStart);
+    const chosenResponse = await changed;
+    assert.equal(chosenResponse.headers()["x-room-design-asset-source"], mode === "s3" ? "s3-petersburg-stage" : "stage-local");
+
+    await page.getByRole("button", { name: "Обивка", exact: true }).click();
+    const collection = page.locator(".rd-puella-collections details:not([open]) summary:visible").first();
+    if (await collection.count()) await collection.click();
+    const sample = page.locator('.rd-furniture-texture-samples button[aria-pressed="false"]:visible').first();
+    await sample.waitFor({ timeout });
+    const material = await sample.getAttribute("aria-label");
+    const before = await canvasPixels(page);
+    const textureStart = performance.now();
+    await sample.click();
+    await page.getByRole("button", { name: material, exact: true, pressed: true }).first().waitFor({ timeout });
+    let changedPixels = 0;
+    while (roundMs(textureStart) < 8_000 && changedPixels < 20) {
+      await page.evaluate(frames);
+      const current = await canvasPixels(page);
+      changedPixels = current.reduce((sum, byte, index) => sum + Number(Math.abs(byte - before[index]) > 20), 0);
+    }
+    assert.ok(changedPixels >= 20, "Selected material did not visibly change the canvas");
+    return { repeat, factory: scenario.name, mode, firstMs: first.ms, repeatMs: warm.ms,
+      modelMs, textureMs: roundMs(textureStart), chosenModel, material };
+  } finally {
+    await context.close();
+  }
+}
+
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+let failures = 0;
+try {
+  for (let repeat = 1; repeat <= 5; repeat++) {
+    for (const scenario of scenarios) {
+      for (const mode of repeat % 2 ? ["local", "s3"] : ["s3", "local"]) {
+        try {
+          console.log(JSON.stringify(await run(browser, scenario, mode, repeat)));
+        } catch (error) {
+          failures++;
+          console.log(JSON.stringify({ repeat, factory: scenario.name, mode, error: error.message.slice(0, 350) }));
+        }
+      }
+    }
+  }
+} finally {
+  await browser.close();
+}
+if (failures) process.exitCode = 1;

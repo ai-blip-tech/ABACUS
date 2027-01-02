@@ -1,9 +1,19 @@
 import type { NextConfig } from "next";
+import { stagingAssetExtension, stagingAssetRoots } from "./lib/staging-factory-assets.mjs";
 
 const nextConfig: NextConfig = {
   async rewrites() {
+    const stageAssets = process.env.ROOM_DESIGN_STAGE_FACTORY_ASSETS === "1"
+      ? stagingAssetRoots.map(root => ({
+        source: `/${root}/:path*/:file(.*\\.(?:${stagingAssetExtension}))`,
+        destination: `/staging-factory-assets/${root}/:path*/:file`,
+      }))
+      : [];
     return {
-      beforeFiles: [{ source: "/catalog-brand-photos/giovannetti/:path*", destination: "/giovannetti-photos/:path*" }],
+      beforeFiles: [
+        { source: "/catalog-brand-photos/giovannetti/:path*", destination: "/giovannetti-photos/:path*" },
+        ...stageAssets,
+      ],
       afterFiles: [],
       fallback: [],
     };
