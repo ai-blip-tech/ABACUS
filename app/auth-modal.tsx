@@ -50,15 +50,17 @@ export function AuthModal({
   const showModeTabs = regional && !norrProduct && !addAccount;
   const companyComingSoon = registering && regional && kind === "company";
   useEffect(() => {
-    if (!regional || norrProduct || window.location.origin !== "https://roomdesign.com.ru") return;
+    if (!regional || norrProduct) return;
+    const origin = process.env.NEXT_PUBLIC_ROOM_DESIGN_REGIONAL_ACCOUNT_ORIGIN;
+    if (!origin) return;
     const controller = new AbortController();
-    void fetch("https://accounts.roomdesign.com.ru/api/auth/yandex/status", {
+    void fetch(origin + "/api/auth/yandex/status", {
       cache: "no-store", signal: controller.signal,
     }).then(response => response.ok ? response.json() : null).then(result => {
-      if (!controller.signal.aborted) setYandexEnabled(result?.enabled === true);
+      if (!controller.signal.aborted) setYandexEnabled(result?.enabled === true && (!addAccount || result?.addAccount === true));
     }).catch(() => {});
     return () => controller.abort();
-  }, [regional, norrProduct]);
+  }, [regional, norrProduct, addAccount]);
 
   function startYandex() {
     const form = document.createElement("form");
@@ -68,7 +70,7 @@ export function AuthModal({
     const input = document.createElement("input");
     input.type = "hidden";
     input.name = "kind";
-    input.value = "private";
+    input.value = addAccount ? "private-add" : "private";
     form.append(input);
     document.body.append(form);
     form.submit();
@@ -171,7 +173,7 @@ export function AuthModal({
                   {t(busy ? "Подождите…" : registering ? "Создать аккаунт" : "Войти")}
                   {!norrProduct && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12h17m-6-6 6 6-6 6" /></svg>}
                 </button>
-                {!addAccount && yandexEnabled && kind === "private" && (
+                {yandexEnabled && kind === "private" && (
                   <button className="auth-yandex" type="button" onClick={startYandex} disabled={busy}>
                     <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.7406 33.9778H29.0888V9.04445H22.7591C16.3928 9.04445 13.0537 12.303 13.0537 17.1176C13.0537 21.2731 15.2186 23.6164 19.0531 26.1609L21.3831 27.6987L18.3926 25.1907L12.4666 33.9778H17.1817L23.5113 24.5317L21.3097 23.0672C18.6494 21.2731 17.3468 19.8818 17.3468 16.8613C17.3468 14.2069 19.2182 12.4128 22.7775 12.4128H24.7222V33.9778H24.7406Z" /></svg>
                     <span>Войти с Яндекс ID</span>
