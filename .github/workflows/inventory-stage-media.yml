@@ -1,0 +1,38 @@
+name: Inventory current Room Design media
+on:
+  push:
+    branches: [codex/roomdesign-complete-media-s3-stage]
+    paths:
+      - .github/workflows/inventory-stage-media.yml
+      - scripts/inventory-live-configurator-assets.py
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export deployed asset inventory without changing production
+        env:
+          ROOM_DESIGN_INVENTORY_HOST: ${{ secrets.DEPLOY_HOST }}
+          ROOM_DESIGN_INVENTORY_USER: ${{ secrets.DEPLOY_USER }}
+          ROOM_DESIGN_INVENTORY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/factory-inventory-ssh"
+          hosts="$RUNNER_TEMP/factory-inventory-known-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$ROOM_DESIGN_INVENTORY_KEY" > "$key"
+          printf '%s %s\n' "$ROOM_DESIGN_INVENTORY_HOST" 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAeWpCPlqYc3gelvw+PjUxV8ZOheQSDJjZ0V7okyuhpO' > "$hosts"
+          unset ROOM_DESIGN_INVENTORY_KEY
+          ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=12 \
+            -o UserKnownHostsFile="$hosts" -i "$key" "$ROOM_DESIGN_INVENTORY_USER@$ROOM_DESIGN_INVENTORY_HOST" \
+            python3 - < scripts/inventory-live-configurator-assets.py > "$RUNNER_TEMP/deployed-configurator-inventory.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployed-configurator-inventory
+          path: ${{ runner.temp }}/deployed-configurator-inventory.json
+          if-no-files-found: error
