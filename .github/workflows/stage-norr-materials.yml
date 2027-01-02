@@ -31,8 +31,6 @@ jobs:
           npm run build
           node --max-old-space-size=4096 scripts/build-room-design-planner.mjs
           node .next/room-design-planner-tools/import-cabinet-supplier.mjs
-          node .next/room-design-planner-tools/import-cabinet-supplier.mjs --stage-sonorous-update > "$RUNNER_TEMP/norr-updated-revision"
-          grep -Ex '[a-f0-9]{64}' "$RUNNER_TEMP/norr-updated-revision" > "$ROOM_DESIGN_DATA_DIR/storage/cabinet-library/versions/current"
       - name: Verify stage copies and table material routes
         env:
           ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/norr-material-library
