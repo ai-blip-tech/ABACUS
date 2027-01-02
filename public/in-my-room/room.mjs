@@ -501,6 +501,16 @@ async function toggleRenderFavorite(entry, button) {
   }
 }
 
+function giovannettiSourceHeaders() {
+  try {
+    const configurator = new URL(entrySelection?.configurator || "", location.origin);
+    if (configurator.origin === location.origin && configurator.pathname === "/catalog/configurator/giovannetti") {
+      return { "X-Room-Design-Generation-Source": "giovannetti-in-my-room" };
+    }
+  } catch { /* Old records can lack a configurator URL. */ }
+  return {};
+}
+
 function renderHistory() {
   const layouts = room.history.filter(entry => entry.mode === "layout");
   renderHistoryList(historyList, "#renderHistoryCount", "#renderHistoryEmpty", room.history.filter(entry => entry.mode !== "layout"));
@@ -543,7 +553,19 @@ function renderHistoryList(container, countSelector, emptySelector, entries) {
     card.querySelector(".order-render").href = orderUrl(entry);
     card.querySelector(".order-render").hidden = entry.items.length === 0;
     thumbnail.setAttribute("aria-label", roomCopy("Open {render} full screen").replace("{render}", label));
-    thumbnail.onclick = () => openRender(entry);
+    thumbnail.onclick = async () => {
+      if (!entry.remoteGeneration) {
+        openRender(entry);
+        return;
+      }
+      try {
+        const response = await fetch(`/api/account/generations/${encodeURIComponent(entry.id)}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Рендер недоступен.");
+        openRender({ ...entry, source: await imageData(await response.blob()) });
+      } catch {
+        toast("Не удалось открыть сохранённый рендер. Попробуйте ещё раз.");
+      }
+    };
     const favorite = card.querySelector("[data-favorite-render]");
     favorite.dataset.favoriteRender = entry.id;
     favorite.onclick = () => void toggleRenderFavorite(entry, favorite);
@@ -620,7 +642,7 @@ async function requestLayoutRender(body, key) {
     }
     if (!session.ok) throw new Error("Unable to verify your Room Design session.");
     const result = await fetch("/api/generate", {
-      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": key }, body,
+      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": key, ...giovannettiSourceHeaders() }, body,
     });
     if (result.status === 401) { await openRegistration(); return null; }
     if (!result.ok) {
@@ -632,7 +654,11 @@ async function requestLayoutRender(body, key) {
     }
     const image = await result.blob();
     if (!image.size || !image.type.startsWith("image/")) throw new Error("The render service did not return an image.");
-    return image;
+    return {
+      image,
+      remoteId: result.headers.get("X-Room-Design-Persistence") === "giovannetti-s3"
+        ? result.headers.get("X-Operation-Id") : null,
+    };
   } finally {
     layoutBusy = false;
     updateAvailability();
@@ -721,7 +747,7 @@ async function renderRoom() {
       });
     }
     const response = await fetch("/api/generate", {
-      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID(), ...giovannettiSourceHeaders() },
       body: JSON.stringify(payload),
     });
     if (response.status === 401) {
@@ -738,7 +764,9 @@ async function renderRoom() {
     if (thisVersion !== version) return;
     const label = upscale ? "Room · image enhanced" : material ? material.kind === "color" ? "Room · color changed" : "Room · texture applied"
       : lightingOnly ? "Room · lighting updated" : `${reference.name} · ${replace ? "replaced in room" : "added to room"}`;
-    room.history.unshift({ id: crypto.randomUUID(), source, label, items, lighting, created: new Date().toISOString() });
+    const remoteId = response.headers.get("X-Room-Design-Persistence") === "giovannetti-s3"
+      ? response.headers.get("X-Operation-Id") : null;
+    room.history.unshift({ id: remoteId || crypto.randomUUID(), remoteGeneration: Boolean(remoteId), source, label, items, lighting, created: new Date().toISOString() });
     room.appliedLighting = lighting;
     setPhoto(source, false, items);
     const resultLabel = $("#roomResultLabel");

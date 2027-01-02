@@ -1,3 +1,4 @@
+import { isGiovannettiQueuedRender } from "./giovannetti-render-queue.ts";
 import { ensureStore, storage } from "./auth.ts";
 import { database } from "./server-runtime.ts";
 import { GENERATION_RETENTION_DAYS, isEligibleGenerationOutput } from "./storage-policy.ts";
@@ -46,6 +47,10 @@ export async function runStorageCleanup(options: { now?: Date; dryRun?: boolean 
   for (const candidate of candidates.results) {
     if (!isEligibleGenerationOutput(candidate)) {
       run.skippedIneligible += 1;
+      continue;
+    }
+    if (await isGiovannettiQueuedRender(candidate.output_key)) {
+      run.skippedProtected += 1;
       continue;
     }
     run.eligible += 1;

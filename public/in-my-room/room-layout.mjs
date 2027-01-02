@@ -556,12 +556,12 @@ export function mountRoomLayout(panel, { reference, referenceKey, draft, onSave,
       }
       const result = await requestRender(pending.body,pending.key);
       if (!result) { status(""); return; }
-      const source = await imageData(result);
+      const source = await imageData(result.image);
       const items = current.items.map(item => ({
         name:t(item.name), size:{width:item.width, depth:item.depth, height:item.reference?.height},
         description:item.reference?.description, productKey:item.reference?.key,
       }));
-      await onResult({id:crypto.randomUUID(),source,items,mode:"layout",label:"Interior from plan",created:new Date().toISOString()});
+      await onResult({id:result.remoteId || crypto.randomUUID(),remoteGeneration:Boolean(result.remoteId),source,items,mode:"layout",label:"Interior from plan",created:new Date().toISOString()});
       pending = null;
       status("Interior created successfully.","success");
       $("#interiorResult").scrollIntoView({block:"nearest"});

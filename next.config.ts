@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/catalog-brand-photos/giovannetti/:path*", destination: "/giovannetti-photos/:path*" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return ["/catalog/brands/norr-carpets", "/catalog/brands/nor-carpets"].map(source => ({
       source, destination: "/catalog/brands/bm-home", permanent: true,

@@ -1,3 +1,4 @@
+import { giovannettiS3Enabled } from "@/lib/giovannetti-s3";
 import { recordGeneration, requireTenantUser, storage, tenantStoragePrefix } from "@/lib/auth";
 import { aiCostLedgerHasRequest, completeAiCostLedgerEntry, createAiCostLedgerEntry, recordAiProviderResult, type ImageProviderUsage } from "@/lib/ai-cost-ledger";
 import { refundAiTokens, reserveAiTokens } from "@/lib/billing";
@@ -1048,6 +1049,11 @@ If the source and target have different aspect ratios, fit the full original fra
     await refundReservation("Возврат после некорректного изображения AI-провайдера");
     return Response.json({ error: "Сервис генерации вернул некорректное изображение." }, { status: 502 });
   }
+  const referrer = request.headers.get("Referer");
+  const giovannettiS3 = giovannettiS3Enabled() && user.tenantSlug === "roomdesign"
+    && request.headers.get("X-Room-Design-Generation-Source") === "giovannetti-in-my-room"
+    && referrer !== null && URL.canParse(referrer) && new URL(referrer).pathname === "/in-my-room/index.html"
+    && !isTechnicalLighting;
   const contentType = `image/${outputFormat}`;
   const outputKey = `${tenantStoragePrefix(user)}/generations/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${outputFormat}`;
   try {
@@ -1056,7 +1062,7 @@ If the source and target have different aspect ratios, fit the full original fra
     trace("storage_write", "succeeded", { outputBytes: binary.byteLength });
     const tokenTransaction = reservation.transaction as { id?: string } | null;
     const recordedPrompt = body.lightingPlan ? lightingPlanPrompt : body.lightingEdit ? lightingEditPrompt : body.prompt || "";
-    await recordGeneration(user, { id: operationId, operation, prompt: recordedPrompt, outputKey, contentType, bytes: binary.byteLength, inputTokens: result.usage?.input_tokens, outputTokens: result.usage?.output_tokens, totalTokens: result.usage?.total_tokens, tokenTransactionId: tokenTransaction?.id || null, tokenCost: reservation.quote.tokenCost, bruttoCoefficientSnapshot: reservation.quote.bruttoCoefficient });
+    await recordGeneration(user, { id: operationId, operation, prompt: recordedPrompt, outputKey, contentType, bytes: binary.byteLength, inputTokens: result.usage?.input_tokens, outputTokens: result.usage?.output_tokens, totalTokens: result.usage?.total_tokens, tokenTransactionId: tokenTransaction?.id || null, tokenCost: reservation.quote.tokenCost, bruttoCoefficientSnapshot: reservation.quote.bruttoCoefficient, giovannettiS3 });
     trace("generation_record", "succeeded", { usageInputTokens: result.usage?.input_tokens ?? null, usageOutputTokens: result.usage?.output_tokens ?? null, localTokenCharge: reservation.quote.tokenCost });
   } catch (error) {
     await completeAiCostLedgerEntry(operationId, "result_save_failed", null, "result_save_failed");
@@ -1073,6 +1079,7 @@ If the source and target have different aspect ratios, fit the full original fra
     "X-Room-AI-Token-Cost": String(reservation.quote.tokenCost),
     "X-Room-AI-Charging": reservation.quote.chargingEnabled ? "enabled" : "estimate-only",
     "X-Operation-Id": operationId,
+    ...(giovannettiS3 ? { "X-Room-Design-Persistence": "giovannetti-s3" } : {}),
     "X-Provider-Request-Id": providerRequestId || "",
     "X-Technical-Lighting-Template": isTechnicalLighting ? TECHNICAL_LIGHTING_TEMPLATE_VERSION : "",
   };

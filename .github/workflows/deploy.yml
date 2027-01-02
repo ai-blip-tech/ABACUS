@@ -111,6 +111,9 @@ jobs:
           ROOM_DESIGN_VANKOV_BUNDLE_KEY: ${{ secrets.ROOM_DESIGN_VANKOV_BUNDLE_KEY }}
           ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY }}
           ROOM_DESIGN_VANKOV_BUNDLE_URL: ${{ secrets.ROOM_DESIGN_VANKOV_BUNDLE_URL }}
+          ROOM_DESIGN_GIOVANNETTI_S3_BUCKET: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_S3_BUCKET }}
+          ROOM_DESIGN_GIOVANNETTI_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_S3_ACCESS_KEY_ID }}
+          ROOM_DESIGN_GIOVANNETTI_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_S3_SECRET_ACCESS_KEY }}
           ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL: ${{ secrets.ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL }}
           ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET: ${{ secrets.ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET }}
           ROOM_DESIGN_NEXT_ARTIFACT: ${{ steps.next_upload.outputs.artifact-id }}
@@ -119,7 +122,7 @@ jobs:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES,ROOM_DESIGN_VANKOV_BUNDLE_KEY,ROOM_DESIGN_VANKOV_BUNDLE_URL,ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY,ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL,ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET,ROOM_DESIGN_NEXT_ARTIFACT,ROOM_DESIGN_NEXT_DIGEST
+          envs: EXPECTED_RELEASE_SHA,PLANNER_BUILD_ID,PLANNER_BUILD_DIGEST,PLANNER_BUILD_TOKEN,ROOM_DESIGN_MEASURE_AI_MODEL,ROOM_DESIGN_MEASURE_AI_SERVICE_TIER,ROOM_DESIGN_FUGA_PRICE_DATA,ROOM_DESIGN_LUMEN_CENTER_PRICES,ROOM_DESIGN_LAUDARTE_PRICES,ROOM_DESIGN_UNITED_ALABASTER_PRICES,ROOM_DESIGN_NATUREDESIGN_PRICES,ROOM_DESIGN_101_COPENHAGEN_PRICES,ROOM_DESIGN_VANKOV_BUNDLE_KEY,ROOM_DESIGN_VANKOV_BUNDLE_URL,ROOM_DESIGN_GIOVANNETTI_BUNDLE_KEY,ROOM_DESIGN_GIOVANNETTI_BUNDLE_URL,ROOM_DESIGN_GIOVANNETTI_S3_BUCKET,ROOM_DESIGN_GIOVANNETTI_S3_ACCESS_KEY_ID,ROOM_DESIGN_GIOVANNETTI_S3_SECRET_ACCESS_KEY,ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET,ROOM_DESIGN_NEXT_ARTIFACT,ROOM_DESIGN_NEXT_DIGEST
           command_timeout: 18m
           script: |
             set -eu
@@ -459,6 +462,12 @@ jobs:
             node scripts/saloni-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/vankov-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
             node scripts/giovannetti-configurator-release-smoke.mjs "http://127.0.0.1:${candidate_port}"
+            for asset in \
+              /catalog-brand-photos/giovannetti/anfibio-cover.webp \
+              /giovannetti-configurator/models/gio-anfibio-sofa-6-3-closed-roll.glb \
+              /giovannetti-configurator/swatches/funny-1001.webp; do
+              curl -fsSI "http://127.0.0.1:${candidate_port}$asset" | grep -qi '^x-room-design-asset-source: s3-petersburg'
+            done
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
             mkdir -p "$(dirname "$live_catalog_snapshot")"

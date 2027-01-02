@@ -298,6 +298,16 @@ updates = {
     "ONO_V2_ENABLED": "true",
     "ROOM_DWG_CONVERTER": sys.argv[3],
 }
+for s3_setting, pattern in {
+    "ROOM_DESIGN_GIOVANNETTI_S3_BUCKET": r"[a-z0-9-]{3,63}",
+    "ROOM_DESIGN_GIOVANNETTI_S3_ACCESS_KEY_ID": r"[A-Za-z0-9_-]{16,128}",
+    "ROOM_DESIGN_GIOVANNETTI_S3_SECRET_ACCESS_KEY": r"[A-Za-z0-9+/=_-]{32,160}",
+}.items():
+    value = os.environ.get(s3_setting, "").strip()
+    if not re.fullmatch(pattern, value):
+        raise SystemExit("Missing or invalid Giovannetti production S3 configuration")
+    updates[s3_setting] = value
+
 regional_secret = os.environ.get("ROOM_DESIGN_REGIONAL_ACCOUNT_SECRET", "").strip()
 if not re.fullmatch(r"[0-9a-f]{64}", regional_secret):
     raise SystemExit("Missing regional account service configuration")

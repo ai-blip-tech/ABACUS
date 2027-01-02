@@ -5,6 +5,8 @@ export async function register() {
     if (process.env.NEXT_PHASE !== 'phase-production-build') {
       const { startPublicFurnitureSnapshotRefresh } = await import('./lib/public-furniture-catalog-snapshot');
       startPublicFurnitureSnapshotRefresh();
+      const { startGiovannettiRenderQueue } = await import('./lib/giovannetti-render-queue');
+      startGiovannettiRenderQueue();
     }
   }
 }
