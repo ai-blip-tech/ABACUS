@@ -45,7 +45,17 @@ async function open(page, scenario, mode) {
 }
 
 async function canvasPixels(page) {
-  const png = await page.locator("canvas").first().screenshot({ timeout });
+  const box = await page.locator("canvas").first().boundingBox({ timeout: 4_000 });
+  const viewport = page.viewportSize();
+  assert.ok(box && viewport, "The canvas is outside the test viewport");
+  const left = Math.max(0, box.x);
+  const top = Math.max(0, box.y);
+  const clip = {
+    x: left, y: top,
+    width: Math.min(box.x + box.width, viewport.width) - left,
+    height: Math.min(box.y + box.height, viewport.height) - top,
+  };
+  const png = await page.screenshot({ clip, timeout: 6_000 });
   return sharp(png).resize(96, 64).removeAlpha().raw().toBuffer();
 }
 
@@ -89,6 +99,8 @@ async function run(browser, scenario, mode, repeat) {
     const sample = page.locator('.rd-furniture-texture-samples button[aria-pressed="false"]:visible').first();
     await sample.waitFor({ timeout });
     const material = await sample.getAttribute("aria-label");
+    await sample.scrollIntoViewIfNeeded({ timeout });
+    await page.evaluate(frames);
     const before = await canvasPixels(page);
     const textureStart = performance.now();
     await sample.click();
