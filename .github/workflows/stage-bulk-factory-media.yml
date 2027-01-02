@@ -1,0 +1,41 @@
+name: Room Design bulk factory media staging
+on:
+  push:
+    branches: [codex/roomdesign-bulk-media-s3-stage]
+permissions:
+  contents: read
+concurrency:
+  group: roomdesign-bulk-factory-media-staging
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    environment: staging
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      ROOM_DESIGN_STAGE_FACTORY_ASSETS: "1"
+      ROOM_DESIGN_STAGE_FACTORY_BULK: "1"
+      ROOM_DESIGN_STAGE_SHARD: ${{ matrix.shard }}
+      ROOM_DESIGN_STAGE_SHARDS: 4
+      ROOM_DESIGN_STAGE_S3_BUCKET: ca89038c-2639-4499-9a8f-bdf275265ecf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Copy and verify staged factory media
+        env:
+          ROOM_DESIGN_STAGE_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_S3_ACCESS_KEY_ID }}
+          ROOM_DESIGN_STAGE_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_S3_SECRET_ACCESS_KEY }}
+        run: node scripts/stage-factory-assets.mjs "$RUNNER_TEMP/bulk-manifest-$ROOM_DESIGN_STAGE_SHARD.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bulk-factory-manifest-${{ matrix.shard }}
+          path: ${{ runner.temp }}/bulk-manifest-*.json
+          if-no-files-found: error

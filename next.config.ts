@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { stagingAssetExtension, stagingAssetRoots } from "./lib/staging-factory-assets.mjs";
+import { bulkCatalogRoots, bulkPlannerRoots, stagingAssetExtension, stagingAssetRoots } from "./lib/staging-factory-assets.mjs";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -8,6 +8,19 @@ const nextConfig: NextConfig = {
         source: `/${root}/:path*/:file(.*\\.(?:${stagingAssetExtension}))`,
         destination: `/staging-factory-assets/${root}/:path*/:file`,
       }))
+      : [];
+    const bulkAssets = process.env.ROOM_DESIGN_STAGE_FACTORY_ASSETS === "1"
+      && process.env.ROOM_DESIGN_STAGE_FACTORY_BULK === "1"
+      ? [
+        ...bulkCatalogRoots.map(root => ({
+          source: `/${root}/:path*/:file(.*\\.(?:${stagingAssetExtension}))`,
+          destination: `/staging-factory-assets/${root}/:path*/:file`,
+        })),
+        ...bulkPlannerRoots.map(root => ({
+          source: `/_next/static/room-design-planner/${root}/:path*/:file(.*\\.(?:${stagingAssetExtension}))`,
+          destination: `/staging-factory-assets/planner/${root}/:path*/:file`,
+        })),
+      ]
       : [];
     const norrMaterials = process.env.ROOM_DESIGN_STAGE_NORR_MATERIALS === "1"
       ? ["cabinets/glass", "cabinets/metal", "wall-panels"].map(root => ({
@@ -19,6 +32,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/catalog-brand-photos/giovannetti/:path*", destination: "/giovannetti-photos/:path*" },
         ...stageAssets,
+        ...bulkAssets,
         ...norrMaterials,
       ],
       afterFiles: [],

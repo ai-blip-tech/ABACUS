@@ -15,7 +15,7 @@ async function assetResponse(request: Request, { params }: Context) {
   const contentType = stagingAssetType(path);
   if (!contentType) return new Response(null, { status: 404 });
   const head = request.method === "HEAD";
-  const headers = { "Cache-Control": "public, max-age=3600", "Content-Type": contentType };
+  const headers = { "Cache-Control": "public, max-age=3600", "Content-Type": contentType, "X-Content-Type-Options": "nosniff" };
   if (process.env.ROOM_DESIGN_STAGE_FACTORY_SOURCE === "s3") {
     try {
       const { bucket, client } = storage ??= stagingAssetStorage();
@@ -34,7 +34,9 @@ async function assetResponse(request: Request, { params }: Context) {
       // Stage keeps original files for fallback and a paired benchmark.
     }
   }
-  const file = join(process.cwd(), "public", path);
+  const file = path.startsWith("planner/")
+    ? join(process.cwd(), ".next/static/room-design-planner", path.slice("planner/".length))
+    : join(process.cwd(), "public", path);
   const info = await stat(file).catch(() => null);
   if (!info?.isFile()) return new Response(null, { status: 404 });
   const body = head ? null : Readable.toWeb(createReadStream(file)) as ReadableStream<Uint8Array>;
