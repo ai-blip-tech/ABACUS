@@ -1,0 +1,70 @@
+name: NORR Møbler materials staging
+on:
+  push:
+    branches: [codex/roomdesign-norr-materials-s3-stage]
+permissions:
+  contents: read
+concurrency:
+  group: roomdesign-norr-materials-staging
+  cancel-in-progress: false
+jobs:
+  materials:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      ROOM_DESIGN_STAGE_NORR_MATERIALS: "1"
+      ROOM_DESIGN_STAGE_S3_BUCKET: ca89038c-2639-4499-9a8f-bdf275265ecf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare staged library
+        env:
+          ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/norr-material-library
+          NODE_OPTIONS: --max-old-space-size=6000
+        run: |
+          npm ci
+          npx --yes pnpm@11.25.0 --dir room-design-planner install --frozen-lockfile
+          npm run build
+          node --max-old-space-size=4096 scripts/build-room-design-planner.mjs
+          node .next/room-design-planner-tools/import-cabinet-supplier.mjs
+          node .next/room-design-planner-tools/import-cabinet-supplier.mjs --stage-sonorous-update > "$RUNNER_TEMP/norr-updated-revision"
+          grep -Ex '[a-f0-9]{64}' "$RUNNER_TEMP/norr-updated-revision" > "$ROOM_DESIGN_DATA_DIR/storage/cabinet-library/versions/current"
+      - name: Verify stage copies and table material routes
+        env:
+          ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/norr-material-library
+          ROOM_DESIGN_STAGE_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_S3_ACCESS_KEY_ID }}
+          ROOM_DESIGN_STAGE_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_S3_SECRET_ACCESS_KEY }}
+        run: |
+          node scripts/stage-norr-materials.mjs "$RUNNER_TEMP/norr-materials-manifest.json"
+          npx next start -H 127.0.0.1 -p 3903 >"$RUNNER_TEMP/norr-preview.log" 2>&1 &
+          curl -fsS --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:3903/api/cabinet-library/current/manifest.json -o /dev/null
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base = 'http://127.0.0.1:3903';
+          const manifest = await (await fetch(base + '/api/cabinet-library/current/manifest.json')).json();
+          const ceramic = manifest.textures.find(entry => entry.kind === 'ceramic');
+          assert.ok(ceramic);
+          for (const path of [
+            '/api/cabinet-library/' + manifest.revision + '/' + ceramic.asset,
+            '/_next/static/room-design-planner/cabinets/glass/WHT.webp',
+            '/_next/static/room-design-planner/wall-panels/Wood049_1K-JPG_Color.jpg',
+          ]) {
+            const response = await fetch(base + path, { signal: AbortSignal.timeout(20_000) });
+            assert.equal(response.status, 200, path);
+            assert.equal(response.headers.get('x-room-design-asset-source'), 's3-petersburg-stage', path);
+            assert.ok((await response.arrayBuffer()).byteLength > 0);
+            console.log('Served from S3 staging:', path);
+          }
+          const scene = await fetch(base + '/room-design-planner/view?cabinet=dining_table');
+          assert.equal(scene.status, 200);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: norr-materials-manifest
+          path: ${{ runner.temp }}/norr-materials-manifest.json
+          if-no-files-found: ignore

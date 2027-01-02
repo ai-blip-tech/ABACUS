@@ -1,5 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {norrSupplierTexturePath} from "@/lib/norr-staging-materials.mjs";
+import {readNorrStagingMaterial} from "@/lib/read-norr-staging-material";
 import {cabinetLibraryRoot} from '../../../../../lib/cabinet-library.mjs';
 
 export const runtime='nodejs';
@@ -23,6 +25,11 @@ export async function GET(_request:Request,{params}:{params:Promise<{revision:st
  if(!/^[a-f0-9]{64}$/.test(revision)||
     !/^(?:manifest\.json|[a-zA-Z0-9_-]{1,80}\.glb|[a-f0-9]{64}\.jpg)$/.test(asset)){
   return new Response(null,{status:404});
+ }
+ const texture = norrSupplierTexturePath(revision, asset);
+ if (texture) {
+  const remote = await readNorrStagingMaterial(texture, mediaTypes.jpg, immutable);
+  if (remote) return remote;
  }
  try{
   const bytes=await readFile(join(root,revision,asset));

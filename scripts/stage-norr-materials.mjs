@@ -1,0 +1,54 @@
+import { createHash } from "node:crypto";
+import { readFile, readdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { GetObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { cabinetLibraryRoot } from "../lib/cabinet-library.mjs";
+import { norrMaterialPrefix, norrStaticMaterialPattern, norrSupplierTexturePath } from "../lib/norr-staging-materials.mjs";
+import { stagingAssetStorage } from "../lib/staging-factory-assets.mjs";
+
+if (process.env.ROOM_DESIGN_STAGE_NORR_MATERIALS !== "1") throw new Error("Stage only");
+const root = cabinetLibraryRoot();
+const revision = (await readFile(join(root, "current"), "utf8")).trim();
+if (!/^[a-f0-9]{64}$/.test(revision)) throw new Error("Invalid material library revision");
+const library = JSON.parse(await readFile(join(root, revision, "manifest.json"), "utf8"));
+if (library.revision !== revision || !library.textures.some(texture => texture.kind === "ceramic")) {
+  throw new Error("The library has no approved tabletop ceramics");
+}
+const { bucket, client } = stagingAssetStorage();
+const textures = new Map();
+
+for (const { asset, kind } of library.textures) {
+  const path = norrSupplierTexturePath(revision, asset);
+  if (!path) throw new Error("Invalid supplier texture path");
+  textures.set(path, { file: join(root, revision, asset), kind });
+}
+
+for (const directory of ["cabinets/glass", "cabinets/metal", "wall-panels"]) {
+  const source = join("room-design-planner/public", directory);
+  for (const file of await readdir(source)) {
+    const path = directory + "/" + file;
+    if (norrStaticMaterialPattern.test(path)) textures.set("static/" + path, { file: join(source, file), kind: directory });
+  }
+}
+
+const files = [];
+for (const [path, { file, kind }] of textures) {
+  const content = await readFile(file);
+  const sha256 = createHash("sha256").update(content).digest("hex");
+  if (path.startsWith("supplier/") && !path.endsWith(sha256 + ".jpg")) throw new Error("Supplier texture integrity error");
+  const target = { Bucket: bucket, Key: norrMaterialPrefix + path };
+  const existing = await client.send(new HeadObjectCommand(target), { abortSignal: AbortSignal.timeout(20_000) })
+    .catch(error => { if (error.$metadata?.httpStatusCode === 404) return null; throw error; });
+  if (!existing) {
+    await client.send(new PutObjectCommand({
+      ...target, Body: content, ContentType: path.endsWith(".webp") ? "image/webp" : "image/jpeg",
+      Metadata: { sha256 },
+    }), { abortSignal: AbortSignal.timeout(60_000) });
+  }
+  const remote = await client.send(new GetObjectCommand(target), { abortSignal: AbortSignal.timeout(30_000) });
+  const bytes = await remote.Body?.transformToByteArray();
+  if (!bytes || createHash("sha256").update(bytes).digest("hex") !== sha256) throw new Error(`S3 integrity failure: ${path}`);
+  files.push({ path, kind, bytes: bytes.length, sha256 });
+}
+await writeFile(process.argv[2], JSON.stringify({ revision, files }, null, 2) + "\n");
+console.log(`Verified ${files.length} NORR material files, including ${files.filter(row => row.kind === "ceramic").length} tabletop ceramic textures`);

@@ -9,10 +9,17 @@ const nextConfig: NextConfig = {
         destination: `/staging-factory-assets/${root}/:path*/:file`,
       }))
       : [];
+    const norrMaterials = process.env.ROOM_DESIGN_STAGE_NORR_MATERIALS === "1"
+      ? ["cabinets/glass", "cabinets/metal", "wall-panels"].map(root => ({
+        source: `/_next/static/room-design-planner/${root}/:file(.*\\.(?:jpg|webp))`,
+        destination: `/staging-norr-materials/${root}/:file`,
+      }))
+      : [];
     return {
       beforeFiles: [
         { source: "/catalog-brand-photos/giovannetti/:path*", destination: "/giovannetti-photos/:path*" },
         ...stageAssets,
+        ...norrMaterials,
       ],
       afterFiles: [],
       fallback: [],
