@@ -14,7 +14,7 @@ previous_sha="$(git rev-parse HEAD)"
 env_file="$live_dir/.env"
 env_backup=""
 echo "PRODUCTION_SHA_BEFORE=${previous_sha}"
-pm2 describe roomdesign
+pm2 pid roomdesign
 curl --fail --silent --show-error http://127.0.0.1:3000/api/health >/dev/null
 
 # Fail closed unless a fresh, verified backup matches the running code.
@@ -80,7 +80,7 @@ git status --short
 test -z "$(git status --porcelain -- . ':(exclude)package-lock.json' ':(exclude)next-env.d.ts' ':(exclude).next.rollback-*' ':(exclude).next.failed-*' ':(exclude)roomdesign')"
 git restore --source=HEAD -- package-lock.json next-env.d.ts
 git fetch origin main
-test "$(git rev-parse origin/main)" = "${{ github.sha }}"
+test "$(git rev-parse origin/main)" = "$EXPECTED_RELEASE_SHA"
 
 # The live .next directory and verified production backups are never
 # touched here. Rotate only disposable build artifacts left by old
@@ -453,4 +453,4 @@ echo "ROLLBACK_BUILD=${rollback_dir}"
 echo "ROLLBACK_ENV=${env_backup}"
 echo "ONO_SERVER_STATE=enabled"
 echo "PRODUCTION_SHA_AFTER=$(git rev-parse HEAD)"
-pm2 describe roomdesign
+pm2 pid roomdesign
