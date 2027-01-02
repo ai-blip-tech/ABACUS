@@ -466,7 +466,12 @@ jobs:
               /catalog-brand-photos/giovannetti/anfibio-cover.webp \
               /giovannetti-configurator/models/gio-anfibio-sofa-6-3-closed-roll.glb \
               /giovannetti-configurator/swatches/funny-1001.webp; do
-              curl -fsSI "http://127.0.0.1:${candidate_port}$asset" | grep -qi '^x-room-design-asset-source: s3-petersburg'
+              headers="$(curl -fsSI -H 'Host: roomdesign.com.ru' "http://127.0.0.1:${candidate_port}$asset")"
+              if ! grep -qi '^x-room-design-asset-source: s3-petersburg' <<< "$headers"; then
+                echo "GIOVANNETTI_S3_ASSET_FAILED=$asset" >&2
+                exit 1
+              fi
+              echo "GIOVANNETTI_S3_ASSET_VERIFIED=$asset"
             done
             cleanup_candidate
             test -s "$candidate_catalog_snapshot"
