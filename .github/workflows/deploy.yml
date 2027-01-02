@@ -251,6 +251,8 @@ jobs:
             release_dir="../ABACUS-release-${release_sha}-$(date +%Y%m%d%H%M%S)"
             test "$release_sha" = "$EXPECTED_RELEASE_SHA"
             rollback_dir=""
+            rollback_dependencies=""
+            live_process_stopped=0
             rollback_catalog_snapshot=""
             norr_mega_routes_backup=""
             catalog_snapshot_replaced=0
@@ -325,6 +327,13 @@ jobs:
                 fi
               fi
               git reset --keep "$previous_sha"
+              if [ -n "$rollback_dependencies" ] && [ -d "$rollback_dependencies" ]; then
+                if [ -e node_modules ]; then
+                  mv node_modules "$release_dir/.node_modules.failed"
+                fi
+                mv "$rollback_dependencies" node_modules
+                echo "PRODUCTION_DEPENDENCIES_RESTORED=yes"
+              fi
               if [ -n "$rollback_dir" ] && [ -d "$rollback_dir" ]; then
                 if [ -d .next ]; then
                   failed_dir=".next.failed-${release_sha}-$(date +%Y%m%d%H%M%S)"
@@ -332,6 +341,9 @@ jobs:
                   echo "FAILED_CANDIDATE_PRESERVED=${failed_dir}"
                 fi
                 mv "$rollback_dir" .next
+                live_process_stopped=1
+              fi
+              if [ "$live_process_stopped" = "1" ]; then
                 pm2 restart roomdesign --update-env
                 curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/api/health >/dev/null || true
               fi
@@ -484,7 +496,18 @@ jobs:
             candidate_dir=".next.candidate-${release_sha}"
             test ! -e "$candidate_dir"
             mv "$release_dir/.next" "$candidate_dir"
-            cleanup_release_dir
+            if ! git diff --quiet "$previous_sha" "$release_sha" -- package-lock.json; then
+              test -d "$release_dir/node_modules"
+              test -d node_modules
+              rollback_dependencies="node_modules.rollback-${release_sha}-$(date +%Y%m%d%H%M%S)"
+              test ! -e "$rollback_dependencies"
+              live_process_stopped=1
+              pm2 stop roomdesign
+              mv node_modules "$rollback_dependencies"
+              mv "$release_dir/node_modules" node_modules
+              node -e 'require.resolve("@aws-sdk/client-s3")'
+              echo "PRODUCTION_DEPENDENCIES_PROMOTED=yes"
+            fi
             rollback_dir=".next.rollback-${previous_sha}-$(date +%Y%m%d%H%M%S)"
             test ! -e "$rollback_dir"
             mv .next "$rollback_dir"
@@ -549,6 +572,10 @@ jobs:
               rm -f "$rollback_catalog_snapshot"
             fi
             trap - ERR INT TERM
+            if [ -n "$rollback_dependencies" ] && [ -d "$rollback_dependencies" ]; then
+              mv "$rollback_dependencies" "$release_dir/.node_modules.previous"
+            fi
+            cleanup_release_dir
             echo "ROLLBACK_BUILD=${rollback_dir}"
             echo "ROLLBACK_ENV=${env_backup}"
             echo "ONO_SERVER_STATE=enabled"
