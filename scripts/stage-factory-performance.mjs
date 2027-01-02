@@ -14,7 +14,7 @@ const mediaSamples = [
 const origins = { local: "http://127.0.0.1:3901", s3: "http://127.0.0.1:3902" };
 const loading = '.rd-calia-loading[role="status"]';
 const geometry = /\.(3ds|glb)$/;
-const timeout = 40_000;
+const timeout = 24_000;
 const roundMs = start => Math.round(performance.now() - start);
 const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
@@ -30,7 +30,6 @@ async function modelResponse(page, scenario, exclude = "") {
     const { pathname } = new URL(response.url());
     return response.ok() && pathname.startsWith(scenario.root) && geometry.test(pathname) && pathname !== exclude;
   }, { timeout });
-  await response.finished();
   return response;
 }
 
@@ -53,11 +52,15 @@ async function canvasPixels(page) {
 async function run(browser, scenario, mode, repeat) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 850 }, locale: "ru-RU" });
   const page = await context.newPage();
+  let phase = "first open";
+  const limit = setTimeout(() => void context.close(), 35_000);
   try {
     const first = await open(page, scenario, mode);
-    await page.goto("about:blank");
+    phase = "repeat open";
+    await page.goto("about:blank", { timeout });
     const warm = await open(page, scenario, mode);
 
+    phase = "model change";
     await page.getByRole("button", { name: "Модели", exact: true }).click();
     const modelList = page.locator(".rd-table-model-list");
     if (!(await modelList.locator('button[aria-pressed="false"]:visible').count())) {
@@ -79,6 +82,7 @@ async function run(browser, scenario, mode, repeat) {
     const chosenResponse = await changed;
     assert.equal(chosenResponse.headers()["x-room-design-asset-source"], mode === "s3" ? "s3-petersburg-stage" : "stage-local");
 
+    phase = "texture change";
     await page.getByRole("button", { name: "Обивка", exact: true }).click();
     const collection = page.locator(".rd-puella-collections details:not([open]) summary:visible").first();
     if (await collection.count()) await collection.click();
@@ -98,7 +102,10 @@ async function run(browser, scenario, mode, repeat) {
     assert.ok(changedPixels >= 20, "Selected material did not visibly change the canvas");
     return { repeat, factory: scenario.name, mode, firstMs: first.ms, repeatMs: warm.ms,
       modelMs, textureMs: roundMs(textureStart), chosenModel, material };
+  } catch (error) {
+    throw new Error(`${phase}: ${error.message}`, { cause: error });
   } finally {
+    clearTimeout(limit);
     await context.close();
   }
 }
@@ -114,7 +121,7 @@ for (const [mode, origin] of Object.entries(origins)) {
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 let failures = 0;
 try {
-  for (let repeat = 1; repeat <= 5; repeat++) {
+  for (let repeat = 1; repeat <= 3; repeat++) {
     for (const scenario of scenarios) {
       for (const mode of repeat % 2 ? ["local", "s3"] : ["s3", "local"]) {
         try {

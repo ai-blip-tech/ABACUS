@@ -61,6 +61,7 @@ jobs:
           test -s .next/static/room-design-planner/saloni-configurator.html
           npx playwright install --with-deps chromium
       - name: Compare staging configurations
+        timeout-minutes: 10
         env:
           ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/factory-preview-data
           ROOM_DESIGN_STAGE_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_S3_ACCESS_KEY_ID }}
