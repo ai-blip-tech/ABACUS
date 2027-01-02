@@ -99,19 +99,29 @@ async function run(browser, scenario, mode, repeat) {
     const sample = page.locator('.rd-furniture-texture-samples button[aria-pressed="false"]:visible').first();
     await sample.waitFor({ timeout });
     const material = await sample.getAttribute("aria-label");
-    await sample.scrollIntoViewIfNeeded({ timeout });
-    await page.evaluate(frames);
-    const before = await canvasPixels(page);
+    const canvas = page.locator("canvas").first();
+    const isCalia = scenario.name === "Calia Italia";
+    const appliedFabric = isCalia ? await canvas.getAttribute("data-calia-applied-fabric") : null;
+    if (isCalia) assert.ok(appliedFabric, "The initial Calia material was not applied");
+    const before = isCalia ? null : await canvasPixels(page);
     const textureStart = performance.now();
     await sample.click();
     await page.getByRole("button", { name: material, exact: true, pressed: true }).first().waitFor({ timeout });
-    let changedPixels = 0;
-    while (roundMs(textureStart) < 8_000 && changedPixels < 20) {
-      await page.evaluate(frames);
-      const current = await canvasPixels(page);
-      changedPixels = current.reduce((sum, byte, index) => sum + Number(Math.abs(byte - before[index]) > 20), 0);
+    if (before) {
+      let changedPixels = 0;
+      while (roundMs(textureStart) < 8_000 && changedPixels < 20) {
+        await page.evaluate(frames);
+        const current = await canvasPixels(page);
+        changedPixels = current.reduce((sum, byte, index) => sum + Number(Math.abs(byte - before[index]) > 20), 0);
+      }
+      assert.ok(changedPixels >= 20, "Selected material did not visibly change the canvas");
+    } else {
+      await page.waitForFunction(current => {
+        const applied = document.querySelector("canvas")?.dataset.caliaAppliedFabric;
+        return applied && applied !== current;
+      }, appliedFabric, { timeout });
+      await ready(page);
     }
-    assert.ok(changedPixels >= 20, "Selected material did not visibly change the canvas");
     return { repeat, factory: scenario.name, mode, firstMs: first.ms, repeatMs: warm.ms,
       modelMs, textureMs: roundMs(textureStart), chosenModel, material };
   } catch (error) {

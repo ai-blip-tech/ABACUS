@@ -352,6 +352,7 @@ function FurnitureModel({shape,width,mirrored,fabric,baseFinish,seatMotion,chair
    const wood=woodMap.current;
    if(finish&&wood&&wood.url===finish.woodTexture)applyCaliaBaseFinish(base,finish,wood.texture);
    setFinishedObject(object);
+   canvas.dataset.caliaAppliedFabric = fabric.id;
    if(canvas.dataset.caliaModelStage)canvas.dataset.caliaModelStage='full';
    onReady(true);
    invalidate();
