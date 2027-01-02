@@ -1,3 +1,4 @@
+import { readCompleteStageMedia } from "@/lib/read-complete-stage-media";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,12 +11,14 @@ type Context = { params: Promise<{ asset: string[] }> };
 let storage: ReturnType<typeof stagingAssetStorage> | undefined;
 
 async function assetResponse(request: Request, { params }: Context) {
-  if (process.env.ROOM_DESIGN_STAGE_FACTORY_ASSETS !== "1") return new Response(null, { status: 404 });
+  if (process.env.ROOM_DESIGN_STAGE_FACTORY_ASSETS !== "1" && process.env.ROOM_DESIGN_STAGE_COMPLETE_MEDIA !== "1") return new Response(null, { status: 404 });
   const path = (await params).asset.join("/");
   const contentType = stagingAssetType(path);
   if (!contentType) return new Response(null, { status: 404 });
   const head = request.method === "HEAD";
   const headers = { "Cache-Control": "public, max-age=3600", "Content-Type": contentType, "X-Content-Type-Options": "nosniff" };
+  const complete = await readCompleteStageMedia(path, contentType, headers["Cache-Control"], head);
+  if (complete) return complete;
   if (process.env.ROOM_DESIGN_STAGE_FACTORY_SOURCE === "s3") {
     try {
       const { bucket, client } = storage ??= stagingAssetStorage();

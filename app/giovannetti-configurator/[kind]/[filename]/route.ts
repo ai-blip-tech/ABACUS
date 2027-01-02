@@ -1,3 +1,4 @@
+import {readCompleteStageMedia} from '@/lib/read-complete-stage-media';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -15,6 +16,8 @@ async function asset(request: Request, {params}: {params: Promise<{kind: string;
 
   const method = request.method === 'HEAD' ? 'HEAD' : 'GET';
   const contentType = model ? 'model/gltf-binary' : 'image/webp';
+  const staged = await readCompleteStageMedia(`giovannetti-configurator/${kind}/${filename}`, contentType, 'public, max-age=3600', method === 'HEAD');
+  if (staged) return staged;
   if (giovannettiS3Enabled()) {
     try {
       return await giovannettiAssetFromS3(`giovannetti-configurator/${kind}/${filename}`, contentType, method);

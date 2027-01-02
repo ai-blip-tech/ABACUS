@@ -1,3 +1,4 @@
+import {readCompleteStageMedia} from '@/lib/read-complete-stage-media';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {norrSupplierAssetPath} from "@/lib/norr-staging-materials.mjs";
@@ -29,7 +30,8 @@ export async function GET(_request:Request,{params}:{params:Promise<{revision:st
  const cabinetAsset = norrSupplierAssetPath(revision, asset);
  if (cabinetAsset) {
   const type = asset.endsWith(".glb") ? mediaTypes.glb : mediaTypes.jpg;
-  const remote = await readNorrStagingMaterial(cabinetAsset, type, immutable);
+  const remote = await readCompleteStageMedia(`cabinet-library/${revision}/${asset}`, type, immutable)
+    ?? await readNorrStagingMaterial(cabinetAsset, type, immutable);
   if (remote) return remote;
  }
  try{

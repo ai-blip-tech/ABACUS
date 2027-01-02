@@ -1,3 +1,4 @@
+import {readCompleteStageMedia} from "@/lib/read-complete-stage-media";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
@@ -12,6 +13,8 @@ async function photo(request: Request, { params }: { params: Promise<{ path: str
   const type = types[path.at(-1)?.split(".").at(-1)?.toLowerCase() || ""];
   if (!type) return new Response(null, { status: 404 });
   const requested = request.method === "HEAD" ? "HEAD" : "GET";
+  const staged = await readCompleteStageMedia(`catalog-brand-photos/giovannetti/${path.join("/")}`, type, "public, max-age=3600", requested === "HEAD");
+  if (staged) return staged;
   if (giovannettiS3Enabled()) {
     try {
       return await giovannettiAssetFromS3(`catalog-brand-photos/giovannetti/${path.join("/")}`, type, requested);

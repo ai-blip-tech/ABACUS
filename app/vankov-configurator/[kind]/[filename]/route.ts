@@ -1,3 +1,4 @@
+import {readCompleteStageMedia} from '@/lib/read-complete-stage-media';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -12,6 +13,11 @@ export async function GET(request: Request, {params}: {params: Promise<{kind: st
   const beech = kind === 'swatches' && filename === 'chair-beech.jpg';
   if (!model && !image && !beech) return new Response(null, {status: 404});
 
+  const staged = await readCompleteStageMedia(`vankov-configurator/${kind}/${filename}`, model ? 'model/gltf-binary' : beech ? 'image/jpeg' : 'image/webp', 'public, max-age=3600');
+  if (staged) {
+    staged.headers.set('Vary', 'Host');
+    return staged;
+  }
   const file = join(vankovAssetDirectory(), kind, filename);
   const info = await stat(file).catch(() => undefined);
   if (!info?.isFile()) return new Response(null, {status: 404});

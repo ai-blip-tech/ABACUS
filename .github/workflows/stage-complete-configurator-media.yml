@@ -1,0 +1,85 @@
+name: Complete Room Design media staging
+on:
+  push:
+    branches: [codex/roomdesign-complete-media-s3-stage]
+    paths:
+      - .github/workflows/stage-complete-configurator-media.yml
+      - scripts/stage-complete-media.mjs
+permissions:
+  contents: read
+concurrency:
+  group: roomdesign-complete-configurator-media-staging
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 75
+    env:
+      ROOM_DESIGN_STAGE_COMPLETE_MEDIA: "1"
+      ROOM_DESIGN_STAGE_S3_BUCKET: ca89038c-2639-4499-9a8f-bdf275265ecf
+      ROOM_DESIGN_CALIA_CONFIGURATOR_ENABLED: "1"
+      ROOM_DESIGN_SALONI_ENABLED: "1"
+      ROOM_DESIGN_VANKOV_CONFIGURATOR_ENABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read deployed model and texture files without modifying production
+        env:
+          ROOM_DESIGN_INVENTORY_HOST: ${{ secrets.DEPLOY_HOST }}
+          ROOM_DESIGN_INVENTORY_USER: ${{ secrets.DEPLOY_USER }}
+          ROOM_DESIGN_INVENTORY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/complete-media-ssh"
+          hosts="$RUNNER_TEMP/complete-media-known-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$ROOM_DESIGN_INVENTORY_KEY" > "$key"
+          printf '%s %s\n' "$ROOM_DESIGN_INVENTORY_HOST" 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAeWpCPlqYc3gelvw+PjUxV8ZOheQSDJjZ0V7okyuhpO' > "$hosts"
+          unset ROOM_DESIGN_INVENTORY_KEY
+          mkdir -p "$RUNNER_TEMP/complete-deployed-media"
+          ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=12 \
+            -o UserKnownHostsFile="$hosts" -i "$key" "$ROOM_DESIGN_INVENTORY_USER@$ROOM_DESIGN_INVENTORY_HOST" \
+            python3 - --archive < scripts/inventory-live-configurator-assets.py |
+            tar -x --no-same-owner --no-same-permissions -C "$RUNNER_TEMP/complete-deployed-media"
+      - run: npm ci
+      - name: Copy every inventoried asset and record validation
+        env:
+          ROOM_DESIGN_STAGE_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_S3_ACCESS_KEY_ID }}
+          ROOM_DESIGN_STAGE_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_S3_SECRET_ACCESS_KEY }}
+        run: node scripts/stage-complete-media.mjs "$RUNNER_TEMP/complete-deployed-media" "$RUNNER_TEMP/complete-media-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-media-report
+          path: ${{ runner.temp }}/complete-media-report.json
+          if-no-files-found: error
+      - name: Build stage application and planner
+        env:
+          NODE_OPTIONS: --max-old-space-size=6000
+          ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/complete-media-build-data
+        run: |
+          npx --yes pnpm@11.25.0 --dir room-design-planner install --frozen-lockfile
+          npm run build
+          node --max-old-space-size=4096 scripts/build-room-design-planner.mjs
+      - name: Start staging application with the migrated asset index
+        env:
+          ROOM_DESIGN_STAGE_S3_ACCESS_KEY_ID: ${{ secrets.ROOM_DESIGN_S3_ACCESS_KEY_ID }}
+          ROOM_DESIGN_STAGE_S3_SECRET_ACCESS_KEY: ${{ secrets.ROOM_DESIGN_S3_SECRET_ACCESS_KEY }}
+          ROOM_DESIGN_STAGE_MEDIA_INDEX: ${{ runner.temp }}/complete-media-report.json
+          ROOM_DESIGN_DATA_DIR: ${{ runner.temp }}/complete-media-runtime
+          ROOM_DESIGN_GIOVANNETTI_DATA_DIR: ${{ runner.temp }}/complete-deployed-media/giovannetti-configurator
+          ROOM_DESIGN_VANKOV_DATA_DIR: ${{ runner.temp }}/complete-deployed-media/vankov-configurator
+        run: |
+          set -euo pipefail
+          revision="$(node -p "require(process.env.ROOM_DESIGN_STAGE_MEDIA_INDEX).cabinetRevision")"
+          mkdir -p "$ROOM_DESIGN_DATA_DIR/storage/cabinet-library/versions"
+          ln -s "$RUNNER_TEMP/complete-deployed-media/cabinet-library/$revision" "$ROOM_DESIGN_DATA_DIR/storage/cabinet-library/versions/$revision"
+          printf '%s\n' "$revision" > "$ROOM_DESIGN_DATA_DIR/storage/cabinet-library/versions/current"
+          npx next start -H 127.0.0.1 -p 3904 >"$RUNNER_TEMP/complete-media-stage.log" 2>&1 &
+          curl -fsS --retry 15 --retry-delay 2 --retry-connrefused 'http://127.0.0.1:3904/room-design-planner/view?cabinet=dining_table' -o /dev/null
+          node scripts/smoke-complete-stage-media.mjs
