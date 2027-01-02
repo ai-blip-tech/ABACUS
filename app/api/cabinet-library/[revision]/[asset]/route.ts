@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {norrSupplierTexturePath} from "@/lib/norr-staging-materials.mjs";
+import {norrSupplierAssetPath} from "@/lib/norr-staging-materials.mjs";
 import {readNorrStagingMaterial} from "@/lib/read-norr-staging-material";
 import {cabinetLibraryRoot} from '../../../../../lib/cabinet-library.mjs';
 
@@ -26,9 +26,10 @@ export async function GET(_request:Request,{params}:{params:Promise<{revision:st
     !/^(?:manifest\.json|[a-zA-Z0-9_-]{1,80}\.glb|[a-f0-9]{64}\.jpg)$/.test(asset)){
   return new Response(null,{status:404});
  }
- const texture = norrSupplierTexturePath(revision, asset);
- if (texture) {
-  const remote = await readNorrStagingMaterial(texture, mediaTypes.jpg, immutable);
+ const cabinetAsset = norrSupplierAssetPath(revision, asset);
+ if (cabinetAsset) {
+  const type = asset.endsWith(".glb") ? mediaTypes.glb : mediaTypes.jpg;
+  const remote = await readNorrStagingMaterial(cabinetAsset, type, immutable);
   if (remote) return remote;
  }
  try{
