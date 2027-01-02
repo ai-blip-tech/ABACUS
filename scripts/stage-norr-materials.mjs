@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { GetObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { cabinetLibraryRoot } from "../lib/cabinet-library.mjs";
-import { norrMaterialPrefix, norrStaticMaterialPattern, norrSupplierTexturePath } from "../lib/norr-staging-materials.mjs";
+import { norrMaterialPrefix, norrStaticMaterialPattern, norrSupplierAssetPath } from "../lib/norr-staging-materials.mjs";
 import { stagingAssetStorage } from "../lib/staging-factory-assets.mjs";
 
 if (process.env.ROOM_DESIGN_STAGE_NORR_MATERIALS !== "1") throw new Error("Stage only");
@@ -16,32 +16,41 @@ if (library.revision !== revision || !library.textures.some(texture => texture.k
   throw new Error("The library has no approved tabletop ceramics");
 }
 const { bucket, client } = stagingAssetStorage();
-const textures = new Map();
+const assets = new Map();
 
 for (const { asset, kind } of library.textures) {
-  const path = norrSupplierTexturePath(revision, asset);
+  const path = norrSupplierAssetPath(revision, asset);
   if (!path) throw new Error("Invalid supplier texture path");
-  textures.set(path, { file: join(root, revision, asset), kind });
+  assets.set(path, { file: join(root, revision, asset), kind });
+}
+
+for (const { asset } of library.models) {
+  const path = norrSupplierAssetPath(revision, asset);
+  if (!path || !asset.endsWith(".glb")) throw new Error("Invalid supplier GLB path");
+  assets.set(path, { file: join(root, revision, asset), kind: "model" });
 }
 
 for (const directory of ["cabinets/glass", "cabinets/metal", "wall-panels"]) {
   const source = join("room-design-planner/public", directory);
   for (const file of await readdir(source)) {
     const path = directory + "/" + file;
-    if (norrStaticMaterialPattern.test(path)) textures.set("static/" + path, { file: join(source, file), kind: directory });
+    if (norrStaticMaterialPattern.test(path)) assets.set("static/" + path, { file: join(source, file), kind: directory });
   }
 }
 
 async function copy(path, { file, kind }) {
   const content = await readFile(file);
   const sha256 = createHash("sha256").update(content).digest("hex");
-  if (path.startsWith("supplier/") && !path.endsWith(sha256 + ".jpg")) throw new Error("Supplier texture integrity error");
+  if (kind === "model" && (content.toString("ascii", 0, 4) !== "glTF" || content.readUInt32LE(8) !== content.length)) {
+    throw new Error("Invalid supplier GLB");
+  }
+  if (path.startsWith("supplier/") && kind !== "model" && !path.endsWith(sha256 + ".jpg")) throw new Error("Supplier texture integrity error");
   const target = { Bucket: bucket, Key: norrMaterialPrefix + path };
   const existing = await client.send(new HeadObjectCommand(target), { abortSignal: AbortSignal.timeout(25_000) })
     .catch(error => { if (error.$metadata?.httpStatusCode === 404) return null; throw error; });
   if (!existing) {
     await client.send(new PutObjectCommand({
-      ...target, Body: content, ContentType: path.endsWith(".webp") ? "image/webp" : "image/jpeg",
+      ...target, Body: content, ContentType: kind === "model" ? "model/gltf-binary" : path.endsWith(".webp") ? "image/webp" : "image/jpeg",
       Metadata: { sha256 },
     }), { abortSignal: AbortSignal.timeout(180_000) });
   }
@@ -67,10 +76,10 @@ async function retry(entry) {
 }
 
 const files = [];
-const entries = [...textures];
+const entries = [...assets];
 for (let offset = 0; offset < entries.length; offset += 6) {
   files.push(...await Promise.all(entries.slice(offset, offset + 6).map(retry)));
-  if (files.length % 24 === 0) console.log(`Verified ${files.length}/${entries.length} NORR materials`);
+  if (files.length % 24 === 0) console.log(`Verified ${files.length}/${entries.length} NORR objects`);
 }
 await writeFile(process.argv[2], JSON.stringify({ revision, files }, null, 2) + "\n");
-console.log(`Verified ${files.length} NORR material files, including ${files.filter(row => row.kind === "ceramic").length} tabletop ceramic textures`);
+console.log(`Verified ${files.length} NORR objects, including ${files.filter(row => row.kind === "ceramic").length} tabletop ceramic textures and ${files.filter(row => row.kind === "model").length} 3D models`);

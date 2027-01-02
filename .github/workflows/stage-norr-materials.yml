@@ -46,8 +46,10 @@ jobs:
           const manifest = await (await fetch(base + '/api/cabinet-library/current/manifest.json')).json();
           const ceramic = manifest.textures.find(entry => entry.kind === 'ceramic');
           assert.ok(ceramic);
+          assert.ok(manifest.models.length);
           for (const path of [
             '/api/cabinet-library/' + manifest.revision + '/' + ceramic.asset,
+            '/api/cabinet-library/' + manifest.revision + '/' + manifest.models[0].asset,
             '/_next/static/room-design-planner/cabinets/glass/WHT.webp',
             '/_next/static/room-design-planner/wall-panels/Wood049_1K-JPG_Color.jpg',
           ]) {
